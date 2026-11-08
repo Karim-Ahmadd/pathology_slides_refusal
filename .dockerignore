@@ -1,0 +1,12 @@
+# never bake secrets or large artefacts into the image
+.env
+.env.*
+*.token
+data/
+weights/
+features/
+results/
+.git/
+__pycache__/
+.pytest_cache/
+.venv/

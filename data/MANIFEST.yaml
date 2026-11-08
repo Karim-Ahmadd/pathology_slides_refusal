@@ -1,4 +1,17 @@
 # Data sources: one entry per external file or dataset.
-# Committed to git; the data themselves are not.
-# Fields: name, url, version_or_revision, licence, size_bytes, sha256, access (open | gated: steps)
+# Committed to git; the data themselves are not (data/ is git-ignored except this file).
+#
+# Schema (one list item per file):
+#   - name: short id, e.g. pathorob-camelyon-train-00000
+#     dataset: human-readable dataset name
+#     url: direct download URL (pinned to a revision where the host supports it)
+#     version_or_revision: release tag / commit hash (e.g. Hugging Face dataset commit sha)
+#     licence: SPDX id or exact licence text
+#     size_bytes: integer
+#     sha256: hex digest of the downloaded file
+#     local_path: path relative to the repo root (under data/)
+#     access: open | "gated: <steps a replicator must take>"
+#     notes: optional
+#
+# scripts/download_*.py re-download each entry and verify size_bytes and sha256.
 sources: []

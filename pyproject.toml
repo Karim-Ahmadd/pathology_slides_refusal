@@ -1,0 +1,9 @@
+[project]
+name = "refusal"
+version = "0.1.0"
+description = "Archive-aware refusal and cross-site robustness in pathology case retrieval"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

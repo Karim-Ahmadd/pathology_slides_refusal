@@ -1,0 +1,61 @@
+# How to reproduce this work
+
+Every command below runs inside the project's Docker image. You never need a local Python.
+
+## Prerequisites
+
+| Need | Why | Notes |
+|---|---|---|
+| Docker (Docker Desktop on Windows/macOS, Docker Engine on Linux) | everything runs in the image | tested with Docker Engine 29.9.2 (Docker Desktop, WSL2 backend) |
+| NVIDIA GPU + driver ≥ 550 + NVIDIA Container Toolkit | feature extraction only (replication level 3, M1, M3) | Windows: Docker Desktop with the WSL2 backend already includes GPU support; Linux: install `nvidia-container-toolkit` |
+| GNU make + a POSIX shell | `make` targets | Linux/macOS: built in. Windows: either install a WSL2 distro (`wsl --install -d Ubuntu-24.04`, then `sudo apt install make` and run from the repo inside WSL), or use Git Bash with make (`winget install ezwinports.make`). If you have no make, every target's `docker` command is listed below. |
+| Hugging Face account + accepted model terms | gated encoders (CONCH, UNI, Virchow2, TITAN) | put `HF_TOKEN=<token>` in a git-ignored `.env` file at the repo root, or export `HF_TOKEN`. Never commit it. |
+| ~10 GB free disk for the image; data sizes per milestone below | | |
+
+Folders `data/`, `weights/`, `features/`, `results/` are mounted into the container and are never baked into the image. To keep them elsewhere, override them, e.g. `make shell FEATURES_DIR=/mnt/big/features`.
+
+## Replication levels
+
+1. **Tables and figures** from the released per-query result files and split files (CPU, minutes). Available from M6 (`make reproduce-figures`).
+2. **All experiments** from released embeddings (CPU, hours). Available from M6 (`make reproduce-experiments`).
+3. **Feature-extraction check:** re-extract a small sample (10–20 slides / a few hundred tiles) and compare it with the released embeddings (cosine ≈ 1, GPU). Available from M1/M3.
+
+---
+
+## M0 — Environment
+
+**Hardware:** any x86-64 machine; a GPU only for `gpu-check`. **Time:** first build about 10–20 min (about 4 GB base-image download), tests under 1 min.
+
+```bash
+git clone https://github.com/Karim-Ahmadd/pathology_slides_refusal.git
+cd pathology_slides_refusal
+make build        # docker build --build-arg GIT_COMMIT=<commit> -t pathorefusal:0.1.0 .
+make test         # pytest inside the container
+make gpu-check    # nvidia-smi + torch.cuda inside the container (needs a GPU)
+```
+
+Without make (Git Bash on Windows: prefix with `MSYS_NO_PATHCONV=1`, and use `$(pwd -W)` instead of `$(pwd)`):
+
+```bash
+docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t pathorefusal:0.1.0 .
+docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.1.0 python -m pytest -q
+docker run --rm --gpus all -v "$(pwd):/workspace" -w /workspace pathorefusal:0.1.0   bash -c "nvidia-smi && python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'"
+```
+
+**Expected `make test` output:** `23 passed` in a few seconds (the hand-computed checks for Clopper–Pearson, AUROC, risk-controlled and hand-set selection, risk–coverage/AURC and FNIR@FPIR in `tests/test_metrics.py`).
+
+**Reference values the tests check** (δ = 0.05, exact to ±5·10⁻⁵):
+
+| Check | Expected |
+|---|---|
+| Clopper–Pearson upper bound, 0 errors in 50 | 0.0582 |
+| Clopper–Pearson upper bound, 8 errors in 200 | 0.0710 |
+| Clopper–Pearson upper bound, 1 error in 120 | 0.0389 |
+| AUROC, match [0.9, 0.8, 0.6] vs no-match [0.7, 0.5, 0.4] | 8/9 = 0.8889 |
+| Risk-controlled τ on the `docs/concepts.md` §4 table (α = 0.10) | 0.85 (the hand-set rule picks 0.80) |
+
+**Expected `make gpu-check`:** `nvidia-smi` lists the GPU, then a line like `torch 2.5.1 cuda 12.4 available True NVIDIA GeForce RTX 3050 Ti Laptop GPU`.
+
+**Environment pins:** base image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` pinned by digest in `Dockerfile` (Python 3.11, PyTorch 2.5.1, CUDA 12.4, cuDNN 9); Python packages in `requirements.txt`; every installed package as `name==version` in `requirements.lock.txt` (`make lock`), usable as `pip install -c requirements.lock.txt`. apt packages (`openslide-tools`, `libopenslide0`) come from the base image's Ubuntu archive and are not version-pinned; OpenSlide 3.4.1 at the time of writing.
+
+**Verified for M0 (2026-11-08, RTX 3050 Ti laptop, Windows 10 + Docker Desktop/WSL2):** the no-make `docker` commands above (tests: 23 passed; GPU visible, `torch 2.5.1+cu124`, CUDA available, fp16 matmul OK). The `make` targets themselves were not run because `make` is not installed on that machine.
