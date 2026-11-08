@@ -1,0 +1,4 @@
+# LF everywhere: files are executed inside the Linux container
+* text=auto eol=lf
+*.png binary
+*.jpg binary
