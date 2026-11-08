@@ -1,0 +1,28 @@
+# data and large artefacts — never commit
+data/
+weights/
+features/
+results/*
+!results/.gitkeep
+*.svs
+*.tif
+*.tiff
+*.ndpi
+*.mrxs
+*.h5
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.parquet
+
+# secrets
+.env
+*.token
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
