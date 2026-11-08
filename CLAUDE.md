@@ -11,8 +11,17 @@ Archive-aware refusal and cross-site robustness in pathology case retrieval (CSC
 4. **The archive is never modified by a repair.** Repairs map Hospital B onto the archive (reference); local recalibration only changes B's threshold.
 5. **Never use the query's own label to compute a refusal score.** Labels are used only for evaluation and calibration counts.
 6. **Reproducibility.** Every run is driven by a config file in `configs/`, uses fixed seeds, and writes outputs under `results/<run_id>/` together with the exact config and git commit hash.
-7. **Data, weights and features are never committed.** They live under `data/`, `weights/`, `features/` (git-ignored). Never print or commit access tokens (Hugging Face, GDC); read them from environment variables.
+7. **Data, weights and features are never committed.** They live under `data/`, `weights/`, `features/` (git-ignored, except `data/MANIFEST.yaml`). Never print or commit access tokens (Hugging Face, GDC); read them from environment variables (`HF_TOKEN`), passed into Docker via the git-ignored `.env` file (`--env-file .env`) or `-e HF_TOKEN`. **Never open, print, echo or copy `.env` or the token** (no `cat .env`, `printenv`, `echo $HF_TOKEN`); to check it is set, test only `[ -n "$HF_TOKEN" ]` or that `.env` exists.
 8. **Cost control.** Do not start long GPU jobs or downloads larger than ~5 GB without the user's explicit OK in the chat. Estimate time and disk first.
+
+## Replication is a deliverable, not an afterthought
+The professor or another student may be asked to reproduce this work without talking to us. Build for that from M0 onward:
+- **Everything runs in the Docker image.** All commands in docs and reports are written as `make …` targets or `docker run` commands. Pin every version (`requirements.txt`, base image tag). Hugging Face models are pinned to a commit hash.
+- **`REPRODUCE.md` is updated every milestone.** For each milestone it gives copy-paste commands, expected runtime and hardware, expected outputs, and the key numbers to compare against (with a tolerance).
+- **`data/MANIFEST.yaml` (committed) records every external file:** source URL, version or revision, licence, size and SHA-256. A `scripts/download_*.py` script re-downloads each source and verifies checksums. Gated sources (CONCH, UNI, Virchow2, TITAN, any controlled TCGA data) are documented with the steps a replicator must take to request access; never redistribute gated weights.
+- **Three replication levels** (see `README.md`): (1) regenerate all tables and figures from released per-query result files (CPU, minutes); (2) rerun all experiments from released embeddings (CPU, hours); (3) re-extract features for a 10–20-slide / few-hundred-tile sample and check cosine ≈ 1 against the released embeddings (GPU). Keep the files each level needs small, documented and releasable (results CSVs in the repo; embeddings for upload to Zenodo/Hugging Face later).
+- **No hidden state.** No absolute paths, no reliance on files outside the repo or the documented download folders, no manual steps that are not written down. Determinism: seeds fixed; note any nondeterministic GPU operations and their tolerance.
+- **Tests double as replication checks.** `make test` must pass in a fresh clone inside the container.
 
 ## Code standards
 - Python 3.11, type hints, small pure functions for metrics.
@@ -30,9 +39,10 @@ Archive-aware refusal and cross-site robustness in pathology case retrieval (CSC
 2. Plan briefly, then implement.
 3. Run tests (`pytest`) and the milestone's acceptance checks.
 4. **Call the `methodology-reviewer` subagent** (`.claude/agents/methodology-reviewer.md`) on your changes and fix what it finds.
-5. Write `reports/M<k>_<short-name>.md` using `reports/TEMPLATE.md` (what was done, numbers, deviations, open questions).
-6. Commit with a clear message (`M1: PathoROB feature extraction for ResNet-50 and CONCH`) and push.
-7. Stop and wait for the next instructions. Do not start the next milestone on your own.
+5. Update `REPRODUCE.md` and `data/MANIFEST.yaml` for this milestone.
+6. Write `reports/M<k>_<short-name>.md` using `reports/TEMPLATE.md` (what was done, numbers, deviations, open questions).
+7. Commit with a clear message (`M1: PathoROB feature extraction for ResNet-50 and CONCH`) and push.
+8. Stop and wait for the next instructions. Do not start the next milestone on your own.
 
 ## Hardware
 - Laptop: NVIDIA RTX 3050 Ti, 4 GB VRAM. Use fp16 and small batches (8–32). Good for development, ResNet-50, CONCH, UNI on small samples.

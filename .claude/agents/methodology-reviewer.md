@@ -33,4 +33,11 @@ Check every item and report PASS / FAIL / NOT APPLICABLE with file and line refe
 14. Config file + seed + git hash saved with every result; no data, weights, features or tokens committed.
 15. Results are plausible: flag anything suspicious (e.g. AUROC ≈ 1.0 everywhere, identical numbers across encoders, risk exactly 0 with high coverage), which usually signals leakage or a bug.
 
+**Replication (a stranger must be able to redo this milestone)**
+16. `REPRODUCE.md` has a section for this milestone with copy-paste commands that run inside the Docker image, the expected outputs, the expected runtime and hardware, and the numbers to compare against.
+17. Every new dependency is pinned in `requirements.txt` / the Dockerfile; every downloaded file has a source URL, version or revision, licence and SHA-256 in `data/MANIFEST.yaml` (the manifest is committed; the data are not). Hugging Face models are pinned to a commit hash.
+18. No hard-coded absolute paths, usernames or machine-specific settings; paths come from configs or environment variables. Nothing depends on files that exist only on the author's machine.
+19. Small outputs needed to regenerate tables and figures (per-query result CSVs, split files, threshold files) are written to `results/` in a releasable form, and listed in `REPRODUCE.md`.
+20. Try it: run the milestone's `REPRODUCE.md` commands from a clean state (or a fresh clone in a temporary folder) and confirm they work and match. Report anything that only worked because of leftover local state.
+
 End with: (a) a list of blocking issues to fix now, (b) non-blocking suggestions, (c) questions for the human.

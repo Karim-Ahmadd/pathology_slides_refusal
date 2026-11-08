@@ -1,0 +1,4 @@
+# Data sources: one entry per external file or dataset.
+# Committed to git; the data themselves are not.
+# Fields: name, url, version_or_revision, licence, size_bytes, sha256, access (open | gated: steps)
+sources: []
