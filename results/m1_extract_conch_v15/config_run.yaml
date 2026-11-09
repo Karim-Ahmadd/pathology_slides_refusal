@@ -1,0 +1,8 @@
+encoder_config: configs/encoders/conch_v15.yaml
+tiles: results/m1_pathorob_subset/subset_tiles.csv
+dataset: null
+batch_size: 8
+num_workers: 2
+chunk_size: 1024
+device: cuda
+seed: 0
