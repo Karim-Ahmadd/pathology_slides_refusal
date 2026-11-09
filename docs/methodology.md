@@ -6,6 +6,7 @@
 > This file is the single source of truth for the experiments. Code must follow it. If something here is unclear or seems wrong, stop and ask instead of improvising.
 
 **Version history**
+- v2.2 (Nov 2026): after M1 review. Data roles fixed (PathoROB-TCGA = main tile set; Camelyon = closed-set cross-site check only; Tolkach excluded); canonical hospitals (alias merge, tissue brokers Group A only); Group B selection rule for the centre–diagnosis confound + balanced 4×4 check; §6 pre-registered scan start (≥ 30% calibration coverage) and −∞ grid point; encoder specifics (ResNet-50 layer-3 1024-d, CONCHv1.5 at 448 px, UNI2-h); release policy for embeddings; one tile per patient in the calibration set and patient-level bootstrap (tiles of one slide are correlated).
 - v2.1 (Nov 2026): after M0 review (Q1–Q4). §6 risk-controlled rule fixed — label-free threshold grid, start at n_min, fixed-sequence at full δ (no Bonferroni); SGR binary search as sensitivity check; simulation check of the guarantee; hand-set rule uses the same scan (observed risk instead of bound); "nothing passes" reported as not certifiable.
 - v2 (Nov 2026): hospital groups (seen / unseen), calibration-set contents, archive-as-reference repair formulas, per-hospital thresholds after recalibration, which repairs can change AUROC, recalibration α limit, query-source assumption, mosaic scoring, FNIR definition, candidate novelties.
 - v1 (Oct 2026): original methodology.
@@ -28,11 +29,15 @@ A frozen pathology foundation model turns tissue images into feature vectors. Ea
 
 | Dataset | What it is | Used for |
 |---|---|---|
-| **PathoROB tile sets** | Tiles from **34 medical centres** with known centre labels | Tile-level track; main cross-hospital experiments *(Kömen 2026)* — **run first** |
+| **PathoROB-TCGA** | 60,690 tiles (256 px, 30 per slide), 2,023 slides, 2,022 patients, **26 centres, 21 diagnoses** | **Main tile-level track** (all three stages) *(Kömen 2026)* — **run first** |
+| **PathoROB-Camelyon** | 22,402 tiles, 5 centres, 2 classes (tumour / normal) | Closed-set cross-site retrieval check only (2 classes cannot support leave-diagnosis-out) |
+| **PathoROB-Tolkach ESCA** | 16,300 tiles, 4 centres, 6 classes, no patient IDs | **Excluded** (case-level IDs only; one set overlaps TCGA oesophageal slides) |
 | **TCGA whole slides** | Many organs and diagnoses; hospital coded in the slide ID | Slide-level track; sanity check vs published results *(Lei 2026, Alfasly 2025)* |
 | **CHIME breast (optional)** | Same slides scanned on 5 scanners | Pure scanner-shift test *(Thiringer 2026)* |
 
 **Hospital in the TCGA slide ID.** Barcode `TCGA-A2-A0T2-01Z-00-DX1`: **A2** is the *Tissue Source Site* (the hospital that sent the tissue); **A0T2** is the patient. A public table maps codes to institutions.
+
+**Hospitals (canonical sites).** A committed alias map merges centres that are the same institution under two names (MSKCC / Memorial Sloan Kettering, UCSF, UNC). **Tissue brokers** (Asterand, ILSBio, Cureline, International Genomics Consortium) are not hospitals: they may be in Group A, never in Group B. Splits are by **patient** (one patient can have several slides or labels).
 
 **Assumption (state it in the paper):** the query's source hospital is known — in deployment from who submits it and the slide metadata (DICOM institution / scanner fields); in our data from the TCGA barcode or PathoROB centre labels.
 
@@ -40,7 +45,8 @@ A frozen pathology foundation model turns tissue images into feature vectors. Ea
 
 1. **Tiling:** whole slides are cut into tiles (CLAM/TRIDENT-style).
 2. **Frozen encoder → feature vector.**
-   - Tile encoders: **CONCHv1.5, Virchow2, UNI, ResNet-50** (ImageNet baseline). *(Kömen 2026, Shafique 2026, Thiringer 2026)*
+   - Tile encoders: **CONCHv1.5, Virchow2, UNI2-h, ResNet-50** (ImageNet baseline). *(Kömen 2026, Shafique 2026, Thiringer 2026)*
+   - Settings: ResNet-50 = ImageNet weights truncated after layer 3, average-pooled, 1024-d (CLAM/TRIDENT baseline). CONCHv1.5 at its official **448 px** (256-px tiles upsampled); 224 px only as an optional sensitivity check. UNI2-h (the version PathoROB benchmarks). Virchow2 may run with fp16 weights on the 4 GB laptop (recorded as a deviation).
    - Slide level: **TITAN** (one vector per slide, built on CONCHv1.5 tile features) *(Ding 2025)*, or a **mosaic** + tile encoder *(Kalra 2020, Lei 2026)*.
 3. **Search:** cosine similarity (FAISS), top-5 archive cases.
 4. **Refusal score + threshold:** show the top-5 or answer "no adequate match".
@@ -50,8 +56,8 @@ A frozen pathology foundation model turns tissue images into feature vectors. Ea
 
 | Track | Data | One case = | Models |
 |---|---|---|---|
-| **Tile** | PathoROB | one tile | CONCHv1.5, Virchow2, UNI, ResNet-50 |
-| **Slide** | TCGA | one slide | TITAN · mosaic + CONCHv1.5 · mosaic + Virchow2 · mosaic + UNI · mosaic + ResNet-50 |
+| **Tile** | PathoROB-TCGA | one tile | CONCHv1.5, Virchow2, UNI2-h, ResNet-50 |
+| **Slide** | TCGA | one slide | TITAN · mosaic + CONCHv1.5 · mosaic + Virchow2 · mosaic + UNI2-h · mosaic + ResNet-50 |
 
 Research questions are answered **within each encoder and track**. TITAN vs mosaic + CONCHv1.5 isolates "learned slide summary vs tile voting" with the same underlying features.
 
@@ -93,14 +99,14 @@ Research questions are answered **within each encoder and track**. TITAN vs mosa
 
 **Risk-controlled selection** *(fixed-sequence testing as in Learn-then-Test, Angelopoulos et al.; Clopper–Pearson bounds as in SGR, Geifman & El-Yaniv 2017; used for retrieval by Jürgens 2026; Cai 2023)*:
 1. Choose α ∈ {5%, 10%, 20%}, δ = 0.05.
-2. **Fix the threshold grid without calibration labels:** τ₁ (strictest) … τ_m (loosest), e.g. 100 quantiles of the archive's leave-one-patient-out scores. The order is fixed before any calibration error is looked at.
+2. **Fix the threshold grid without calibration labels:** τ₁ (strictest) … τ_m (loosest) = 100 quantiles of the archive's leave-one-patient-out scores, plus **−∞** as the loosest point (answer everything), because no-match queries can score below every archive score. The order is fixed before any calibration error is looked at.
 3. Score every labelled calibration query. For each τ_j: n_j = answered, e_j = errors.
-4. **Skip the grid points with too few answered queries:** start at the first τ_j with n_j ≥ n_min, where n_min = ⌈ln δ / ln(1 − α)⌉ is the smallest n at which 0 errors can pass (α = 5% → 59; 10% → 29; 20% → 14). Below n_min no threshold could ever pass, so testing there only stops the scan early.
+4. **Pre-registered start of the scan:** start at the first τ_j whose calibration coverage is **≥ 30%** (counted from scores only, no labels) and with n_j ≥ n_min. This avoids a scan that dies on one early error among the strictest few dozen answers (M0 Q5 simulation: at 3% wrong votes, α = 10%, coverage 0.15 → 0.52 with the guarantee intact). For small sets (local recalibration, 30–50 cases) the n_min condition dominates. The plain n_min start is reported as a sensitivity check. n_min is defined as follows: where n_min = ⌈ln δ / ln(1 − α)⌉ is the smallest n at which 0 errors can pass (α = 5% → 59; 10% → 29; 20% → 14). Below n_min no threshold could ever pass, so testing there only stops the scan early.
 5. U(τ_j) = `scipy.stats.beta.ppf(1 − δ, e_j + 1, n_j − e_j)` (Clopper–Pearson) at **full δ — no division by the number of thresholds.** Fixed-sequence testing keeps the guarantee without a Bonferroni correction because hypotheses are tested in a pre-set order and testing stops at the first failure.
 6. Scan from strict to loose; keep the loosest τ_j with U ≤ α; **stop at the first failure.** If the first tested point fails, refuse everything (coverage 0) and report it.
 7. **Freeze** τ̂ and apply it to test queries.
 
-*Why the hand-set rule uses the same scan (v2.1):* the two rules then differ **only** in observed risk vs upper bound, so any difference in test risk is caused by the bound alone. (A no-early-stop hand-set variant may be reported as a sensitivity check.)
+*Why the hand-set rule uses the same scan (v2.1):* the two rules then differ **only** in observed risk vs upper bound, so any difference in test risk is caused by the bound alone. (A no-early-stop hand-set variant may be reported as a sensitivity check; it uses the same grid and start.)
 *When nothing passes:* τ̂ = +∞ (refuse everything) is a valid outcome, not an error. It is reported as "not certifiable at this α" — e.g. when α is close to the rate of wrong top-5 votes among confident matches, or with the 30–50-case recalibration set at α = 5% (§9). It is counted in the results tables.
 *Sensitivity check (reported, not the main rule):* the original SGR binary search with δ/⌈log₂ m⌉.
 *Why the change (v2.1):* the v2 text divided δ by the number of thresholds **and** stopped at the first failure. That double correction made the strictest thresholds (n of 1–10 answered) fail at once, so the scan stopped immediately: about 0.3% coverage at α = 10% even when scores separated almost perfectly (M0 reviewer simulation).
@@ -109,6 +115,7 @@ Research questions are answered **within each encoder and track**. TITAN vs mosa
 ### Calibration set
 - From **all Group A hospitals** (held-out patients, disjoint from archive and test).
 - Contains **both match and no-match** queries; no-match queries come from the same held-out diagnoses as that split's test no-match queries (different patients).
+- **One tile per patient (v2.2).** Tiles from the same slide are strongly correlated (30 tiles per slide), but the Clopper–Pearson bound assumes independent queries. The calibration set therefore uses **one randomly chosen tile per calibration patient** (fixed seed). Test metrics use all test tiles, with CIs from a **patient-level** bootstrap.
 
 ## 7. No-match queries (leave-diagnosis-out)
 
@@ -128,6 +135,8 @@ Research questions are answered **within each encoder and track**. TITAN vs mosa
 - **Unseen-site (cross-site) test:** query from a Group B hospital.
 - **Optional cross-scanner:** same slides on another scanner.
 - Splits are **balanced and stratified by hospital**, so refusal can't exploit the hospital signal. *(Zech 2018; Kömen 2026)*
+- **Centre–diagnosis confound (TCGA).** Some diagnoses come from only 2–3 centres. **Group B rule:** a centre can be in Group B only if every diagnosis it contributes also has ≥ 10 patients in Group A centres. This way holding out B never removes a diagnosis by accident; diagnoses are removed only on purpose by leave-diagnosis-out. Each split records which B centres were eligible and chosen.
+- **Confound-free check:** repeat RQ2 on PathoROB's balanced TCGA 4×4 design (diagnoses × centres fully crossed), where centre and diagnosis are independent by construction.
 
 ## 9. Repairs (RQ3): one per pipeline level, switched on one at a time
 
@@ -184,7 +193,7 @@ Closed-set sanity check: our no-refusal numbers should be close to Lei 2026 (TIT
 
 - **10 random leave-diagnosis-out splits** per difficulty level; fixed seeds; versioned split files.
 - Disjoint by **patient** (archive / calibration / test); by **site** for cross-site; recalibration cases excluded from B's test set.
-- **95% bootstrap CIs** on every number *(Christodoulou 2025)*; **paired Wilcoxon** across splits; **breakdown by diagnosis and rarity** *(Oakden-Rayner 2020)*.
+- **95% bootstrap CIs** on every number, resampling **patients**, not tiles, *(Christodoulou 2025)*; **paired Wilcoxon** across splits; **breakdown by diagnosis and rarity** *(Oakden-Rayner 2020)*.
 
 **Decision rules**
 - RQ1: best score beats the global-threshold baseline (Wilcoxon p < 0.05, CI shows improvement).
@@ -193,9 +202,10 @@ Closed-set sanity check: our no-refusal numbers should be close to Lei 2026 (TIT
 
 ## 14. Implementation
 
-- Python 3, PyTorch, timm, Hugging Face weights (gated: UNI, CONCH(v1.5), Virchow2, TITAN), OpenSlide, CLAM/TRIDENT tiling, FAISS, scikit-learn, pyComBat/neuroCombat, SciPy, statsmodels.
+- Python 3, PyTorch, timm, Hugging Face weights (gated: UNI2-h, CONCHv1.5, Virchow2, TITAN), OpenSlide, CLAM/TRIDENT tiling, FAISS, scikit-learn, pyComBat/neuroCombat, SciPy, statsmodels.
 - **Compute plan:** develop and test on the laptop (RTX 3050 Ti, 4 GB: fp16, small batches; fine for ResNet-50, CONCH, UNI); bulk feature extraction on a rented GPU (vast.ai); everything after extraction runs on cached embeddings on CPU.
 - **Order:** PathoROB tile track first (all three stages), then TCGA slide track (pre-extracted features if available, else a subset with mosaics), CHIME only if access arrives.
+- **Release policy:** TCGA-derived files are CC-BY-NC-SA (non-commercial, same licence). Released for replication: split files, per-query results, ResNet-50 embeddings. Embeddings from gated models (CONCHv1.5, UNI2-h, Virchow2) are **not** released unless their terms clearly allow it; replicators re-extract them (≈ 2.5 h laptop GPU / ≈ 30 min rented GPU) after requesting access.
 - **Reproducibility levels:** (1) per-query result files + split files → all tables/figures in minutes; (2) released embeddings (~1–5 GB, licence permitting) → all experiments on CPU; (3) 10–20-slide sample → re-extract and compare features (cosine ≈ 1). Docker image, configs, seeds, one `make` target per level.
 
 ## 15. Candidate novelties (pending literature check — not yet in scope)

@@ -25,7 +25,7 @@ VOLUMES := -v "$(REPO):/workspace" \
 RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
-.PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark
+.PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark         simulate
 
 dirs:
 	@mkdir -p data weights features results
@@ -61,6 +61,10 @@ extract-subset: dirs
 check-features: dirs
 	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
 	    --tiles results/m1_pathorob_subset/subset_tiles.csv --n 10 --run-id m1_check_$(ENCODER)
+
+# M2 (methodology §6 required check): guarantee simulation table, CPU
+simulate: dirs
+	$(RUN) $(IMAGE) python scripts/simulate_thresholds.py --run-id m2_threshold_simulation
 
 # M1/M3: speed + VRAM of all 4 architectures with random weights (no gated access needed)
 benchmark: dirs

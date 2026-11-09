@@ -17,7 +17,7 @@ Check every item and report PASS / FAIL / NOT APPLICABLE with file and line refe
 
 **Scores and thresholds**
 6. r₁, r₂, r₃ computed only from archive cases' similarities and diagnoses; the query's label is never used. r₂ uses the best case with a *different* diagnosis.
-7. Thresholds are selected on calibration data only, with Clopper–Pearson bounds as in methodology §6 (scan strict → loose, stop at first failure, δ adjusted for the number of thresholds).
+7. Thresholds are selected on calibration data only, as in methodology §6 (v2.2): label-free grid of archive leave-one-patient-out quantiles plus −∞; scan start at ≥ 30% calibration coverage and n ≥ n_min; fixed-sequence strict → loose at full δ (no Bonferroni); stop at the first failure; hand-set rule uses the same scan with observed risk; calibration uses one tile per patient.
 8. The frozen threshold is applied unchanged to test queries.
 
 **Repairs**
@@ -39,5 +39,6 @@ Check every item and report PASS / FAIL / NOT APPLICABLE with file and line refe
 18. No hard-coded absolute paths, usernames or machine-specific settings; paths come from configs or environment variables. Nothing depends on files that exist only on the author's machine.
 19. Small outputs needed to regenerate tables and figures (per-query result CSVs, split files, threshold files) are written to `results/` in a releasable form, and listed in `REPRODUCE.md`.
 20. Try it: run the milestone's `REPRODUCE.md` commands from a clean state (or a fresh clone in a temporary folder) and confirm they work and match. Report anything that only worked because of leftover local state.
+21. CIs resample patients, not tiles.
 
 End with: (a) a list of blocking issues to fix now, (b) non-blocking suggestions, (c) questions for the human.

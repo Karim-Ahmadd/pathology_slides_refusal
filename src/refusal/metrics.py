@@ -76,6 +76,29 @@ def auroc(match_scores: ArrayLike, nomatch_scores: ArrayLike) -> float:
     return float(u_stat / (m.size * u.size))
 
 
+def fpr_at_tpr(match_scores: ArrayLike, nomatch_scores: ArrayLike, tpr: float = 0.95) -> float:
+    """Share of no-match queries answered at the strictest tau that answers >= ``tpr`` of match queries (§12)."""
+    m = np.sort(_finite(match_scores, "match_scores"))[::-1]
+    u = _finite(nomatch_scores, "nomatch_scores")
+    if m.size == 0 or u.size == 0:
+        raise ValueError("need at least one match and one no-match score")
+    tau = m[math.ceil(tpr * m.size - 1e-12) - 1]
+    return float(np.mean(u >= tau))
+
+
+def macro_f1(y_true: ArrayLike, y_pred: ArrayLike) -> float:
+    """Unweighted mean F1 over the diagnoses present in y_true or y_pred (closed-set check, §12)."""
+    t, p = np.asarray(y_true), np.asarray(y_pred)
+    if t.shape != p.shape or t.size == 0:
+        raise ValueError("y_true and y_pred must be non-empty and the same shape")
+    f1 = []
+    for c in np.union1d(t, p):
+        tp = np.sum((t == c) & (p == c))
+        denom = np.sum(t == c) + np.sum(p == c)
+        f1.append(2 * tp / denom)
+    return float(np.mean(f1))
+
+
 @dataclass(frozen=True)
 class RiskCoverage:
     thresholds: np.ndarray  # unique scores, strict -> loose
@@ -152,7 +175,7 @@ def fnir_at_fpir(
 
 
 # ---------------------------------------------------------------------------
-# Threshold selection on calibration data (methodology §6, v2.1)
+# Threshold selection on calibration data (methodology §6, v2.2)
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class ThresholdChoice:
@@ -168,18 +191,40 @@ class ThresholdChoice:
         return math.isfinite(self.tau)
 
 
-def threshold_grid_from_scores(unlabelled_scores: ArrayLike, n_points: int = 100) -> np.ndarray:
+def threshold_grid_from_scores(
+    unlabelled_scores: ArrayLike, n_points: int = 100, append_neg_inf: bool = True
+) -> np.ndarray:
     """Label-free threshold grid, strict -> loose (methodology §6 step 2).
 
     ``n_points`` quantiles (0 .. 1) of scores that carry no calibration labels,
-    e.g. the archive's leave-one-patient-out refusal scores (used from M2).
-    Duplicate quantiles (ties) are dropped, so the grid can be shorter.
+    e.g. the archive's leave-one-patient-out refusal scores. Duplicate quantiles
+    (ties) are dropped, so the grid can be shorter. v2.2: -inf is appended as the
+    loosest point (answer everything), because no-match queries can score below
+    every archive score.
     """
     s = _finite(unlabelled_scores, "unlabelled_scores")
     if s.size == 0 or n_points < 2:
         raise ValueError("need scores and n_points >= 2")
-    q = np.quantile(s, np.linspace(0.0, 1.0, n_points))
-    return np.unique(q)[::-1]
+    q = np.unique(np.quantile(s, np.linspace(0.0, 1.0, n_points)))[::-1]
+    return np.r_[q, -math.inf] if append_neg_inf else q
+
+
+def _grid(thresholds: ArrayLike) -> np.ndarray:
+    """Unique grid points strict -> loose; -inf (answer everything) is allowed, NaN/+inf are not."""
+    t = np.asarray(thresholds, dtype=float)
+    if np.isnan(t).any() or np.isposinf(t).any():
+        raise ValueError("thresholds contain NaN or +inf")
+    return np.unique(t)[::-1]
+
+
+def coverage_start_n(n_total: int, min_coverage_start: float) -> int:
+    """Smallest n answered with coverage n / n_total >= min_coverage_start (§6 step 4, v2.2).
+
+    Counted from calibration scores only (no labels), so it is fixed before any error is seen.
+    """
+    if not 0.0 <= min_coverage_start <= 1.0:
+        raise ValueError(f"min_coverage_start must be in [0, 1], got {min_coverage_start}")
+    return math.ceil(min_coverage_start * n_total - 1e-9)
 
 
 def _grid_counts(scores, errors, thresholds):
@@ -188,7 +233,7 @@ def _grid_counts(scores, errors, thresholds):
     err = np.asarray(errors, dtype=bool)
     if s.shape != err.shape or s.size == 0:
         raise ValueError("scores and errors must be non-empty and the same shape")
-    taus = np.unique(_finite(thresholds, "thresholds"))[::-1]
+    taus = _grid(thresholds)
     if taus.size == 0:
         raise ValueError("empty threshold grid")
     # answered at tau = #{s >= tau}; count via sorted scores instead of one pass per tau
@@ -203,7 +248,8 @@ def _grid_counts(scores, errors, thresholds):
 def _fixed_sequence_scan(taus, n_answered, n_errors, alpha, n_min, stat, delta_adj, early_stop=True):
     """Strict -> loose scan (methodology §6 steps 4–6).
 
-    Grid points with n < n_min are skipped; from there on the loosest tau with
+    Grid points with n < n_min (the start: max of n_min and the coverage start)
+    are skipped; from there on the loosest tau with
     stat(e, n) <= alpha is kept and, with ``early_stop``, the scan stops at the
     first failure.
     """
@@ -260,18 +306,21 @@ def select_threshold_risk_controlled(
     delta: float = 0.05,
     correction: str = "none",
     skip_uncertifiable: bool = True,
+    min_coverage_start: float = 0.0,
     n_start: int = 0,
 ) -> ThresholdChoice:
-    """Risk-controlled threshold (methodology §6, v2.1).
+    """Risk-controlled threshold (methodology §6, v2.2).
 
     ``thresholds`` is the label-free grid (see ``threshold_grid_from_scores``).
     ``correction="none"`` (default): fixed-sequence testing at full delta, which
     keeps the guarantee because the grid order is fixed in advance and the scan
     stops at the first failure. ``"bonferroni"`` (delta / m for m grid points)
     is kept only as a non-default, more conservative option.
-    ``n_start`` (optional, default off): begin the scan at the first grid point
-    with n >= max(n_min, n_start). Must be fixed before calibration labels are
-    seen; not part of methodology v2.1 (see reports/M0_environment.md).
+    ``min_coverage_start`` (§6 step 4, v2.2): begin the scan at the first grid
+    point with calibration coverage >= this share **and** n >= n_min. The main
+    rule uses 0.30, pre-registered in the run configs; 0.0 gives the plain n_min
+    start (sensitivity check). ``n_start`` is the same idea as an absolute count
+    (M0 Q5 simulation only). Both are label-free and fixed in advance.
     """
     taus, n, e = _grid_counts(scores, errors, thresholds)
     if correction == "none":
@@ -280,7 +329,11 @@ def select_threshold_risk_controlled(
         delta_adj = delta / taus.size
     else:
         raise ValueError(f"unknown correction {correction!r}")
-    n_min = max(min_n_certifiable(alpha, delta_adj) if skip_uncertifiable else 0, n_start)
+    n_min = max(
+        min_n_certifiable(alpha, delta_adj) if skip_uncertifiable else 0,
+        coverage_start_n(len(scores), min_coverage_start),
+        n_start,
+    )
     return _fixed_sequence_scan(
         taus, n, e, alpha, n_min,
         stat=lambda e_, n_: clopper_pearson_upper(e_, n_, delta_adj), delta_adj=delta_adj,
@@ -295,22 +348,22 @@ def select_threshold_handset(
     alpha: float,
     delta: float = 0.05,
     no_early_stop: bool = False,
+    min_coverage_start: float = 0.0,
     n_start: int = 0,
 ) -> ThresholdChoice:
-    """Hand-set rule (methodology §6, v2.1): no promise.
+    """Hand-set rule (methodology §6, v2.2): no promise.
 
-    Same grid, same n_min start (from alpha and delta) and same strict -> loose
+    Same grid, same start (n_min from alpha and delta, plus ``min_coverage_start``) and same strict -> loose
     scan with stop at the first failure as the risk-controlled rule, but with
     the observed risk e/n <= alpha instead of the bound, so the two rules differ
-    only in the bound. ``no_early_stop=True`` is the v2 rule (loosest grid point
-    anywhere with observed risk <= alpha, no n_min), kept as a sensitivity check.
-    ``n_start`` mirrors the risk-controlled option so both rules share one scan.
+    only in the bound. ``no_early_stop=True`` continues past failures (loosest grid
+    point with observed risk <= alpha), a sensitivity check that keeps the same
+    grid and start (v2.2). ``min_coverage_start`` / ``n_start`` mirror the
+    risk-controlled options so both rules share one scan.
     """
     taus, n, e = _grid_counts(scores, errors, thresholds)
-    if no_early_stop:
-        return _fixed_sequence_scan(taus, n, e, alpha, 0, _observed_risk, None, early_stop=False)
-    n_min = max(min_n_certifiable(alpha, delta), n_start)
-    return _fixed_sequence_scan(taus, n, e, alpha, n_min, _observed_risk, None)
+    n_min = max(min_n_certifiable(alpha, delta), coverage_start_n(len(scores), min_coverage_start), n_start)
+    return _fixed_sequence_scan(taus, n, e, alpha, n_min, _observed_risk, None, early_stop=not no_early_stop)
 
 
 def select_threshold_sgr(

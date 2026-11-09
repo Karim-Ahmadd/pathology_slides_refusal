@@ -8,7 +8,10 @@ import pytest
 from refusal.metrics import (
     auroc,
     clopper_pearson_upper,
+    coverage_start_n,
     fnir_at_fpir,
+    fpr_at_tpr,
+    macro_f1,
     min_n_certifiable,
     risk_coverage,
     select_threshold_from_counts,
@@ -17,6 +20,7 @@ from refusal.metrics import (
     select_threshold_sgr,
     threshold_grid_from_scores,
 )
+from refusal.simulation import simulate_guarantee
 
 
 # --- Clopper–Pearson (CLAUDE.md; concepts §5) -------------------------------
@@ -61,6 +65,19 @@ def test_auroc_uniform_shift_unchanged_and_squeeze():
     # concepts §17 "How AUROC changes"
     assert auroc([0.7, 0.6, 0.4], [0.5, 0.3, 0.2]) == pytest.approx(8 / 9)
     assert auroc([0.62, 0.58, 0.50], [0.60, 0.55, 0.48]) == pytest.approx(6 / 9)
+
+
+def test_fpr_at_tpr():
+    # 20 match scores 1..20; 95% TPR -> answer the top 19 -> tau = 2; no-match 0, 1.5, 2, 3 -> 2 of 4 answered
+    assert fpr_at_tpr(np.arange(1, 21), [0, 1.5, 2, 3]) == 0.5
+    assert fpr_at_tpr([0.9, 0.8, 0.6], [0.7, 0.5, 0.4], tpr=2 / 3) == 0.0     # tau = 0.8
+    assert fpr_at_tpr([0.9, 0.8, 0.6], [0.7, 0.5, 0.4], tpr=1.0) == 1 / 3     # tau = 0.6: only 0.7 passes
+
+
+def test_macro_f1():
+    # class a: tp 1, |t| 2, |p| 1 -> 2/3; class b: tp 1, |t| 1, |p| 2 -> 2/3
+    assert macro_f1(["a", "a", "b"], ["a", "b", "b"]) == pytest.approx(2 / 3)
+    assert macro_f1(["a", "b"], ["c", "c"]) == 0.0
 
 
 def test_auroc_concepts_r1_example():
@@ -234,10 +251,44 @@ def test_sgr_nothing_passes():
 
 def test_threshold_grid_from_scores():
     grid = threshold_grid_from_scores(np.arange(101) / 100.0, n_points=11)
-    np.testing.assert_allclose(grid, np.linspace(1.0, 0.0, 11))
+    np.testing.assert_allclose(grid[:-1], np.linspace(1.0, 0.0, 11))
+    assert grid[-1] == -np.inf  # v2.2: loosest point answers everything
     assert np.all(np.diff(grid) < 0)  # strict -> loose
     # ties collapse
-    assert threshold_grid_from_scores([0.5] * 50 + [0.7] * 50, n_points=100).tolist() == [0.7, 0.5]
+    assert threshold_grid_from_scores([0.5] * 50 + [0.7] * 50, n_points=100, append_neg_inf=False).tolist() == [0.7, 0.5]
+
+
+def test_neg_inf_grid_point_answers_everything():
+    # all calibration scores lie below the archive grid; only -inf can answer them
+    scores = np.full(100, -5.0)
+    grid = threshold_grid_from_scores(np.linspace(0, 1, 50), n_points=10)
+    c = select_threshold_risk_controlled(scores, np.zeros(100, bool), grid, alpha=0.10)
+    assert c.tau == -np.inf and c.n_answered == 100
+    with pytest.raises(ValueError):
+        select_threshold_risk_controlled(scores, np.zeros(100, bool), [np.inf, 0.5], alpha=0.10)
+
+
+def test_coverage_start_n():
+    assert coverage_start_n(600, 0.30) == 180
+    assert coverage_start_n(10, 0.30) == 3
+    assert coverage_start_n(7, 0.0) == 0
+
+
+def test_min_coverage_start_skips_strict_points():
+    # 200 queries; 0.9 -> 1 error in 30 answered (U fails at alpha 0.10), 0.5 -> 1/100, 0.1 -> 5/200
+    scores = [0.9] * 30 + [0.5] * 70 + [0.1] * 100
+    errors = [True] + [False] * 29 + [False] * 70 + [True] * 4 + [False] * 96
+    grid = [0.9, 0.5, 0.1]
+    plain = select_threshold_risk_controlled(scores, errors, grid, alpha=0.10)
+    assert not plain.certified  # n_min start: tested at 0.9 (n = 30 >= 29), fails, stops
+    started = select_threshold_risk_controlled(scores, errors, grid, alpha=0.10, min_coverage_start=0.30)
+    # coverage start = 60 answered: 0.9 (30) skipped, 0.5 (1/100, U ≈ 0.046) and 0.1 (5/200, U ≈ 0.052) pass
+    assert started.tau == 0.1 and started.n_answered == 200 and started.n_errors == 5
+    hs = select_threshold_handset(scores, errors, grid, alpha=0.10, min_coverage_start=0.30)
+    assert hs.tau == 0.1
+    # the no-early-stop variant keeps the same start (v2.2)
+    hs2 = select_threshold_handset(scores, errors, grid, alpha=0.10, min_coverage_start=0.30, no_early_stop=True)
+    assert hs2.tau == 0.1
 
 
 def test_non_finite_scores_rejected():
@@ -247,37 +298,9 @@ def test_non_finite_scores_rejected():
         select_threshold_risk_controlled([np.inf, 0.5], [False, True], [0.5], alpha=0.1)
 
 
-# --- §6 required check: simulation of the guarantee (methodology v2.1) --------
-def _simulate(rule, alpha, vote_err=0.0, runs=300, n_cal=600, n_test=20_000, seed=2026, **kw):
-    """Synthetic calibration/test draws -> (share of runs with test risk > alpha, mean coverage).
-
-    Scores: match ~ N(d, 1), no-match ~ N(0, 1), d = sqrt(2)·Φ⁻¹(0.95) so AUROC = 0.95;
-    1/3 no-match queries (always errors if answered); ``vote_err`` = share of match
-    queries with a wrong top-5 vote. The grid is 100 quantiles of an independent
-    unlabelled sample (stand-in for the archive's leave-one-patient-out scores).
-    Oracle coverage at true risk <= alpha with vote_err = 0: 0.64 (alpha 0.10), 0.79 (0.20).
-    """
-    from scipy.stats import norm
-
-    rng = np.random.default_rng(seed)
-    d = np.sqrt(2) * norm.ppf(0.95)
-
-    def draw(n):
-        nomatch = rng.random(n) < 1 / 3
-        s = rng.normal(np.where(nomatch, 0.0, d), 1.0)
-        return s, nomatch | (rng.random(n) < vote_err)
-
-    violations, coverage = 0, []
-    for _ in range(runs):
-        grid = threshold_grid_from_scores(draw(2000)[0], n_points=100)
-        cal_s, cal_e = draw(n_cal)
-        tau = rule(cal_s, cal_e, grid, alpha=alpha, **kw).tau
-        test_s, test_e = draw(n_test)
-        answered = test_s >= tau
-        coverage.append(answered.mean())
-        if answered.any() and test_e[answered].mean() > alpha:
-            violations += 1
-    return violations / runs, float(np.mean(coverage))
+# --- §6 required check: simulation of the guarantee (methodology v2.2) --------
+def _simulate(rule, alpha, vote_err=0.0, runs=300, **kw):
+    return simulate_guarantee(rule, alpha, vote_err=vote_err, runs=runs, **kw)
 
 
 def test_simulation_auroc_is_095():
@@ -307,10 +330,20 @@ def test_simulation_guarantee_with_wrong_votes(alpha):
 
 
 def test_simulation_later_start_keeps_guarantee():
-    # optional label-free start at n >= 200 (not the v2.1 default): guarantee holds, coverage recovers
+    # absolute label-free start at n >= 200 (M0 Q5): guarantee holds, coverage recovers
     viol, cov = _simulate(select_threshold_risk_controlled, 0.10, vote_err=0.03, n_start=200)
     viol_def, cov_def = _simulate(select_threshold_risk_controlled, 0.10, vote_err=0.03)
     assert viol <= 0.05 and cov > cov_def + 0.2
+
+
+@pytest.mark.parametrize("alpha", [0.05, 0.10, 0.20])
+@pytest.mark.parametrize("vote_err", [0.0, 0.03])
+def test_simulation_v22_coverage_start(alpha, vote_err):
+    # main rule (v2.2 §6): start at >= 30% calibration coverage and n >= n_min; guarantee in every cell
+    viol, cov = _simulate(select_threshold_risk_controlled, alpha, vote_err=vote_err, min_coverage_start=0.30)
+    assert viol <= 0.05
+    if alpha >= 0.10:
+        assert cov > 0.40
 
 
 def test_simulation_sgr_guarantee():
