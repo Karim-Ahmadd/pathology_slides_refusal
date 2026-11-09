@@ -1,0 +1,14 @@
+# UNI2-h (methodology §3 v2.2: the UNI version PathoROB benchmarks). Extraction in M3 (rented GPU).
+# Gated (automatic approval): accept the terms at https://huggingface.co/MahmoodLab/UNI2-h and provide HF_TOKEN.
+# Never redistribute the weights or their embeddings (methodology §14 release policy).
+name: uni2_h
+arch: uni2_h                   # builder added in M3; benchmarked with random weights in scripts/benchmark_encoders.py
+hf_repo: MahmoodLab/UNI2-h
+revision: d517a8dd47902dd7c308b3c36f63bce47e7b9a43   # licence CC-BY-NC-ND-4.0
+weights_sha256: 6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e   # pytorch_model.bin, 2,725,669,217 B
+# Architecture (model card): timm vit_giant_patch14_224 with patch 14, depth 24, 24 heads, embed 1536,
+# SwiGLU (mlp_ratio 5.33), 8 register tokens, init_values 1e-5; output = CLS token, 1536-d.
+input_size: 224                # PathoROB tiles 256 px -> resize 224 (antialiased), center-crop 224
+interpolation: bilinear
+dtype: float16
+batch_size: 16

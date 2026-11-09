@@ -25,7 +25,8 @@ VOLUMES := -v "$(REPO):/workspace" \
 RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
-.PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark         simulate
+.PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
+        extract-full check-full simulate
 
 dirs:
 	@mkdir -p data weights features results
@@ -62,6 +63,17 @@ check-features: dirs
 	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
 	    --tiles results/m1_pathorob_subset/subset_tiles.csv --n 10 --run-id m1_check_$(ENCODER)
 
+# M1 full data: every tile of DATASET (tcga | camelyon); resumable, rerun after an interruption
+DATASET ?= tcga
+extract-full: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/extract_features.py --encoder configs/encoders/$(ENCODER).yaml \
+	    --dataset $(DATASET) --num-workers 4 --run-id m1_extract_$(ENCODER)_$(DATASET)_full
+
+# M1 full data: 10 random tiles of DATASET re-extracted and compared with the stored features
+check-full: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
+	    --dataset $(DATASET) --n 10 --seed 0 --run-id m1_check_$(ENCODER)_$(DATASET)
+
 # M2 (methodology §6 required check): guarantee simulation table, CPU
 simulate: dirs
 	$(RUN) $(IMAGE) python scripts/simulate_thresholds.py --run-id m2_threshold_simulation
@@ -69,7 +81,7 @@ simulate: dirs
 # M1/M3: speed + VRAM of all 4 architectures with random weights (no gated access needed)
 benchmark: dirs
 	$(RUN_GPU) $(IMAGE) python scripts/benchmark_encoders.py --run-id benchmark_$(shell hostname)
-	$(RUN_GPU) $(IMAGE) python scripts/benchmark_encoders.py --encoders conch_v15 uni virchow2 --half-weights --run-id benchmark_$(shell hostname)_half
+	$(RUN_GPU) $(IMAGE) python scripts/benchmark_encoders.py --encoders conch_v15 uni2_h virchow2 --half-weights --run-id benchmark_$(shell hostname)_half
 
 # Refresh requirements.lock.txt (name==version for every package in the image, usable with pip -c)
 lock:

@@ -6,6 +6,8 @@ the first three dimensions and the cosine similarity to a fresh extraction. Expe
 
     python scripts/check_features.py --encoder configs/encoders/resnet50.yaml \
         --tiles results/m1_pathorob_subset/subset_tiles.csv --n 10 --run-id m1_check_resnet50
+    python scripts/check_features.py --encoder configs/encoders/resnet50.yaml \
+        --dataset camelyon --n 10 --seed 0 --run-id m1_check_resnet50_camelyon
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ import pandas as pd
 import torch
 import yaml
 
-from refusal.data.pathorob import iter_tiles
+from refusal.data.pathorob import iter_tiles, load_tile_metadata
 from refusal.encoders import build_encoder
 from refusal.features import FeatureStore
 from refusal.runinfo import config_fingerprint, start_run, write_json
@@ -29,8 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--encoder", required=True)
     ap.add_argument("--data-config", default="configs/data_pathorob.yaml")
-    ap.add_argument("--tiles", required=True)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--tiles", help="CSV with tile_id and dataset: the first N tiles by tile_id are checked")
+    src.add_argument("--dataset", help="check N tiles drawn at random (--seed) from the whole dataset")
     ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--features-root", default="features")
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--min-cosine", type=float, default=0.999)
@@ -39,7 +44,11 @@ def main(argv: list[str] | None = None) -> int:
 
     enc_cfg = yaml.safe_load(Path(args.encoder).read_text(encoding="utf-8"))
     data_cfg = yaml.safe_load(Path(args.data_config).read_text(encoding="utf-8"))
-    tiles = pd.read_csv(args.tiles, dtype=str).sort_values("tile_id").head(args.n)
+    if args.tiles:
+        tiles = pd.read_csv(args.tiles, dtype=str).sort_values("tile_id").head(args.n)
+    else:
+        meta = load_tile_metadata(data_cfg["root"], args.dataset).sort_values("tile_id", kind="mergesort")
+        tiles = meta.sample(n=args.n, random_state=args.seed).sort_values("tile_id")
     dataset = tiles.dataset.iloc[0]
     ids = tiles.tile_id.tolist()
 
