@@ -14,4 +14,135 @@
 #     notes: optional
 #
 # scripts/download_*.py re-download each entry and verify size_bytes and sha256.
-sources: []
+sources:
+- name: pathorob-metadata-tcga_4x4
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/tcga_4x4.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 634857
+  sha256: 1a50d09177001907c5793a7e89ccf1b3640bd55704cb9aae0d3bb33a4bcfca5c
+  local_path: data/pathorob/metadata/tcga_4x4.csv
+  access: open
+- name: pathorob-metadata-tcga_2x2
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/tcga_2x2.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 10136757
+  sha256: 011c69cae6852aa3f2429cc140467f684792b33d3d5e2bec3d2e6c91ad27c5e3
+  local_path: data/pathorob/metadata/tcga_2x2.csv
+  access: open
+- name: pathorob-metadata-camelyon
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/camelyon.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 700184
+  sha256: 9cad199ae0329b685cdcd5187812b406d533a737c3b58d4eca79c46d95b749ef
+  local_path: data/pathorob/metadata/camelyon.csv
+  access: open
+- name: pathorob-metadata-camelyon_reduced
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/camelyon_reduced.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 155666
+  sha256: 9bc4239ec0e49ee1c0cf026e279a0aaf540535b24f9f4c547d28b79c03a38c26
+  local_path: data/pathorob/metadata/camelyon_reduced.csv
+  access: open
+- name: pathorob-metadata-tolkach_esca
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/tolkach_esca.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 753625
+  sha256: 632472b10ac04e44f0595c11fd532f20e52bee8478dc4d3f4fcb6337a8714665
+  local_path: data/pathorob/metadata/tolkach_esca.csv
+  access: open
+- name: pathorob-metadata-tolkach_esca_reduced
+  dataset: PathoROB benchmark metadata (ID/OOD subsets)
+  url: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/d81a04b08bb58c8f8c60dca1d124c8bb5c519da9/data/metadata/tolkach_esca_reduced.csv
+  version_or_revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  size_bytes: 573989
+  sha256: da183b32e05ed6d7c791c8a949952597f230d1e9f4a334bbac82e5622388d142
+  local_path: data/pathorob/metadata/tolkach_esca_reduced.csv
+  access: open
+- name: pathorob-tcga-train-00000-of-00003
+  dataset: PathoROB tcga (Kömen et al. 2026)
+  url: https://huggingface.co/datasets/bifold-pathomics/PathoROB-tcga/resolve/6e1dbd4306ebee9759b32503914523e84bddabd0/data/train-00000-of-00003.parquet
+  version_or_revision: 6e1dbd4306ebee9759b32503914523e84bddabd0
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 370100844
+  sha256: e8cd2e8a70b6976d75c603c3508fed2cc0688886b3eeccb17ebc7ac329a1b051
+  local_path: data/pathorob/tcga/data/train-00000-of-00003.parquet
+  access: open
+- name: pathorob-tcga-train-00001-of-00003
+  dataset: PathoROB tcga (Kömen et al. 2026)
+  url: https://huggingface.co/datasets/bifold-pathomics/PathoROB-tcga/resolve/6e1dbd4306ebee9759b32503914523e84bddabd0/data/train-00001-of-00003.parquet
+  version_or_revision: 6e1dbd4306ebee9759b32503914523e84bddabd0
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 372049191
+  sha256: 9a6440b36b9e5a75580c86378d3db8dde96c0dc9260e2224fea53ce42c946da4
+  local_path: data/pathorob/tcga/data/train-00001-of-00003.parquet
+  access: open
+- name: pathorob-tcga-train-00002-of-00003
+  dataset: PathoROB tcga (Kömen et al. 2026)
+  url: https://huggingface.co/datasets/bifold-pathomics/PathoROB-tcga/resolve/6e1dbd4306ebee9759b32503914523e84bddabd0/data/train-00002-of-00003.parquet
+  version_or_revision: 6e1dbd4306ebee9759b32503914523e84bddabd0
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 378240960
+  sha256: d6ea1afe34bf9963ccf278c56d92a9cf60b99ecae09a76e263966424a84c23a0
+  local_path: data/pathorob/tcga/data/train-00002-of-00003.parquet
+  access: open
+- name: pathorob-camelyon-train-00000-of-00001
+  dataset: PathoROB camelyon (Kömen et al. 2026)
+  url: https://huggingface.co/datasets/bifold-pathomics/PathoROB-camelyon/resolve/b2e762542abbf85dde3f23ec70a2bf1848dcf5c8/data/train-00000-of-00001.parquet
+  version_or_revision: b2e762542abbf85dde3f23ec70a2bf1848dcf5c8
+  licence: CC0-1.0
+  size_bytes: 466600116
+  sha256: ba6a65b97c0c4d98d4da4f303d0060c7e877ee103508b1b0d8b1950e4d79d098
+  local_path: data/pathorob/camelyon/data/train-00000-of-00001.parquet
+  access: open
+- name: pathorob-tolkach_esca-train-00000-of-00001
+  dataset: PathoROB tolkach_esca (Kömen et al. 2026)
+  url: https://huggingface.co/datasets/bifold-pathomics/PathoROB-tolkach_esca/resolve/c42219a2c168c5995e44487f5747bdacaf4bc2da/data/train-00000-of-00001.parquet
+  version_or_revision: c42219a2c168c5995e44487f5747bdacaf4bc2da
+  licence: CC-BY-SA-4.0 (granted by the author for PathoROB)
+  size_bytes: 315677989
+  sha256: 8d05ee072ff48d9aa1744201cd983040236ce9d87ee9071d9bf85bc85e225a90
+  local_path: data/pathorob/tolkach_esca/data/train-00000-of-00001.parquet
+  access: open
+- name: model-resnet50-tv_in1k
+  dataset: ResNet-50 ImageNet weights (torchvision via timm)
+  url: https://huggingface.co/timm/resnet50.tv_in1k/resolve/78f3ecfdb38e06d9b8397f662e7ab8fee96026fa/model.safetensors
+  version_or_revision: 78f3ecfdb38e06d9b8397f662e7ab8fee96026fa
+  licence: BSD-3-Clause
+  size_bytes: 102469840
+  sha256: 5d061a3c593d795bfe682d9b152bafbcf550579873492def3515b46db1189888
+  local_path: weights/hf/hub/models--timm--resnet50.tv_in1k (Hugging Face cache, HF_HOME=weights/hf)
+  access: open
+  notes: downloaded and SHA-256-verified by refusal.encoders on first use (configs/encoders/resnet50.yaml)
+- name: model-conchv1_5
+  dataset: CONCHv1.5 vision tower weights (Mahmood Lab)
+  url: https://huggingface.co/MahmoodLab/conchv1_5/resolve/3e5766a5d1500d53c73c03005e24c30c1f27be13/pytorch_model_vision.bin
+  version_or_revision: 3e5766a5d1500d53c73c03005e24c30c1f27be13
+  licence: CC-BY-NC-ND-4.0
+  size_bytes: 1226956806
+  sha256: null
+  local_path: weights/hf/hub/models--MahmoodLab--conchv1_5 (Hugging Face cache)
+  access: 'gated: request access at https://huggingface.co/MahmoodLab/conchv1_5 (manual approval; HF primary email must be
+    institutional), then set HF_TOKEN in .env'
+  notes: never redistribute the weights; sha256 is hidden by HF until access is granted and is filled in after the first download
+- name: code-trident-conchv1_5
+  dataset: TRIDENT model code (CONCHv1.5 vision tower, conchv1_5.py), used unmodified
+  url: https://github.com/mahmoodlab/TRIDENT/tree/bdeeb74b7eaad8d48bda232bde7de66cae980918
+  version_or_revision: bdeeb74b7eaad8d48bda232bde7de66cae980918
+  licence: CC-BY-NC-ND-4.0
+  size_bytes: null
+  sha256: null
+  local_path: installed in the Docker image (pip install --no-deps, requirements-nodeps.txt)
+  access: open
+  notes: pinned by git commit (content-addressed); not copied into this repo (NoDerivatives); the Docker image contains it
+    verbatim -> attribution in README

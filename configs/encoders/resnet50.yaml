@@ -1,0 +1,13 @@
+# ImageNet ResNet-50 baseline (methodology §3), truncated after layer3 + global average pool -> 1024-d
+# (the CLAM / TRIDENT "resnet50" pathology baseline).
+name: resnet50
+arch: resnet50_trunc
+hf_repo: timm/resnet50.tv_in1k
+revision: 78f3ecfdb38e06d9b8397f662e7ab8fee96026fa   # licence BSD-3-Clause, not gated
+weights_sha256: 5d061a3c593d795bfe682d9b152bafbcf550579873492def3515b46db1189888   # model.safetensors, 102,469,840 B
+out_indices: [3]
+# PathoROB tiles are 256x256 px (~0.5 um/px). ImageNet ResNet-50 expects 224:
+input_size: 224
+interpolation: bilinear        # resize 256 -> 224 (antialiased), then center-crop 224 (no-op)
+dtype: float16                 # autocast fp16 on GPU (laptop: 4 GB VRAM)
+batch_size: 32

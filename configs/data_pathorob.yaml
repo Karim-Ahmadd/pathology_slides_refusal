@@ -1,0 +1,41 @@
+# PathoROB tile datasets (Kömen et al. 2026, Nat. Commun., doi:10.1038/s41467-026-73923-2).
+# Used by scripts/download_pathorob.py. Every file is pinned to a revision and a SHA-256
+# (parquet: Hugging Face LFS oid; CSV: computed from the pinned GitHub commit on 2026-11-09).
+# Download order = list order (TCGA first: the main dataset for leave-diagnosis-out).
+root: data/pathorob
+
+datasets:
+  - name: tcga
+    repo_id: bifold-pathomics/PathoROB-tcga
+    revision: 6e1dbd4306ebee9759b32503914523e84bddabd0
+    licence: CC-BY-NC-SA-4.0
+    files:
+      - {path: data/train-00000-of-00003.parquet, size_bytes: 370100844, sha256: e8cd2e8a70b6976d75c603c3508fed2cc0688886b3eeccb17ebc7ac329a1b051}
+      - {path: data/train-00001-of-00003.parquet, size_bytes: 372049191, sha256: 9a6440b36b9e5a75580c86378d3db8dde96c0dc9260e2224fea53ce42c946da4}
+      - {path: data/train-00002-of-00003.parquet, size_bytes: 378240960, sha256: d6ea1afe34bf9963ccf278c56d92a9cf60b99ecae09a76e263966424a84c23a0}
+  - name: camelyon
+    repo_id: bifold-pathomics/PathoROB-camelyon
+    revision: b2e762542abbf85dde3f23ec70a2bf1848dcf5c8
+    licence: CC0-1.0
+    files:
+      - {path: data/train-00000-of-00001.parquet, size_bytes: 466600116, sha256: ba6a65b97c0c4d98d4da4f303d0060c7e877ee103508b1b0d8b1950e4d79d098}
+  - name: tolkach_esca
+    repo_id: bifold-pathomics/PathoROB-tolkach_esca
+    revision: c42219a2c168c5995e44487f5747bdacaf4bc2da
+    licence: CC-BY-SA-4.0 (granted by the author for PathoROB)
+    files:
+      - {path: data/train-00000-of-00001.parquet, size_bytes: 315677989, sha256: 8d05ee072ff48d9aa1744201cd983040236ce9d87ee9071d9bf85bc85e225a90}
+
+# Benchmark metadata from the official code repository (in-domain / out-of-domain subsets).
+metadata:
+  repo: https://github.com/bifold-pathomics/PathoROB
+  revision: d81a04b08bb58c8f8c60dca1d124c8bb5c519da9
+  licence: BSD-3-Clause
+  url_template: https://raw.githubusercontent.com/bifold-pathomics/PathoROB/{revision}/{path}
+  files:
+    - {path: data/metadata/tcga_4x4.csv, size_bytes: 634857, sha256: 1a50d09177001907c5793a7e89ccf1b3640bd55704cb9aae0d3bb33a4bcfca5c}
+    - {path: data/metadata/tcga_2x2.csv, size_bytes: 10136757, sha256: 011c69cae6852aa3f2429cc140467f684792b33d3d5e2bec3d2e6c91ad27c5e3}
+    - {path: data/metadata/camelyon.csv, size_bytes: 700184, sha256: 9cad199ae0329b685cdcd5187812b406d533a737c3b58d4eca79c46d95b749ef}
+    - {path: data/metadata/camelyon_reduced.csv, size_bytes: 155666, sha256: 9bc4239ec0e49ee1c0cf026e279a0aaf540535b24f9f4c547d28b79c03a38c26}
+    - {path: data/metadata/tolkach_esca.csv, size_bytes: 753625, sha256: 632472b10ac04e44f0595c11fd532f20e52bee8478dc4d3f4fcb6337a8714665}
+    - {path: data/metadata/tolkach_esca_reduced.csv, size_bytes: 573989, sha256: da183b32e05ed6d7c791c8a949952597f230d1e9f4a334bbac82e5622388d142}

@@ -23,6 +23,13 @@ RUN pip install -r /tmp/requirements.txt \
  && if [ -s /tmp/pipcheck.txt ]; then cat /tmp/pipcheck.txt; exit 1; fi \
  && pip freeze > /opt/requirements.lock.txt
 
+# Encoder model code used without its dependency tree (see requirements-nodeps.txt).
+# einops is the only extra import of TRIDENT's conchv1_5.py.
+COPY requirements-nodeps.txt /tmp/requirements-nodeps.txt
+RUN pip install einops==0.8.0 \
+ && pip install --no-deps -r /tmp/requirements-nodeps.txt \
+ && pip list --format=freeze > /opt/requirements.lock.txt
+
 # Code is baked in for self-contained runs (vast.ai); `make` mounts the repo over it.
 COPY . /workspace
 

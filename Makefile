@@ -1,7 +1,7 @@
 # All targets run inside the Docker image. Works from Linux, WSL2 and Git Bash.
 # Large folders are mounted as volumes; override e.g. `make shell FEATURES_DIR=/mnt/big/features`.
 
-IMAGE        ?= pathorefusal:0.1.0
+IMAGE        ?= pathorefusal:0.2.0
 DATA_DIR     ?= $(REPO)/data
 WEIGHTS_DIR  ?= $(REPO)/weights
 FEATURES_DIR ?= $(REPO)/features
@@ -25,7 +25,7 @@ VOLUMES := -v "$(REPO):/workspace" \
 RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
-.PHONY: build shell test gpu-check lock dirs
+.PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark
 
 dirs:
 	@mkdir -p data weights features results
@@ -42,6 +42,30 @@ test: dirs
 # M0 acceptance: GPU visible inside the container
 gpu-check: dirs
 	$(RUN_GPU) $(IMAGE) bash -c "nvidia-smi && python -c 'import torch; print(\"torch\", torch.__version__, \"cuda\", torch.version.cuda, \"available\", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"\")'"
+
+# M1: PathoROB tiles (~1.9 GB) + metadata; reruns only verify checksums
+download-pathorob: dirs
+	$(RUN) $(IMAGE) python scripts/download_pathorob.py --config configs/data_pathorob.yaml
+
+# M1: reproducible ~2,000-tile TCGA subset -> results/m1_pathorob_subset/subset_tiles.csv
+subset: dirs
+	$(RUN) $(IMAGE) python scripts/make_subset.py --config configs/m1_subset.yaml
+
+# M1: features for the subset (GPU). ENCODER=resnet50 | conch_v15
+ENCODER ?= resnet50
+extract-subset: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/extract_features.py --encoder configs/encoders/$(ENCODER).yaml \
+	    --tiles results/m1_pathorob_subset/subset_tiles.csv --run-id m1_extract_$(ENCODER)
+
+# M1: 10-tile replication check (fresh re-extraction vs stored features, cosine >= 0.999)
+check-features: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
+	    --tiles results/m1_pathorob_subset/subset_tiles.csv --n 10 --run-id m1_check_$(ENCODER)
+
+# M1/M3: speed + VRAM of all 4 architectures with random weights (no gated access needed)
+benchmark: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/benchmark_encoders.py --run-id benchmark_$(shell hostname)
+	$(RUN_GPU) $(IMAGE) python scripts/benchmark_encoders.py --encoders conch_v15 uni virchow2 --half-weights --run-id benchmark_$(shell hostname)_half
 
 # Refresh requirements.lock.txt (name==version for every package in the image, usable with pip -c)
 lock:

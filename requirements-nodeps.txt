@@ -1,0 +1,4 @@
+# Installed with `pip install --no-deps` (Dockerfile): only one model file is used from each,
+# and their full dependency trees (WSI readers, geopandas, ...) are not needed.
+# TRIDENT (CC-BY-NC-ND-4.0): unmodified CONCHv1.5 model code, pinned to a commit.
+trident @ git+https://github.com/mahmoodlab/TRIDENT.git@bdeeb74b7eaad8d48bda232bde7de66cae980918

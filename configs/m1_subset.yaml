@@ -1,0 +1,7 @@
+# M1 small subset: whole TCGA slides from the 8 centres with the most tiles, ~250 tiles each (~2,000).
+run_id: m1_pathorob_subset
+data_config: configs/data_pathorob.yaml
+dataset: tcga
+n_centres: 8
+tiles_per_centre: 250
+seed: 0

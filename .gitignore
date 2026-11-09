@@ -5,6 +5,9 @@ weights/
 features/
 results/*
 !results/.gitkeep
+# small per-run outputs (configs, CSV, JSON) are committed; large formats stay ignored below
+!results/*/
+results/*/*.log
 *.svs
 *.tif
 *.tiff
