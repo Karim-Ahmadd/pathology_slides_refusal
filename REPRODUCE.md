@@ -42,7 +42,7 @@ docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.1.0 python -
 docker run --rm --gpus all -v "$(pwd):/workspace" -w /workspace pathorefusal:0.1.0   bash -c "nvidia-smi && python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'"
 ```
 
-**Expected `make test` output:** `23 passed` in a few seconds (the hand-computed checks for Clopper–Pearson, AUROC, risk-controlled and hand-set selection, risk–coverage/AURC and FNIR@FPIR in `tests/test_metrics.py`).
+**Expected `make test` output:** `46 passed` in about 10 s (`tests/test_metrics.py`: the hand-computed checks for Clopper–Pearson, AUROC, risk-controlled / hand-set / SGR selection, risk–coverage/AURC and FNIR@FPIR, plus the methodology §6 simulation of the guarantee with fixed seeds).
 
 **Reference values the tests check** (δ = 0.05, exact to ±5·10⁻⁵):
 
@@ -52,10 +52,11 @@ docker run --rm --gpus all -v "$(pwd):/workspace" -w /workspace pathorefusal:0.1
 | Clopper–Pearson upper bound, 8 errors in 200 | 0.0710 |
 | Clopper–Pearson upper bound, 1 error in 120 | 0.0389 |
 | AUROC, match [0.9, 0.8, 0.6] vs no-match [0.7, 0.5, 0.4] | 8/9 = 0.8889 |
-| Risk-controlled τ on the `docs/concepts.md` §4 table (α = 0.10) | 0.85 (the hand-set rule picks 0.80) |
+| Risk-controlled τ on the `docs/concepts.md` §4 table (α = 0.10) | 0.85 (the hand-set rule picks 0.80; SGR 0.85) |
+| §6 simulation (AUROC 0.95, 300 runs, seed 2026): share of runs with test risk > α | ≤ 0.05 for the risk-controlled rule; > 0.2 for the hand-set rule |
 
 **Expected `make gpu-check`:** `nvidia-smi` lists the GPU, then a line like `torch 2.5.1 cuda 12.4 available True NVIDIA GeForce RTX 3050 Ti Laptop GPU`.
 
 **Environment pins:** base image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` pinned by digest in `Dockerfile` (Python 3.11, PyTorch 2.5.1, CUDA 12.4, cuDNN 9); Python packages in `requirements.txt`; every installed package as `name==version` in `requirements.lock.txt` (`make lock`), usable as `pip install -c requirements.lock.txt`. apt packages (`openslide-tools`, `libopenslide0`) come from the base image's Ubuntu archive and are not version-pinned; OpenSlide 3.4.1 at the time of writing.
 
-**Verified for M0 (2026-11-08, RTX 3050 Ti laptop, Windows 10 + Docker Desktop/WSL2):** the no-make `docker` commands above (tests: 23 passed; GPU visible, `torch 2.5.1+cu124`, CUDA available, fp16 matmul OK). The `make` targets themselves were not run because `make` is not installed on that machine.
+**Verified for M0 (2026-11-08, RTX 3050 Ti laptop, Windows 10 + Docker Desktop/WSL2):** the no-make `docker` commands above (tests: 23 passed at the M0 commit, 46 after the v2.1 threshold update; GPU visible, `torch 2.5.1+cu124`, CUDA available, fp16 matmul OK). The `make` targets themselves were not run because `make` is not installed on that machine.

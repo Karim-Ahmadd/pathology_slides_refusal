@@ -86,3 +86,53 @@ These are the exact commands behind the `test` and `gpu-check` targets. `make` i
 ## Files changed
 - New: `Dockerfile`, `.dockerignore`, `Makefile`, `requirements.txt`, `requirements.lock.txt`, `pyproject.toml`, `REPRODUCE.md`, `configs/README.md`, `src/refusal/__init__.py`, `src/refusal/metrics.py`, `tests/test_metrics.py`, `scripts/.gitkeep`, `results/.gitkeep`, `reports/M0_environment.md`
 - Changed: `data/MANIFEST.yaml` (schema documented, no sources yet)
+
+---
+
+## Update 2026-11-09: threshold rules after methodology v2.1 (§6)
+
+Separate commit before M1, following the answers to Q1–Q4 in `docs/methodology.md` v2.1.
+
+**Changes in `src/refusal/metrics.py`**
+- `select_threshold_risk_controlled(scores, errors, thresholds, alpha, delta=0.05, correction="none", skip_uncertifiable=True, n_start=0)`:
+  - The grid is now a required input.
+  - Default is fixed-sequence testing at full δ. Bonferroni (`correction="bonferroni"`) is kept only as an option.
+- `threshold_grid_from_scores(unlabelled_scores, n_points=100)`: label-free grid of quantiles, strict → loose. In M2 it gets the archive's leave-one-patient-out scores.
+- `select_threshold_handset(...)` now uses the same grid, the same n_min start and the same early stop, with observed risk e/n instead of the bound. `no_early_stop=True` restores the v2 rule as a sensitivity check.
+- `select_threshold_sgr(...)`: SGR binary search with δ/⌈log₂ m⌉ (sensitivity check). It uses the original interval update (midpoint rounded up), which reaches any of m grid points in ⌈log₂ m⌉ evaluations. A first version used a textbook `lo = mid + 1` search, which needs ⌈log₂(m+1)⌉ steps and missed the loosest point when m is a power of 2. The reviewer caught it; it is fixed and tested for m = 2…128.
+- `ThresholdChoice.certified` is False when τ = +∞ ("not certifiable at this α").
+- `n_start` (optional, **off by default**, not part of v2.1): start the scan at n ≥ max(n_min, n_start). See Q5.
+- Arguments after `thresholds` are keyword-only, so old positional calls fail loudly.
+
+**Tests:** 46 pass, including the §6 simulation (AUROC 0.95, 300 synthetic calibration/test draws, fixed seed). Questions Q1–Q4 above are answered by methodology v2.1, and Deviations 1–3 are now the methodology itself.
+
+**Simulation results** (300 runs per cell, n_cal = 600 with 1/3 no-match, n_test = 20,000, grid = 100 quantiles of unlabelled scores, δ = 0.05). Each cell shows "share of runs with test risk > α / mean coverage".
+
+| Wrong top-5 votes among matches | α | v2.1 rule | Optional start at n ≥ 200 | SGR | Hand-set | Oracle coverage |
+|---|---|---|---|---|---|---|
+| 0% | 10% | 0.023 / 0.62 | 0.023 / 0.64 | 0.003 / 0.61 | **0.40** / 0.69 | 0.64 |
+| 0% | 20% | 0.023 / 0.78 | 0.023 / 0.78 | 0.003 / 0.76 | **0.36** / 0.82 | 0.79 |
+| 3% | 10% | 0.007 / **0.15** (42% of runs certified) | 0.033 / 0.52 | 0.007 / 0.38 | **0.42** / 0.60 | — |
+| 3% | 20% | 0.020 / 0.45 | 0.033 / 0.75 | 0.013 / 0.73 | **0.40** / 0.79 | — |
+| 6% | 10% | 0.003 / 0.03 | 0.027 / 0.19 | 0.003 / 0.06 | **0.38** / 0.41 | — |
+
+- The guarantee holds for every risk-controlled variant: the violation share is always ≤ δ.
+- The hand-set rule violates α in about 40% of runs.
+- Without wrong votes, v2.1 coverage is close to the oracle.
+
+## Open question Q5 (new, needed before M2)
+**The n_min start makes coverage collapse when some confident matches get a wrong top-5 vote.**
+- At α = 10% the first tested grid point has n ≈ n_min = 29 answers. It passes only with **0 errors** (1 error in 29–35 answers gives U > 10%).
+- With a 3% wrong-vote rate that happens in about 0.97²⁹ ≈ 41% of runs. Otherwise the scan stops at once and refuses everything.
+- Real data will have such errors: a no-match query looks like a match when its nearest diagnosis is a sibling subtype, and a match query can still get a wrong top-5 vote.
+
+Options:
+- (a) Keep v2.1 as written and report "not certifiable" outcomes (the guarantee is fine; coverage is low).
+- (b) Start the scan at a pre-registered, label-free n_start, e.g. 200 answered queries or a fixed minimum coverage such as 30%. The guarantee still holds (simulation above) and most coverage comes back. This is already implemented as `n_start` and is off by default.
+- (c) Use SGR as the main rule.
+
+I suggest (b), with n_start fixed in the configs before M2 runs. The reviewer's independent re-run (1,000 runs, exact population risk) confirmed the table. It also gave two points to settle with (b):
+- A relative form (minimum calibration coverage, e.g. 30%) is better than an absolute n = 200. An absolute 200 would make the 30–50-case local recalibration (§9) always refuse.
+- Should the `no_early_stop` hand-set variant also start at n_min? It currently starts at n = 1, as in v2.
+
+Also noted for M2: `threshold_grid_from_scores` runs from the archive's lowest to highest score. Calibration queries scoring below the archive minimum can never be answered, which matters if the archive LOPO scores are matches only. Option: append −∞ as the loosest grid point.

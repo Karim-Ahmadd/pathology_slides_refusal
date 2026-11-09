@@ -6,6 +6,7 @@
 > This file is the single source of truth for the experiments. Code must follow it. If something here is unclear or seems wrong, stop and ask instead of improvising.
 
 **Version history**
+- v2.1 (Nov 2026): after M0 review (Q1–Q4). §6 risk-controlled rule fixed — label-free threshold grid, start at n_min, fixed-sequence at full δ (no Bonferroni); SGR binary search as sensitivity check; simulation check of the guarantee; hand-set rule uses the same scan (observed risk instead of bound); "nothing passes" reported as not certifiable.
 - v2 (Nov 2026): hospital groups (seen / unseen), calibration-set contents, archive-as-reference repair formulas, per-hospital thresholds after recalibration, which repairs can change AUROC, recalibration α limit, query-source assumption, mosaic scoring, FNIR definition, candidate novelties.
 - v1 (Oct 2026): original methodology.
 
@@ -87,16 +88,23 @@ Research questions are answered **within each encoder and track**. TITAN vs mosa
 
 | Rule | How | Gives |
 |---|---|---|
-| **Hand-set** | Loosest τ whose observed calibration risk ≤ α | No promise |
+| **Hand-set** | Same grid, same n_min start, same strict → loose scan with stop at the first failure — but uses the **observed** calibration risk e/n ≤ α instead of the bound | No promise |
 | **Risk-controlled** | Loosest τ whose **Clopper–Pearson upper bound** U(τ) ≤ α | With prob. ≥ 1 − δ, risk among answered ≤ α — **if** future queries resemble the calibration queries |
 
-**Risk-controlled selection** *(SGR, Geifman & El-Yaniv 2017; used for retrieval by Jürgens 2026; Cai 2023)*:
+**Risk-controlled selection** *(fixed-sequence testing as in Learn-then-Test, Angelopoulos et al.; Clopper–Pearson bounds as in SGR, Geifman & El-Yaniv 2017; used for retrieval by Jürgens 2026; Cai 2023)*:
 1. Choose α ∈ {5%, 10%, 20%}, δ = 0.05.
-2. Score every labelled calibration query.
-3. For each candidate τ: n = answered, e = errors.
-4. U(τ) = `scipy.stats.beta.ppf(1 − δ′, e + 1, n − e)` (Clopper–Pearson), with δ′ adjusted for the number of thresholds tried.
-5. Scan from strict to loose; keep the loosest τ with U ≤ α; stop at the first failure.
-6. **Freeze** τ̂ and apply it to test queries.
+2. **Fix the threshold grid without calibration labels:** τ₁ (strictest) … τ_m (loosest), e.g. 100 quantiles of the archive's leave-one-patient-out scores. The order is fixed before any calibration error is looked at.
+3. Score every labelled calibration query. For each τ_j: n_j = answered, e_j = errors.
+4. **Skip the grid points with too few answered queries:** start at the first τ_j with n_j ≥ n_min, where n_min = ⌈ln δ / ln(1 − α)⌉ is the smallest n at which 0 errors can pass (α = 5% → 59; 10% → 29; 20% → 14). Below n_min no threshold could ever pass, so testing there only stops the scan early.
+5. U(τ_j) = `scipy.stats.beta.ppf(1 − δ, e_j + 1, n_j − e_j)` (Clopper–Pearson) at **full δ — no division by the number of thresholds.** Fixed-sequence testing keeps the guarantee without a Bonferroni correction because hypotheses are tested in a pre-set order and testing stops at the first failure.
+6. Scan from strict to loose; keep the loosest τ_j with U ≤ α; **stop at the first failure.** If the first tested point fails, refuse everything (coverage 0) and report it.
+7. **Freeze** τ̂ and apply it to test queries.
+
+*Why the hand-set rule uses the same scan (v2.1):* the two rules then differ **only** in observed risk vs upper bound, so any difference in test risk is caused by the bound alone. (A no-early-stop hand-set variant may be reported as a sensitivity check.)
+*When nothing passes:* τ̂ = +∞ (refuse everything) is a valid outcome, not an error. It is reported as "not certifiable at this α" — e.g. when α is close to the rate of wrong top-5 votes among confident matches, or with the 30–50-case recalibration set at α = 5% (§9). It is counted in the results tables.
+*Sensitivity check (reported, not the main rule):* the original SGR binary search with δ/⌈log₂ m⌉.
+*Why the change (v2.1):* the v2 text divided δ by the number of thresholds **and** stopped at the first failure. That double correction made the strictest thresholds (n of 1–10 answered) fail at once, so the scan stopped immediately: about 0.3% coverage at α = 10% even when scores separated almost perfectly (M0 reviewer simulation).
+*Required check:* a simulation test that, over many synthetic calibration/test draws, the share of runs with test risk > α is ≤ δ (guarantee holds) and coverage is non-trivial when scores separate well.
 
 ### Calibration set
 - From **all Group A hospitals** (held-out patients, disjoint from archive and test).

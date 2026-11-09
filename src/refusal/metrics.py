@@ -29,7 +29,7 @@ def _finite(x: ArrayLike, name: str) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Upper bound (methodology §6 step 4)
+# Upper bound (methodology §6 step 5)
 # ---------------------------------------------------------------------------
 def clopper_pearson_upper(e: int, n: int, delta: float) -> float:
     """One-sided (1 - delta) Clopper–Pearson upper bound on a binomial rate.
@@ -152,34 +152,80 @@ def fnir_at_fpir(
 
 
 # ---------------------------------------------------------------------------
-# Threshold selection on calibration data (methodology §6)
+# Threshold selection on calibration data (methodology §6, v2.1)
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class ThresholdChoice:
-    tau: float            # +inf when nothing passes (refuse everything)
+    tau: float            # +inf when nothing passes (refuse everything: "not certifiable at this alpha")
     n_answered: int
     n_errors: int
-    bound: float          # CP upper bound (risk-controlled) or observed risk (hand-set); 1.0 if nothing passes
+    bound: float          # CP upper bound (risk-controlled/SGR) or observed risk (hand-set); 1.0 if nothing passes
     delta_adj: float | None
     n_candidates: int
 
+    @property
+    def certified(self) -> bool:
+        return math.isfinite(self.tau)
 
-def _candidate_counts(scores, errors, thresholds):
+
+def threshold_grid_from_scores(unlabelled_scores: ArrayLike, n_points: int = 100) -> np.ndarray:
+    """Label-free threshold grid, strict -> loose (methodology §6 step 2).
+
+    ``n_points`` quantiles (0 .. 1) of scores that carry no calibration labels,
+    e.g. the archive's leave-one-patient-out refusal scores (used from M2).
+    Duplicate quantiles (ties) are dropped, so the grid can be shorter.
+    """
+    s = _finite(unlabelled_scores, "unlabelled_scores")
+    if s.size == 0 or n_points < 2:
+        raise ValueError("need scores and n_points >= 2")
+    q = np.quantile(s, np.linspace(0.0, 1.0, n_points))
+    return np.unique(q)[::-1]
+
+
+def _grid_counts(scores, errors, thresholds):
+    """(taus strict -> loose, n answered, e errors) at each grid point."""
     s = _finite(scores, "scores")
     err = np.asarray(errors, dtype=bool)
     if s.shape != err.shape or s.size == 0:
         raise ValueError("scores and errors must be non-empty and the same shape")
-    if thresholds is None:
-        taus = np.unique(s)[::-1]
-    else:
-        taus = np.unique(_finite(thresholds, "thresholds"))[::-1]
+    taus = np.unique(_finite(thresholds, "thresholds"))[::-1]
+    if taus.size == 0:
+        raise ValueError("empty threshold grid")
     # answered at tau = #{s >= tau}; count via sorted scores instead of one pass per tau
     order = np.argsort(s, kind="mergesort")
     s_sorted, cum_e = s[order], np.r_[0, np.cumsum(err[order])]
     first = np.searchsorted(s_sorted, taus, side="left")
     n = s.size - first
     e = cum_e[-1] - cum_e[first]
-    return taus, n.astype(int), e.astype(int)  # strict -> loose
+    return taus, n.astype(int), e.astype(int)
+
+
+def _fixed_sequence_scan(taus, n_answered, n_errors, alpha, n_min, stat, delta_adj, early_stop=True):
+    """Strict -> loose scan (methodology §6 steps 4–6).
+
+    Grid points with n < n_min are skipped; from there on the loosest tau with
+    stat(e, n) <= alpha is kept and, with ``early_stop``, the scan stops at the
+    first failure.
+    """
+    taus = np.asarray(taus, dtype=float)
+    n_arr = np.asarray(n_answered, dtype=int)
+    e_arr = np.asarray(n_errors, dtype=int)
+    best = ThresholdChoice(math.inf, 0, 0, 1.0, delta_adj, int(taus.size))
+    for i in np.argsort(-taus, kind="mergesort"):
+        n_i, e_i = int(n_arr[i]), int(e_arr[i])
+        if n_i == 0 or n_i < n_min:
+            continue
+        value = stat(e_i, n_i)
+        if value > alpha:
+            if early_stop:
+                break
+            continue
+        best = ThresholdChoice(float(taus[i]), n_i, e_i, value, delta_adj, int(taus.size))
+    return best
+
+
+def _observed_risk(e: int, n: int) -> float:
+    return e / n
 
 
 def select_threshold_from_counts(
@@ -190,69 +236,113 @@ def select_threshold_from_counts(
     delta_adj: float,
     skip_uncertifiable: bool = True,
 ) -> ThresholdChoice:
-    """Risk-controlled rule on precomputed counts (methodology §6 step 5).
+    """Risk-controlled rule on precomputed grid counts (methodology §6 steps 4–6).
 
-    Candidates are scanned strict -> loose; the loosest tau with U <= alpha is
-    kept and the scan stops at the first failure. Candidates with too few
-    answers to ever be certified (n < min_n_certifiable) are skipped instead of
-    counting as failures; otherwise the strictest candidate (n ≈ 1) would always
-    fail and no threshold could ever be chosen.
+    Fixed-sequence testing: skip grid points with n < n_min, then keep the
+    loosest tau with Clopper–Pearson U(e, n; delta_adj) <= alpha and stop at
+    the first failure. ``skip_uncertifiable=False`` gives the literal v2 scan,
+    where the strictest point (n ≈ 1) usually fails at once. v2.1-only path
+    (no ``n_start``); kept for hand-computed tests on count tables.
     """
-    taus = np.asarray(taus, dtype=float)
-    n_arr = np.asarray(n_answered, dtype=int)
-    e_arr = np.asarray(n_errors, dtype=int)
-    order = np.argsort(-taus, kind="mergesort")
     n_min = min_n_certifiable(alpha, delta_adj) if skip_uncertifiable else 0
-    best = ThresholdChoice(math.inf, 0, 0, 1.0, delta_adj, int(taus.size))
-    for i in order:
-        n_i, e_i = int(n_arr[i]), int(e_arr[i])
-        if n_i < n_min:
-            continue
-        u = clopper_pearson_upper(e_i, n_i, delta_adj)
-        if u > alpha:
-            break
-        best = ThresholdChoice(float(taus[i]), n_i, e_i, u, delta_adj, int(taus.size))
-    return best
+    return _fixed_sequence_scan(
+        taus, n_answered, n_errors, alpha, n_min,
+        stat=lambda e, n: clopper_pearson_upper(e, n, delta_adj), delta_adj=delta_adj,
+    )
 
 
 def select_threshold_risk_controlled(
     scores: ArrayLike,
     errors: ArrayLike,
+    thresholds: ArrayLike,
+    *,
     alpha: float,
-    delta: float,
-    thresholds: ArrayLike | None = None,
-    correction: str = "bonferroni",
+    delta: float = 0.05,
+    correction: str = "none",
+    skip_uncertifiable: bool = True,
+    n_start: int = 0,
 ) -> ThresholdChoice:
-    """Risk-controlled threshold (methodology §6, SGR-style).
+    """Risk-controlled threshold (methodology §6, v2.1).
 
-    ``correction``: "bonferroni" uses delta' = delta / K for K candidate
-    thresholds (methodology §6 step 4: "delta' adjusted for the number of
-    thresholds tried"); "none" uses delta' = delta. Candidates default to all
-    unique calibration scores; pass a fixed grid to keep K small.
+    ``thresholds`` is the label-free grid (see ``threshold_grid_from_scores``).
+    ``correction="none"`` (default): fixed-sequence testing at full delta, which
+    keeps the guarantee because the grid order is fixed in advance and the scan
+    stops at the first failure. ``"bonferroni"`` (delta / m for m grid points)
+    is kept only as a non-default, more conservative option.
+    ``n_start`` (optional, default off): begin the scan at the first grid point
+    with n >= max(n_min, n_start). Must be fixed before calibration labels are
+    seen; not part of methodology v2.1 (see reports/M0_environment.md).
     """
-    taus, n, e = _candidate_counts(scores, errors, thresholds)
-    if correction == "bonferroni":
-        delta_adj = delta / taus.size
-    elif correction == "none":
+    taus, n, e = _grid_counts(scores, errors, thresholds)
+    if correction == "none":
         delta_adj = delta
+    elif correction == "bonferroni":
+        delta_adj = delta / taus.size
     else:
         raise ValueError(f"unknown correction {correction!r}")
-    return select_threshold_from_counts(taus, n, e, alpha, delta_adj)
+    n_min = max(min_n_certifiable(alpha, delta_adj) if skip_uncertifiable else 0, n_start)
+    return _fixed_sequence_scan(
+        taus, n, e, alpha, n_min,
+        stat=lambda e_, n_: clopper_pearson_upper(e_, n_, delta_adj), delta_adj=delta_adj,
+    )
 
 
 def select_threshold_handset(
     scores: ArrayLike,
     errors: ArrayLike,
+    thresholds: ArrayLike,
+    *,
     alpha: float,
-    thresholds: ArrayLike | None = None,
+    delta: float = 0.05,
+    no_early_stop: bool = False,
+    n_start: int = 0,
 ) -> ThresholdChoice:
-    """Hand-set rule: loosest tau whose observed calibration risk <= alpha (§6).
+    """Hand-set rule (methodology §6, v2.1): no promise.
 
-    No upper bound and no promise; every candidate is checked (no early stop).
+    Same grid, same n_min start (from alpha and delta) and same strict -> loose
+    scan with stop at the first failure as the risk-controlled rule, but with
+    the observed risk e/n <= alpha instead of the bound, so the two rules differ
+    only in the bound. ``no_early_stop=True`` is the v2 rule (loosest grid point
+    anywhere with observed risk <= alpha, no n_min), kept as a sensitivity check.
+    ``n_start`` mirrors the risk-controlled option so both rules share one scan.
     """
-    taus, n, e = _candidate_counts(scores, errors, thresholds)
-    best = ThresholdChoice(math.inf, 0, 0, 1.0, None, int(taus.size))
-    for t, n_i, e_i in zip(taus, n, e):  # strict -> loose
-        if n_i > 0 and e_i / n_i <= alpha:
-            best = ThresholdChoice(float(t), int(n_i), int(e_i), e_i / n_i, None, int(taus.size))
+    taus, n, e = _grid_counts(scores, errors, thresholds)
+    if no_early_stop:
+        return _fixed_sequence_scan(taus, n, e, alpha, 0, _observed_risk, None, early_stop=False)
+    n_min = max(min_n_certifiable(alpha, delta), n_start)
+    return _fixed_sequence_scan(taus, n, e, alpha, n_min, _observed_risk, None)
+
+
+def select_threshold_sgr(
+    scores: ArrayLike,
+    errors: ArrayLike,
+    thresholds: ArrayLike,
+    *,
+    alpha: float,
+    delta: float = 0.05,
+) -> ThresholdChoice:
+    """SGR binary search (Geifman & El-Yaniv 2017): sensitivity check only (§6).
+
+    Binary search over the strict -> loose grid for the loosest point with
+    Clopper–Pearson U(e, n; delta / ceil(log2 m)) <= alpha. Uses the SGR
+    interval update (mid rounded up; pass -> lo = mid, fail -> hi = mid), which
+    narrows m points to one in exactly ceil(log2 m) bound evaluations. The
+    strictest point is never evaluated: if every evaluated point fails, refuse all.
+    """
+    taus, n, e = _grid_counts(scores, errors, thresholds)
+    m = taus.size
+    k = max(1, math.ceil(math.log2(m)))
+    delta_adj = delta / k
+    best = ThresholdChoice(math.inf, 0, 0, 1.0, delta_adj, m)
+    lo, hi = 0, m - 1
+    for _ in range(k):
+        if lo >= hi:
+            break
+        mid = (lo + hi + 1) // 2
+        u = clopper_pearson_upper(int(e[mid]), int(n[mid]), delta_adj)
+        if u <= alpha:
+            best = ThresholdChoice(float(taus[mid]), int(n[mid]), int(e[mid]), u, delta_adj, m)
+            lo = mid  # passes: search looser
+        else:
+            hi = mid - 1  # fails: search stricter (mid > lo, so hi >= lo)
     return best
