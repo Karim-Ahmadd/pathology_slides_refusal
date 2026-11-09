@@ -1,0 +1,6 @@
+run_id: m1_pathorob_subset
+data_config: configs/data_pathorob.yaml
+dataset: tcga
+n_centres: 8
+tiles_per_centre: 250
+seed: 0

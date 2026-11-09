@@ -1,6 +1,6 @@
 # M1 — PathoROB data + features (small subset)
 
-**Date:** 2026-11-09 · **Commit:** see `git log` ("M1: …") · **Machine:** laptop (RTX 3050 Ti Laptop 4 GB, Windows 10, Docker Desktop/WSL2)
+**Date:** 2026-11-09 · **Code commit:** `8bd4b2e` (all results regenerated from it; `run.json` shows `git_dirty: false`) · results/report commit: next in `git log` · **Machine:** laptop (RTX 3050 Ti Laptop 4 GB, Windows 10, Docker Desktop/WSL2)
 
 **Status: partly done.** The data, loader, subset and ResNet-50 parts are complete. **CONCHv1.5 extraction is blocked**: Hugging Face returns 403 "not in the authorized list" for `MahmoodLab/conchv1_5` (see Open questions). Everything for it is implemented and checked with random weights.
 
@@ -62,10 +62,10 @@ Tiles are 256×256 px RGB JPEG (about 0.5 µm/px for TCGA/Camelyon, about 0.75 �
 
 | Encoder | Dim | Input | Batch | End-to-end tiles/s | Model-only tiles/s | Peak VRAM (reserved) |
 |---|---|---|---|---|---|---|
-| ResNet-50 (real weights) | 1024 | 224 | 32 | **385** | 481 | 316 MiB |
+| ResNet-50 (real weights) | 1024 | 224 | 32 | **306–538** (3 runs; data-loading bound) | 343–481 | 316 MiB |
 | CONCHv1.5 | 768 | 448 | 8 | — (blocked) | 21.7 (random weights) | 2,034 MiB (978 with fp16 weights) |
 
-- ResNet-50 10-tile check: cosine to a fresh extraction = 1.000000 on GPU and on CPU.
+- ResNet-50 10-tile check: cosine to a fresh extraction = 1.000000 on GPU and on CPU, with identical norms. The reviewer's clean-copy re-extraction of all 2,160 tiles was bit-identical (max abs diff 0).
 - Resume check: a rerun found all 2,160 tiles stored and extracted nothing.
 
 **Benchmark of all 4 architectures (random weights, fp16, best batch, model only, laptop)**
@@ -85,7 +85,11 @@ Tiles are 256×256 px RGB JPEG (about 0.5 µm/px for TCGA/Camelyon, about 0.75 �
 | CONCHv1.5 | 76 min | 8–13 min | 0.31 GB | 1.2 GB |
 | UNI | 18 min | 2–3 min | 0.41 GB | 1.2 GB |
 | Virchow2 | 48 min (fp16 weights) | 5–8 min | 1.02 GB | 2.5 GB |
-| **Total** | **≈ 2.5 h** | **≈ 20–30 min** (plus about 15 min setup: image pull and 1.9 GB data download) | **≈ 2.1 GB** | ≈ 5 GB |
+| **Total** | **≈ 2.5 h** of GPU time | **≈ 20–30 min** (plus about 15 min setup: image pull and 1.9 GB data download) | **≈ 2.1 GB** | ≈ 5 GB |
+
+Assumptions not in the table:
+- **Weight downloads.** On the laptop's measured line (about 0.17 MB/s), the 4.9 GB of gated weights (CONCHv1.5, UNI, Virchow2) take about 8 h, longer than the extraction itself. On a rented GPU with a fast line this takes minutes.
+- **Data loading.** ResNet-50 and UNI on a 4090 need about 500–800 tiles/s end-to-end. With 2 DataLoader workers we measured a ceiling of 306–538 tiles/s, so use `--num-workers 8` or more on the rented machine.
 
 - The laptop times come from the benchmark above.
 - The 4090 factor is an **assumption**: dense fp16 tensor throughput is about 6–10× a 3050 Ti Laptop. It is not measured. `make benchmark` on the rented GPU will check it in about a minute before M3.
@@ -93,21 +97,44 @@ Tiles are 256×256 px RGB JPEG (about 0.5 µm/px for TCGA/Camelyon, about 0.75 �
 - Because the full extraction takes only about 2.5 h on the laptop, M3 could also run locally, apart from waiting for UNI, Virchow2 and CONCHv1.5 access.
 
 ## Checks
-- **Tests:** 56 passed.
+- **Tests:** 57 passed (image 0.2.0).
   - 46 metric tests.
-  - 10 new data/feature tests: patient-ID rules, loader on a synthetic parquet copy, worker splitting, feature store, deterministic whole-slide subset, end-to-end resumable extraction with a stand-in encoder.
-- **Reviewer subagent:** see the section below (run before the commit).
+  - 11 new data/feature tests: patient-ID rules, loader on a synthetic parquet copy, worker splitting, feature store, deterministic whole-slide subset, end-to-end resumable extraction with a stand-in encoder.
+- **Reviewer subagent:**
+  - Independent re-checks: verify-only pass, byte-identical subset, bit-identical ResNet-50 re-extraction from a clean copy, CONCHv1.5 load path line-for-line against TRIDENT, ResNet weight keys (only `fc.*`/`layer4.*` unused), metadata CSVs matching the parquet rows exactly, nothing large or secret staged.
+  - **Fixed after review:**
+    1. Provenance: `run.json` now counts untracked code as dirty, adds a code hash and records the image commit separately. All results were regenerated from commit `8bd4b2e`, and `check_features.py` now writes its own run folder.
+    2. `data/MANIFEST.yaml` now lists the ResNet-50 weights (pinned and SHA-256-verified at load), CONCHv1.5 (gated, with access steps; its hash is hidden until access) and the TRIDENT code. `requirements.lock.txt` has been regenerated.
+    3. The feature store writes a config fingerprint and refuses to mix configs. It never overwrites a chunk, and reading creates nothing.
+    4. The M2 split hazards are documented in the loader docstring and below.
+    5. Smaller fixes:
+       - `--verify-only` no longer writes the manifest.
+       - Image tag bumped to 0.2.0.
+       - Makefile continuation fixed.
+       - Licence and attribution notes added to the README.
+       - REPRODUCE commands no longer need `.env` for ResNet.
+       - Camelyon16 citation added.
 - **Acceptance checks (`docs/milestones.md`, M1):**
-  - Throughput and VRAM per model: ✅ ResNet-50 measured; ⚠️ CONCHv1.5 benchmarked with random weights only (access blocked).
+  - Throughput and VRAM per model: ✅ ResNet-50 measured (`results/m1_extract_resnet50/extract_stats.json`); ⚠️ CONCHv1.5 benchmarked with random weights only (access blocked).
   - Features saved with tile IDs, centre and label: ✅ ResNet-50 (metadata joins on `tile_id`); ❌ CONCHv1.5 pending.
   - Full-scale time/disk estimate for 4 encoders: ✅ (4090 factor assumed).
   - `data/MANIFEST.yaml` with source, licence and checksums: ✅ 11 files.
   - Models pinned to HF commit hashes: ✅ in `configs/encoders/*.yaml`.
 
+## Hazards for M2 (found in review; data facts, no code bug)
+1. **TCGA "centres" are not all hospitals.**
+   - Three institutions appear under two names: MSKCC / Memorial Sloan Kettering, UCSF / University of California San Francisco, UNC / University of North Carolina.
+   - Four are tissue brokers, not hospitals: Asterand, ILSBio, Cureline, International Genomics Consortium.
+   - Group A/B must use a canonical hospital (alias map in config).
+2. **Centre and diagnosis are strongly confounded in TCGA.** 7 diagnoses come from only 2–3 centres, and 8 centres have only 2 diagnoses. Holding out a Group B centre can remove a diagnosis from the archive.
+3. **Tolkach `VALSET3_TCGA` is TCGA oesophageal tissue.** It very likely overlaps with the 34 TCGA `Esophageal_carcinoma` slides, and its case IDs can't be linked to barcodes, so no assertion can catch it. Never combine it with a TCGA archive.
+4. **Patients with several slides or labels.** TCGA-50-5066 has two slides. Camelyon17 patients 022/034/036/099 have both tumour and normal nodes. Splits must assign whole patients, and leave-one-patient-out drops all of a patient's tiles (30 per TCGA slide).
+
 ## Deviations from the methodology (and why)
 1. **ResNet-50 is the layer-3-truncated, 1024-d variant**, not the full 2048-d network. It is the standard pathology baseline (CLAM, TRIDENT); methodology §3 only says "ResNet-50 (ImageNet)".
 2. **CONCHv1.5 input is 448 px**, its official preprocessing: 256-px tiles are upsampled ×1.75. This is `input_size` in the config. PathoROB resized 256 → 224 for its 224-px models. Running 224 or 256 for CONCHv1.5 is possible and could be a sensitivity check (open question 2).
-3. **Features are stored as `.npz` chunks** with `tile_id` and the feature matrix. Metadata is joined from the loader rather than duplicated in every chunk.
+3. `half_weights: true` (planned for Virchow2 on the laptop) runs the whole network in fp16 instead of autocast. It will be recorded as a deviation when used; it is not used in M1.
+4. **Features are stored as `.npz` chunks** with `tile_id` and the feature matrix. Metadata is joined from the loader rather than duplicated in every chunk.
 
 ## Open questions for review
 1. **CONCHv1.5 access (blocking for M1 completion).** HF returns 403. The model card requires the account's primary email to be institutional; @gmail requests are denied. After access is granted: run `make extract-subset ENCODER=conch_v15` and `make check-features ENCODER=conch_v15` (about 5 min, including the 1.2 GB weight download).
@@ -116,6 +143,13 @@ Tiles are 256×256 px RGB JPEG (about 0.5 µm/px for TCGA/Camelyon, about 0.75 �
 4. **UNI version for M3:** UNI (v1, ViT-L/16, as the methodology says) or UNI2-h (ViT-H/14, what PathoROB benchmarks)? The estimate above uses v1; UNI2-h would cost about the same as Virchow2.
 5. **`make` still not found.** Neither PowerShell PATH, WinGet, Program Files nor WSL has it. The `make build`/`make test` check you asked for is still open. All targets were run through their exact `docker` commands.
 6. **Q5 from M0 (threshold start point)** is still open; it does not affect M1.
+7. **Hospitals for Group A/B (hazard 1):** merge the alias pairs into one hospital? Keep tissue brokers out of Group B, or count them as sites? (Their tissue comes from many hospitals, but their slides were processed and scanned in one lab.)
+8. **Stratifying around confounding (hazard 2):** restrict Group B to centres whose diagnoses also occur in Group A, or build splits from PathoROB's balanced TCGA 4×4 design (4 diagnoses × 8 centres)?
+9. **Licences for release:**
+   - Derived TCGA files (subset list, embeddings) inherit CC-BY-NC-SA; the README now says so.
+   - Does the Tolkach grant ("for PathoROB") cover our use?
+   - May embeddings from the gated models (CC-BY-NC-ND) be released for replication level 2? Embeddings are arguably not "the model", but the terms forbid derivatives for some uses.
+10. **Where to run M3:** at about 0.17 MB/s, the gated weights take about 8 h to download on the laptop. Use the rented GPU (≈ 1 h in total) unless your connection is faster elsewhere.
 
 ## Files changed
 - New:

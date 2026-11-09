@@ -1,0 +1,95 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "rows": [
+    {
+      "encoder": "conch_v15",
+      "params_M": 306,
+      "input": 448,
+      "dim": 768,
+      "batch": 8,
+      "half_weights": true,
+      "tiles_per_s": 21.8,
+      "peak_vram_reserved_mib": 978
+    },
+    {
+      "encoder": "conch_v15",
+      "params_M": 306,
+      "input": 448,
+      "dim": 768,
+      "batch": 16,
+      "half_weights": true,
+      "tiles_per_s": 21.8,
+      "peak_vram_reserved_mib": 1274
+    },
+    {
+      "encoder": "conch_v15",
+      "params_M": 306,
+      "input": 448,
+      "dim": 768,
+      "batch": 32,
+      "half_weights": true,
+      "tiles_per_s": 21.7,
+      "peak_vram_reserved_mib": 1844
+    },
+    {
+      "encoder": "uni",
+      "params_M": 303,
+      "input": 224,
+      "dim": 1024,
+      "batch": 8,
+      "half_weights": true,
+      "tiles_per_s": 86.0,
+      "peak_vram_reserved_mib": 738
+    },
+    {
+      "encoder": "uni",
+      "params_M": 303,
+      "input": 224,
+      "dim": 1024,
+      "batch": 16,
+      "half_weights": true,
+      "tiles_per_s": 94.1,
+      "peak_vram_reserved_mib": 828
+    },
+    {
+      "encoder": "uni",
+      "params_M": 303,
+      "input": 224,
+      "dim": 1024,
+      "batch": 32,
+      "half_weights": true,
+      "tiles_per_s": 93.9,
+      "peak_vram_reserved_mib": 944
+    },
+    {
+      "encoder": "virchow2",
+      "params_M": 631,
+      "input": 224,
+      "dim": 2560,
+      "batch": 8,
+      "half_weights": true,
+      "tiles_per_s": 32.3,
+      "peak_vram_reserved_mib": 1412
+    },
+    {
+      "encoder": "virchow2",
+      "params_M": 631,
+      "input": 224,
+      "dim": 2560,
+      "batch": 16,
+      "half_weights": true,
+      "tiles_per_s": 33.3,
+      "peak_vram_reserved_mib": 1550
+    },
+    {
+      "encoder": "virchow2",
+      "params_M": 631,
+      "input": 224,
+      "dim": 2560,
+      "batch": 32,
+      "half_weights": true,
+      "tiles_per_s": 34.5,
+      "peak_vram_reserved_mib": 1794
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+encoder: configs/encoders/resnet50.yaml
+data_config: configs/data_pathorob.yaml
+tiles: results/m1_pathorob_subset/subset_tiles.csv
+n: 10
+features_root: features
+run_id: m1_check_resnet50_cpu
+min_cosine: 0.999
+device: cpu

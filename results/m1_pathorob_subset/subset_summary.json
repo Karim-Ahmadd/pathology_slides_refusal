@@ -1,0 +1,35 @@
+{
+  "n_tiles": 2160,
+  "n_slides": 72,
+  "n_patients": 72,
+  "n_centres": 8,
+  "n_labels": 16,
+  "tiles_per_centre": {
+    "Asterand": 270,
+    "Barretos Cancer Hospital": 270,
+    "Christiana Healthcare": 270,
+    "Duke": 270,
+    "International Genomics Consortium": 270,
+    "MSKCC": 270,
+    "Roswell Park": 270,
+    "University of Pittsburgh": 270
+  },
+  "tiles_per_label": {
+    "Bladder_Urothelial_Carcinoma": 120,
+    "Brain_Lower_Grade_Glioma": 150,
+    "Breast_invasive_carcinoma": 360,
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma": 60,
+    "Colon_adenocarcinoma": 180,
+    "Glioblastoma_multiforme": 90,
+    "Head_and_Neck_squamous_cell_carcinoma": 120,
+    "Kidney_renal_clear_cell_carcinoma": 120,
+    "Kidney_renal_papillary_cell_carcinoma": 90,
+    "Lung_adenocarcinoma": 150,
+    "Lung_squamous_cell_carcinoma": 360,
+    "Prostate_adenocarcinoma": 30,
+    "Rectum_adenocarcinoma": 30,
+    "Skin_Cutaneous_Melanoma": 60,
+    "Stomach_adenocarcinoma": 150,
+    "Uterine_Corpus_Endometrial_Carcinoma": 90
+  }
+}

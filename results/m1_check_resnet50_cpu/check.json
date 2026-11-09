@@ -1,0 +1,6 @@
+{
+  "device": "cpu",
+  "min_cosine": 0.9999997615814209,
+  "required": 0.999,
+  "passed": true
+}

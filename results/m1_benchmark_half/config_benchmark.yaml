@@ -1,0 +1,10 @@
+encoders:
+- conch_v15
+- uni
+- virchow2
+batch_sizes:
+- 8
+- 16
+- 32
+half_weights: true
+run_id: m1_benchmark_half

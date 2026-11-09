@@ -1,0 +1,21 @@
+{
+  "encoder": "resnet50",
+  "dim": 1024,
+  "dtype": "float16",
+  "input_size": 224,
+  "batch_size": 32,
+  "device": "cuda",
+  "model_load_s": 2.1,
+  "datasets": {
+    "tcga": {
+      "tiles": 2160,
+      "wall_s": 7.1,
+      "tiles_per_s": 306.2,
+      "model_only_tiles_per_s": 343.0
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "config_fingerprint": "8b5161686d0da84b",
+  "peak_vram_allocated_mib": 225,
+  "peak_vram_reserved_mib": 316
+}
