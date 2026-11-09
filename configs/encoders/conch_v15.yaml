@@ -5,7 +5,7 @@ name: conch_v15
 arch: conch_v15
 hf_repo: MahmoodLab/conchv1_5
 revision: 3e5766a5d1500d53c73c03005e24c30c1f27be13   # licence CC-BY-NC-ND-4.0
-weights_sha256: null   # pytorch_model_vision.bin, 1,226,956,806 B; hash hidden until access is granted -> fill in then
+weights_sha256: 0c2588cef394daab46cbd5b64a556bf1d5d032262492d81d0e0d19c3118a5520   # pytorch_model_vision.bin, 1,226,956,806 B
 model_code: trident@bdeeb74b7eaad8d48bda232bde7de66cae980918   # unmodified conchv1_5.py (requirements-nodeps.txt)
 # Native input: 448x448 (official TRIDENT preprocessing: Resize(448, bilinear) -> CenterCrop(448) -> ImageNet norm).
 # PathoROB tiles are 256x256 px at ~0.5 um/px, so 448 means upsampling x1.75 (~0.29 um/px effective).
@@ -13,4 +13,4 @@ model_code: trident@bdeeb74b7eaad8d48bda232bde7de66cae980918   # unmodified conc
 input_size: 448
 interpolation: bilinear
 dtype: float16
-batch_size: 8                  # ViT-L at 448 px on a 4 GB laptop GPU
+batch_size: 8                  # ViT-L at 448 px on a 4 GB laptop GPU: 20 tiles/s, 1.5 GiB peak VRAM (M1)

@@ -130,11 +130,11 @@ sources:
   version_or_revision: 3e5766a5d1500d53c73c03005e24c30c1f27be13
   licence: CC-BY-NC-ND-4.0
   size_bytes: 1226956806
-  sha256: null
+  sha256: 0c2588cef394daab46cbd5b64a556bf1d5d032262492d81d0e0d19c3118a5520
   local_path: weights/hf/hub/models--MahmoodLab--conchv1_5 (Hugging Face cache)
   access: 'gated: request access at https://huggingface.co/MahmoodLab/conchv1_5 (manual approval; HF primary email must be
     institutional), then set HF_TOKEN in .env'
-  notes: never redistribute the weights; sha256 is hidden by HF until access is granted and is filled in after the first download
+  notes: never redistribute the weights; sha256 matches the HF LFS metadata and is verified by refusal.encoders on load
 - name: code-trident-conchv1_5
   dataset: TRIDENT model code (CONCHv1.5 vision tower, conchv1_5.py), used unmodified
   url: https://github.com/mahmoodlab/TRIDENT/tree/bdeeb74b7eaad8d48bda232bde7de66cae980918
