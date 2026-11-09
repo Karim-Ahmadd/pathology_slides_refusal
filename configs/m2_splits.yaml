@@ -1,0 +1,18 @@
+# M2 split generator (methodology §6 "Calibration set", §7, §8, §13; v2.2). See src/refusal/splits.py.
+dataset: tcga
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+levels: [far, very_near]          # near: empty in PathoROB-TCGA (see configs/diagnoses_tcga.yaml)
+# Group B (unseen hospitals): non-broker hospitals added at random until they hold >= this share of
+# patients, each addition only if every Group B diagnosis keeps >= min_a_patients_per_diagnosis in Group A.
+b_patient_share: 0.15
+min_a_patients_per_diagnosis: 10
+# Held-out diagnoses: units (far: organs; very_near: single sibling diagnoses) are drawn in random order,
+# a unit is added only if held-out Group A patients stay <= the upper share, and drawing stops at the
+# lower share. With 60/20/20 for match and 50/50 for no-match patients, ~0.29 gives a balanced seen-site
+# test. Repeated held-out sets within a level are redrawn (attempt number recorded per split).
+nomatch_patient_share: [0.20, 0.32]
+match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+out_dir: results/splits

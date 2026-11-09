@@ -1,0 +1,24 @@
+# M2 Stage 1 (RQ1): seen-site test, repairs off (methodology §5, §6, §10–§13; v2.2). CPU only.
+dataset: tcga
+splits_dir: results/splits             # from scripts/make_splits.py (configs/m2_splits.yaml)
+levels: [far, very_near]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+features_root: features
+k: 5                                   # top-5 archive tiles, majority vote
+scores: [r1, r2, r2_plain, r3, r3_rank, maha]   # maha = feature-level far-OOD gate (baseline)
+thresholds:
+  grid_points: 100                     # quantiles of the archive leave-one-patient-out scores, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.30             # pre-registered scan start (v2.2 §6 step 4)
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: [risk_controlled_nmin, sgr, handset_no_early_stop]
+maha:
+  shrinkage: ledoit_wolf               # sklearn LedoitWolf on the archive features
+  archive_folds: 5                     # archive scores for the grid: patient-level cross-fit
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000                         # patient-level (v2.2 §13): resample test patients within each split
+  seed: 2026
+out_dir: results/m2_stage1

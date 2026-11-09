@@ -1,0 +1,35 @@
+# PathoROB-TCGA diagnosis -> organ, and sibling groups (methodology §7 difficulty levels; v2.2).
+# far       = held-out diagnosis whose organ is absent from the archive (every diagnosis of that organ held out)
+# very_near = held-out diagnosis with a sibling subtype that stays in the archive
+# near      = held-out diagnosis from an organ that stays in the archive via a NON-sibling diagnosis.
+#             In PathoROB-TCGA every organ with >1 diagnosis consists only of siblings, so this set is
+#             empty (see reports/M2_stage1.md, open question): near splits are not generated.
+diagnoses:
+  Bladder_Urothelial_Carcinoma:                                  {organ: bladder, abbr: BLCA}
+  Brain_Lower_Grade_Glioma:                                      {organ: brain, abbr: LGG}
+  Glioblastoma_multiforme:                                       {organ: brain, abbr: GBM}
+  Breast_invasive_carcinoma:                                     {organ: breast, abbr: BRCA}
+  Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma: {organ: cervix, abbr: CESC}
+  Colon_adenocarcinoma:                                          {organ: colorectum, abbr: COAD}
+  Rectum_adenocarcinoma:                                         {organ: colorectum, abbr: READ}
+  Esophageal_carcinoma:                                          {organ: oesophagus, abbr: ESCA}
+  Head_and_Neck_squamous_cell_carcinoma:                         {organ: head_and_neck, abbr: HNSC}
+  Kidney_Chromophobe:                                            {organ: kidney, abbr: KICH}
+  Kidney_renal_clear_cell_carcinoma:                             {organ: kidney, abbr: KIRC}
+  Kidney_renal_papillary_cell_carcinoma:                         {organ: kidney, abbr: KIRP}
+  Liver_hepatocellular_carcinoma:                                {organ: liver, abbr: LIHC}
+  Lung_adenocarcinoma:                                           {organ: lung, abbr: LUAD}
+  Lung_squamous_cell_carcinoma:                                  {organ: lung, abbr: LUSC}
+  Pancreatic_adenocarcinoma:                                     {organ: pancreas, abbr: PAAD}
+  Prostate_adenocarcinoma:                                       {organ: prostate, abbr: PRAD}
+  Skin_Cutaneous_Melanoma:                                       {organ: skin, abbr: SKCM}
+  Stomach_adenocarcinoma:                                        {organ: stomach, abbr: STAD}
+  Thyroid_carcinoma:                                             {organ: thyroid, abbr: THCA}
+  Uterine_Corpus_Endometrial_Carcinoma:                          {organ: uterus, abbr: UCEC}
+
+# Sibling subtypes (same organ, related histology). Every multi-diagnosis organ above is one group.
+sibling_groups:
+  lung: [Lung_adenocarcinoma, Lung_squamous_cell_carcinoma]
+  kidney: [Kidney_Chromophobe, Kidney_renal_clear_cell_carcinoma, Kidney_renal_papillary_cell_carcinoma]
+  brain: [Brain_Lower_Grade_Glioma, Glioblastoma_multiforme]
+  colorectum: [Colon_adenocarcinoma, Rectum_adenocarcinoma]

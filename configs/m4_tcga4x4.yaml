@@ -1,0 +1,23 @@
+# PREPARED, NOT RUN (M4): confound-free RQ2 check on PathoROB's balanced TCGA 4x4 design (methodology §8).
+# Source: data/pathorob/metadata/tcga_4x4.csv (PathoROB benchmark metadata, pinned in data/MANIFEST.yaml).
+# Design (patients; 30 tiles each):
+#   ID  (seen, fully crossed 4 centres x 4 diagnoses x 12 patients = 192 patients):
+#       Asterand*, Christiana Healthcare, Roswell Park, University of Pittsburgh
+#   OOD (unseen, each centre has 2 of the 4 diagnoses, 10 patients each = 80 patients):
+#       Cureline* (BRCA, LUSC), Greater Poland Cancer Center (BRCA, COAD),
+#       International Genomics Consortium* (COAD, LUAD), Johns Hopkins (LUAD, LUSC)
+#   * tissue broker. v2.2 forbids brokers in Group B, but 2 of the 4 OOD centres are brokers:
+#     open question in reports/M2_stage1.md (use only GPCC + Johns Hopkins as Group B, or keep
+#     PathoROB's design as published for this check).
+dataset: tcga
+design_csv: data/pathorob/metadata/tcga_4x4.csv
+diagnoses: [Breast_invasive_carcinoma, Colon_adenocarcinoma, Lung_adenocarcinoma, Lung_squamous_cell_carcinoma]
+group_a_centres: [Asterand, Christiana Healthcare, Roswell Park, University of Pittsburgh]
+group_b_centres: [Cureline, Greater Poland Cancer Center, International Genomics Consortium, Johns Hopkins]
+# Leave-diagnosis-out: hold out 1 of the 4 diagnoses (4 choices); 10 seeds = repeated patient
+# assignments of Group A patients to archive / calibration / seen-site test (60 / 20 / 20, stratified
+# by centre x diagnosis). Same scores, rules and metrics as Stage 1 (configs/m2_stage1.yaml).
+held_out_choices: per_diagnosis
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+nomatch_shares: {calibration: 0.5, test_seen: 0.5}

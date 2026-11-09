@@ -26,7 +26,7 @@ RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
-        extract-full check-full simulate
+        extract-full check-full simulate splits stage1
 
 dirs:
 	@mkdir -p data weights features results
@@ -77,6 +77,18 @@ check-full: dirs
 # M2 (methodology §6 required check): guarantee simulation table, CPU
 simulate: dirs
 	$(RUN) $(IMAGE) python scripts/simulate_thresholds.py --run-id m2_threshold_simulation
+
+# M2: 10 seeds x {far, very_near} leave-diagnosis-out splits -> results/splits/ (CPU)
+splits: dirs
+	$(RUN) $(IMAGE) python scripts/make_splits.py --config configs/m2_splits.yaml
+
+# M2 Stage 1 (CPU, cached features): per encoder, then the summary tables -> results/m2_stage1/
+STAGE1_ENCODERS ?= resnet50 conch_v15
+stage1: dirs
+	for e in $(STAGE1_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/run_stage1.py --config configs/m2_stage1.yaml --encoder $$e || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m2_stage1.yaml
 
 # M1/M3: speed + VRAM of all 4 architectures with random weights (no gated access needed)
 benchmark: dirs
