@@ -1,0 +1,78 @@
+diagnoses:
+  Bladder_Urothelial_Carcinoma:
+    organ: bladder
+    abbr: BLCA
+  Brain_Lower_Grade_Glioma:
+    organ: brain
+    abbr: LGG
+  Glioblastoma_multiforme:
+    organ: brain
+    abbr: GBM
+  Breast_invasive_carcinoma:
+    organ: breast
+    abbr: BRCA
+  Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma:
+    organ: cervix
+    abbr: CESC
+  Colon_adenocarcinoma:
+    organ: colorectum
+    abbr: COAD
+  Rectum_adenocarcinoma:
+    organ: colorectum
+    abbr: READ
+  Esophageal_carcinoma:
+    organ: oesophagus
+    abbr: ESCA
+  Head_and_Neck_squamous_cell_carcinoma:
+    organ: head_and_neck
+    abbr: HNSC
+  Kidney_Chromophobe:
+    organ: kidney
+    abbr: KICH
+  Kidney_renal_clear_cell_carcinoma:
+    organ: kidney
+    abbr: KIRC
+  Kidney_renal_papillary_cell_carcinoma:
+    organ: kidney
+    abbr: KIRP
+  Liver_hepatocellular_carcinoma:
+    organ: liver
+    abbr: LIHC
+  Lung_adenocarcinoma:
+    organ: lung
+    abbr: LUAD
+  Lung_squamous_cell_carcinoma:
+    organ: lung
+    abbr: LUSC
+  Pancreatic_adenocarcinoma:
+    organ: pancreas
+    abbr: PAAD
+  Prostate_adenocarcinoma:
+    organ: prostate
+    abbr: PRAD
+  Skin_Cutaneous_Melanoma:
+    organ: skin
+    abbr: SKCM
+  Stomach_adenocarcinoma:
+    organ: stomach
+    abbr: STAD
+  Thyroid_carcinoma:
+    organ: thyroid
+    abbr: THCA
+  Uterine_Corpus_Endometrial_Carcinoma:
+    organ: uterus
+    abbr: UCEC
+sibling_groups:
+  lung:
+  - Lung_adenocarcinoma
+  - Lung_squamous_cell_carcinoma
+  kidney:
+  - Kidney_Chromophobe
+  - Kidney_renal_clear_cell_carcinoma
+  - Kidney_renal_papillary_cell_carcinoma
+  brain:
+  - Brain_Lower_Grade_Glioma
+  - Glioblastoma_multiforme
+  colorectum:
+  - Colon_adenocarcinoma
+  - Rectum_adenocarcinoma

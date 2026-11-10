@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-09 · **Code commit:** `8bd4b2e` (all results regenerated from it; `run.json` shows `git_dirty: false`) · results/report commit: next in `git log` · **Machine:** laptop (RTX 3050 Ti Laptop 4 GB, Windows 10, Docker Desktop/WSL2)
 
-**Status: partly done.** The data, loader, subset and ResNet-50 parts are complete. **CONCHv1.5 extraction is blocked**: Hugging Face returns 403 "not in the authorized list" for `MahmoodLab/conchv1_5` (see Open questions). Everything for it is implemented and checked with random weights.
+**Status: done (updated 2026-11-10, see "Update" at the end).** The original M1 run is described below. CONCHv1.5 access was granted later; the CONCHv1.5 subset and the full-data extractions (ResNet-50 on PathoROB-TCGA and Camelyon, CONCHv1.5 on PathoROB-TCGA) are in the Update section.
 
 ## What was done
 - **Data source:** the official PathoROB release.
@@ -160,3 +160,59 @@ Assumptions not in the table:
   - `results/m1_*` (subset tile list and summary, extraction stats, sanity CSVs, benchmarks, configs, run info)
   - `reports/M1_pathorob_subset.md`
 - Changed: `Dockerfile` (TRIDENT + einops layer), `Makefile` (M1 targets), `.gitignore` (small result files are tracked), `data/MANIFEST.yaml` (11 entries), `REPRODUCE.md` (M1 section)
+
+---
+
+## Update 2026-11-10: CONCHv1.5 and full data (Part B of the M2 instructions)
+
+**Commits:**
+- `f2d301c`: CONCHv1.5 weight hash pinned.
+- `89482e2`: CONCHv1.5 subset results.
+- `b5f3806`: full-data targets.
+- Full-data results are in the M2 results commit.
+
+Every run below records its commit in `run.json` with `git_dirty: false`. The one exception is the ResNet-50 full extraction (see Provenance).
+
+**CONCHv1.5 access:**
+- The token in `.env` now reads the gated repo (checked from metadata only; the token was never printed).
+- Pinned revision `3e5766a5` is still the head.
+- `pytorch_model_vision.bin` (1,226,956,806 B) has SHA-256 `0c2588ce…5520`, which matches the Hugging Face LFS metadata. It is now in `configs/encoders/conch_v15.yaml` (verified on every load) and `data/MANIFEST.yaml`.
+- The first subset extraction ran before the hash was in the config. Because the encoder fingerprint includes the hash, those features were deleted and re-extracted from the pinned config, so nothing is mixed.
+
+| Run | Tiles | Throughput (end-to-end / model only) | Peak VRAM (reserved) | Check (10 tiles) |
+|---|---|---|---|---|
+| CONCHv1.5 subset (`m1_extract_conch_v15`) | 2,160 | 20.5 / 20.7 tiles/s | 1,484 MiB | cosine 1.000000 (norms 27.81–27.86) |
+| CONCHv1.5 PathoROB-TCGA, all (`m1_extract_conch_v15_tcga_full`) | +58,530 (60,690 in total) | 20.3 / 20.6 tiles/s (48 min) | 1,484 MiB | 10 random tiles (seed 0): cosine 1.000000 |
+| ResNet-50 PathoROB-TCGA, all (`m1_extract_resnet50_tcga_full`) | +58,530 (60,690 in total) | 634 / 704 tiles/s (92 s) | 316 MiB | 10 random tiles: cosine 1.000000 |
+| ResNet-50 Camelyon, all (`m1_extract_resnet50_camelyon_full`) | 22,402 | 637 / 706 tiles/s (35 s) | 318 MiB | 10 random tiles: cosine 1.000000 |
+
+- All runs are on the RTX 3050 Ti Laptop at batch 8 (CONCHv1.5, 448 px, fp16 autocast) or batch 32 (ResNet-50).
+- The weight download (1.2 GB at about 0.3 MB/s) took about 70 min; it is the `model_load_s` of the first, discarded run.
+- CONCHv1.5 feature norms are almost constant (about 27.8). The attentional pooler output is close to norm-normalised, so for CONCHv1.5 the norm check is uninformative and only the cosine and the first dimensions matter.
+
+**Feature disk use:**
+
+| Encoder | Dataset | Size (float32 `.npz`) |
+|---|---|---|
+| ResNet-50 | TCGA | 246 MB |
+| ResNet-50 | Camelyon | 90 MB |
+| CONCHv1.5 | TCGA | 187 MB |
+
+**Provenance:**
+- The ResNet-50 full extractions ran from a git worktree. Inside the container its `.git` pointer could not be resolved, so `run.json` has `git_commit: null`.
+- Their `code_sha256` (`eb7352ec…`) is identical to the clean `f12f6f1` runs, so they ran the committed code.
+- Later runs use a full local clone at the committed revision, so the commit is resolvable.
+
+**Decisions applied from the M1 review:**
+- Tolkach is excluded from all experiments; its download and manifest entry are kept.
+- Camelyon is used only for the closed-set cross-site check.
+- UNI2-h is the UNI version (config and benchmark entry added; extraction in M3).
+- CONCHv1.5 runs at 448 px.
+
+**Open questions 1–10 above:**
+
+| # | Status |
+|---|---|
+| 1, 2, 3, 4, 6, 7, 9, 10 | Answered in methodology v2.2 / `prompts/next.md` |
+| 5 (`make` not found) | Still open: `make` is still not on this machine, so all targets were run as their exact `docker` commands |
+| 8 | Handled by the v2.2 Group B rule (see `reports/M2_stage1.md`) |

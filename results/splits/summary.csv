@@ -1,0 +1,21 @@
+split,level,seed,group_b,n_group_b_eligible,held_out,held_out_attempt,archive_patients,calibration_patients,test_seen_patients,test_unseen_patients,archive_tiles,calibration_tiles,test_seen_tiles,test_unseen_tiles,nomatch_share_calibration,nomatch_share_test_seen,nomatch_share_test_unseen
+far_seed0,far,0,Alberta Health Services; Christiana Healthcare; Duke; Moffitt Cancer Center; UCSF; University Health Network,19,BLCA; COAD; LIHC; PAAD; PRAD; READ,0,810,463,435,314,24330,463,13050,9420,0.397,0.405,0.344
+far_seed1,far,1,Barretos Cancer Hospital; MD Anderson; Moffitt Cancer Center; Roswell Park; UCSF; University of Miami; Washington University,19,BRCA; KICH; KIRC; KIRP,0,746,475,454,347,22380,475,13620,10410,0.465,0.476,0.268
+far_seed2,far,2,Johns Hopkins; University of Pittsburgh,19,CESC; LUAD; LUSC; SKCM,1,773,455,433,361,23190,455,12990,10860,0.418,0.425,0.207
+far_seed3,far,3,Duke; MSKCC; UCSF; University of Miami; Washington University,19,BRCA; COAD; READ; THCA,0,744,489,459,330,22350,489,13770,9900,0.472,0.486,0.236
+far_seed4,far,4,Alberta Health Services; MSKCC; Moffitt Cancer Center; UNC,19,BLCA; COAD; HNSC; LIHC; READ; STAD,0,750,485,457,330,22500,485,13740,9900,0.472,0.474,0.291
+far_seed5,far,5,Mayo Clinic - Rochester; University of Pittsburgh,19,BLCA; KICH; KIRC; KIRP; PRAD; SKCM,3,763,469,446,344,22890,469,13380,10350,0.443,0.453,0.345
+far_seed6,far,6,Barretos Cancer Hospital; Christiana Healthcare; Roswell Park; Washington University,19,COAD; PAAD; READ; SKCM; STAD; UCEC,2,802,466,443,311,24090,466,13290,9330,0.412,0.418,0.273
+far_seed7,far,7,Duke; MSKCC; Moffitt Cancer Center; UNC; University Health Network,19,LIHC; LUAD; LUSC,0,757,442,417,406,22710,442,12540,12180,0.412,0.421,0.133
+far_seed8,far,8,MSKCC; Moffitt Cancer Center; Roswell Park,19,CESC; ESCA; LUAD; LUSC; STAD,1,735,502,476,309,22050,502,14280,9270,0.5,0.502,0.162
+far_seed9,far,9,Christiana Healthcare; Johns Hopkins; MD Anderson; Moffitt Cancer Center; UCSF; University of Florida; University of Miami,19,COAD; PAAD; PRAD; READ; STAD,1,812,463,435,312,24390,463,13050,9360,0.393,0.405,0.202
+very_near_seed0,very_near,0,Alberta Health Services; Christiana Healthcare; Duke; Moffitt Cancer Center; UCSF; University Health Network,19,GBM; KIRC; KIRP; LUAD; READ,0,817,458,433,314,24510,458,13020,9420,0.384,0.396,0.274
+very_near_seed1,very_near,1,Barretos Cancer Hospital; MD Anderson; Moffitt Cancer Center; Roswell Park; UCSF; University of Miami; Washington University,19,LGG; KIRC; KIRP; LUAD; READ,0,763,467,445,347,22890,467,13380,10410,0.441,0.446,0.138
+very_near_seed2,very_near,2,Johns Hopkins; University of Pittsburgh,19,LGG; KICH; KIRC; LUSC; READ,0,776,455,430,361,23280,455,12900,10860,0.413,0.421,0.191
+very_near_seed3,very_near,3,Duke; MSKCC; UCSF; University of Miami; Washington University,19,LGG; COAD; KIRC; LUAD,0,785,469,438,330,23550,469,13140,9900,0.42,0.429,0.261
+very_near_seed4,very_near,4,Alberta Health Services; MSKCC; Moffitt Cancer Center; UNC,19,GBM; KICH; KIRC; LUAD; READ,1,832,443,417,330,24960,443,12510,9900,0.354,0.362,0.258
+very_near_seed5,very_near,5,Mayo Clinic - Rochester; University of Pittsburgh,19,COAD; KIRC; KIRP; LUAD,1,758,472,448,344,22740,472,13440,10350,0.447,0.458,0.232
+very_near_seed6,very_near,6,Barretos Cancer Hospital; Christiana Healthcare; Roswell Park; Washington University,19,COAD; GBM; KICH; KIRP; LUAD,0,813,461,437,311,24390,461,13140,9330,0.399,0.409,0.264
+very_near_seed7,very_near,7,Duke; MSKCC; Moffitt Cancer Center; UNC; University Health Network,19,LGG; KICH; KIRC; LUAD; READ,0,790,426,400,406,23700,426,12000,12180,0.362,0.367,0.273
+very_near_seed8,very_near,8,MSKCC; Moffitt Cancer Center; Roswell Park,19,LGG; COAD; KIRC; LUSC,1,806,466,441,309,24210,466,13230,9270,0.412,0.417,0.392
+very_near_seed9,very_near,9,Christiana Healthcare; Johns Hopkins; MD Anderson; Moffitt Cancer Center; UCSF; University of Florida; University of Miami,19,KIRC; KIRP; LUSC,0,820,457,433,312,24630,457,12990,9360,0.385,0.395,0.157

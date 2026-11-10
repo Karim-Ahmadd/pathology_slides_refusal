@@ -1,0 +1,11 @@
+name: resnet50
+arch: resnet50_trunc
+hf_repo: timm/resnet50.tv_in1k
+revision: 78f3ecfdb38e06d9b8397f662e7ab8fee96026fa
+weights_sha256: 5d061a3c593d795bfe682d9b152bafbcf550579873492def3515b46db1189888
+out_indices:
+- 3
+input_size: 224
+interpolation: bilinear
+dtype: float16
+batch_size: 32

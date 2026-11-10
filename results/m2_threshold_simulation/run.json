@@ -1,0 +1,10 @@
+{
+  "run_id": "m2_threshold_simulation",
+  "git_commit": "a8212fd6387ce7dba6e362829a3d51bbfe1aa3b0",
+  "git_dirty": false,
+  "code_sha256": "af6b58c6089650aa022bc52dbf25b317c35f25d634413059bd5e500c2c1b0568",
+  "image_git_commit": "8bd4b2edf413f610bbeae1730b024dc1023d3c2c",
+  "started_utc": "2026-11-09T23:31:40+00:00",
+  "host": "8095d5c1de5a",
+  "python": "3.11.10"
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "m1_extract_conch_v15_tcga_full",
+  "git_commit": "f2d301c7a0a41795af57553526581db1ccc56228",
+  "git_dirty": false,
+  "code_sha256": "8c0c10c99ec9a047163d91bd4296d3890b0642693eb736e6c824e643da4c5ddb",
+  "image_git_commit": "8bd4b2edf413f610bbeae1730b024dc1023d3c2c",
+  "started_utc": "2026-11-09T23:41:25+00:00",
+  "host": "0fbfe065dabb",
+  "python": "3.11.10"
+}

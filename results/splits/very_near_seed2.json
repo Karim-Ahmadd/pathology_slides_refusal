@@ -1,0 +1,86 @@
+{
+  "seed": 2,
+  "level": "very_near",
+  "group_b_eligible": [
+    "Alberta Health Services",
+    "Barretos Cancer Hospital",
+    "Christiana Healthcare",
+    "Duke",
+    "Greater Poland Cancer Center",
+    "Harvard",
+    "Johns Hopkins",
+    "MD Anderson",
+    "MSKCC",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "University of Pittsburgh",
+    "Washington University"
+  ],
+  "group_b": [
+    "Johns Hopkins",
+    "University of Pittsburgh"
+  ],
+  "held_out": [
+    "Brain_Lower_Grade_Glioma",
+    "Kidney_Chromophobe",
+    "Kidney_renal_clear_cell_carcinoma",
+    "Lung_squamous_cell_carcinoma",
+    "Rectum_adenocarcinoma"
+  ],
+  "archive_diagnoses": [
+    "Bladder_Urothelial_Carcinoma",
+    "Breast_invasive_carcinoma",
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma",
+    "Colon_adenocarcinoma",
+    "Esophageal_carcinoma",
+    "Glioblastoma_multiforme",
+    "Head_and_Neck_squamous_cell_carcinoma",
+    "Kidney_renal_papillary_cell_carcinoma",
+    "Liver_hepatocellular_carcinoma",
+    "Lung_adenocarcinoma",
+    "Pancreatic_adenocarcinoma",
+    "Prostate_adenocarcinoma",
+    "Skin_Cutaneous_Melanoma",
+    "Stomach_adenocarcinoma",
+    "Thyroid_carcinoma",
+    "Uterine_Corpus_Endometrial_Carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 776,
+      "nomatch_patients": 0,
+      "tiles": 23280,
+      "nomatch_tiles": 0
+    },
+    "calibration": {
+      "patients": 455,
+      "nomatch_patients": 188,
+      "tiles": 455,
+      "nomatch_tiles": 188
+    },
+    "test_seen": {
+      "patients": 430,
+      "nomatch_patients": 181,
+      "tiles": 12900,
+      "nomatch_tiles": 5430
+    },
+    "test_unseen": {
+      "patients": 361,
+      "nomatch_patients": 69,
+      "tiles": 10860,
+      "nomatch_tiles": 2070
+    }
+  },
+  "nomatch_query_share": {
+    "calibration": 0.41318681318681316,
+    "test_seen": 0.42093023255813955,
+    "test_unseen": 0.19060773480662985
+  },
+  "held_out_attempt": 0
+}

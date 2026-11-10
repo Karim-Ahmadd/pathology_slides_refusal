@@ -23,4 +23,10 @@ Archive-aware refusal and cross-site robustness in pathology case retrieval.
 - Code in this repository: see `LICENSE` (to be chosen before release).
 - **PathoROB** (Kömen et al. 2026, Nat. Commun.; https://github.com/bifold-pathomics/PathoROB, BSD-3-Clause): tiles under their own licences: TCGA **CC-BY-NC-SA-4.0**, Camelyon CC0-1.0, Tolkach ESCA CC-BY-SA-4.0 (granted by the author for PathoROB). Files derived from TCGA tiles (e.g. `results/m1_pathorob_subset/subset_tiles.csv`, released embeddings) are shared under **CC-BY-NC-SA-4.0** with attribution to PathoROB and TCGA.
 - **TRIDENT** (Mahmood Lab, https://github.com/mahmoodlab/TRIDENT, **CC-BY-NC-ND-4.0**): the CONCHv1.5 model code is used unmodified from commit `bdeeb74`, installed in the Docker image, and is not part of this repository. Non-commercial use only.
-- **Model weights** (CONCHv1.5, UNI, Virchow2, TITAN; CC-BY-NC-ND-4.0, gated) are never redistributed; each user must request access on Hugging Face. ResNet-50 ImageNet weights: BSD-3-Clause.
+- **Model weights** (CONCHv1.5, UNI2-h, Virchow2, TITAN; CC-BY-NC-ND-4.0, gated) are never redistributed; each user must request access on Hugging Face. ResNet-50 ImageNet weights: BSD-3-Clause.
+- **What is released for replication** (methodology v2.2 §14), all derived from TCGA and therefore **CC-BY-NC-SA-4.0**:
+  - split files (`results/splits/`);
+  - per-query results and summary tables (`results/m2_stage1/`, …);
+  - **ResNet-50 embeddings** (to be uploaded to Zenodo / Hugging Face).
+- **Embeddings from gated models** (CONCHv1.5, UNI2-h, Virchow2) are **not** released. Replicators request access and re-extract them (`make extract-full ENCODER=conch_v15`; about 50 min on a laptop RTX 3050 Ti, minutes on a rented GPU).
+- **Tolkach ESCA** is downloaded and listed in the manifest but excluded from all experiments, so it is not part of any release.

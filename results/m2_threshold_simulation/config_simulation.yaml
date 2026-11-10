@@ -1,0 +1,7 @@
+runs: 300
+n_cal: 600
+n_test: 20000
+seed: 2026
+auroc: 0.95
+nomatch_share: 0.3333333333333333
+grid: 100 quantiles + -inf
