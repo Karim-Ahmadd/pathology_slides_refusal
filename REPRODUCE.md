@@ -29,7 +29,7 @@ Folders `data/`, `weights/`, `features/`, `results/` are mounted into the contai
 ```bash
 git clone https://github.com/Karim-Ahmadd/pathology_slides_refusal.git
 cd pathology_slides_refusal
-make build        # docker build --build-arg GIT_COMMIT=<commit> -t pathorefusal:0.2.0 .
+make build        # docker build --build-arg GIT_COMMIT=<commit> -t pathorefusal:0.3.0 .
 make test         # pytest inside the container
 make gpu-check    # nvidia-smi + torch.cuda inside the container (needs a GPU)
 ```
@@ -37,9 +37,9 @@ make gpu-check    # nvidia-smi + torch.cuda inside the container (needs a GPU)
 Without make (Git Bash on Windows: prefix with `MSYS_NO_PATHCONV=1`, and use `$(pwd -W)` instead of `$(pwd)`):
 
 ```bash
-docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t pathorefusal:0.2.0 .
-docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.2.0 python -m pytest -q
-docker run --rm --gpus all -v "$(pwd):/workspace" -w /workspace pathorefusal:0.2.0   bash -c "nvidia-smi && python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'"
+docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t pathorefusal:0.3.0 .
+docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.3.0 python -m pytest -q
+docker run --rm --gpus all -v "$(pwd):/workspace" -w /workspace pathorefusal:0.3.0   bash -c "nvidia-smi && python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'"
 ```
 
 **Expected `make test` output:** `46 passed` in about 10 s (`tests/test_metrics.py`: the hand-computed checks for Clopper–Pearson, AUROC, risk-controlled / hand-set / SGR selection, risk–coverage/AURC and FNIR@FPIR, plus the methodology §6 simulation of the guarantee with fixed seeds).
@@ -231,3 +231,74 @@ Stage 1 results (mean over 10 seeds; same features: exact; re-extracted features
 | `make test` | `84 passed` |
 
 **Determinism:** search is exact (FAISS flat inner product), and everything downstream is numpy/scipy with fixed seeds. On the same features, reruns give identical numbers. Bootstrap: Poisson patient counts with seed 2026.
+
+---
+
+## M2b: Stage 1 at patient level (methodology v2.3) and generated figures (CPU)
+
+**Image:** `pathorefusal:0.3.0`. It is 0.2.0 plus matplotlib 3.9.2 and its pinned dependencies; rebuild with `make build`. Images 0.2.0 and 0.3.0 give identical numbers for M0–M2.
+
+**Hardware:** CPU only (tested on 16 cores), about 4 GB RAM. It uses the cached full-data features from M1 (`features/{resnet50,conch_v15}/tcga`).
+
+**Time on the laptop:**
+
+| Step | Time |
+|---|---|
+| v2.3 splits | about 10 s |
+| Patient similarity matrix (2,022 patients, 60,690 tiles, exact) | about 30 s per encoder and config |
+| Stage 1, per split | 3–7 s |
+| Each summary (1,000-replicate bootstrap) | a few minutes |
+| Figures and tables | about 1 min |
+| **Total** | about 20 min |
+
+**Releasable outputs (committed, CC-BY-NC-SA-4.0):**
+- `results/splits_v23/`: 30 split CSV/JSON files and `summary.csv` (6.5 MB).
+- `results/m2b_stage1/`: the main run, v2.3 splits (5.1 MB).
+- `results/m2b_stage1_v22splits/`: the same-split check on the M2 v2.2 splits (3.4 MB).
+- Each of the two results folders has, per encoder, `per_query/*.csv.gz` (one row per test patient), `thresholds.csv` and `split_metrics.csv`, plus `summary.{csv,md}`, `differences.csv`, `wilcoxon.csv` and `plausibility.json`.
+- `figures/out/`: every table (`.csv` / `.md` / `.tex`) and figure (`.pdf` / `.png`), each with a sidecar `.json` (script, commit, input SHA-256), plus `paper_numbers.json`.
+
+```bash
+make splits-v23        # 10 seeds x {far, near, very_near} -> results/splits_v23/ (asserts no leakage)
+make stage1-patient    # both encoders, main run + same-split check, + summaries; STAGE1_ENCODERS=resnet50 to skip CONCHv1.5
+make figures           # every figure and table from results/ -> figures/out/ (wipes figures/out first)
+make paper-numbers     # figures/out/paper_numbers.json only
+```
+
+**Without make** (Git Bash: prefix `MSYS_NO_PATHCONV=1`, use `$(pwd -W)`; `R` = `docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.3.0`):
+```bash
+$R python scripts/make_splits.py --config configs/m2b_splits.yaml
+for c in m2b_stage1 m2b_stage1_v22splits; do
+  for e in resnet50 conch_v15; do $R python scripts/run_stage1_patient.py --config configs/$c.yaml --encoder $e; done
+  $R python scripts/summarise_stage1.py --config configs/$c.yaml
+done
+$R python figures/make_all.py
+```
+
+**Replication level 1** (no features needed): `make figures` on a fresh clone rebuilds every table and figure from the committed `results/`. It should be byte-identical to the committed `figures/out/` apart from the `git_commit` field in the sidecars. Rerunning `summarise_stage1.py` recomputes the CIs from the per-query files. The `.tex` tables contain Unicode (r₁, α), so compile them with xelatex or lualatex.
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| Splits | 30: 10 far + 10 near + 10 very_near; byte-identical on rerun. `results/splits/` (v2.2) is unchanged and still reproduces byte for byte. |
+| Held-out sets | `far_seed0`: BLCA, KICH, KIRC, KIRP, LIHC, SKCM, THCA. `near_seed0`: CESC, COAD, PAAD, PRAD, READ, STAD. `very_near_seed0`: GBM, KIRC, KIRP, LUAD, READ. |
+| Group B no-match patients | 61–183 per split (≥ 60 by rule); Group B redrawn (`group_b_attempt = 1`) for seeds 3 and 6 only |
+| Seen-site test | 400–486 patients per split |
+
+Stage 1, patient level, main run (mean over 10 seeds; same features: exact; re-extracted features: ±0.01):
+
+| Number | Expected |
+|---|---|
+| CONCHv1.5 r₁ AUROC | 0.787 (far), 0.809 (near), 0.711 (very_near) |
+| CONCHv1.5 r₃ AUROC, far | 0.840 |
+| CONCHv1.5 top-5 macro-F1 | 0.730 (far), 0.783 (near), 0.779 (very_near) |
+| CONCHv1.5 no-refusal risk | 53.0% (far), 54.7% (near), 51.0% (very_near) |
+| ResNet-50 r₁ AUROC | 0.535 (far), 0.628 (near), 0.588 (very_near) |
+| Risk-controlled, 10% start, CONCHv1.5 r₁, α = 20% | certified in 6/10 (far), 10/10 (near), 9/10 (very_near) splits |
+| Risk-controlled, 10% start, CONCHv1.5 r₃, far, α = 20% | 10/10 certified; test risk 9.3%, coverage 33.4% |
+| Same-split check, CONCHv1.5 r₁ AUROC | 0.763 (far), 0.691 (very_near), vs 0.734 / 0.684 at tile level |
+| `plausibility.json` (both runs) | `n_flags: 0` |
+| `make test` | `109 passed` |
+
+**Determinism:** the patient similarity is an exact float32 matrix product (no FAISS, no approximation). Thresholds, bootstrap (seed 2026) and splits are deterministic. Figures strip PDF/PNG creation metadata, and the matplotlib stack is pinned, so reruns are byte-identical.

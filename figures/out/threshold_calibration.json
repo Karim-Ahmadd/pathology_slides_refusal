@@ -1,0 +1,27 @@
+{
+  "name": "threshold_calibration",
+  "script": "figures/fig_threshold_calibration.py",
+  "git_commit": "abdb345b8fb40eae31b960180047e6c65e33f74c",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2_stage1/conch_v15/split_metrics.csv": "b0f74639b60a3480a3d310acf6b3d6011a5dba8fb1a11e6938dc2ef9b68ee680",
+    "results/m2_stage1/conch_v15/thresholds.csv": "b771eca4c0bd3d9627d359075bf6271a7e0cba7aba870f929ecb148eb71c07f6",
+    "results/m2_stage1/resnet50/split_metrics.csv": "5c1ee87b9117e725fb559854a5098da77d20bebdd5389c8712afa2ba11e17e35",
+    "results/m2_stage1/resnet50/thresholds.csv": "5f126dbbb91635c8c397bccda92656ce0453444eed846f6e2c5d9066bd955a26",
+    "results/m2_stage1/summary_config.yaml": "2cbbf8a0d891de02414f4004c3d9c8636759c3ab25afd748876d4969e6df92f9",
+    "results/m2b_stage1/conch_v15/split_metrics.csv": "6c375db54491a69ca9488b58e28202745073cfb99e8a9fb849595a6df2a7036b",
+    "results/m2b_stage1/conch_v15/thresholds.csv": "21b3cd306a466c5eae6439a992be4e7d50c3217b57c7599afd179e242e7110e5",
+    "results/m2b_stage1/resnet50/split_metrics.csv": "ba4e1ebbd2f904108c748be8026698eb0508ba65f578631401016232540e9cfc",
+    "results/m2b_stage1/resnet50/thresholds.csv": "70af9f43baf3bc0f76e57db4b5d3f13412f1d32453e5ca7b1ec7bf6b4054ff77",
+    "results/m2b_stage1/summary_config.yaml": "22ef652ad588f09584bfba97f3125d87f58b59b443ff2d64b23f47cb23c94310",
+    "results/m2b_stage1_v22splits/conch_v15/split_metrics.csv": "f5d41fd01a740b0131b616acac783cf646e0547311391b48fee6062df35045c4",
+    "results/m2b_stage1_v22splits/conch_v15/thresholds.csv": "9799b7a7c79c96fa7bedef5ac0d9f6b3a582849e311b484c93f18fe74a27a107",
+    "results/m2b_stage1_v22splits/resnet50/split_metrics.csv": "29d9e13c285503aa077e20cf379b3fd0446e42445fab7e6842802537fb5f12c7",
+    "results/m2b_stage1_v22splits/resnet50/thresholds.csv": "e6e04a0509909a560970cf8407fa948f314d0964a8075409e643b5379e161fd6",
+    "results/m2b_stage1_v22splits/summary_config.yaml": "f84d789b5c89bc5fecae57b2f2c02399ebd29fa5850cc5db431b9e82d21c4487"
+  },
+  "outputs": [
+    "figures/out/threshold_calibration.pdf",
+    "figures/out/threshold_calibration.png"
+  ]
+}

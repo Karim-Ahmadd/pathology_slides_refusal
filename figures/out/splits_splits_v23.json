@@ -1,0 +1,14 @@
+{
+  "name": "splits_splits_v23",
+  "script": "figures/table_splits.py",
+  "git_commit": "abdb345b8fb40eae31b960180047e6c65e33f74c",
+  "code_dirty": false,
+  "inputs": {
+    "results/splits_v23/summary.csv": "ed2467af6145fe8809c69d31bc6a336e8b66f60dc9a47202fa181b4c24e09fa0"
+  },
+  "outputs": [
+    "figures/out/splits_splits_v23.csv",
+    "figures/out/splits_splits_v23.md",
+    "figures/out/splits_splits_v23.tex"
+  ]
+}
