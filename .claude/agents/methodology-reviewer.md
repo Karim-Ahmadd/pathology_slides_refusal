@@ -40,5 +40,6 @@ Check every item and report PASS / FAIL / NOT APPLICABLE with file and line refe
 19. Small outputs needed to regenerate tables and figures (per-query result CSVs, split files, threshold files) are written to `results/` in a releasable form, and listed in `REPRODUCE.md`.
 20. Try it: run the milestone's `REPRODUCE.md` commands from a clean state (or a fresh clone in a temporary folder) and confirm they work and match. Report anything that only worked because of leftover local state.
 21. CIs resample patients, not tiles.
+22. Every figure and table that shows data is made by a script in `figures/` from committed result files (no hand-typed numbers, no illustrative values, no manual edits); each output has a sidecar `.json` with the script, git commit and input SHA-256; `make figures` regenerates it identically.
 
 End with: (a) a list of blocking issues to fix now, (b) non-blocking suggestions, (c) questions for the human.
