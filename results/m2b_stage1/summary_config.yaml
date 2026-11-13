@@ -1,0 +1,62 @@
+config:
+  title: M2b Stage 1 summary at patient level (seen-site test, PathoROB-TCGA, v2.3
+    splits)
+  unit: patient
+  dataset: tcga
+  splits_dir: results/splits_v23
+  levels:
+  - far
+  - near
+  - very_near
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  features_root: features
+  similarity_block_patients: 32
+  k: 5
+  scores:
+  - r1
+  - r2
+  - r2_plain
+  - r3
+  - r3_rank
+  - maha
+  thresholds:
+    grid_points: 100
+    alphas:
+    - 0.05
+    - 0.1
+    - 0.2
+    delta: 0.05
+    min_coverage_start: 0.1
+    alt_coverage_start: 0.3
+    main_rules:
+    - handset
+    - risk_controlled
+    sensitivity_rules:
+    - risk_controlled_cov30
+    - risk_controlled_nmin
+    - sgr
+    - handset_no_early_stop
+  maha:
+    shrinkage: ledoit_wolf
+    archive_folds: 5
+  fpir:
+  - 0.01
+  - 0.05
+  tpr_for_fpr: 0.95
+  bootstrap:
+    n_boot: 1000
+    seed: 2026
+  out_dir: results/m2b_stage1
+encoders:
+- conch_v15
+- resnet50

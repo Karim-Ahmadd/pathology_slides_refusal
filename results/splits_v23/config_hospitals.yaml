@@ -1,0 +1,79 @@
+centres:
+  Alberta Health Services:
+    hospital: Alberta Health Services
+    broker: false
+  Asterand:
+    hospital: Asterand
+    broker: true
+  Barretos Cancer Hospital:
+    hospital: Barretos Cancer Hospital
+    broker: false
+  Christiana Healthcare:
+    hospital: Christiana Healthcare
+    broker: false
+  Cureline:
+    hospital: Cureline
+    broker: true
+  Duke:
+    hospital: Duke
+    broker: false
+  Greater Poland Cancer Center:
+    hospital: Greater Poland Cancer Center
+    broker: false
+  Harvard:
+    hospital: Harvard
+    broker: false
+  ILSBio:
+    hospital: ILSBio
+    broker: true
+  International Genomics Consortium:
+    hospital: International Genomics Consortium
+    broker: true
+  Johns Hopkins:
+    hospital: Johns Hopkins
+    broker: false
+  MD Anderson:
+    hospital: MD Anderson
+    broker: false
+  MSKCC:
+    hospital: MSKCC
+    broker: false
+  Memorial Sloan Kettering:
+    hospital: MSKCC
+    broker: false
+  Mayo Clinic - Rochester:
+    hospital: Mayo Clinic - Rochester
+    broker: false
+  Moffitt Cancer Center:
+    hospital: Moffitt Cancer Center
+    broker: false
+  Roswell Park:
+    hospital: Roswell Park
+    broker: false
+  UCSF:
+    hospital: UCSF
+    broker: false
+  University of California San Francisco:
+    hospital: UCSF
+    broker: false
+  UNC:
+    hospital: UNC
+    broker: false
+  University of North Carolina:
+    hospital: UNC
+    broker: false
+  University Health Network:
+    hospital: University Health Network
+    broker: false
+  University of Florida:
+    hospital: University of Florida
+    broker: false
+  University of Miami:
+    hospital: University of Miami
+    broker: false
+  University of Pittsburgh:
+    hospital: University of Pittsburgh
+    broker: false
+  Washington University:
+    hospital: Washington University
+    broker: false

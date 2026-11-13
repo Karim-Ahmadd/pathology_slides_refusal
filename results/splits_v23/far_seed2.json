@@ -1,0 +1,87 @@
+{
+  "seed": 2,
+  "level": "far",
+  "group_b_eligible": [
+    "Alberta Health Services",
+    "Barretos Cancer Hospital",
+    "Christiana Healthcare",
+    "Duke",
+    "Greater Poland Cancer Center",
+    "Harvard",
+    "Johns Hopkins",
+    "MD Anderson",
+    "MSKCC",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "University of Pittsburgh",
+    "Washington University"
+  ],
+  "group_b": [
+    "Johns Hopkins",
+    "University of Pittsburgh"
+  ],
+  "held_out": [
+    "Kidney_Chromophobe",
+    "Kidney_renal_clear_cell_carcinoma",
+    "Kidney_renal_papillary_cell_carcinoma",
+    "Liver_hepatocellular_carcinoma",
+    "Skin_Cutaneous_Melanoma"
+  ],
+  "archive_diagnoses": [
+    "Bladder_Urothelial_Carcinoma",
+    "Brain_Lower_Grade_Glioma",
+    "Breast_invasive_carcinoma",
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma",
+    "Colon_adenocarcinoma",
+    "Esophageal_carcinoma",
+    "Glioblastoma_multiforme",
+    "Head_and_Neck_squamous_cell_carcinoma",
+    "Lung_adenocarcinoma",
+    "Lung_squamous_cell_carcinoma",
+    "Pancreatic_adenocarcinoma",
+    "Prostate_adenocarcinoma",
+    "Rectum_adenocarcinoma",
+    "Stomach_adenocarcinoma",
+    "Thyroid_carcinoma",
+    "Uterine_Corpus_Endometrial_Carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 797,
+      "nomatch_patients": 0,
+      "tiles": 23910,
+      "nomatch_tiles": 0
+    },
+    "calibration": {
+      "patients": 444,
+      "nomatch_patients": 170,
+      "tiles": 444,
+      "nomatch_tiles": 170
+    },
+    "test_seen": {
+      "patients": 420,
+      "nomatch_patients": 164,
+      "tiles": 12600,
+      "nomatch_tiles": 4920
+    },
+    "test_unseen": {
+      "patients": 361,
+      "nomatch_patients": 66,
+      "tiles": 10860,
+      "nomatch_tiles": 1980
+    }
+  },
+  "nomatch_query_share": {
+    "calibration": 0.38288288288288286,
+    "test_seen": 0.3904761904761905,
+    "test_unseen": 0.18232044198895028
+  },
+  "held_out_attempt": 15,
+  "group_b_attempt": 0
+}
