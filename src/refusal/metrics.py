@@ -316,9 +316,10 @@ def select_threshold_risk_controlled(
     keeps the guarantee because the grid order is fixed in advance and the scan
     stops at the first failure. ``"bonferroni"`` (delta / m for m grid points)
     is kept only as a non-default, more conservative option.
-    ``min_coverage_start`` (§6 step 4, v2.2): begin the scan at the first grid
+    ``min_coverage_start`` (§6 step 4): begin the scan at the first grid
     point with calibration coverage >= this share **and** n >= n_min. The main
-    rule uses 0.30, pre-registered in the run configs; 0.0 gives the plain n_min
+    rule uses the pre-registered start from the run config (v2.2 tile track 0.30;
+    v2.3 patient track 0.10, with 0.30 as a sensitivity check); 0.0 gives the plain n_min
     start (sensitivity check). ``n_start`` is the same idea as an absolute count
     (M0 Q5 simulation only). Both are label-free and fixed in advance.
     """

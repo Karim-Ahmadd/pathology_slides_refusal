@@ -1,9 +1,13 @@
-"""Stage 1 (RQ1): refusal on the seen-site test of one split (methodology §5, §6, §10–§13; v2.2).
+"""Stage 1 (RQ1): refusal on the seen-site test of one split (methodology §5, §6, §10–§13).
 
+Two tracks (v2.3 §3a), same rules and metrics:
+- ``run_split`` (tile track, M2, v2.2): one query = one tile; calibration = one tile per patient.
+- ``run_split_patient`` (patient track, M2b, v2.3 main): one query = one patient's tile mosaic; calibration
+  = the calibration patients themselves.
 Per split: archive search (archive leave-one-patient-out for the label-free grid), refusal scores,
-thresholds chosen on the calibration set (one tile per patient), and Level-1 / Level-2 / closed-set
-metrics on the seen-site test with a patient-level bootstrap. Labels of queries are used only to count
-errors (calibration) and to evaluate (test), never inside a score (CLAUDE.md rule 5).
+thresholds chosen on the calibration set, and Level-1 / Level-2 / closed-set metrics on the seen-site test
+with a patient-level bootstrap. Labels of queries are used only to count errors (calibration) and to
+evaluate (test), never inside a score (CLAUDE.md rule 5).
 """
 
 from __future__ import annotations
@@ -28,12 +32,15 @@ from refusal.metrics import (
     threshold_grid_from_scores,
 )
 from refusal.retrieval import refusal_scores, search
+from refusal.retrieval_patient import search_patients
 
 
 def rules_from_config(t: dict) -> dict:
-    """Threshold rules by name (§6). Main: handset, risk_controlled; the rest are sensitivity checks."""
+    """Threshold rules by name (§6). Main: handset, risk_controlled; the rest are sensitivity checks.
+
+    ``alt_coverage_start`` (v2.3: 0.30, the v2.2 start) adds ``risk_controlled_cov<NN>``."""
     c, d = t["min_coverage_start"], t["delta"]
-    return {
+    rules = {
         "handset": partial(select_threshold_handset, delta=d, min_coverage_start=c),
         "risk_controlled": partial(select_threshold_risk_controlled, delta=d, min_coverage_start=c),
         "risk_controlled_nmin": partial(select_threshold_risk_controlled, delta=d, min_coverage_start=0.0),
@@ -41,6 +48,31 @@ def rules_from_config(t: dict) -> dict:
         "handset_no_early_stop": partial(select_threshold_handset, delta=d, min_coverage_start=c,
                                          no_early_stop=True),
     }
+    if "alt_coverage_start" in t:
+        c2 = t["alt_coverage_start"]
+        rules[f"risk_controlled_cov{round(100 * c2):02d}"] = partial(select_threshold_risk_controlled, delta=d,
+                                                                     min_coverage_start=c2)
+    return rules
+
+
+def select_thresholds(sc_a: dict, sc_c: dict, err_c: np.ndarray, cfg: dict) -> tuple[list[dict], dict]:
+    """Every (score, rule, alpha) threshold from calibration data only (§6; CLAUDE.md rule 2).
+
+    The grid comes from the archive leave-one-patient-out scores ``sc_a`` (no labels); ``err_c`` marks
+    calibration errors (no-match, or wrong vote). Returns (rows for thresholds.csv, {(s, rule, a): tau})."""
+    t = cfg["thresholds"]
+    rules = rules_from_config(t)
+    thr_rows, taus = [], {}
+    for s in cfg["scores"]:
+        grid = threshold_grid_from_scores(sc_a[s], n_points=t["grid_points"])
+        for rname in t["main_rules"] + t["sensitivity_rules"]:
+            for a in t["alphas"]:
+                ch = rules[rname](sc_c[s], err_c, grid, alpha=a)
+                taus[(s, rname, float(a))] = ch.tau
+                thr_rows.append({"score": s, "rule": rname, "alpha": a, "tau": ch.tau, "certified": ch.certified,
+                                 "cal_answered": ch.n_answered, "cal_errors": ch.n_errors, "cal_n": len(err_c),
+                                 "bound_or_observed": ch.bound, "grid_size": len(grid)})
+    return thr_rows, taus
 
 
 # --- Mahalanobis far-OOD gate (baseline 3; label-free stand-in for ACIR's image-level gate) ---------
@@ -157,17 +189,7 @@ def run_split(x: np.ndarray, tiles: pd.DataFrame, split: pd.DataFrame, cfg: dict
 
     # thresholds on calibration data only (§6)
     t = cfg["thresholds"]
-    rules = rules_from_config(t)
-    thr_rows, taus = [], {}
-    for s in cfg["scores"]:
-        grid = threshold_grid_from_scores(sc_a[s], n_points=t["grid_points"])
-        for rname in t["main_rules"] + t["sensitivity_rules"]:
-            for a in t["alphas"]:
-                ch = rules[rname](sc_c[s], err_c, grid, alpha=a)
-                taus[(s, rname, float(a))] = ch.tau
-                thr_rows.append({"score": s, "rule": rname, "alpha": a, "tau": ch.tau, "certified": ch.certified,
-                                 "cal_answered": ch.n_answered, "cal_errors": ch.n_errors, "cal_n": len(cal),
-                                 "bound_or_observed": ch.bound, "grid_size": len(grid)})
+    thr_rows, taus = select_thresholds(sc_a, sc_c, err_c, cfg)
 
     # per-query file (one row per seen-site test query); scores at full precision
     hosp = tiles.patient_id.map(roles.hospital).to_numpy()
@@ -183,6 +205,70 @@ def run_split(x: np.ndarray, tiles: pd.DataFrame, split: pd.DataFrame, cfg: dict
     })
     for j in range(cfg["k"]):
         per[f"top{j + 1}_tile"] = arch_ids[res_t.top_idx[:, j]]
+        per[f"top{j + 1}_label"] = names[top_t[:, j]]
+        per[f"top{j + 1}_sim"] = np.round(res_t.top_sims[:, j], 6)
+    for s in cfg["scores"]:
+        per[s] = sc_t[s]
+    for (s, rname, a), tau in taus.items():
+        if rname in t["main_rules"]:
+            per[f"answer_{s}_{rname}_{a:g}"] = (sc_t[s] >= tau).astype(np.int8)
+    return SplitResult(per, pd.DataFrame(thr_rows), query_metrics(per, taus, cfg))
+
+
+def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame, split: pd.DataFrame,
+                      cfg: dict, label_names: list[str]) -> SplitResult:
+    """Patient track (v2.3 §3a): one query = one patient's tile mosaic.
+
+    ``sim``: (P, P) patient similarity from ``refusal.retrieval_patient.patient_similarity``, rows / columns
+    aligned with ``patients`` (patient_id, label); ``xmean``: (P, d) mean tile embedding per patient (for the
+    Mahalanobis gate). Calibration = the calibration patients (one query per patient, §6).
+    """
+    roles = split.set_index("patient_id")
+    role = patients.patient_id.map(roles.role).to_numpy()
+    if pd.isna(role).any():
+        raise ValueError("patients without a split role")
+    lab = patients.label.map({n: i for i, n in enumerate(label_names)}).to_numpy()
+    arch = np.flatnonzero(role == "archive")
+    cal = np.flatnonzero(role == "calibration")
+    test = np.flatnonzero(role == "test_seen")
+    assert patients.patient_id.is_unique
+    pid = patients.patient_id.to_numpy()
+    pid_split = split.patient_id.to_numpy()
+    assert set(pid[arch]) == set(pid_split[split.role.to_numpy() == "archive"])           # rule 1: roles as in the split
+    assert not (set(pid[arch]) & set(pid[cal])) and not (set(pid[arch]) & set(pid[test]))
+    assert not (set(pid[cal]) & set(pid[test]))
+    nomatch = patients.patient_id.map(roles.is_nomatch).to_numpy().astype(bool)
+    assert set(lab[arch]).isdisjoint(lab[cal][nomatch[cal]]) and set(lab[arch]).isdisjoint(lab[test][nomatch[test]])
+    L = len(label_names)
+    la = lab[arch]
+
+    res_a = search_patients(sim[np.ix_(arch, arch)], la, L, k=cfg["k"], exclude=np.arange(len(arch)))  # LOPO grid
+    assert not np.any(pid[arch][res_a.top_idx] == pid[arch][:, None]), "an archive patient retrieved itself"
+    res_c = search_patients(sim[np.ix_(cal, arch)], la, L, k=cfg["k"])
+    res_t = search_patients(sim[np.ix_(test, arch)], la, L, k=cfg["k"])
+    sc_a, _ = _scores_for(res_a, la)
+    sc_c, _ = _scores_for(res_c, la)
+    sc_t, top_t = _scores_for(res_t, la)
+    m_a, (m_c, m_t) = maha_scores(xmean[arch], np.arange(len(arch)), [xmean[cal], xmean[test]],
+                                  cfg["maha"]["archive_folds"])
+    sc_a["maha"], sc_c["maha"], sc_t["maha"] = m_a, m_c, m_t
+
+    err_c = nomatch[cal] | (sc_c["vote"] != lab[cal])               # §4: wrong vote or no-match
+    t = cfg["thresholds"]
+    thr_rows, taus = select_thresholds(sc_a, sc_c, err_c, cfg)
+
+    hosp = patients.patient_id.map(roles.hospital).to_numpy()
+    arch_share = pd.Series(hosp[arch]).value_counts(normalize=True)   # hospital-only predictor (plausibility)
+    arch_ids = patients.patient_id.to_numpy()[arch]
+    names = np.array(label_names)
+    per = pd.DataFrame({
+        "patient_id": patients.patient_id.to_numpy()[test], "hospital": hosp[test],
+        "true_label": names[lab[test]], "is_nomatch": nomatch[test],
+        "vote": names[sc_t["vote"]], "vote_correct": sc_t["vote"] == lab[test], "top1_label": names[top_t[:, 0]],
+        "hospital_archive_share": pd.Series(hosp[test]).map(arch_share).fillna(0.0).to_numpy(),
+    })
+    for j in range(cfg["k"]):
+        per[f"top{j + 1}_patient"] = arch_ids[res_t.top_idx[:, j]]
         per[f"top{j + 1}_label"] = names[top_t[:, j]]
         per[f"top{j + 1}_sim"] = np.round(res_t.top_sims[:, j], 6)
     for s in cfg["scores"]:

@@ -1,0 +1,30 @@
+# M2b Stage 1 (RQ1) at PATIENT level: seen-site test, repairs off (methodology v2.3 §3a, §3b, §5, §6, §10–§13).
+# One query = one patient's PathoROB tiles used as a mosaic. CPU only. Same rules, metrics and bootstrap as
+# configs/m2_stage1.yaml (tile track), except the v2.3 scan start and the v2.3 splits.
+title: M2b Stage 1 summary at patient level (seen-site test, PathoROB-TCGA, v2.3 splits)
+unit: patient
+dataset: tcga
+splits_dir: results/splits_v23         # from scripts/make_splits.py (configs/m2b_splits.yaml)
+levels: [far, near, very_near]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+features_root: features
+similarity_block_patients: 32          # query patients per matrix block (memory only; result is exact)
+k: 5                                   # top-5 archive patients, majority vote
+scores: [r1, r2, r2_plain, r3, r3_rank, maha]   # maha = Mahalanobis gate on the mean tile embedding per patient
+thresholds:
+  grid_points: 100                     # quantiles of the archive leave-one-patient-out scores, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10             # v2.3 §6 step 4 (main rules)
+  alt_coverage_start: 0.30             # v2.2 start, sensitivity rule risk_controlled_cov30
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: [risk_controlled_cov30, risk_controlled_nmin, sgr, handset_no_early_stop]
+maha:
+  shrinkage: ledoit_wolf               # sklearn LedoitWolf on the archive patients' mean embeddings
+  archive_folds: 5                     # archive scores for the grid: cross-fit over archive patients
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000                         # patient-level (§13): Poisson(1) count per patient, shared across seeds
+  seed: 2026
+out_dir: results/m2b_stage1

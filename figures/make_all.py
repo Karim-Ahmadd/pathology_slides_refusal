@@ -1,0 +1,28 @@
+"""Rebuild every figure and table from the committed result files (`make figures`).
+
+Deletes figures/out/ first, so nothing stale survives, then runs each script in its own process.
+
+    python figures/make_all.py
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCRIPTS = ["table_splits.py", "tables_stage1.py", "table_tile_vs_patient.py", "table_rq1.py",
+           "fig_risk_coverage.py", "fig_threshold_calibration.py", "paper_numbers.py"]
+
+
+def main() -> int:
+    shutil.rmtree(HERE / "out", ignore_errors=True)
+    for s in SCRIPTS:
+        subprocess.run([sys.executable, str(HERE / s)], check=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

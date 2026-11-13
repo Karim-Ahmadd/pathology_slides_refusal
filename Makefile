@@ -1,7 +1,7 @@
 # All targets run inside the Docker image. Works from Linux, WSL2 and Git Bash.
 # Large folders are mounted as volumes; override e.g. `make shell FEATURES_DIR=/mnt/big/features`.
 
-IMAGE        ?= pathorefusal:0.2.0
+IMAGE        ?= pathorefusal:0.3.0
 DATA_DIR     ?= $(REPO)/data
 WEIGHTS_DIR  ?= $(REPO)/weights
 FEATURES_DIR ?= $(REPO)/features
@@ -26,7 +26,7 @@ RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
-        extract-full check-full simulate splits stage1
+        extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers
 
 dirs:
 	@mkdir -p data weights features results
@@ -89,6 +89,28 @@ stage1: dirs
 	    $(RUN) $(IMAGE) python scripts/run_stage1.py --config configs/m2_stage1.yaml --encoder $$e || exit 1; \
 	done
 	$(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m2_stage1.yaml
+
+# M2b: v2.3 splits, 10 seeds x {far, near, very_near} -> results/splits_v23/ (CPU, ~10 s)
+splits-v23: dirs
+	$(RUN) $(IMAGE) python scripts/make_splits.py --config configs/m2b_splits.yaml
+
+# M2b Stage 1 at patient level (CPU, cached features, ~25 min): main run on the v2.3 splits and the
+# same-split check on the v2.2 splits, then their summary tables -> results/m2b_stage1{,_v22splits}/
+stage1-patient: dirs
+	for c in m2b_stage1 m2b_stage1_v22splits; do \
+	    for e in $(STAGE1_ENCODERS); do \
+	        $(RUN) $(IMAGE) python scripts/run_stage1_patient.py --config configs/$$c.yaml --encoder $$e || exit 1; \
+	    done; \
+	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/$$c.yaml || exit 1; \
+	done
+
+# Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
+figures: dirs
+	$(RUN) $(IMAGE) python figures/make_all.py
+
+# Every number quoted in the text -> figures/out/paper_numbers.json
+paper-numbers: dirs
+	$(RUN) $(IMAGE) python figures/paper_numbers.py
 
 # M1/M3: speed + VRAM of all 4 architectures with random weights (no gated access needed)
 benchmark: dirs

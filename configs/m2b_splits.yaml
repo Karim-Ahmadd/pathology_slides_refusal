@@ -1,0 +1,21 @@
+# M2b split generator (methodology v2.3 §6 "Calibration set", §7, §8, §13). See src/refusal/splits.py.
+# Same generator and parameters as configs/m2_splits.yaml (v2.2), plus:
+#  - difficulty v2.3: far / near / very_near by organ AND histological type (configs/diagnoses_tcga.yaml);
+#  - >= 60 Group B no-match patients per split (held-out set redrawn deterministically, attempt recorded).
+# The v2.2 splits in results/splits/ are not touched.
+dataset: tcga
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+difficulty: v2.3
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+levels: [far, near, very_near]
+b_patient_share: 0.15                  # accepted as pre-registered (M2b decision 3)
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60       # v2.3 §8 (M2b decision 4)
+nomatch_patient_share: [0.20, 0.32]    # accepted as pre-registered (M2b decision 3)
+match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+max_attempts: 200                      # held-out redraws per Group B draw
+max_group_b_attempts: 20               # if some level of a seed has no valid held-out set, Group B of the whole seed
+                                       # (all levels) is redrawn, so levels of a seed stay paired (v2.3 §8 minimum)
+out_dir: results/splits_v23
