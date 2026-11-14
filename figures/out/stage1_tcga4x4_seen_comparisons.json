@@ -1,0 +1,15 @@
+{
+  "name": "stage1_tcga4x4_seen_comparisons",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_tcga4x4/seen/differences.csv": "e021edb999adf3d39f4b61501b0289b78f82aa0cc0774e99c028b83a9e5d7210",
+    "results/m4a_tcga4x4/seen/wilcoxon.csv": "474dfe36fbf4efb18e3111215821371c44efd1b5a913127759f370bd931156f0"
+  },
+  "outputs": [
+    "figures/out/stage1_tcga4x4_seen_comparisons.csv",
+    "figures/out/stage1_tcga4x4_seen_comparisons.md",
+    "figures/out/stage1_tcga4x4_seen_comparisons.tex"
+  ]
+}

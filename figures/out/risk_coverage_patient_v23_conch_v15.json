@@ -1,0 +1,42 @@
+{
+  "name": "risk_coverage_patient_v23_conch_v15",
+  "script": "figures/fig_risk_coverage.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2b_stage1/conch_v15/per_query/far_seed0.csv.gz": "c063ef6f06acd92d8c3fb97de37606aa82722e443407dac3ab6de8c239c0029f",
+    "results/m2b_stage1/conch_v15/per_query/far_seed1.csv.gz": "2a62474d2a9af5718c41fc55bd8949a597c4fa9f16dc91e3c52355fac8757c41",
+    "results/m2b_stage1/conch_v15/per_query/far_seed2.csv.gz": "56cca546417038888b5290823fd64787b6ad5ea8f8ac6417362ed10a652eb177",
+    "results/m2b_stage1/conch_v15/per_query/far_seed3.csv.gz": "0d2202d41925c314dea544256bcd7fa23598be66f896063bad50b08e4155f4ab",
+    "results/m2b_stage1/conch_v15/per_query/far_seed4.csv.gz": "d1eb07c363c5dbf8ad966b706521dc988ad0f00871141fc4158c121a48f1e084",
+    "results/m2b_stage1/conch_v15/per_query/far_seed5.csv.gz": "5214c9b7c40c6a3cf6a3a48653370398ee40c9a4088ce02b37c4af393ea71229",
+    "results/m2b_stage1/conch_v15/per_query/far_seed6.csv.gz": "12e01fe80376ebed12ead56b6819f287b3e16337dfda178222398daf8f766e62",
+    "results/m2b_stage1/conch_v15/per_query/far_seed7.csv.gz": "f4c0711f415c42d1a2885d82048f804a0a4b1de0e02a214744b9c61c38df4a2e",
+    "results/m2b_stage1/conch_v15/per_query/far_seed8.csv.gz": "fe10c20a1a0647cff0fa3a9ba941c46599d2aaff1d39f55b52f06c2dd2670c44",
+    "results/m2b_stage1/conch_v15/per_query/far_seed9.csv.gz": "fbb4dd3fde1f515609f457ec839200a857ffd9a0c9061f2bd517c49139dcb557",
+    "results/m2b_stage1/conch_v15/per_query/near_seed0.csv.gz": "cc91d514aa1d2533eeec869cb3e4f4b437bd33189f1d749003f66aa83fd7e555",
+    "results/m2b_stage1/conch_v15/per_query/near_seed1.csv.gz": "339e553700056e0913076f69915a260d1cebed9f9ea693ef045d409e022c0bf8",
+    "results/m2b_stage1/conch_v15/per_query/near_seed2.csv.gz": "346ce9263fefa7533e30c0449a6990fcba8220846769f9dc5b114a9365f80575",
+    "results/m2b_stage1/conch_v15/per_query/near_seed3.csv.gz": "c821bfbe3aa33e0cd5cd4715351e76582a3d37a7ec41c35df2ed09f2b9443bed",
+    "results/m2b_stage1/conch_v15/per_query/near_seed4.csv.gz": "54e2224e4a943ec6d8a8cc96d82a8fa3fc07d9a417e7f2400bda008b8092bc22",
+    "results/m2b_stage1/conch_v15/per_query/near_seed5.csv.gz": "a51ca0f7c7c91e07418738650ab41422d959a348a0fc7798d88ff3509c7eabb6",
+    "results/m2b_stage1/conch_v15/per_query/near_seed6.csv.gz": "754d6c928fe3e3abb68beb55ab2d643dd0257f5c309736a28cdd62a2912e7d31",
+    "results/m2b_stage1/conch_v15/per_query/near_seed7.csv.gz": "6a10637abdd9b647071a84e7907caad18fe7965066e51a85a0f1e76198cfdaee",
+    "results/m2b_stage1/conch_v15/per_query/near_seed8.csv.gz": "e18a459a775de4f62312bc9f0cc39b670f88a6cb9af50133edb02580d26fefb4",
+    "results/m2b_stage1/conch_v15/per_query/near_seed9.csv.gz": "b1487ced578e6c4e6110c7beb70f052abd6f84a7d9f969c1d6099b01a8ce312c",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed0.csv.gz": "b6a7b09e38860f7c259655b4e2142d5e878af5195e51b0b8b742f821b76f62db",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed1.csv.gz": "99a68a647518d7badf9e3025b7fc086a922eceeb455d98e5d793f2e8e3177542",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed2.csv.gz": "3a3be995970e3a7416ec7d2c8980ae22b0e86889d87682efa6aa17059c73372e",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed3.csv.gz": "f25bcf8d3880fa9372eeb5d38e2389f3e4ad44a6f2fe45cd0cd4197232a2ba63",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed4.csv.gz": "ff0d3f17f06563f18886f1fb6cda2d0f97fcd27bf676d17bf01bd9b398e08229",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed5.csv.gz": "2ef8ad8b2986d63ebb73a1e16fd8db308780c51fb465ae54c6582dbc50bd674f",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed6.csv.gz": "887706dbe136918c2fa89011b3bf1adebc468bb2309644b3daa512f4e93ac55f",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed7.csv.gz": "c1b2ed1caedc2215ef0482bf8ff6ab1a3568421d8ce4ae4f075a0d341693aaf4",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed8.csv.gz": "52e7ffd7f2143bfe74d61ba044168eaddc71254522e34c94e7c347a355febdbf",
+    "results/m2b_stage1/conch_v15/per_query/very_near_seed9.csv.gz": "d0c97149b0aaf78271868bfa2baddd24cefb0f9797434881e82fa1c8084b3b41"
+  },
+  "outputs": [
+    "figures/out/risk_coverage_patient_v23_conch_v15.pdf",
+    "figures/out/risk_coverage_patient_v23_conch_v15.png"
+  ]
+}

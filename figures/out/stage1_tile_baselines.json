@@ -1,0 +1,16 @@
+{
+  "name": "stage1_tile_baselines",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2_stage1/conch_v15/thresholds.csv": "b771eca4c0bd3d9627d359075bf6271a7e0cba7aba870f929ecb148eb71c07f6",
+    "results/m2_stage1/resnet50/thresholds.csv": "5f126dbbb91635c8c397bccda92656ce0453444eed846f6e2c5d9066bd955a26",
+    "results/m2_stage1/summary.csv": "496c115812e1733c4e4b627324f466b0c853151bf5c3c1bd912b30cda6b38862"
+  },
+  "outputs": [
+    "figures/out/stage1_tile_baselines.csv",
+    "figures/out/stage1_tile_baselines.md",
+    "figures/out/stage1_tile_baselines.tex"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "stage2_tcga4x4_gpcc_jhu_closed_set",
+  "script": "figures/tables_stage2.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_tcga4x4/seen/summary.csv": "b9ce8270f4c8efd933063b6c8064cc681225c130b46be75657c0ce9d534c3545",
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/summary.csv": "be9d0ba567bde3956978c02ea00e42aed391c334ff896a1779b0c67a453866b4"
+  },
+  "outputs": [
+    "figures/out/stage2_tcga4x4_gpcc_jhu_closed_set.csv",
+    "figures/out/stage2_tcga4x4_gpcc_jhu_closed_set.md",
+    "figures/out/stage2_tcga4x4_gpcc_jhu_closed_set.tex"
+  ]
+}

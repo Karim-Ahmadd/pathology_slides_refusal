@@ -1,0 +1,16 @@
+{
+  "name": "stage1_patient_level2",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2b_stage1/conch_v15/thresholds.csv": "21b3cd306a466c5eae6439a992be4e7d50c3217b57c7599afd179e242e7110e5",
+    "results/m2b_stage1/resnet50/thresholds.csv": "70af9f43baf3bc0f76e57db4b5d3f13412f1d32453e5ca7b1ec7bf6b4054ff77",
+    "results/m2b_stage1/summary.csv": "16f1d8c30e1badf9ee128e08a396d1fa5e95bcf0b0018655fdebf65a388ab95d"
+  },
+  "outputs": [
+    "figures/out/stage1_patient_level2.csv",
+    "figures/out/stage1_patient_level2.md",
+    "figures/out/stage1_patient_level2.tex"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "rule": "lowest mean patient-level Stage 1 AURC over far/near/very_near among r1, r2, r3 (\u00a75 v2.4)",
+  "mean_aurc": {
+    "conch_v15": {
+      "r1": 0.305871,
+      "r2": 0.363798,
+      "r3": 0.321155
+    },
+    "resnet50": {
+      "r1": 0.654897,
+      "r2": 0.516805,
+      "r3": 0.514088
+    }
+  },
+  "primary_score": {
+    "conch_v15": "r1",
+    "resnet50": "r3"
+  },
+  "expected": {
+    "conch_v15": "r1",
+    "resnet50": "r3"
+  },
+  "matches_methodology": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "rq1_decision",
+  "script": "figures/table_rq1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2_stage1/differences.csv": "436177c5ddf6fffd0074a7df542128b6e7538467bd6b57c4be2170d29fd0dcfa",
+    "results/m2_stage1/wilcoxon.csv": "f705dfc99181303b85e520d9b74b4bbdf17f087e0e6fbbe9b17497a8d906cca7",
+    "results/m2b_stage1/differences.csv": "4e291501251bec22906d8e3c2c2c9c51edd99663a8dceea3943e02cfaa8ea589",
+    "results/m2b_stage1/wilcoxon.csv": "b0b1fcd9602f975b3d3a2e46828bce92a2f77f422944393417c1511695fe0c1b",
+    "results/m2b_stage1_v22splits/differences.csv": "59e3e1ba6444e3aa1a3a78a05d08020fce377bfd420a95f84767165db4e33347",
+    "results/m2b_stage1_v22splits/wilcoxon.csv": "824a7d26357782b2602874caa4de3e4ae105cbccbea0c909626c564160e50d71"
+  },
+  "outputs": [
+    "figures/out/rq1_decision.csv",
+    "figures/out/rq1_decision.md",
+    "figures/out/rq1_decision.tex"
+  ]
+}

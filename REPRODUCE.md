@@ -302,3 +302,68 @@ Stage 1, patient level, main run (mean over 10 seeds; same features: exact; re-e
 | `make test` | `109 passed` |
 
 **Determinism:** the patient similarity is an exact float32 matrix product (no FAISS, no approximation). Thresholds, bootstrap (seed 2026) and splits are deterministic. Figures strip PDF/PNG creation metadata, and the matplotlib stack is pinned, so reruns are byte-identical.
+
+---
+
+## M4a: Stage 2 (cross-site) at patient level, TCGA 4x4 check (CPU)
+
+**Image:** `pathorefusal:0.3.0` (unchanged since M2b). **Hardware:** CPU only (tested on 16 cores), about 4 GB RAM, using the cached full-data features from M1. **Prerequisites:** the M2b results (`results/splits_v23/`, `results/m2b_stage1/`), which are committed.
+
+**Time on the laptop:**
+
+| Step | Time |
+|---|---|
+| Stored test counts for the M2 / M2b results + their summaries (`make stage1-counts`) | about 10 min |
+| 4x4 splits (`make splits-4x4`) | seconds |
+| Stage 2 runs (similarity matrix about 30 s per encoder and run, then about 3 s per split) | about 6 min |
+| Four summaries + RQ2 bootstrap (1,000 replicates) | about 8 min |
+| Figures and tables (`make figures`) | about 1 min |
+
+**Releasable outputs (committed, CC-BY-NC-SA-4.0):**
+- `results/m4a_stage2/<encoder>/`: per-query file per split (one row per Group B patient, with its hospital), `thresholds.csv` (the frozen Stage 1 thresholds), `split_metrics.csv`; plus `summary.{csv,md}`, `wilcoxon.csv`, `differences.csv`, `plausibility.json` (5.4 MB in total).
+- `results/m4a_stage2/rq2/`: `delta_auroc.csv`, `frozen_thresholds.csv`, `pooled_fnir.csv`, `h6.csv`.
+- `results/splits_4x4/`: 40 splits and `summary.csv` (1.2 MB). `results/m4a_tcga4x4/{seen,unseen,unseen_gpcc_jhu}/`: the same files as above (16 MB).
+- In `results/{m2_stage1,m2b_stage1,m2b_stage1_v22splits}/`, `split_metrics.csv` and `summary.csv` gained the stored test counts (n_answered, n_errors_answered, ...), the true-label macro-F1 and top-5 accuracy; `recompute_split_metrics.json` records the run.
+
+Run the targets in this order:
+```bash
+make stage1-counts     # add stored counts to M2/M2b results (asserts every old value unchanged) + summaries
+make splits-4x4        # TCGA 4x4 design: 4 held-out diagnoses x 10 seeds -> results/splits_4x4/
+make stage2-patient    # Stage 2 for both encoders (v2.3 splits and 4x4), summaries, RQ2/H6 -> results/m4a_stage2/, m4a_tcga4x4/
+make figures           # includes primary_score (fails if it differs from methodology §5) and paper_numbers
+```
+
+**Without make** (Git Bash: prefix `MSYS_NO_PATHCONV=1`, use `$(pwd -W)`; `R` = `docker run --rm -v "$(pwd):/workspace" -w /workspace pathorefusal:0.3.0`):
+```bash
+$R python scripts/recompute_split_metrics.py results/m2_stage1 results/m2b_stage1 results/m2b_stage1_v22splits
+for c in m2_stage1 m2b_stage1 m2b_stage1_v22splits; do $R python scripts/summarise_stage1.py --config configs/$c.yaml; done
+$R python scripts/make_splits_4x4.py --config configs/m4a_tcga4x4.yaml
+for c in m4a_stage2 m4a_tcga4x4; do for e in resnet50 conch_v15; do
+  $R python scripts/run_stage2_patient.py --config configs/$c.yaml --encoder $e; done; done
+$R python scripts/summarise_stage1.py --config configs/m4a_stage2.yaml
+for d in seen unseen unseen_gpcc_jhu; do
+  $R python scripts/summarise_stage1.py --config configs/m4a_tcga4x4.yaml --out-dir results/m4a_tcga4x4/$d; done
+$R python scripts/rq2_stage2.py --config configs/m4a_stage2.yaml
+$R python figures/make_all.py
+```
+
+**Replication level 1** (no features needed): `make stage1-counts`, the summaries, `rq2_stage2.py` and `make figures` all run from the committed per-query files.
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| `run_stage2_patient.py` | asserts the recomputed thresholds equal `results/m2b_stage1/*/thresholds.csv` for every split (fails otherwise) |
+| `recompute_split_metrics.py` | "… non-missing values unchanged" for all 6 folders; every pre-existing summary mean / CI identical |
+| 4x4 splits | 40; each: archive 84, calibration 60 (24 no-match), seen-site test 48 (24 no-match), Group B 80 (20 no-match) |
+| Primary score (`figures/out/primary_score.json`) | CONCHv1.5 → r₁ (mean AURC 0.306), ResNet-50 → r₃ (0.514); `matches_methodology: true` |
+| CONCHv1.5 ΔAUROC r₁ (seen − unseen) | −0.018 (far), +0.048 (near), +0.059 (very_near) |
+| ResNet-50 ΔAUROC r₁ | +0.141 (far), +0.002 (near), +0.067 (very_near) |
+| CONCHv1.5 r₁, risk-controlled, α = 20%, near | 10/10 seeds certified; unseen risk 14.6%; standardised to the seen no-match share 21.2%; coverage 26.1% → 33.7% |
+| Unseen no-match share (all Group B queries, v2.3 splits) | 25.7% |
+| `plausibility.json` (4 Stage 2 folders) | `n_flags: 0` |
+| `make test` | `122 passed` |
+
+Tolerance: same features: exact; re-extracted features: ±0.01 on AUROC, ±1 seed on certified counts.
+
+**Determinism:** the same as M2b. The RQ2 bootstrap uses seed 2026, with one Poisson count per patient shared by seen and unseen queries and by both encoders.

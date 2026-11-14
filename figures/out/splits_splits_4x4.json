@@ -1,0 +1,14 @@
+{
+  "name": "splits_splits_4x4",
+  "script": "figures/table_splits.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/splits_4x4/summary.csv": "a5c6cac0ca704f402fc8784d07ca31b7db696318d8f8dccc8a47bb91a3168026"
+  },
+  "outputs": [
+    "figures/out/splits_splits_4x4.csv",
+    "figures/out/splits_splits_4x4.md",
+    "figures/out/splits_splits_4x4.tex"
+  ]
+}

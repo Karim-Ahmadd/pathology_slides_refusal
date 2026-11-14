@@ -1,0 +1,15 @@
+{
+  "name": "stage2_h6",
+  "script": "figures/tables_stage2.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_stage2/rq2/frozen_thresholds.csv": "9eb3f466f73977868bfe780b933c4a1933233d43219cd5e1e1f82ad7af781636",
+    "results/m4a_stage2/rq2/h6.csv": "2be5d38fc2a144fe3115b8e18fe791c4e26f72a52db0abee141ef40c6ac3c95e"
+  },
+  "outputs": [
+    "figures/out/stage2_h6.csv",
+    "figures/out/stage2_h6.md",
+    "figures/out/stage2_h6.tex"
+  ]
+}

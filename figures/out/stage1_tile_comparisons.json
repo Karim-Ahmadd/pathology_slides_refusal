@@ -1,0 +1,15 @@
+{
+  "name": "stage1_tile_comparisons",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2_stage1/differences.csv": "436177c5ddf6fffd0074a7df542128b6e7538467bd6b57c4be2170d29fd0dcfa",
+    "results/m2_stage1/wilcoxon.csv": "f705dfc99181303b85e520d9b74b4bbdf17f087e0e6fbbe9b17497a8d906cca7"
+  },
+  "outputs": [
+    "figures/out/stage1_tile_comparisons.csv",
+    "figures/out/stage1_tile_comparisons.md",
+    "figures/out/stage1_tile_comparisons.tex"
+  ]
+}

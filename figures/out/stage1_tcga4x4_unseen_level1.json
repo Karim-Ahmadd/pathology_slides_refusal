@@ -1,0 +1,16 @@
+{
+  "name": "stage1_tcga4x4_unseen_level1",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_tcga4x4/unseen/conch_v15/thresholds.csv": "5c42887f4e0ffedcbfb2726b23099e7d9b13a9cf18e19b06ea7e084b471f983f",
+    "results/m4a_tcga4x4/unseen/resnet50/thresholds.csv": "dfc0bd0f42fc462e9c5dac3f1356a0fbda8935a935536454f1fbd1efe49ee097",
+    "results/m4a_tcga4x4/unseen/summary.csv": "0476c04aa707ee9e38ffe32a67e87425c4199bec7f66fe1b7d3563d0b6c893fe"
+  },
+  "outputs": [
+    "figures/out/stage1_tcga4x4_unseen_level1.csv",
+    "figures/out/stage1_tcga4x4_unseen_level1.md",
+    "figures/out/stage1_tcga4x4_unseen_level1.tex"
+  ]
+}
