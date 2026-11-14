@@ -1,32 +1,27 @@
-# Next instructions: M2b — Stage 1 at patient level (methodology v2.3)
+# Next instructions: M4a — Stage 2 (cross-site) at patient level, ResNet-50 + CONCHv1.5
 
-First commit the documentation changes I made (docs/methodology.md v2.3, this file, CLAUDE.md figures rule, reviewer item 22) as one commit: "Docs: methodology v2.3, M2b instructions, figures rule".
+First commit the documentation changes I made (docs/methodology.md v2.4 including the §15b M7 protocol, docs/milestones.md, and this file) on their own: "Docs: methodology v2.4, M7 protocol, M4a instructions". Do not start M7 work; it comes after M4b.
 
-Read `docs/methodology.md` **v2.3** first (version history, §3a, §6 step 4, §7, §8). These changes were decided **before any Stage 2 result was seen**. Do not run or look at Stage 2 in this milestone.
+Read `docs/methodology.md` **v2.4** first (version history, §5, §8, §13). All v2.4 decisions were fixed **before** Stage 2 was run. M3 (UNI2-h, Virchow2 on a rented GPU) comes later; this milestone uses the cached ResNet-50 and CONCHv1.5 features only, on CPU.
 
-## Decisions on the M2 open questions
-1. **Certification failure (Q1):** option (e). The main unit becomes a **patient** (its 30 PathoROB tiles used as a mosaic, §3a). The scan start is lowered to **≥ 10% calibration coverage**; 30%, plain n_min and SGR are sensitivity checks. α stays {5%, 10%, 20%}. The M2 single-tile results stay as the secondary "single-patch" track (keep `results/m2_stage1/` unchanged; it's a finding: single-tile refusal could not be certified).
-2. **near (Q2):** redefined by histological type as in Kahya (§7). Put the histotype groups in `configs/diagnoses_tcga.yaml` and list the far / near / very-near candidate sets in the report so I can check them. Mark ambiguous types (e.g. ESCA, possibly UCEC, BRCA) as "no group" rather than guessing, and say which you marked.
-3. **Group B 15% and held-out window 20–32% (Q3):** accepted as pre-registered.
-4. **Group B no-match minimum (Q4):** ≥ 60 Group B no-match patients per split (deterministic redraw, attempt recorded). FNIR@FPIR 1% only pooled across seeds.
-5. **RQ1 / slide diversity (Q5):** at patient level the top-5 are distinct patients, so the slide-diverse r₂/r₃ come for free. No extra variant needed now.
-6. **TCGA 4×4 (Q6):** keep PathoROB's published design (brokers stay, as a documented exception); a sensitivity check uses Greater Poland Cancer Center + Johns Hopkins only. Still M4.
-7. **Deviations 2 (Mahalanobis 5-fold), 4 (Poisson bootstrap), 5–7:** accepted. For Level 2, keep reporting seed counts, sd over seeds and Wilcoxon, as you suggested.
+## Decisions on the M2b open questions
+1. **r₂-plain (Q1):** §3a corrected (density effect). r₂-plain and r₃-rank move to the supplement.
+2. **Group B redraw (Q2):** accepted — whole-seed redraw, now written into §8.
+3. **Difficulty definitions (Q3):** histotypes and the "no group" list (BRCA, UCEC, ESCA; CESC as squamous) accepted. No cap on far overlap; instead add a **per-held-out-unit breakdown** (results by held-out organ / diagnosis) so it is visible whether far is driven by kidney.
+4. **RQ1 (Q4):** two parts, §13 v2.4 — *signal* (Level 1, r₂/r₃ vs r₁) and *rule* (Level 2, share of seeds with test risk > α, risk-controlled vs hand-set). Add the rule part to the M2b tables (`figures/`), including tile and patient tracks.
+5. **Score for Stage 3 (Q5):** fixed by the §5 v2.4 criterion (lowest mean patient-level AURC over the three levels among r₁/r₂/r₃). Compute it **with a script** from the M2b results (`figures/out/primary_score.json`) and check it gives CONCHv1.5 → r₁, ResNet-50 → r₃. If it doesn't, stop and report.
+6. **α = 5% (Q6):** stays, reported as "not certifiable" where nothing passes.
+7. **Suggestion accepted:** store the number of answered test queries (and errors) in `split_metrics.csv` for every rule, α and query group; rerun the M2b summaries so the tables include it.
 
-## Tasks
-1. **Splits v2.3** (`configs/m2b_splits.yaml`, `results/splits_v23/`): the same generator with the new difficulty definitions (far / near / very_near) and the ≥ 60 Group B no-match patients rule, 10 seeds per level. Keep every v2.2 assertion. Note the existing split files are not overwritten.
-2. **Patient-level retrieval** (`src/refusal/retrieval_patient.py`), exact, for each encoder (ResNet-50, CONCHv1.5):
-   - patient-to-patient similarity = median over query tiles of the best cosine to any tile of the archive patient (L2-normalised features; matrix products, no approximation);
-   - top-5 archive patients, majority vote, r₁ / r₂ (different-diagnosis gap; plain variant) / r₃ (majority share; rank variant) on patient scores;
-   - archive leave-one-patient-out scores for the threshold grid;
-   - Mahalanobis gate on the mean tile embedding per patient;
-   - unit tests: the §3b worked example (median of best matches 0.91 / 0.83 / 0.88 → 0.88), the concepts §17 r-score values, and a test that a patient never retrieves itself.
-3. **Stage 1 at patient level:** the same rules, metrics, bootstrap and outputs as M2 (`results/m2b_stage1/`, `make stage1-patient`), with the v2.3 start (10%) as the main risk-controlled and hand-set rule, plus sensitivity rows for 30%, plain n_min and SGR. Report closed-set top-1 / top-5 macro-F1 per level and compare it, as a rough sanity check only, with Lei 2026 (mosaic + CONCH ≈ 0.656 on 60 diagnoses).
-4. **Report** `reports/M2b_stage1_patient.md`:
-   - a side-by-side table, tile vs patient level, for both encoders: AUROC per score, FNIR@FPIR 5%, AURC, no-refusal risk, top-5 macro-F1, and Level 2 (certified seeds, test risk, coverage) per α;
-   - for each level, whether the RQ1 decision rule (§13) is met;
-   - plausibility flags.
-5. **Figures and tables from results only** (new hard rule in CLAUDE.md): create `figures/` with a shared matplotlib style, `make figures` and `make paper-numbers`. Every table and figure in the M2b report must come from these scripts with a sidecar `.json` (script, commit, input SHA-256). Start with: (a) the tile-vs-patient comparison table, (b) risk–coverage curves per score (CONCHv1.5, far and very_near, tile vs patient), (c) a calibration-coverage vs test-risk plot of the certified thresholds against α. Regenerate the M2 tile-level tables the same way.
-6. Reviewer subagent (including new item 22), REPRODUCE.md section, commit, push, stop.
+## Tasks (Stage 2, patient level, v2.3 splits, both encoders)
+1. **Cross-site queries:** every Group B patient of each split is a query (match if its diagnosis is in that split's archive, no-match otherwise). Same archive, same frozen thresholds from the Group A calibration set — nothing is refitted.
+2. **Metrics per encoder × level × score × rule × α:** the Stage 1 set (AUROC, FPR@95%TPR, FNIR@FPIR 5% per split and 1% pooled across seeds, AURC, test risk vs α, coverage, false-refusal rate, closed-set top-1/top-5 macro-F1, answered counts), for the **unseen-site** queries, next to the seen-site numbers.
+3. **RQ2 (§13):** per encoder, level and score: ΔAUROC = seen − unseen (bootstrap CI over patients, Wilcoxon over seeds), and the share of certified seeds whose unseen-site test risk > α, with CIs. State per cell whether degradation is declared.
+4. **H6 (encoder robustness):** compare the ΔAUROC and the Level-2 change between CONCHv1.5 and ResNet-50.
+5. **Hospital view:** results per Group B hospital (number of patients, AUROC, risk at the frozen threshold), to see whether a few hospitals drive the drop.
+6. **Confound-free check:** run the prepared TCGA 4×4 design (`configs/m4_tcga4x4.yaml`) at patient level, as published (brokers stay in its unseen group), plus the Greater Poland Cancer Center + Johns Hopkins sensitivity check.
+7. **Outputs:** per-query files for the unseen-site queries (same columns as Stage 1, plus the Group B hospital), `results/m4a_stage2/`, `make stage2-patient`.
+8. **Figures and tables from scripts only:** seen vs unseen risk–coverage curves per score (CONCHv1.5 and ResNet-50), a test-risk-vs-α plot for frozen thresholds (seen vs unseen), the ΔAUROC table with CIs, the per-hospital table, and `paper_numbers.json` updated.
+9. **Report** `reports/M4a_stage2_patient.md` with the RQ2 decision per cell, the H6 comparison, plausibility flags, deviations and open questions. Do not start Stage 3 (repairs).
 
-Do not start Stage 2 or M3.
+Reviewer subagent, REPRODUCE.md section, commit, push, stop.
