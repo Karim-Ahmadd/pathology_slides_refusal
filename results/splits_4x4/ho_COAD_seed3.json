@@ -1,0 +1,31 @@
+{
+  "seed": 3,
+  "level": "ho_COAD",
+  "held_out": [
+    "Colon_adenocarcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 84,
+      "nomatch_patients": 0
+    },
+    "calibration": {
+      "patients": 60,
+      "nomatch_patients": 24
+    },
+    "test_seen": {
+      "patients": 48,
+      "nomatch_patients": 24
+    },
+    "test_unseen": {
+      "patients": 80,
+      "nomatch_patients": 20
+    }
+  },
+  "group_b_centres": [
+    "Cureline",
+    "Greater Poland Cancer Center",
+    "International Genomics Consortium",
+    "Johns Hopkins"
+  ]
+}

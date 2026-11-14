@@ -1,0 +1,273 @@
+patient_id,hospital,centre,broker,label,organ,group,role,is_nomatch
+TCGA-33-4532,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-4533,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-4538,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-4547,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-4583,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-6738,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-A4WN,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-A5GW,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-AAS8,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-33-AASL,Johns Hopkins,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-34-2596,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-2600,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-34-2604,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-2605,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-5232,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-34-5240,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-5241,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-34-5928,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-5929,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-34-8454,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-34-8455,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-34-A5IX,University of Pittsburgh,University of Pittsburgh,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-37-3789,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-3792,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-4132,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-4133,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-4135,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-4141,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-5819,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-A5EL,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-A5EM,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-37-A5EN,Cureline,Cureline,True,Lung_squamous_cell_carcinoma,lung,B,test_unseen,True
+TCGA-43-2578,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-2581,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-3920,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-43-5668,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-43-5670,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-6647,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-6771,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-43-7657,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-43-7658,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-A475,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-43-A56U,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-43-A56V,Christiana Healthcare,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-44-2662,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-3398,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-3917,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-44-6146,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-44-6776,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-6778,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-44-6779,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-44-7659,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-44-7660,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-7662,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-8119,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-44-A479,Christiana Healthcare,Christiana Healthcare,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-49-4487,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-4510,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-4514,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-6742,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-6744,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-6745,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-AAR3,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-AAR4,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-AARN,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-49-AARR,Johns Hopkins,Johns Hopkins,False,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-50-5045,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-5055,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-50-5066,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-50-5931,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-5939,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-5942,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-5946,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-6591,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-50-6597,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-50-6673,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-50-8457,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-50-8459,University of Pittsburgh,University of Pittsburgh,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-55-5899,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-6642,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-6983,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-7570,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-7726,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-7910,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-8085,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-8096,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-8205,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-55-A48Y,International Genomics Consortium,International Genomics Consortium,True,Lung_adenocarcinoma,lung,B,test_unseen,False
+TCGA-60-2696,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2697,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-60-2704,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-60-2710,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2711,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2714,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-60-2716,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2719,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-60-2721,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-60-2724,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2725,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-60-2726,Roswell Park,Roswell Park,False,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-73-4658,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-4659,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-73-4662,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-73-4666,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-4668,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-4670,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-4675,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-73-4676,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-4677,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-73-7498,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-73-7499,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-73-A9RS,Roswell Park,Roswell Park,False,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-85-7698,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-85-8048,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-8049,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-85-8287,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-8352,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-8481,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-85-8580,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-8584,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-8666,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,calibration,True
+TCGA-85-A4CL,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-85-A4CN,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-85-A511,Asterand,Asterand,True,Lung_squamous_cell_carcinoma,lung,A,test_seen,True
+TCGA-86-7701,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-8055,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-86-8056,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,test_seen,False
+TCGA-86-8278,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-8279,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-8358,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-8669,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-8671,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-86-8672,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-A4D0,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,archive,False
+TCGA-86-A4JF,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-86-A4P8,Asterand,Asterand,True,Lung_adenocarcinoma,lung,A,calibration,False
+TCGA-A6-2677,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-A6-3807,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-3808,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-A6-5659,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-5660,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-5666,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-A6-6137,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-6649,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-6651,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-A6-6652,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-A6-6653,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A6-A5ZU,Christiana Healthcare,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-A7-A0CG,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-A7-A13G,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A26F,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A3IZ,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-A7-A3J0,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-A7-A426,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-A7-A4SC,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A4SD,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A4SE,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A56D,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A5ZX,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-A7-A6VY,Christiana Healthcare,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-AD-6548,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6888,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6889,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6890,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6899,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6901,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6963,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6964,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-6965,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AD-A5EK,International Genomics Consortium,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-AN-A0AR,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FJ,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FK,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FS,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FW,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FX,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FY,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0FZ,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0XS,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AN-A0XU,Cureline,Cureline,True,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-AZ-4614,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-AZ-4615,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-4616,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-4681,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-4684,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-AZ-5403,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-AZ-6599,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-6600,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-6601,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-AZ-6605,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-AZ-6607,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-AZ-6608,University of Pittsburgh,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-BH-A0AW,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A0B4,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-BH-A0B7,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-BH-A0C7,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A0H0,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A0HL,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A0HY,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A18J,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-BH-A18P,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A1EW,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-BH-A1EY,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-BH-A201,University of Pittsburgh,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-D5-5538,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6530,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6534,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6537,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6920,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6922,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6924,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6926,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-6932,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D5-7000,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,B,test_unseen,False
+TCGA-D8-A142,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A147,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A1JE,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A1JI,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A1JP,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A1X6,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A1X8,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A27F,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A3Z5,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-D8-A3Z6,Greater Poland Cancer Center,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,B,test_unseen,False
+TCGA-E2-A109,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A15D,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A15H,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A15L,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A1AZ,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E2-A1B1,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E2-A1B4,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-E2-A1IF,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A1IJ,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E2-A1IL,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A573,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E2-A576,Roswell Park,Roswell Park,False,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-E9-A1R5,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A1RE,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E9-A1RF,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A227,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A22D,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E9-A244,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,calibration,False
+TCGA-E9-A248,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A24A,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-E9-A2JS,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A2JT,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-E9-A54X,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,test_seen,False
+TCGA-E9-A54Y,Asterand,Asterand,True,Breast_invasive_carcinoma,breast,A,archive,False
+TCGA-F4-6459,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6460,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-F4-6461,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-F4-6463,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6569,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6805,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-F4-6806,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6807,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-F4-6808,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6809,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6854,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-F4-6856,Asterand,Asterand,True,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-G4-6293,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6294,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6302,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6303,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6304,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6306,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-G4-6309,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-G4-6310,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6314,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,test_seen,False
+TCGA-G4-6320,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,archive,False
+TCGA-G4-6323,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,calibration,False
+TCGA-G4-6626,Roswell Park,Roswell Park,False,Colon_adenocarcinoma,colorectum,A,calibration,False

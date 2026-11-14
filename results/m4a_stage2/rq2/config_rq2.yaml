@@ -1,0 +1,80 @@
+title: M4a Stage 2 summary at patient level (UNSEEN-site queries, PathoROB-TCGA, v2.3
+  splits)
+unit: patient
+dataset: tcga
+splits_dir: results/splits_v23
+levels:
+- far
+- near
+- very_near
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+features_root: features
+similarity_block_patients: 32
+k: 5
+scores:
+- r1
+- r2
+- r2_plain
+- r3
+- r3_rank
+- maha
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  alt_coverage_start: 0.3
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules:
+  - risk_controlled_cov30
+  - risk_controlled_nmin
+  - sgr
+  - handset_no_early_stop
+maha:
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000
+  seed: 2026
+stage1_dir: results/m2b_stage1
+write_seen: false
+out_dir: results/m4a_stage2
+rq2:
+  scores:
+  - r1
+  - r2
+  - r3
+  - maha
+  comparisons:
+    main:
+      seen: results/m2b_stage1
+      unseen: results/m4a_stage2
+    tcga4x4:
+      seen: results/m4a_tcga4x4/seen
+      unseen: results/m4a_tcga4x4/unseen
+    tcga4x4_gpcc_jhu:
+      seen: results/m4a_tcga4x4/seen
+      unseen: results/m4a_tcga4x4/unseen_gpcc_jhu
+  out_dir: results/m4a_stage2/rq2
+primary_score_expected:
+  conch_v15: r1
+  resnet50: r3

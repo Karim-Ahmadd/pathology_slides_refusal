@@ -1,0 +1,10 @@
+{
+  "run_id": "m4a_tcga4x4/unseen/resnet50",
+  "git_commit": "6948cb1dbee42e7040b5785c7936e9858389b5df",
+  "git_dirty": false,
+  "code_sha256": "38e6b97fd529612d94d8be743c90508b898749a7209b8c0d7f4bb013b65961a0",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-14T02:42:11+00:00",
+  "host": "eddcf0f7d8b8",
+  "python": "3.11.10"
+}

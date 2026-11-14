@@ -1,0 +1,9 @@
+{
+  "script": "scripts/recompute_split_metrics.py",
+  "git_commit": "6948cb1dbee42e7040b5785c7936e9858389b5df",
+  "git_dirty": false,
+  "code_sha256": "38e6b97fd529612d94d8be743c90508b898749a7209b8c0d7f4bb013b65961a0",
+  "n_rows_before": 14040,
+  "n_values_unchanged": 11454,
+  "n_rows_now": 20670
+}

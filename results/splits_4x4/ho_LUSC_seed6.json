@@ -1,0 +1,31 @@
+{
+  "seed": 6,
+  "level": "ho_LUSC",
+  "held_out": [
+    "Lung_squamous_cell_carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 84,
+      "nomatch_patients": 0
+    },
+    "calibration": {
+      "patients": 60,
+      "nomatch_patients": 24
+    },
+    "test_seen": {
+      "patients": 48,
+      "nomatch_patients": 24
+    },
+    "test_unseen": {
+      "patients": 80,
+      "nomatch_patients": 20
+    }
+  },
+  "group_b_centres": [
+    "Cureline",
+    "Greater Poland Cancer Center",
+    "International Genomics Consortium",
+    "Johns Hopkins"
+  ]
+}
