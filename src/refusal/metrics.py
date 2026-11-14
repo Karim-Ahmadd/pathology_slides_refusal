@@ -86,13 +86,21 @@ def fpr_at_tpr(match_scores: ArrayLike, nomatch_scores: ArrayLike, tpr: float = 
     return float(np.mean(u >= tau))
 
 
-def macro_f1(y_true: ArrayLike, y_pred: ArrayLike) -> float:
-    """Unweighted mean F1 over the diagnoses present in y_true or y_pred (closed-set check, §12)."""
+def macro_f1(y_true: ArrayLike, y_pred: ArrayLike, labels: str = "union") -> float:
+    """Unweighted mean F1 over diagnoses (closed-set check, §12).
+
+    ``labels="union"``: diagnoses present in y_true or y_pred (M2/M2b definition). ``labels="true"``: diagnoses
+    present in y_true only (M4a): a query set that covers only some archive diagnoses (Group B hospitals) is not
+    penalised by an F1 of 0 for every other diagnosis a wrong vote happens to name; wrong votes still lower the
+    recall of the true diagnosis. Use "true" to compare query sets with different diagnosis mixes.
+    """
     t, p = np.asarray(y_true), np.asarray(y_pred)
     if t.shape != p.shape or t.size == 0:
         raise ValueError("y_true and y_pred must be non-empty and the same shape")
+    if labels not in ("union", "true"):
+        raise ValueError(f"labels must be 'union' or 'true', not {labels!r}")
     f1 = []
-    for c in np.union1d(t, p):
+    for c in (np.union1d(t, p) if labels == "union" else np.unique(t)):
         tp = np.sum((t == c) & (p == c))
         denom = np.sum(t == c) + np.sum(p == c)
         f1.append(2 * tp / denom)

@@ -15,7 +15,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figlib import ROOT, save_table  # noqa: E402
 
-DIRS = {"splits": "v2.2 (M2)", "splits_v23": "v2.3 (M2b)"}
+DIRS = {"splits": "v2.2 (M2)", "splits_v23": "v2.3 (M2b)", "splits_4x4": "TCGA 4x4 design (M4a)"}
 
 
 def main() -> int:
@@ -25,13 +25,14 @@ def main() -> int:
             continue
         s = pd.read_csv(f)
         out = pd.DataFrame({
-            "Split": s.split, "Held-out diagnoses": s.held_out, "Group B hospitals": s.group_b.str.count(";") + 1,
+            "Split": s.split, "Held-out diagnoses": s.held_out,
+            "Group B hospitals": s.group_b.str.count(";") + 1 if "group_b" in s else pd.NA,
             "Archive": s.archive_patients, "Calibration": s.calibration_patients,
             "Seen-site test": s.test_seen_patients,
             "Seen-site test no-match": s.get("test_seen_nomatch_patients", pd.Series(pd.NA, index=s.index)),
             "Group B": s.test_unseen_patients,
             "Group B no-match": s.get("test_unseen_nomatch_patients", pd.Series(pd.NA, index=s.index)),
-            "Held-out attempt": s.held_out_attempt,
+            "Held-out attempt": s.get("held_out_attempt", pd.Series(pd.NA, index=s.index)),
             "Group B attempt": s.get("group_b_attempt", pd.Series(pd.NA, index=s.index)),
         }).dropna(axis=1, how="all")
         save_table(out, f"splits_{d}", __file__, [f],

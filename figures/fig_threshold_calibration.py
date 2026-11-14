@@ -64,7 +64,7 @@ def main() -> int:
     colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     inputs = []
     groups = []
-    for track, d in available_tracks().items():
+    for track, d in available_tracks(stage1_only=True).items():
         pts, ins = certified_points(d)
         inputs += ins + [d / "summary_config.yaml"]
         names = rule_names(d)

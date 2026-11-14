@@ -78,6 +78,10 @@ def test_macro_f1():
     # class a: tp 1, |t| 2, |p| 1 -> 2/3; class b: tp 1, |t| 1, |p| 2 -> 2/3
     assert macro_f1(["a", "a", "b"], ["a", "b", "b"]) == pytest.approx(2 / 3)
     assert macro_f1(["a", "b"], ["c", "c"]) == 0.0
+    # labels="true": F1 only over diagnoses present in y_true. a: tp 1, 1 true, 1 pred -> 1; b: tp 1, 2 true, 1 pred
+    # -> 2/3; predicted-only class c is not averaged in (union would add F1 = 0 for c)
+    assert macro_f1(["a", "b", "b"], ["a", "b", "c"], "true") == pytest.approx((1 + 2 / 3) / 2)
+    assert macro_f1(["a", "b", "b"], ["a", "b", "c"]) == pytest.approx((1 + 2 / 3 + 0) / 3)
 
 
 def test_auroc_concepts_r1_example():

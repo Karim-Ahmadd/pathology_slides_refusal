@@ -1,5 +1,7 @@
 """Patient-level mosaic retrieval (methodology v2.3 §3a, §3b), its Stage 1 run, and the v2.3 split levels."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -208,3 +210,65 @@ def test_group_b_redraw_is_deterministic_and_failure_is_reported():
     assert a.info["group_b_attempt"] == 2
     with pytest.raises(NoValidHeldOut):          # impossible minimum -> the caller must redraw Group B
         make_split(meta, p, 0, "far", cfg | {"min_group_b_nomatch_patients": 10_000}, sib, max_attempts=5)
+
+
+# --- Stage 2 (M4a): unseen-site queries with frozen thresholds ----------------------------------------
+def test_stage2_unseen_queries_use_frozen_thresholds():
+    run_split_patient, sim, xmean, patients, s, cfg = _toy_patient_stage1()
+    labels = sorted(patients.label.unique())
+    r0 = run_split_patient(sim, xmean, patients, s.patients, cfg, labels)
+    r1 = run_split_patient(sim, xmean, patients, s.patients, cfg, labels, unseen=True)
+    pd.testing.assert_frame_equal(r0.thresholds, r1.thresholds)           # adding Group B queries changes nothing
+    pd.testing.assert_frame_equal(r0.per_query, r1.per_query)
+    b = s.patients[s.patients.role == "test_unseen"]
+    u = r1.per_query_unseen
+    assert set(u.patient_id) == set(b.patient_id) and u.patient_id.is_unique
+    assert set(u.hospital) == set(s.group_b)
+    arch = set(s.patients.loc[s.patients.role == "archive", "patient_id"])
+    assert set(u.top1_patient) <= arch
+    # stored counts (v2.4): answered + errors for every rule and alpha
+    pt = r1.point_unseen
+    assert pt[("n_queries", "", "", "")] == len(u)
+    for (m, sc, rule, a), v in pt.items():
+        if m == "n_answered":
+            assert v == pytest.approx(pt[("coverage", sc, rule, a)] * len(u))
+            assert pt[("n_errors_answered", sc, rule, a)] <= v
+
+
+def test_stage2_unseen_scores_ignore_query_labels():
+    run_split_patient, sim, xmean, patients, s, cfg = _toy_patient_stage1()
+    labels = sorted(patients.label.unique())
+    r1 = run_split_patient(sim, xmean, patients, s.patients, cfg, labels, unseen=True)
+    roles = s.patients.set_index("patient_id")
+    p2 = patients.copy()
+    rng = np.random.default_rng(3)
+    for flag in (True, False):
+        sel = p2.patient_id.map(roles.role).eq("test_unseen") & p2.patient_id.map(roles.is_nomatch).eq(flag)
+        p2.loc[sel, "label"] = rng.permutation(p2.loc[sel, "label"].to_numpy())
+    r2 = run_split_patient(sim, xmean, p2, s.patients, cfg, labels, unseen=True)
+    for sc in cfg["scores"]:
+        np.testing.assert_array_equal(r1.per_query_unseen[sc].to_numpy(), r2.per_query_unseen[sc].to_numpy())
+
+
+def test_split_4x4_assertions():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_splits_4x4", Path(__file__).resolve().parents[1] / "scripts" / "make_splits_4x4.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rows = []
+    for g, centres in (("A", ["A1", "A2"]), ("B", ["B1", "B2"])):
+        for c in centres:
+            for d in ("lungA", "lungB", "breast"):
+                for i in range(6):
+                    rows.append({"patient_id": f"{c}_{d}_{i}", "hospital": c, "centre": c, "broker": False,
+                                 "label": d, "organ": "x", "group": g})
+    p = pd.DataFrame(rows)
+    cfg = {"match_shares": {"archive": 0.6, "calibration": 0.2, "test_seen": 0.2},
+           "nomatch_shares": {"calibration": 0.5, "test_seen": 0.5}}
+    s = mod.make_split_4x4(p, 0, "breast", 2, cfg)
+    assert (s.loc[s.group == "B", "role"] == "test_unseen").all()
+    assert "breast" not in set(s.loc[s.role == "archive", "label"])
+    s.loc[s.index[(s.group == "A") & s.is_nomatch][0], "role"] = "archive"      # leak a held-out patient
+    with pytest.raises(AssertionError):
+        mod.check_split_4x4(s, "breast")

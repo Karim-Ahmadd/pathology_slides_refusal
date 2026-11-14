@@ -1,7 +1,0 @@
-Encoder,Level,"No-refusal risk (%), tile (v2.2 splits)","No-refusal risk (%), patient (v2.2 splits)","No-refusal risk (%), patient (v2.3 splits)","Top-1 macro-F1, tile (v2.2 splits)","Top-1 macro-F1, patient (v2.2 splits)","Top-1 macro-F1, patient (v2.3 splits)","Top-5 macro-F1, tile (v2.2 splits)","Top-5 macro-F1, patient (v2.2 splits)","Top-5 macro-F1, patient (v2.3 splits)"
-CONCHv1.5,far,60.5,53.8,53.0,0.637,0.764,0.706,0.667,0.771,0.730
-CONCHv1.5,near,–,–,54.7,–,–,0.775,–,–,0.783
-CONCHv1.5,very_near,58.4,51.1,51.0,0.632,0.757,0.759,0.666,0.783,0.779
-ResNet-50,far,74.0,67.7,67.4,0.409,0.508,0.460,0.429,0.529,0.501
-ResNet-50,near,–,–,66.7,–,–,0.548,–,–,0.562
-ResNet-50,very_near,74.1,66.1,66.3,0.376,0.489,0.486,0.401,0.523,0.515

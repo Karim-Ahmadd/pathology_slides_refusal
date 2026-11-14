@@ -1,4 +1,4 @@
-# PREPARED, NOT RUN (M4): confound-free RQ2 check on PathoROB's balanced TCGA 4x4 design (methodology §8).
+# SUPERSEDED by configs/m4a_tcga4x4.yaml (run in M4a). Was: PREPARED, NOT RUN (M4): confound-free RQ2 check on PathoROB's balanced TCGA 4x4 design (methodology §8).
 # Source: data/pathorob/metadata/tcga_4x4.csv (PathoROB benchmark metadata, pinned in data/MANIFEST.yaml).
 # Design (patients; 30 tiles each):
 #   ID  (seen, fully crossed 4 centres x 4 diagnoses x 12 patients = 192 patients):

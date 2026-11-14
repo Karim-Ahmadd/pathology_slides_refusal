@@ -26,7 +26,8 @@ RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
-        extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers
+        extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
+        stage1-counts splits-4x4 stage2-patient
 
 dirs:
 	@mkdir -p data weights features results
@@ -103,6 +104,32 @@ stage1-patient: dirs
 	    done; \
 	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/$$c.yaml || exit 1; \
 	done
+
+# M4a (v2.4): add the stored test counts to the Stage 1 results (recomputed from the committed per-query files,
+# every existing metric checked unchanged), then rebuild their summaries (CPU, ~10 min)
+stage1-counts: dirs
+	$(RUN) $(IMAGE) python scripts/recompute_split_metrics.py results/m2_stage1 results/m2b_stage1 results/m2b_stage1_v22splits
+	for c in m2_stage1 m2b_stage1 m2b_stage1_v22splits; do \
+	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/$$c.yaml || exit 1; \
+	done
+
+# M4a: splits of PathoROB's TCGA 4x4 design (4 held-out diagnoses x 10 seeds) -> results/splits_4x4/ (CPU, seconds)
+splits-4x4: dirs
+	$(RUN) $(IMAGE) python scripts/make_splits_4x4.py --config configs/m4a_tcga4x4.yaml
+
+# M4a Stage 2 at patient level (CPU, cached features, ~20 min): unseen-site queries with the frozen Stage 1
+# thresholds (v2.3 splits; TCGA 4x4 design), their summaries, then RQ2 / H6 -> results/m4a_stage2/, m4a_tcga4x4/
+stage2-patient: dirs
+	for c in m4a_stage2 m4a_tcga4x4; do \
+	    for e in $(STAGE1_ENCODERS); do \
+	        $(RUN) $(IMAGE) python scripts/run_stage2_patient.py --config configs/$$c.yaml --encoder $$e || exit 1; \
+	    done; \
+	done
+	$(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m4a_stage2.yaml
+	for d in seen unseen unseen_gpcc_jhu; do \
+	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m4a_tcga4x4.yaml --out-dir results/m4a_tcga4x4/$$d || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/rq2_stage2.py --config configs/m4a_stage2.yaml
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

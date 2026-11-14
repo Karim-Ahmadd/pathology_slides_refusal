@@ -22,16 +22,24 @@ OUT = ROOT / "figures" / "out"
 STYLE = ROOT / "figures" / "style.mplstyle"
 
 ENCODER_NAMES = {"conch_v15": "CONCHv1.5", "resnet50": "ResNet-50"}
-LEVEL_ORDER = ["far", "near", "very_near"]
+LEVEL_ORDER = ["far", "near", "very_near", "ho_BRCA", "ho_COAD", "ho_LUAD", "ho_LUSC"]   # 4x4: held-out diagnosis
 SCORE_NAMES = {"r1": "r₁", "r2": "r₂", "r2_plain": "r₂-plain", "r3": "r₃", "r3_rank": "r₃-rank",
                "maha": "Mahalanobis gate"}
-TRACKS = {   # result folders of the Stage 1 tracks (methodology v2.3 §3a)
+TRACKS = {   # result folders (per encoder: per_query/, thresholds.csv, split_metrics.csv; summary.csv)
     "tile": ROOT / "results" / "m2_stage1",                     # M2: single tile, v2.2 splits
     "patient": ROOT / "results" / "m2b_stage1",                 # M2b main: patient mosaic, v2.3 splits
     "patient_v22splits": ROOT / "results" / "m2b_stage1_v22splits",   # same-split check: patient, v2.2 splits
+    "unseen": ROOT / "results" / "m4a_stage2",                  # M4a Stage 2: Group B queries, v2.3 splits
+    "tcga4x4_seen": ROOT / "results" / "m4a_tcga4x4" / "seen",  # M4a confound-free 4x4 design
+    "tcga4x4_unseen": ROOT / "results" / "m4a_tcga4x4" / "unseen",
+    "tcga4x4_unseen_gpcc_jhu": ROOT / "results" / "m4a_tcga4x4" / "unseen_gpcc_jhu",
 }
 TRACK_NAMES = {"tile": "tile (v2.2 splits)", "patient": "patient (v2.3 splits)",
-               "patient_v22splits": "patient (v2.2 splits)"}
+               "patient_v22splits": "patient (v2.2 splits)", "unseen": "patient, unseen sites (v2.3 splits)",
+               "tcga4x4_seen": "4x4 design, seen sites", "tcga4x4_unseen": "4x4 design, unseen sites",
+               "tcga4x4_unseen_gpcc_jhu": "4x4 design, unseen sites GPCC + JHU"}
+STAGE1_TRACKS = ("tile", "patient", "patient_v22splits")
+RQ2_DIR = ROOT / "results" / "m4a_stage2" / "rq2"
 
 
 def sha256(path: Path) -> str:
@@ -112,8 +120,9 @@ def fmt_ci(mean: float, lo: float, hi: float, pct: bool = False, digits: int = 3
     return f"{f(mean)} [{f(lo)}, {f(hi)}]"
 
 
-def available_tracks() -> dict[str, Path]:
-    return {k: v for k, v in TRACKS.items() if (v / "summary.csv").is_file()}
+def available_tracks(stage1_only: bool = False) -> dict[str, Path]:
+    return {k: v for k, v in TRACKS.items()
+            if (v / "summary.csv").is_file() and (k in STAGE1_TRACKS or not stage1_only)}
 
 
 def read_summary(track_dir: Path) -> pd.DataFrame:

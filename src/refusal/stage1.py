@@ -102,6 +102,8 @@ class SplitResult:
     per_query: pd.DataFrame       # one row per seen-site test query (everything the metrics need)
     thresholds: pd.DataFrame      # one row per (score, rule, alpha)
     point: dict                   # metric key (metric, score, rule, alpha) -> value
+    per_query_unseen: pd.DataFrame | None = None   # Stage 2: Group B queries, same archive, same frozen taus
+    point_unseen: dict | None = None
 
 
 def _scores_for(res, arch_labels):
@@ -142,6 +144,8 @@ def query_metrics(q: pd.DataFrame, taus: dict, cfg: dict, idx: np.ndarray | None
                 key = (s, rname, f"{a:g}")
                 out[("risk",) + key] = er[ans].mean() if n_ans else np.nan
                 out[("coverage",) + key] = n_ans / len(v)
+                out[("n_answered",) + key] = float(n_ans)                  # v2.4: stored test counts
+                out[("n_errors_answered",) + key] = float(er[ans].sum())
                 out[("false_refusal_rate",) + key] = (~ans[mt]).mean()
                 out[("fpir",) + key] = ans[nm].mean()
     out[("risk", "none", "no_refusal", "")] = er.mean()                 # baseline 1: top-5 always answers
@@ -149,7 +153,13 @@ def query_metrics(q: pd.DataFrame, taus: dict, cfg: dict, idx: np.ndarray | None
     true = q.true_label.to_numpy()[rows]
     out[("top1_macro_f1", "", "", "")] = macro_f1(true[mt], q.top1_label.to_numpy()[rows][mt])
     out[("top5_macro_f1", "", "", "")] = macro_f1(true[mt], q.vote.to_numpy()[rows][mt])
+    # M4a: label set = true diagnoses of the match queries (comparable across seen / unseen query sets) + accuracy
+    out[("top1_macro_f1_true_labels", "", "", "")] = macro_f1(true[mt], q.top1_label.to_numpy()[rows][mt], "true")
+    out[("top5_macro_f1_true_labels", "", "", "")] = macro_f1(true[mt], q.vote.to_numpy()[rows][mt], "true")
+    out[("top5_accuracy", "", "", "")] = float(ok[mt].mean())
     out[("nomatch_share", "", "", "")] = nm.mean()
+    out[("n_queries", "", "", "")] = float(len(rows))
+    out[("n_nomatch", "", "", "")] = float(nm.sum())
     hs = q.hospital_archive_share.to_numpy(float)[rows]
     out[("hospital_only_auroc", "hospital_share", "", "")] = auroc(hs[mt], hs[nm])
     return out
@@ -216,12 +226,14 @@ def run_split(x: np.ndarray, tiles: pd.DataFrame, split: pd.DataFrame, cfg: dict
 
 
 def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame, split: pd.DataFrame,
-                      cfg: dict, label_names: list[str]) -> SplitResult:
+                      cfg: dict, label_names: list[str], unseen: bool = False) -> SplitResult:
     """Patient track (v2.3 §3a): one query = one patient's tile mosaic.
 
     ``sim``: (P, P) patient similarity from ``refusal.retrieval_patient.patient_similarity``, rows / columns
     aligned with ``patients`` (patient_id, label); ``xmean``: (P, d) mean tile embedding per patient (for the
     Mahalanobis gate). Calibration = the calibration patients (one query per patient, §6).
+    ``unseen`` (Stage 2, §8 / §10): also score every Group B patient (role test_unseen) against the same
+    archive with the same frozen thresholds; nothing is refitted (CLAUDE.md rule 2).
     """
     roles = split.set_index("patient_id")
     role = patients.patient_id.map(roles.role).to_numpy()
@@ -231,12 +243,14 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
     arch = np.flatnonzero(role == "archive")
     cal = np.flatnonzero(role == "calibration")
     test = np.flatnonzero(role == "test_seen")
+    uns = np.flatnonzero(role == "test_unseen") if unseen else np.array([], dtype=int)
     assert patients.patient_id.is_unique
     pid = patients.patient_id.to_numpy()
     pid_split = split.patient_id.to_numpy()
     assert set(pid[arch]) == set(pid_split[split.role.to_numpy() == "archive"])           # rule 1: roles as in the split
     assert not (set(pid[arch]) & set(pid[cal])) and not (set(pid[arch]) & set(pid[test]))
     assert not (set(pid[cal]) & set(pid[test]))
+    assert not (set(pid[uns]) & (set(pid[arch]) | set(pid[cal]) | set(pid[test])))
     nomatch = patients.patient_id.map(roles.is_nomatch).to_numpy().astype(bool)
     assert set(lab[arch]).isdisjoint(lab[cal][nomatch[cal]]) and set(lab[arch]).isdisjoint(lab[test][nomatch[test]])
     L = len(label_names)
@@ -249,8 +263,8 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
     sc_a, _ = _scores_for(res_a, la)
     sc_c, _ = _scores_for(res_c, la)
     sc_t, top_t = _scores_for(res_t, la)
-    m_a, (m_c, m_t) = maha_scores(xmean[arch], np.arange(len(arch)), [xmean[cal], xmean[test]],
-                                  cfg["maha"]["archive_folds"])
+    m_a, (m_c, m_t, m_u) = maha_scores(xmean[arch], np.arange(len(arch)), [xmean[cal], xmean[test], xmean[uns]],
+                                       cfg["maha"]["archive_folds"])
     sc_a["maha"], sc_c["maha"], sc_t["maha"] = m_a, m_c, m_t
 
     err_c = nomatch[cal] | (sc_c["vote"] != lab[cal])               # §4: wrong vote or no-match
@@ -261,22 +275,37 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
     arch_share = pd.Series(hosp[arch]).value_counts(normalize=True)   # hospital-only predictor (plausibility)
     arch_ids = patients.patient_id.to_numpy()[arch]
     names = np.array(label_names)
-    per = pd.DataFrame({
-        "patient_id": patients.patient_id.to_numpy()[test], "hospital": hosp[test],
-        "true_label": names[lab[test]], "is_nomatch": nomatch[test],
-        "vote": names[sc_t["vote"]], "vote_correct": sc_t["vote"] == lab[test], "top1_label": names[top_t[:, 0]],
-        "hospital_archive_share": pd.Series(hosp[test]).map(arch_share).fillna(0.0).to_numpy(),
-    })
-    for j in range(cfg["k"]):
-        per[f"top{j + 1}_patient"] = arch_ids[res_t.top_idx[:, j]]
-        per[f"top{j + 1}_label"] = names[top_t[:, j]]
-        per[f"top{j + 1}_sim"] = np.round(res_t.top_sims[:, j], 6)
-    for s in cfg["scores"]:
-        per[s] = sc_t[s]
-    for (s, rname, a), tau in taus.items():
-        if rname in t["main_rules"]:
-            per[f"answer_{s}_{rname}_{a:g}"] = (sc_t[s] >= tau).astype(np.int8)
-    return SplitResult(per, pd.DataFrame(thr_rows), query_metrics(per, taus, cfg))
+
+    def table(q, res, sc, top):
+        per = pd.DataFrame({
+            "patient_id": pid[q], "hospital": hosp[q],
+            "true_label": names[lab[q]], "is_nomatch": nomatch[q],
+            "vote": names[sc["vote"]], "vote_correct": sc["vote"] == lab[q], "top1_label": names[top[:, 0]],
+            "hospital_archive_share": pd.Series(hosp[q]).map(arch_share).fillna(0.0).to_numpy(),
+        })
+        for j in range(cfg["k"]):
+            per[f"top{j + 1}_patient"] = arch_ids[res.top_idx[:, j]]
+            per[f"top{j + 1}_label"] = names[top[:, j]]
+            per[f"top{j + 1}_sim"] = np.round(res.top_sims[:, j], 6)
+        for s in cfg["scores"]:
+            per[s] = sc[s]
+        for (s, rname, a), tau in taus.items():
+            if rname in t["main_rules"]:
+                per[f"answer_{s}_{rname}_{a:g}"] = (sc[s] >= tau).astype(np.int8)
+        return per
+
+    per = table(test, res_t, sc_t, top_t)
+    out = SplitResult(per, pd.DataFrame(thr_rows), query_metrics(per, taus, cfg))
+    if unseen:
+        # Group B: match iff the diagnosis is in this split's archive (§7, §8)
+        assert (nomatch[uns] == ~np.isin(lab[uns], la)).all(), "Group B no-match flag disagrees with the archive"
+        assert not set(hosp[uns]) & set(hosp[arch]), "Group B hospital in the archive"
+        res_u = search_patients(sim[np.ix_(uns, arch)], la, L, k=cfg["k"])
+        sc_u, top_u = _scores_for(res_u, la)
+        sc_u["maha"] = m_u
+        out.per_query_unseen = table(uns, res_u, sc_u, top_u)
+        out.point_unseen = query_metrics(out.per_query_unseen, taus, cfg)
+    return out
 
 
 def poisson_patient_counts(patient_ids: np.ndarray, n_boot: int, seed: int) -> pd.DataFrame:

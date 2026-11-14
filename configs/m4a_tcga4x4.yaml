@@ -1,0 +1,44 @@
+# M4a confound-free RQ2 check: PathoROB's balanced TCGA 4x4 design at PATIENT level (methodology v2.4 §8).
+# Used as published (brokers Cureline and International Genomics Consortium stay in its unseen group, the
+# documented exception); unseen_gpcc_jhu = sensitivity check with Greater Poland Cancer Center + Johns Hopkins
+# only. Splits: scripts/make_splits_4x4.py (4 held-out diagnoses x 10 seeds). Scores, rules, metrics as Stage 1.
+splits:
+  hospitals: configs/hospitals_tcga.yaml
+  diagnoses: configs/diagnoses_tcga.yaml
+  diagnoses_4x4: [Breast_invasive_carcinoma, Colon_adenocarcinoma, Lung_adenocarcinoma, Lung_squamous_cell_carcinoma]
+  group_a_centres: [Asterand, Christiana Healthcare, Roswell Park, University of Pittsburgh]
+  group_b_centres: [Cureline, Greater Poland Cancer Center, International Genomics Consortium, Johns Hopkins]
+  match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+  nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+title: M4a confound-free check, TCGA 4x4 design at patient level
+unit: patient
+dataset: tcga
+splits_dir: results/splits_4x4
+levels: [ho_BRCA, ho_COAD, ho_LUAD, ho_LUSC]   # held-out diagnosis
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+features_root: features
+similarity_block_patients: 32          # query patients per matrix block (memory only; result is exact)
+k: 5                                   # top-5 archive patients, majority vote
+scores: [r1, r2, r2_plain, r3, r3_rank, maha]   # maha = Mahalanobis gate on the mean tile embedding per patient
+thresholds:
+  grid_points: 100                     # quantiles of the archive leave-one-patient-out scores, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10             # v2.3 §6 step 4 (main rules)
+  alt_coverage_start: 0.30             # v2.2 start, sensitivity rule risk_controlled_cov30
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: [risk_controlled_cov30, risk_controlled_nmin, sgr, handset_no_early_stop]
+maha:
+  shrinkage: ledoit_wolf               # sklearn LedoitWolf on the archive patients' mean embeddings
+  archive_folds: 5                     # archive scores for the grid: cross-fit over archive patients
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000                         # patient-level (§13): Poisson(1) count per patient, shared across seeds
+  seed: 2026
+stage1_dir: null                       # no committed Stage 1 for this design
+write_seen: true                       # seen/ and unseen/ subfolders
+# Sensitivity check (§8 v2.3): unseen queries from the two non-broker OOD centres only
+unseen_hospital_variants:
+  gpcc_jhu: [Greater Poland Cancer Center, Johns Hopkins]
+out_dir: results/m4a_tcga4x4

@@ -44,7 +44,7 @@ def _keys(sums: dict) -> list[tuple[str, str]]:
 
 
 def main() -> int:
-    tracks = available_tracks()
+    tracks = available_tracks(stage1_only=True)
     sums = {t: read_summary(d) for t, d in tracks.items()}
     nseeds = {t: n_seeds_per_level(d) for t, d in tracks.items()}
     inputs = [d / "summary.csv" for d in tracks.values()] + [f for d in tracks.values()
