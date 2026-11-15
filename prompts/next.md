@@ -1,27 +1,31 @@
-# Next instructions: M4a — Stage 2 (cross-site) at patient level, ResNet-50 + CONCHv1.5
+# Next instructions: M4a follow-ups + M4b — Stage 3 (repairs) at patient level, ResNet-50 + CONCHv1.5
 
-First commit the documentation changes I made (docs/methodology.md v2.4 including the §15b M7 protocol, docs/milestones.md, and this file) on their own: "Docs: methodology v2.4, M7 protocol, M4a instructions". Do not start M7 work; it comes after M4b.
+First commit the documentation changes I made (docs/methodology.md v2.5 and this file) on their own: "Docs: methodology v2.5, M4b instructions".
 
-Read `docs/methodology.md` **v2.4** first (version history, §5, §8, §13). All v2.4 decisions were fixed **before** Stage 2 was run. M3 (UNI2-h, Virchow2 on a rented GPU) comes later; this milestone uses the cached ResNet-50 and CONCHv1.5 features only, on CPU.
+Read `docs/methodology.md` **v2.5** (version history, §9 Stage 3 protocol, §13 post hoc additions). Everything was fixed **before** Stage 3 was run. UNI2-h and Virchow2 (M3) come later and will then go through Stages 1–3 with the same scripts. Do not start M7.
 
-## Decisions on the M2b open questions
-1. **r₂-plain (Q1):** §3a corrected (density effect). r₂-plain and r₃-rank move to the supplement.
-2. **Group B redraw (Q2):** accepted — whole-seed redraw, now written into §8.
-3. **Difficulty definitions (Q3):** histotypes and the "no group" list (BRCA, UCEC, ESCA; CESC as squamous) accepted. No cap on far overlap; instead add a **per-held-out-unit breakdown** (results by held-out organ / diagnosis) so it is visible whether far is driven by kidney.
-4. **RQ1 (Q4):** two parts, §13 v2.4 — *signal* (Level 1, r₂/r₃ vs r₁) and *rule* (Level 2, share of seeds with test risk > α, risk-controlled vs hand-set). Add the rule part to the M2b tables (`figures/`), including tile and patient tracks.
-5. **Score for Stage 3 (Q5):** fixed by the §5 v2.4 criterion (lowest mean patient-level AURC over the three levels among r₁/r₂/r₃). Compute it **with a script** from the M2b results (`figures/out/primary_score.json`) and check it gives CONCHv1.5 → r₁, ResNet-50 → r₃. If it doesn't, stop and report.
-6. **α = 5% (Q6):** stays, reported as "not certifiable" where nothing passes.
-7. **Suggestion accepted:** store the number of answered test queries (and errors) in `split_metrics.csv` for every rule, α and query group; rerun the M2b summaries so the tables include it.
+## Decisions on the M4a open questions
+1. **RQ1 rule part:** keep the v2.4 per-cell rule as pre-registered (ties = not met). Add the pooled binomial version (§13 post hoc) next to it.
+2. **RQ2 inference:** keep the v2.4 rule as the primary decision. Add the sensitivity versions (Wilcoxon also required; hospital-cluster bootstrap; leave-one-Group-B-hospital-out).
+3. **Confound:** standardised risk, FPIR and wrong-vote rate are the main way to show it. Add the diagnosis-standardised ΔAUROC. **The Stage 2 risk–coverage figure is misleading as it stands** (unseen curves sit below seen ones only because Group B has fewer no-match patients): make the main version prevalence-standardised and keep the raw one for the supplement.
+4. **RQ2 risk part:** the risk-controlled rule, at any α, counted only with ≥ 3 certified seeds.
+5. **H6:** decided after M3; keep the ResNet-50 comparison descriptive and add the (AUROC − 0.5) drop.
+6. **4×4 deviations:** accepted; supportive only.
+7. **Not-done suggestions:** drop the trivial hospital-only AUROC and the per-split FNIR@1% from the Stage 2 tables, rename the `stage1_*` prefix of Stage 2 tables to `stage2_*`, and shrink `paper_numbers.json` to the numbers actually quoted (keep a full export separately if useful).
 
-## Tasks (Stage 2, patient level, v2.3 splits, both encoders)
-1. **Cross-site queries:** every Group B patient of each split is a query (match if its diagnosis is in that split's archive, no-match otherwise). Same archive, same frozen thresholds from the Group A calibration set — nothing is refitted.
-2. **Metrics per encoder × level × score × rule × α:** the Stage 1 set (AUROC, FPR@95%TPR, FNIR@FPIR 5% per split and 1% pooled across seeds, AURC, test risk vs α, coverage, false-refusal rate, closed-set top-1/top-5 macro-F1, answered counts), for the **unseen-site** queries, next to the seen-site numbers.
-3. **RQ2 (§13):** per encoder, level and score: ΔAUROC = seen − unseen (bootstrap CI over patients, Wilcoxon over seeds), and the share of certified seeds whose unseen-site test risk > α, with CIs. State per cell whether degradation is declared.
-4. **H6 (encoder robustness):** compare the ΔAUROC and the Level-2 change between CONCHv1.5 and ResNet-50.
-5. **Hospital view:** results per Group B hospital (number of patients, AUROC, risk at the frozen threshold), to see whether a few hospitals drive the drop.
-6. **Confound-free check:** run the prepared TCGA 4×4 design (`configs/m4_tcga4x4.yaml`) at patient level, as published (brokers stay in its unseen group), plus the Greater Poland Cancer Center + Johns Hopkins sensitivity check.
-7. **Outputs:** per-query files for the unseen-site queries (same columns as Stage 1, plus the Group B hospital), `results/m4a_stage2/`, `make stage2-patient`.
-8. **Figures and tables from scripts only:** seen vs unseen risk–coverage curves per score (CONCHv1.5 and ResNet-50), a test-risk-vs-α plot for frozen thresholds (seen vs unseen), the ΔAUROC table with CIs, the per-hospital table, and `paper_numbers.json` updated.
-9. **Report** `reports/M4a_stage2_patient.md` with the RQ2 decision per cell, the H6 comparison, plausibility flags, deviations and open questions. Do not start Stage 3 (repairs).
+## Part A — M4a follow-ups (separate commit)
+Implement items 1, 2, 3 and 7 above, regenerate figures and tables, and add a short "M4a addendum" section at the end of `reports/M4a_stage2_patient.md` with the new numbers. Every table and figure from `figures/` scripts.
+
+## Part B — M4b: Stage 3 (repairs), following §9 v2.5
+1. **Repairs** (each switched on alone, on Group B queries only, statistics per Group B hospital from its unlabelled query tiles):
+   - centring; ComBat with the archive as reference batch (empirical Bayes; record the package and version);
+   - Z-norm on each encoder's primary score (CONCHv1.5 r₁, ResNet-50 r₃);
+   - local recalibration (30 labelled patients per eligible hospital, ≥ 60 patients; sensitivity: 50 cases, and one pooled τ̂_B);
+   - Reinhard, CONCHv1.5 only: normalise each Group B hospital's tiles to the split archive's lαβ statistics (tissue pixels only), re-encode on the laptop GPU. Estimate the time first: about 10 seeds × ~9,000 tiles at ~20 tiles/s ≈ 75 min, which I approve. Store the re-encoded features under `features/conch_v15_reinhard/` with the encoder fingerprint, and make it resumable.
+2. **Metrics:** all Stage 2 metrics per repair vs no repair on the same queries, for r₁ / r₂ / r₃ (embedding and image repairs) and the primary score (Z-norm, recalibration); gap closed (§12) where Stage 2 declared degradation; closed-set top-5 accuracy and true-label macro-F1 vs no repair.
+3. **RQ3 decision (§13):** a repair "works" if it closes ≥ 50% of the gap with ≤ 2 points closed-set loss (Z-norm and recalibration: gap closed in standardised risk and coverage terms). Per encoder × level × score, with CIs and Wilcoxon.
+4. **Checks:** assert the archive embeddings and the Stage 1 thresholds are byte-identical before and after each repair; assert no Group B label enters any repair except the recalibration patients, which are excluded from that hospital's test queries; a test that centring is ComBat with the scale fixed to 1 and no shrinkage.
+5. **Outputs:** `results/m4b_stage3/`, `make stage3-patient`; figures (gap closed per repair, prevalence-standardised risk–coverage with/without repair, closed-set change) and tables from `figures/` only; `paper_numbers.json` updated.
+6. **Report** `reports/M4b_stage3_patient.md`: RQ3 per cell, which repair helps where, what recalibration costs (labelled cases, eligible hospitals), the per-hospital view (including Barretos), plausibility, deviations and open questions.
 
 Reviewer subagent, REPRODUCE.md section, commit, push, stop.
