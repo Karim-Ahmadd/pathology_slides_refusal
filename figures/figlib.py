@@ -40,6 +40,7 @@ TRACK_NAMES = {"tile": "tile (v2.2 splits)", "patient": "patient (v2.3 splits)",
                "tcga4x4_unseen_gpcc_jhu": "4x4 design, unseen sites GPCC + JHU"}
 STAGE1_TRACKS = ("tile", "patient", "patient_v22splits")
 RQ2_DIR = ROOT / "results" / "m4a_stage2" / "rq2"
+STAGE3_DIR = ROOT / "results" / "m4b_stage3"                  # M4b Stage 3: <repair>/<encoder>/per_query, rq3/
 
 
 def sha256(path: Path) -> str:

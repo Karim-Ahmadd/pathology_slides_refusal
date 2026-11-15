@@ -10,6 +10,10 @@ Writes figures/out/paper_numbers.json:
   primary_score.<encoder>                        from figures/out/primary_score.json
   stage2.posthoc.<variant>.<encoder>.<level>.<metric>.<score>[.<rule>.<alpha>]
                                                  from results/m4a_stage2/rq2_posthoc/sensitivity.csv (v2.5 post hoc)
+  stage3.decision.<encoder>.<level>.<repair>.<score>.<metric>[.<alpha>]   from results/m4b_stage3/rq3/decisions.csv
+  stage3.<encoder>.<level>.<repair>.<metric>.<score>[.<rule>.<alpha>]      from results/m4b_stage3/rq3/repair_metrics.csv
+                                                 (main metrics; risk-controlled rule; seen / none / repaired / diff /
+                                                 gap closed with CIs)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
 
 v2.5: paper_numbers.json keeps only the numbers the text quotes (QUOTED filter below: main tracks, main scores and
@@ -30,7 +34,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from figlib import OUT, ROOT, RQ2_DIR, available_tracks, n_seeds_per_level, read_summary, write_sidecar  # noqa: E402
+from figlib import (OUT, ROOT, RQ2_DIR, STAGE3_DIR, available_tracks, n_seeds_per_level, read_summary,  # noqa: E402
+                    write_sidecar)
 
 SPLIT_DIRS = ["splits", "splits_v23", "splits_4x4"]
 RQ2_KEYS = {   # file -> columns forming the key after stage2.<comparison>
@@ -123,6 +128,23 @@ def main() -> int:
             out[".".join(x for x in parts if x)] = {k: _num(v) for k, v in r.items()
                                                      if k in {"value", "ci_low", "ci_high", "wilcoxon_p",
                                                               "seeds_certified", "unseen_support_share"}}
+    s3 = STAGE3_DIR / "rq3"
+    if (s3 / "decisions.csv").is_file() and (s3 / "repair_metrics.csv").is_file():
+        inputs += [s3 / "decisions.csv", s3 / "repair_metrics.csv"]
+        for r in pd.read_csv(s3 / "decisions.csv").to_dict("records"):
+            parts = ["stage3", "decision", r["encoder"], r["level"], r["repair"], r["score"], r["metric"], _part(r["alpha"])]
+            out[".".join(x for x in parts if x)] = {k: (_num(v) if isinstance(v, (int, float)) and not isinstance(v, bool)
+                                                        else v) for k, v in r.items()
+                                                    if k not in {"encoder", "level", "repair", "score", "metric", "rule",
+                                                                 "alpha"}}
+        keep = {"auroc", "risk_std", "coverage_std", "risk", "coverage", "fpir", "wrong_vote_rate", "top5_accuracy",
+                "top5_macro_f1_true_labels"}
+        fields = [f"{s}{c}" for s in ("seen", "none", "repaired", "diff", "gap_closed") for c in ("", "_ci_low", "_ci_high")]
+        m = pd.read_csv(s3 / "repair_metrics.csv", dtype={"score": str, "rule": str})
+        m[["score", "rule"]] = m[["score", "rule"]].fillna("")
+        for r in m[m.metric.isin(keep) & m.rule.isin(["", "risk_controlled"])].to_dict("records"):
+            parts = ["stage3", r["encoder"], r["level"], r["repair"], r["metric"], r["score"], r["rule"], _part(r["alpha"])]
+            out[".".join(x for x in parts if x)] = {**{k: _num(r[k]) for k in fields}, "wilcoxon_p": _num(r["wilcoxon_p"])}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)
