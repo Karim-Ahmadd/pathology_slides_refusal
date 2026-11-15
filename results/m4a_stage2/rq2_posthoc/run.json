@@ -1,0 +1,10 @@
+{
+  "run_id": "m4a_stage2/rq2_posthoc",
+  "git_commit": "d9e5c4e5b9a3e9bd62f5cfe0fb9a24991e769ddd",
+  "git_dirty": false,
+  "code_sha256": "6df9367fb4c63074e596521200d05d6faea56794965218385ff6167347b0b254",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-15T03:04:31+00:00",
+  "host": "a1d78c1c39ea",
+  "python": "3.11.10"
+}

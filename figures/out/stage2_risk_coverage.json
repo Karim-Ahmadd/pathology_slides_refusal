@@ -1,7 +1,7 @@
 {
   "name": "stage2_risk_coverage",
   "script": "figures/fig_stage2.py",
-  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/conch_v15/per_query/far_seed0.csv.gz": "c063ef6f06acd92d8c3fb97de37606aa82722e443407dac3ab6de8c239c0029f",

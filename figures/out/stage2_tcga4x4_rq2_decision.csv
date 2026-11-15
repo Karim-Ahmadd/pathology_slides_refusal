@@ -5,16 +5,16 @@ CONCHv1.5,ho_BRCA,r₃,"0.014 [-0.056, 0.085]",0.5566,no,α=0.05: not certifiabl
 CONCHv1.5,ho_BRCA,Mahalanobis gate,"0.114 [0.016, 0.211]",0.0020,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],yes
 CONCHv1.5,ho_COAD,r₁,"-0.010 [-0.052, 0.039]",0.1309,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
 CONCHv1.5,ho_COAD,r₂,"0.046 [-0.095, 0.190]",0.0840,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
-CONCHv1.5,ho_COAD,r₃,"0.069 [-0.055, 0.201]",0.1309,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds),no
-CONCHv1.5,ho_COAD,Mahalanobis gate,"-0.001 [-0.046, 0.049]",0.9219,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds),no
+CONCHv1.5,ho_COAD,r₃,"0.069 [-0.055, 0.201]",0.1309,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+CONCHv1.5,ho_COAD,Mahalanobis gate,"-0.001 [-0.046, 0.049]",0.9219,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
 CONCHv1.5,ho_LUAD,r₁,"0.037 [-0.095, 0.185]",0.0273,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
 CONCHv1.5,ho_LUAD,r₂,"0.112 [-0.011, 0.247]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/7 seeds > α],no
 CONCHv1.5,ho_LUAD,r₃,"0.140 [0.013, 0.265]",0.0039,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,yes
-CONCHv1.5,ho_LUAD,Mahalanobis gate,"0.080 [-0.042, 0.208]",0.0059,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds),no
+CONCHv1.5,ho_LUAD,Mahalanobis gate,"0.080 [-0.042, 0.208]",0.0059,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
 CONCHv1.5,ho_LUSC,r₁,"0.130 [0.005, 0.264]",0.0020,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α],yes
 CONCHv1.5,ho_LUSC,r₂,"-0.058 [-0.152, 0.042]",0.0840,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α],no
 CONCHv1.5,ho_LUSC,r₃,"-0.104 [-0.204, 0.005]",0.0059,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
-CONCHv1.5,ho_LUSC,Mahalanobis gate,"0.085 [-0.054, 0.224]",0.0137,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds),no
+CONCHv1.5,ho_LUSC,Mahalanobis gate,"0.085 [-0.054, 0.224]",0.0137,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
 ResNet-50,ho_BRCA,r₁,"0.119 [-0.038, 0.288]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_BRCA,r₂,"0.025 [-0.105, 0.145]",0.4922,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_BRCA,r₃,"0.145 [0.040, 0.251]",0.0020,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,yes
@@ -24,7 +24,7 @@ ResNet-50,ho_COAD,r₂,"0.020 [-0.100, 0.147]",0.3750,no,α=0.05: not certifiabl
 ResNet-50,ho_COAD,r₃,"0.026 [-0.083, 0.147]",0.2754,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_COAD,Mahalanobis gate,"0.170 [-0.005, 0.339]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_LUAD,r₁,"-0.068 [-0.230, 0.101]",0.0039,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
-ResNet-50,ho_LUAD,r₂,"0.007 [-0.110, 0.125]",0.6953,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds),no
+ResNet-50,ho_LUAD,r₂,"0.007 [-0.110, 0.125]",0.6953,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
 ResNet-50,ho_LUAD,r₃,"0.010 [-0.098, 0.124]",0.6250,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_LUAD,Mahalanobis gate,"-0.005 [-0.168, 0.169]",0.9219,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_LUSC,r₁,"0.010 [-0.156, 0.171]",0.5566,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no

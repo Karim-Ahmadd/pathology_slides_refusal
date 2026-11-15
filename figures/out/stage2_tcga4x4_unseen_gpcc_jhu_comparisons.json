@@ -1,0 +1,15 @@
+{
+  "name": "stage2_tcga4x4_unseen_gpcc_jhu_comparisons",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/differences.csv": "14fa3c54228c3f88ca17c5ff2cbbd4031583c520eb37b8b17e8d6064793bca9e",
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/wilcoxon.csv": "a056f28d5a9c8db6d6abaebb76e5c413372706664ca585aafa2681473ac9fe35"
+  },
+  "outputs": [
+    "figures/out/stage2_tcga4x4_unseen_gpcc_jhu_comparisons.csv",
+    "figures/out/stage2_tcga4x4_unseen_gpcc_jhu_comparisons.md",
+    "figures/out/stage2_tcga4x4_unseen_gpcc_jhu_comparisons.tex"
+  ]
+}

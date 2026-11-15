@@ -1,0 +1,15 @@
+{
+  "name": "stage2_unseen_comparisons",
+  "script": "figures/tables_stage1.py",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_stage2/differences.csv": "73caf9a4b2a5950d3c3b1a24b3c47c172d003edcc75ba763a312645704f82e77",
+    "results/m4a_stage2/wilcoxon.csv": "8f1937e481a401a09db951c7ed926b3b187b53c5612c982bcaefb3a8b831eef5"
+  },
+  "outputs": [
+    "figures/out/stage2_unseen_comparisons.csv",
+    "figures/out/stage2_unseen_comparisons.md",
+    "figures/out/stage2_unseen_comparisons.tex"
+  ]
+}

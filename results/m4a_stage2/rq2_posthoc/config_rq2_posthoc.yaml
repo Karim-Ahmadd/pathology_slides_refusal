@@ -1,0 +1,21 @@
+title: M4a post hoc RQ2 sensitivity checks (v2.5)
+seen: results/m2b_stage1
+unseen: results/m4a_stage2
+scores:
+- r1
+- r2
+- r3
+- maha
+rules:
+- risk_controlled
+alphas:
+- 0.05
+- 0.1
+- 0.2
+min_seeds: 3
+bootstrap:
+  n_boot: 1000
+  patient_seed: 2026
+  hospital_seed: 2027
+leave_out_hospital: Barretos Cancer Hospital
+out_dir: results/m4a_stage2/rq2_posthoc

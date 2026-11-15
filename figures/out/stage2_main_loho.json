@@ -1,0 +1,15 @@
+{
+  "name": "stage2_main_loho",
+  "script": "figures/table_rq2_sensitivity.py",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4a_stage2/rq2/delta_auroc.csv": "c632417d07c21be6c9765b5388733b200b02d27fb70809c178e803d3c879a66a",
+    "results/m4a_stage2/rq2_posthoc/loho.csv": "e4392933d463507d99235ff5e18f4c8079db6b453b3a9903a151e42fb40ed8a9"
+  },
+  "outputs": [
+    "figures/out/stage2_main_loho.csv",
+    "figures/out/stage2_main_loho.md",
+    "figures/out/stage2_main_loho.tex"
+  ]
+}

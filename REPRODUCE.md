@@ -367,3 +367,32 @@ $R python figures/make_all.py
 Tolerance: same features: exact; re-extracted features: ±0.01 on AUROC, ±1 seed on certified counts.
 
 **Determinism:** the same as M2b. The RQ2 bootstrap uses seed 2026, with one Poisson count per patient shared by seen and unseen queries and by both encoders.
+
+### M4a follow-ups (v2.5 post hoc checks, CPU)
+
+**Image:** `pathorefusal:0.3.0`. **Hardware:** CPU only, about 2 GB RAM. **Prerequisites:** the committed M2b and M4a per-query files; no features needed (replication level 1).
+
+**Time:** RQ2 post hoc checks with 1,000 replicates take about 15 min on 8 workers. `make figures` takes about 1 min.
+
+**Releasable outputs (committed):** `results/m4a_stage2/rq2_posthoc/`:
+- `sensitivity.csv`: hospital-cluster bootstrap, without Barretos Cancer Hospital, diagnosis-standardised ΔAUROC;
+- `loho.csv`: leave-one-Group-B-hospital-out.
+
+```bash
+make stage2-posthoc    # = $R python scripts/rq2_posthoc.py --config configs/m4a_posthoc.yaml
+make figures           # adds rq1_rule_pooled, stage2_main_rq2_sensitivity, stage2_main_loho, stage2_risk_coverage(_raw)
+```
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| Point ΔAUROC of every post hoc variant with unit weights | equals `results/m4a_stage2/rq2/delta_auroc.csv` (main) exactly |
+| Cells declared degraded (r-scores, of 9): primary / hospital-cluster / without Barretos / diagnosis-standardised | CONCHv1.5 7 / 0 / 6 / 2; ResNet-50 7 / 4 / 7 / 6 |
+| CONCHv1.5 near r₁ ΔAUROC, hospital-cluster bootstrap | +0.048 [−0.025, 0.107] |
+| CONCHv1.5 very_near r₁, diagnosis-standardised ΔAUROC | +0.024 [−0.003, 0.054] |
+| Pooled RQ1 rule, patient track, CONCHv1.5, α = 20% | risk-controlled 2/56, hand-set 24/71 runs with risk > α |
+| `paper_numbers.json` / `paper_numbers_full.json.gz` | 3,264 / 32,272 numbers |
+| `make test` | `128 passed` at commit `d9e5c4e` |
+
+Tolerance: exact. Bootstrap seeds: 2026 for patients (as in `rq2_stage2.py`) and 2027 for hospitals.

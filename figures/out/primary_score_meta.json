@@ -1,7 +1,7 @@
 {
   "name": "primary_score_meta",
   "script": "figures/primary_score.py",
-  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
   "code_dirty": false,
   "inputs": {
     "configs/m4a_stage2.yaml": "91fab38fcc0904b5037530687bc883f7abae08f83f12e04e7c974946f58fc3b7",

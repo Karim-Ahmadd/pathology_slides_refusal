@@ -1,7 +1,7 @@
 {
   "name": "paper_numbers_meta",
   "script": "figures/paper_numbers.py",
-  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
   "code_dirty": false,
   "inputs": {
     "figures/out/primary_score.json": "712cb058525ec387cd97924c82e633b308ab95912f2159f97b889735e0a877f0",
@@ -20,6 +20,7 @@
     "results/m4a_stage2/rq2/frozen_thresholds.csv": "9eb3f466f73977868bfe780b933c4a1933233d43219cd5e1e1f82ad7af781636",
     "results/m4a_stage2/rq2/h6.csv": "2be5d38fc2a144fe3115b8e18fe791c4e26f72a52db0abee141ef40c6ac3c95e",
     "results/m4a_stage2/rq2/pooled_fnir.csv": "5fc6ce1185dd1c50e45aebeb643ec615b2fc6f485abc73cd9cbb2c22edbd47b8",
+    "results/m4a_stage2/rq2_posthoc/sensitivity.csv": "ccef2563c82573bd5d9161f88f07a617b5381c372778952c165cc3ef5ed762e5",
     "results/m4a_stage2/summary.csv": "00344e3760006a6f6687a255cb195e86c27b1f2ca73181d114a5f53ae8e55bf6",
     "results/m4a_tcga4x4/seen/conch_v15/thresholds.csv": "5c42887f4e0ffedcbfb2726b23099e7d9b13a9cf18e19b06ea7e084b471f983f",
     "results/m4a_tcga4x4/seen/resnet50/thresholds.csv": "dfc0bd0f42fc462e9c5dac3f1356a0fbda8935a935536454f1fbd1efe49ee097",
@@ -35,6 +36,7 @@
     "results/splits_v23/summary.csv": "ed2467af6145fe8809c69d31bc6a336e8b66f60dc9a47202fa181b4c24e09fa0"
   },
   "outputs": [
-    "figures/out/paper_numbers.json"
+    "figures/out/paper_numbers.json",
+    "figures/out/paper_numbers_full.json.gz"
   ]
 }

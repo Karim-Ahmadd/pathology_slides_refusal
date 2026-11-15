@@ -1,7 +1,7 @@
 {
   "name": "stage2_tcga4x4_gpcc_jhu_rq2_decision",
   "script": "figures/tables_stage2.py",
-  "git_commit": "81d2d2061a3819d61329ac3ecb062dee6168dcdb",
+  "git_commit": "6723a5c1510e7ae59fd4c42ae71394033b40e4bd",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/delta_auroc.csv": "c632417d07c21be6c9765b5388733b200b02d27fb70809c178e803d3c879a66a",

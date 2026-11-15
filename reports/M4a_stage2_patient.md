@@ -365,3 +365,60 @@ These are the risk-controlled rows of `figures/out/stage2_main_frozen.md`, rows 
   - `REPRODUCE.md`
   - `results/{m2_stage1,m2b_stage1,m2b_stage1_v22splits}/`: `split_metrics.csv` and `summary.csv` gained the stored counts, with values otherwise unchanged
 - **Unchanged:** `data/MANIFEST.yaml` (no new external files).
+
+## M4a addendum (v2.5 follow-ups; post hoc checks fixed before any Stage 3 result was seen)
+Code `d9e5c4e`, run from a clean clone (`results/m4a_stage2/rq2_posthoc/run.json`: `git_dirty: false`). Every number below is copied from the generated tables named in each item.
+
+**Decisions applied**
+- **RQ2 risk part (`stage2_main_rq2_decision.md`):** counted only with ≥ 3 certified seeds.
+  - The one cell that fired before (CONCHv1.5 far r₃, α = 10%, 2 seeds) is now marked "few seeds, not counted".
+  - The declared cells stay at **7 of 9 per encoder**, because that cell's AUROC drop is declared anyway.
+  - No cell is now declared through the risk part.
+- **RQ1 rule part (`rq1_rule.md`):** ties now count as not met, shown as "no (tie with HS)".
+  - Patient track, CONCHv1.5: 3 such cells (far r₁ α = 5%; far r₃ and near r₃ at α = 20%).
+  - CONCHv1.5 rule met: 2 / 5 / 5 cells at α = 5% / 10% / 20%.
+- **Table cleanup:**
+  - Stage 2 per-track tables are renamed `stage2_<track>_*` (were `stage1_unseen_*` and `stage1_tcga4x4_*`).
+  - The trivial hospital-only AUROC and the per-split FNIR@FPIR 1% are dropped from them.
+  - `paper_numbers.json`: 3,264 quoted numbers (0.65 MB, was 6.2 MB). The full set of 32,272 is in `paper_numbers_full.json.gz`.
+
+**RQ1 rule part, pooled (`rq1_rule_pooled.md`, post hoc).** Patient track (v2.3 splits), CONCHv1.5, share of runs with test risk > α:
+
+| α | Risk-controlled | Hand-set | Fisher p |
+|---|---|---|---|
+| 10% | 0/18 [0.000, 0.185] | 19/52 [0.236, 0.510] | 0.0016 |
+| 20% | 2/56 = 0.036 [0.004, 0.123] | 24/71 = 0.338 | < 0.0001 |
+
+- **Consistent with the guarantee:** the risk-controlled failure share is consistent with ≤ δ = 5% in every pooled cell.
+- **ResNet-50:** certifies too rarely for a comparison.
+
+**RQ2 sensitivity checks (`stage2_main_rq2_sensitivity.md`, `stage2_main_loho.md`, post hoc).** Cells declared degraded, of the 9 r-score cells per encoder:
+
+| Version | CONCHv1.5 | ResNet-50 |
+|---|---|---|
+| Primary (v2.4 rule, ≥ 3 seeds) | 7 | 7 |
+| + Wilcoxon p < 0.05 for the AUROC part | 2 | 6 |
+| Hospital-cluster bootstrap | **0** | 4 |
+| Without Barretos Cancer Hospital | 6 | 7 |
+| Diagnosis-standardised ΔAUROC, CI > 0 | 2 | 6 |
+
+- **Hospital-cluster bootstrap:** resampling the Group B hospitals widens every CONCHv1.5 CI to include 0 (e.g. near r₁ +0.048 [−0.025, 0.107]).
+  - The CONCHv1.5 drop is consistent in direction but not stable across which hospitals are unseen.
+  - ResNet-50's far r₁ / r₃ and near r₃ drops survive it.
+- **Barretos is not the driver:** removing it leaves the CONCHv1.5 drops in place (6 of 9 cells).
+- **Leave-one-hospital-out:** the sign of ΔAUROC holds for every hospital in all r-score cells except CONCHv1.5 far r₁, CONCHv1.5 very_near r₃ and ResNet-50 near r₁. All three are already non-significant and can cross 0.
+- **Diagnosis-standardised ΔAUROC:** at CONCHv1.5 very_near r₁ it shrinks from +0.059 to +0.024 [−0.003, 0.054]. Part of that drop is case mix.
+  - Near r₁ is unaffected: +0.052 [0.028, 0.079].
+  - Every unseen diagnosis also occurs on the seen side, so the weights cover all unseen queries (support share 1.0).
+- **Prevalence-standardised risk–coverage (`stage2_risk_coverage.png`, now the main version; raw in `stage2_risk_coverage_raw.png`):**
+  - With unseen queries reweighted to the seen no-match share, the unseen curves lie on or above the seen ones at every level.
+  - The earlier "unseen below seen" picture came from the no-match share alone.
+
+**What this changes for RQ2:**
+- The pre-registered decision stands (7 of 9 per encoder).
+- The CONCHv1.5 AUROC drop is small (0.04–0.07) and depends on which hospitals are unseen. With the hospital-cluster bootstrap it is not significant.
+- ResNet-50's drop at far is robust to every check.
+- The risk picture is unchanged: risk is higher at unseen sites once standardised, but no α-level cell crosses α with ≥ 3 certified seeds.
+
+**New open question (addendum):**
+- Should the hospital-cluster bootstrap become the primary CI for any future cross-site claim, given that hospitals, not patients, are the unit of the shift? Currently it is post hoc.
