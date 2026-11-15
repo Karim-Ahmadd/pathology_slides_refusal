@@ -1,0 +1,94 @@
+encoder,level,repair,score,metric,rule,alpha,stage2_declared,seen,none,repaired,gap_closed,gap_closed_ci_low,gap_closed_ci_high,diff,diff_ci_low,diff_ci_high,wilcoxon_p,closed_set_loss_top5_accuracy,closed_set_loss_top5_macro_f1,n_paired_seeds,coverage_std_change,verdict
+conch_v15,far,centring,r1,auroc,,,False,0.786809,0.804545,0.720793,,-1663.22,-5.19713,-0.0837516,-0.0976777,-0.0703293,0.00195312,0.0561739,0.048276,10,,no degradation declared
+conch_v15,far,centring,r2,auroc,,,True,0.546663,0.502628,0.538546,0.815666,0.255117,1.95724,0.0359179,0.0100052,0.0625375,0.0195312,0.0561739,0.048276,10,,does not work
+conch_v15,far,centring,r3,auroc,,,True,0.839899,0.803902,0.750636,-1.47971,-3.69903,-0.715587,-0.0532656,-0.0704233,-0.0362533,0.0136719,0.0561739,0.048276,10,,does not work
+conch_v15,near,centring,r1,auroc,,,True,0.808545,0.76059,0.732542,-0.584871,-1.28806,-0.27216,-0.0280476,-0.0405427,-0.0157013,0.0644531,0.0657672,0.066786,10,,does not work
+conch_v15,near,centring,r2,auroc,,,True,0.711208,0.670211,0.664507,-0.139114,-1.15022,0.360196,-0.00570331,-0.0270469,0.0178519,0.769531,0.0657672,0.066786,10,,does not work
+conch_v15,near,centring,r3,auroc,,,True,0.80608,0.762005,0.716241,-1.0383,-2.63404,-0.478821,-0.0457635,-0.0637066,-0.0275348,0.0839844,0.0657672,0.066786,10,,does not work
+conch_v15,very_near,centring,r1,auroc,,,True,0.711406,0.652877,0.653394,0.00883684,-0.273308,0.222383,0.00051721,-0.0125081,0.0125132,0.921875,0.0897822,0.0937544,10,,does not work
+conch_v15,very_near,centring,r2,auroc,,,True,0.626891,0.555992,0.576685,0.29187,-0.0493359,0.627032,0.0206935,-0.00314264,0.0460695,0.160156,0.0897822,0.0937544,10,,does not work
+conch_v15,very_near,centring,r3,auroc,,,False,0.672673,0.663918,0.667576,0.417816,-1.61912,7.49316,0.00365798,-0.0128605,0.0206164,0.625,0.0897822,0.0937544,10,,no degradation declared
+conch_v15,far,combat,r1,auroc,,,False,0.786809,0.804545,0.730481,,-1431.12,-4.80673,-0.0740636,-0.0878178,-0.0611717,0.00585938,0.0648426,0.0570715,10,,no degradation declared
+conch_v15,far,combat,r2,auroc,,,True,0.546663,0.502628,0.54477,0.957003,0.407545,2.36554,0.0421417,0.0153267,0.0682192,0.00976562,0.0648426,0.0570715,10,,does not work
+conch_v15,far,combat,r3,auroc,,,True,0.839899,0.803902,0.743594,-1.67534,-4.16324,-0.8318,-0.0603077,-0.0781937,-0.0426272,0.00976562,0.0648426,0.0570715,10,,does not work
+conch_v15,near,combat,r1,auroc,,,True,0.808545,0.76059,0.727279,-0.694614,-1.5204,-0.33726,-0.0333103,-0.0488793,-0.0197509,0.0488281,0.0762634,0.0771419,10,,does not work
+conch_v15,near,combat,r2,auroc,,,True,0.711208,0.670211,0.6655,-0.1149,-1.04787,0.380595,-0.00471058,-0.0265997,0.0185399,0.845703,0.0762634,0.0771419,10,,does not work
+conch_v15,near,combat,r3,auroc,,,True,0.80608,0.762005,0.70857,-1.21236,-3.11188,-0.619368,-0.0534351,-0.0715282,-0.0363148,0.0195312,0.0762634,0.0771419,10,,does not work
+conch_v15,very_near,combat,r1,auroc,,,True,0.711406,0.652877,0.652773,-0.00177442,-0.295522,0.217463,-0.000103855,-0.0138329,0.013273,0.921875,0.0940269,0.0992215,10,,does not work
+conch_v15,very_near,combat,r2,auroc,,,True,0.626891,0.555992,0.577709,0.306307,-0.0235499,0.640837,0.021717,-0.00128439,0.0475216,0.160156,0.0940269,0.0992215,10,,does not work
+conch_v15,very_near,combat,r3,auroc,,,False,0.672673,0.663918,0.668339,0.504992,-2.04902,7.1063,0.00442121,-0.0139013,0.0246554,0.769531,0.0940269,0.0992215,10,,no degradation declared
+conch_v15,far,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0465709,no degradation declared
+conch_v15,far,recal30,r1,risk_std,risk_controlled,0.2,False,0.16491,0.170337,0.0934107,14.1741,0.767889,50.824,-0.0769266,-0.171208,0.0230763,0.5,0,0,3,-0.102478,no degradation declared
+conch_v15,near,recal30,r1,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,-0.127888,not computable (< 3 seeds with values on all sides)
+conch_v15,near,recal30,r1,risk_std,risk_controlled,0.2,True,0.155039,0.0505051,0.159115,,-338.879,-7.03224,0.10861,0.0209978,0.203405,1,0,0,1,-0.239179,not computable (< 3 seeds with values on all sides)
+conch_v15,very_near,recal30,r1,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,-0.0276708,not computable (< 3 seeds with values on all sides)
+conch_v15,very_near,recal30,r1,risk_std,risk_controlled,0.2,True,0.110425,0.0263158,0.0797889,,-35.1431,17.2404,0.0534731,-0.0225944,0.130881,1,0,0,2,-0.0863027,not computable (< 3 seeds with values on all sides)
+conch_v15,far,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0465709,no degradation declared
+conch_v15,far,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.156456,0.115418,0.124304,,-17.8718,12.3261,0.0088864,-0.0478052,0.0660468,1,0,0,2,-0.10062,no degradation declared
+conch_v15,near,recal30_pooled,r1,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,-0.127888,not computable (< 3 seeds with values on all sides)
+conch_v15,near,recal30_pooled,r1,risk_std,risk_controlled,0.2,True,0.127519,0.104731,0.292691,,-125.782,-1.16528,0.18796,0.111032,0.266645,0.5,0,0,2,-0.17981,not computable (< 3 seeds with values on all sides)
+conch_v15,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,-0.0276708,not computable (< 3 seeds with values on all sides)
+conch_v15,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.130836,not computable (< 3 seeds with values on all sides)
+conch_v15,far,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0063657,no degradation declared
+conch_v15,far,recal50,r1,risk_std,risk_controlled,0.2,False,0.16491,0.0982611,0.173626,,-175.726,-0.00280617,0.0753654,0.0136233,0.136931,0.75,0,0,3,0.0298417,no degradation declared
+conch_v15,near,recal50,r1,risk_std,risk_controlled,0.1,True,0.0697674,0.030303,0.164681,,-234.223,-1.08595,0.134378,0.023635,0.247953,1,0,0,1,-0.110054,not computable (< 3 seeds with values on all sides)
+conch_v15,near,recal50,r1,risk_std,risk_controlled,0.2,True,0.139479,0.0929707,0.137622,,-34.5163,1.63542,0.0446511,-0.0232018,0.111357,0.5,0,0,3,-0.202842,no gap in this metric
+conch_v15,very_near,recal50,r1,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,-0.0318396,not computable (< 3 seeds with values on all sides)
+conch_v15,very_near,recal50,r1,risk_std,risk_controlled,0.2,True,0.128174,0.0757014,0.0615741,,-1.84304,39.4561,-0.0141273,-0.0765431,0.0545818,0.5,0,0,3,-0.0827171,no gap in this metric
+conch_v15,far,reinhard,r1,auroc,,,False,0.786809,0.804545,0.793608,,-225.013,-0.642256,-0.0109366,-0.0177389,-0.00390683,0.00585938,-0.00067902,-0.00488733,10,,no degradation declared
+conch_v15,far,reinhard,r2,auroc,,,True,0.546663,0.502628,0.503881,0.0284484,-0.601176,0.448202,0.00125273,-0.0173442,0.0202206,0.845703,-0.00067902,-0.00488733,10,,does not work
+conch_v15,far,reinhard,r3,auroc,,,True,0.839899,0.803902,0.789611,-0.397005,-1.21986,-0.0154432,-0.0142911,-0.0261848,-0.000799934,0.0839844,-0.00067902,-0.00488733,10,,does not work
+conch_v15,near,reinhard,r1,auroc,,,True,0.808545,0.76059,0.752359,-0.171641,-0.476254,0.0167765,-0.00823105,-0.0178174,0.00066267,0.193359,-0.00264309,-0.000159291,10,,does not work
+conch_v15,near,reinhard,r2,auroc,,,True,0.711208,0.670211,0.66841,-0.043916,-0.591396,0.339863,-0.00180044,-0.0167776,0.0132325,0.921875,-0.00264309,-0.000159291,10,,does not work
+conch_v15,near,reinhard,r3,auroc,,,True,0.80608,0.762005,0.763104,0.0249449,-0.330884,0.31342,0.00109946,-0.0117334,0.0138012,0.769531,-0.00264309,-0.000159291,10,,does not work
+conch_v15,very_near,reinhard,r1,auroc,,,True,0.711406,0.652877,0.636576,-0.278519,-0.572685,-0.13445,-0.0163014,-0.023678,-0.00881409,0.0136719,0.000228379,0.000209589,10,,does not work
+conch_v15,very_near,reinhard,r2,auroc,,,True,0.626891,0.555992,0.554946,-0.0147406,-0.223495,0.165485,-0.0010451,-0.013555,0.0120865,0.921875,0.000228379,0.000209589,10,,does not work
+conch_v15,very_near,reinhard,r3,auroc,,,False,0.672673,0.663918,0.652086,-1.35141,-11.8644,-0.0160216,-0.0118316,-0.0225784,-0.000673335,0.0488281,0.000228379,0.000209589,10,,no degradation declared
+conch_v15,far,znorm,r1,risk_std,risk_controlled,0.1,False,0.0432048,0.117572,0.274458,-2.10962,-19.9336,-0.780131,0.156886,0.0915748,0.22411,0.5,0,0,3,0.00635737,no degradation declared
+conch_v15,far,znorm,r1,risk_std,risk_controlled,0.2,False,0.131994,0.177274,0.238765,-1.35805,-10.6093,-0.255927,0.0614915,0.0188172,0.106305,0.3125,0,0,6,-0.0066644,no degradation declared
+conch_v15,near,znorm,r1,risk_std,risk_controlled,0.1,True,0.0556391,0.0679038,0.0987215,-2.51272,-26.8878,-0.085018,0.0308177,0.00303406,0.0621865,0.078125,0,0,7,-0.031816,does not work
+conch_v15,near,znorm,r1,risk_std,risk_controlled,0.2,True,0.126542,0.212088,0.20331,0.102602,-0.248841,0.394007,-0.00877719,-0.0376185,0.0167252,0.625,0,0,10,-0.0217766,does not work
+conch_v15,very_near,znorm,r1,risk_std,risk_controlled,0.1,True,0.0808175,0.0491473,0.0342124,,-3.63727,85.6189,-0.014935,-0.0608715,0.0292115,0.5,0,0,3,0.0022631,no gap in this metric
+conch_v15,very_near,znorm,r1,risk_std,risk_controlled,0.2,True,0.104312,0.133198,0.162064,-0.999273,-19.796,0.146626,0.0288655,-0.00554027,0.0636218,0.570312,0,0,9,0.00556685,does not work
+resnet50,far,centring,r1,auroc,,,True,0.534931,0.394031,0.372485,-0.152919,-0.273515,-0.0575294,-0.0215462,-0.0345397,-0.0088906,0.130859,0.0187412,0.0204555,10,,does not work
+resnet50,far,centring,r2,auroc,,,False,0.54797,0.521792,0.508291,-0.51572,-10.0863,0.586129,-0.0135008,-0.0433033,0.0185069,0.275391,0.0187412,0.0204555,10,,no degradation declared
+resnet50,far,centring,r3,auroc,,,True,0.664185,0.598878,0.576405,-0.344099,-0.966897,0.0166584,-0.0224723,-0.0467594,0.00148534,0.0488281,0.0187412,0.0204555,10,,does not work
+resnet50,near,centring,r1,auroc,,,False,0.628114,0.625649,0.628386,1.11052,-1.01867,6.05868,0.00273728,-0.00562153,0.0124555,0.625,0.0424196,0.0468956,10,,no degradation declared
+resnet50,near,centring,r2,auroc,,,True,0.639994,0.584083,0.557566,-0.474262,-1.50675,0.036763,-0.0265167,-0.0554126,0.00278707,0.193359,0.0424196,0.0468956,10,,does not work
+resnet50,near,centring,r3,auroc,,,True,0.654807,0.576488,0.5365,-0.510578,-1.11894,-0.156614,-0.0399882,-0.064243,-0.0152311,0.00976562,0.0424196,0.0468956,10,,does not work
+resnet50,very_near,centring,r1,auroc,,,True,0.588177,0.521243,0.498431,-0.3408,-0.672534,-0.17197,-0.0228112,-0.0324368,-0.012282,0.0839844,0.0453821,0.0447791,10,,does not work
+resnet50,very_near,centring,r2,auroc,,,True,0.579004,0.499137,0.499228,0.00114564,-0.439017,0.345531,9.14997e-05,-0.0293171,0.0316408,0.921875,0.0453821,0.0447791,10,,does not work
+resnet50,very_near,centring,r3,auroc,,,True,0.615483,0.573454,0.56806,-0.128337,-1.01464,0.347655,-0.0053939,-0.026192,0.0169055,0.556641,0.0453821,0.0447791,10,,does not work
+resnet50,far,combat,r1,auroc,,,True,0.534931,0.394031,0.373271,-0.147339,-0.284391,-0.0327132,-0.0207601,-0.0361279,-0.00495403,0.375,0.0306311,0.0286233,10,,does not work
+resnet50,far,combat,r2,auroc,,,False,0.54797,0.521792,0.525814,0.153632,-3.8749,1.80371,0.00402185,-0.027167,0.0356004,0.921875,0.0306311,0.0286233,10,,no degradation declared
+resnet50,far,combat,r3,auroc,,,True,0.664185,0.598878,0.584336,-0.222657,-0.840465,0.138615,-0.0145412,-0.0412939,0.0105676,0.232422,0.0306311,0.0286233,10,,does not work
+resnet50,near,combat,r1,auroc,,,False,0.628114,0.625649,0.645229,7.94347,0.398033,29.824,0.0195796,0.00767199,0.0318107,0.160156,0.0574288,0.0614532,10,,no degradation declared
+resnet50,near,combat,r2,auroc,,,True,0.639994,0.584083,0.56078,-0.416781,-1.36391,0.0890341,-0.0233029,-0.052493,0.00582115,0.232422,0.0574288,0.0614532,10,,does not work
+resnet50,near,combat,r3,auroc,,,True,0.654807,0.576488,0.533585,-0.547795,-1.20271,-0.187932,-0.042903,-0.0667325,-0.0169614,0.00585938,0.0574288,0.0614532,10,,does not work
+resnet50,very_near,combat,r1,auroc,,,True,0.588177,0.521243,0.488224,-0.493296,-0.95543,-0.269438,-0.0330185,-0.0444809,-0.0204041,0.232422,0.0455972,0.0486751,10,,does not work
+resnet50,very_near,combat,r2,auroc,,,True,0.579004,0.499137,0.50174,0.0325934,-0.372732,0.384195,0.00260315,-0.0252275,0.0335064,0.845703,0.0455972,0.0486751,10,,does not work
+resnet50,very_near,combat,r3,auroc,,,True,0.615483,0.573454,0.562026,-0.271899,-1.43134,0.238936,-0.0114277,-0.0339186,0.0116116,0.322266,0.0455972,0.0486751,10,,does not work
+resnet50,far,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal30,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0128722,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.00859886,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0128722,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.00859886,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal50,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0135678,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal50,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0107305,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal50,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,znorm,r3,risk_std,risk_controlled,0.2,True,0.210526,0.248317,0.496601,-6.56995,-46.6088,-0.585912,0.248284,0.0893424,0.409036,1,0,0,1,-0.00148904,not computable (< 3 seeds with values on all sides)
+resnet50,near,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,znorm,r3,risk_std,risk_controlled,0.2,True,0.122004,0.363397,0.443266,-0.330866,-2.55046,0.181201,0.0798687,-0.0619698,0.215457,0.179712,0,0,3,0.00270516,does not work
+resnet50,very_near,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,znorm,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)

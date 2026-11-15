@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3/reinhard/identity_check",
+  "git_commit": "3bdc791f85e9803f27de9c063d34749be2216cc1",
+  "git_dirty": false,
+  "code_sha256": "33cf91dd071f9e1a148dcb26545e2bf70edb88c6403d9a85cc186ba77fee4a44",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-15T04:42:16+00:00",
+  "host": "095b70edb5da",
+  "python": "3.11.10"
+}

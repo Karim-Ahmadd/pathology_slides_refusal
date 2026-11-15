@@ -1,0 +1,598 @@
+variant,split,level,seed,hospital,n_patients,eligible,pooled,n_recal,alpha,tau_b,tau_frozen,certified,recal_answered,recal_errors,bound,n_test
+recal30,far_seed0,far,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30,far_seed0,far,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed0,far,0,UCSF,55,False,,,,,,,,,,
+recal30,far_seed0,far,0,University Health Network,20,False,,,,,,,,,,
+recal30,far_seed0,far,0,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,far_seed0,far,0,Christiana Healthcare,101,True,False,30,0.2,inf,inf,False,0,0,1,71
+recal30,far_seed0,far,0,Duke,76,True,False,30,0.1,inf,inf,False,0,0,1,46
+recal30,far_seed0,far,0,Duke,76,True,False,30,0.2,0.878867,inf,True,16,0,0.17075,46
+recal50,far_seed0,far,0,Alberta Health Services,20,False,,,,,,,,,,
+recal50,far_seed0,far,0,Duke,76,False,,,,,,,,,,
+recal50,far_seed0,far,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed0,far,0,UCSF,55,False,,,,,,,,,,
+recal50,far_seed0,far,0,University Health Network,20,False,,,,,,,,,,
+recal50,far_seed0,far,0,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,far_seed0,far,0,Christiana Healthcare,101,True,False,50,0.2,inf,inf,False,0,0,1,51
+recal30_pooled,far_seed0,far,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,far_seed0,far,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed0,far,0,UCSF,55,False,,,,,,,,,,
+recal30_pooled,far_seed0,far,0,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,far_seed0,far,0,Christiana Healthcare,101,True,True,60,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,far_seed0,far,0,Duke,76,True,True,60,0.1,inf,inf,False,0,0,1,46
+recal30_pooled,far_seed0,far,0,Christiana Healthcare,101,True,True,60,0.2,inf,inf,False,0,0,1,71
+recal30_pooled,far_seed0,far,0,Duke,76,True,True,60,0.2,inf,inf,False,0,0,1,46
+recal30,far_seed1,far,1,MD Anderson,20,False,,,,,,,,,,
+recal30,far_seed1,far,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed1,far,1,UCSF,55,False,,,,,,,,,,
+recal30,far_seed1,far,1,University of Miami,20,False,,,,,,,,,,
+recal30,far_seed1,far,1,Washington University,20,False,,,,,,,,,,
+recal30,far_seed1,far,1,Barretos Cancer Hospital,82,True,False,30,0.1,inf,0.933496,False,0,0,1,52
+recal30,far_seed1,far,1,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.924,False,0,0,1,52
+recal30,far_seed1,far,1,Roswell Park,108,True,False,30,0.1,inf,0.933496,False,0,0,1,78
+recal30,far_seed1,far,1,Roswell Park,108,True,False,30,0.2,0.910498,0.924,True,16,0,0.17075,78
+recal50,far_seed1,far,1,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,far_seed1,far,1,MD Anderson,20,False,,,,,,,,,,
+recal50,far_seed1,far,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed1,far,1,UCSF,55,False,,,,,,,,,,
+recal50,far_seed1,far,1,University of Miami,20,False,,,,,,,,,,
+recal50,far_seed1,far,1,Washington University,20,False,,,,,,,,,,
+recal50,far_seed1,far,1,Roswell Park,108,True,False,50,0.1,inf,0.933496,False,0,0,1,58
+recal50,far_seed1,far,1,Roswell Park,108,True,False,50,0.2,0.909361,0.924,True,26,1,0.169831,58
+recal30_pooled,far_seed1,far,1,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,far_seed1,far,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed1,far,1,UCSF,55,False,,,,,,,,,,
+recal30_pooled,far_seed1,far,1,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,far_seed1,far,1,Washington University,20,False,,,,,,,,,,
+recal30_pooled,far_seed1,far,1,Barretos Cancer Hospital,82,True,True,60,0.1,inf,0.933496,False,0,0,1,52
+recal30_pooled,far_seed1,far,1,Roswell Park,108,True,True,60,0.1,inf,0.933496,False,0,0,1,78
+recal30_pooled,far_seed1,far,1,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.924,False,0,0,1,52
+recal30_pooled,far_seed1,far,1,Roswell Park,108,True,True,60,0.2,inf,0.924,False,0,0,1,78
+recal30,far_seed2,far,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30,far_seed2,far,2,University of Pittsburgh,307,True,False,30,0.1,inf,0.931122,False,0,0,1,277
+recal30,far_seed2,far,2,University of Pittsburgh,307,True,False,30,0.2,0.924198,0.915801,True,14,0,0.192636,277
+recal50,far_seed2,far,2,Johns Hopkins,54,False,,,,,,,,,,
+recal50,far_seed2,far,2,University of Pittsburgh,307,True,False,50,0.1,inf,0.931122,False,0,0,1,257
+recal50,far_seed2,far,2,University of Pittsburgh,307,True,False,50,0.2,0.924198,0.915801,True,16,0,0.17075,257
+recal30_pooled,far_seed2,far,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,far_seed2,far,2,University of Pittsburgh,307,True,True,30,0.1,inf,0.931122,False,0,0,1,277
+recal30_pooled,far_seed2,far,2,University of Pittsburgh,307,True,True,30,0.2,0.924198,0.915801,True,14,0,0.192636,277
+recal30,far_seed3,far,3,MD Anderson,20,False,,,,,,,,,,
+recal30,far_seed3,far,3,University of Florida,20,False,,,,,,,,,,
+recal30,far_seed3,far,3,Duke,76,True,False,30,0.1,inf,inf,False,0,0,1,46
+recal30,far_seed3,far,3,Duke,76,True,False,30,0.2,inf,0.923704,False,0,0,1,46
+recal30,far_seed3,far,3,Roswell Park,108,True,False,30,0.1,inf,inf,False,0,0,1,78
+recal30,far_seed3,far,3,Roswell Park,108,True,False,30,0.2,0.893011,0.923704,True,18,0,0.153318,78
+recal30,far_seed3,far,3,UNC,109,True,False,30,0.1,inf,inf,False,0,0,1,79
+recal30,far_seed3,far,3,UNC,109,True,False,30,0.2,inf,0.923704,False,0,0,1,79
+recal50,far_seed3,far,3,Duke,76,False,,,,,,,,,,
+recal50,far_seed3,far,3,MD Anderson,20,False,,,,,,,,,,
+recal50,far_seed3,far,3,University of Florida,20,False,,,,,,,,,,
+recal50,far_seed3,far,3,Roswell Park,108,True,False,50,0.1,0.893011,inf,True,32,0,0.0893682,58
+recal50,far_seed3,far,3,Roswell Park,108,True,False,50,0.2,0.838002,0.923704,True,46,4,0.188042,58
+recal50,far_seed3,far,3,UNC,109,True,False,50,0.1,inf,inf,False,0,0,1,59
+recal50,far_seed3,far,3,UNC,109,True,False,50,0.2,inf,0.923704,False,0,0,1,59
+recal30_pooled,far_seed3,far,3,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,far_seed3,far,3,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,far_seed3,far,3,Duke,76,True,True,90,0.1,inf,inf,False,0,0,1,46
+recal30_pooled,far_seed3,far,3,Roswell Park,108,True,True,90,0.1,inf,inf,False,0,0,1,78
+recal30_pooled,far_seed3,far,3,UNC,109,True,True,90,0.1,inf,inf,False,0,0,1,79
+recal30_pooled,far_seed3,far,3,Duke,76,True,True,90,0.2,0.9002,0.923704,True,21,0,0.132946,46
+recal30_pooled,far_seed3,far,3,Roswell Park,108,True,True,90,0.2,0.9002,0.923704,True,21,0,0.132946,78
+recal30_pooled,far_seed3,far,3,UNC,109,True,True,90,0.2,0.9002,0.923704,True,21,0,0.132946,79
+recal30,far_seed4,far,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30,far_seed4,far,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed4,far,4,MSKCC,159,True,False,30,0.1,inf,inf,False,0,0,1,129
+recal30,far_seed4,far,4,MSKCC,159,True,False,30,0.2,inf,inf,False,0,0,1,129
+recal30,far_seed4,far,4,UNC,109,True,False,30,0.1,inf,inf,False,0,0,1,79
+recal30,far_seed4,far,4,UNC,109,True,False,30,0.2,inf,inf,False,0,0,1,79
+recal50,far_seed4,far,4,Alberta Health Services,20,False,,,,,,,,,,
+recal50,far_seed4,far,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed4,far,4,MSKCC,159,True,False,50,0.1,inf,inf,False,0,0,1,109
+recal50,far_seed4,far,4,MSKCC,159,True,False,50,0.2,inf,inf,False,0,0,1,109
+recal50,far_seed4,far,4,UNC,109,True,False,50,0.1,inf,inf,False,0,0,1,59
+recal50,far_seed4,far,4,UNC,109,True,False,50,0.2,inf,inf,False,0,0,1,59
+recal30_pooled,far_seed4,far,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,far_seed4,far,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed4,far,4,MSKCC,159,True,True,60,0.1,inf,inf,False,0,0,1,129
+recal30_pooled,far_seed4,far,4,UNC,109,True,True,60,0.1,inf,inf,False,0,0,1,79
+recal30_pooled,far_seed4,far,4,MSKCC,159,True,True,60,0.2,inf,inf,False,0,0,1,129
+recal30_pooled,far_seed4,far,4,UNC,109,True,True,60,0.2,inf,inf,False,0,0,1,79
+recal30,far_seed5,far,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,far_seed5,far,5,University of Pittsburgh,307,True,False,30,0.1,inf,inf,False,0,0,1,277
+recal30,far_seed5,far,5,University of Pittsburgh,307,True,False,30,0.2,inf,0.918396,False,0,0,1,277
+recal50,far_seed5,far,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,far_seed5,far,5,University of Pittsburgh,307,True,False,50,0.1,inf,inf,False,0,0,1,257
+recal50,far_seed5,far,5,University of Pittsburgh,307,True,False,50,0.2,inf,0.918396,False,0,0,1,257
+recal30_pooled,far_seed5,far,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,far_seed5,far,5,University of Pittsburgh,307,True,True,30,0.1,inf,inf,False,0,0,1,277
+recal30_pooled,far_seed5,far,5,University of Pittsburgh,307,True,True,30,0.2,inf,0.918396,False,0,0,1,277
+recal30,far_seed6,far,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30,far_seed6,far,6,MD Anderson,20,False,,,,,,,,,,
+recal30,far_seed6,far,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,far_seed6,far,6,University Health Network,20,False,,,,,,,,,,
+recal30,far_seed6,far,6,University of Florida,20,False,,,,,,,,,,
+recal30,far_seed6,far,6,Washington University,20,False,,,,,,,,,,
+recal30,far_seed6,far,6,Barretos Cancer Hospital,82,True,False,30,0.1,inf,0.922205,False,0,0,1,52
+recal30,far_seed6,far,6,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.901146,False,0,0,1,52
+recal30,far_seed6,far,6,Christiana Healthcare,101,True,False,30,0.1,inf,0.922205,False,0,0,1,71
+recal30,far_seed6,far,6,Christiana Healthcare,101,True,False,30,0.2,inf,0.901146,False,0,0,1,71
+recal50,far_seed6,far,6,Alberta Health Services,20,False,,,,,,,,,,
+recal50,far_seed6,far,6,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,far_seed6,far,6,MD Anderson,20,False,,,,,,,,,,
+recal50,far_seed6,far,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,far_seed6,far,6,University Health Network,20,False,,,,,,,,,,
+recal50,far_seed6,far,6,University of Florida,20,False,,,,,,,,,,
+recal50,far_seed6,far,6,Washington University,20,False,,,,,,,,,,
+recal50,far_seed6,far,6,Christiana Healthcare,101,True,False,50,0.1,inf,0.922205,False,0,0,1,51
+recal50,far_seed6,far,6,Christiana Healthcare,101,True,False,50,0.2,inf,0.901146,False,0,0,1,51
+recal30_pooled,far_seed6,far,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,Washington University,20,False,,,,,,,,,,
+recal30_pooled,far_seed6,far,6,Barretos Cancer Hospital,82,True,True,60,0.1,inf,0.922205,False,0,0,1,52
+recal30_pooled,far_seed6,far,6,Christiana Healthcare,101,True,True,60,0.1,inf,0.922205,False,0,0,1,71
+recal30_pooled,far_seed6,far,6,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.901146,False,0,0,1,52
+recal30_pooled,far_seed6,far,6,Christiana Healthcare,101,True,True,60,0.2,inf,0.901146,False,0,0,1,71
+recal30,far_seed7,far,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed7,far,7,University Health Network,20,False,,,,,,,,,,
+recal30,far_seed7,far,7,Duke,76,True,False,30,0.1,inf,inf,False,0,0,1,46
+recal30,far_seed7,far,7,Duke,76,True,False,30,0.2,inf,0.919476,False,0,0,1,46
+recal30,far_seed7,far,7,MSKCC,159,True,False,30,0.1,inf,inf,False,0,0,1,129
+recal30,far_seed7,far,7,MSKCC,159,True,False,30,0.2,inf,0.919476,False,0,0,1,129
+recal30,far_seed7,far,7,UNC,109,True,False,30,0.1,inf,inf,False,0,0,1,79
+recal30,far_seed7,far,7,UNC,109,True,False,30,0.2,inf,0.919476,False,0,0,1,79
+recal50,far_seed7,far,7,Duke,76,False,,,,,,,,,,
+recal50,far_seed7,far,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed7,far,7,University Health Network,20,False,,,,,,,,,,
+recal50,far_seed7,far,7,MSKCC,159,True,False,50,0.1,inf,inf,False,0,0,1,109
+recal50,far_seed7,far,7,MSKCC,159,True,False,50,0.2,inf,0.919476,False,0,0,1,109
+recal50,far_seed7,far,7,UNC,109,True,False,50,0.1,inf,inf,False,0,0,1,59
+recal50,far_seed7,far,7,UNC,109,True,False,50,0.2,inf,0.919476,False,0,0,1,59
+recal30_pooled,far_seed7,far,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed7,far,7,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,far_seed7,far,7,Duke,76,True,True,90,0.1,inf,inf,False,0,0,1,46
+recal30_pooled,far_seed7,far,7,MSKCC,159,True,True,90,0.1,inf,inf,False,0,0,1,129
+recal30_pooled,far_seed7,far,7,UNC,109,True,True,90,0.1,inf,inf,False,0,0,1,79
+recal30_pooled,far_seed7,far,7,Duke,76,True,True,90,0.2,inf,0.919476,False,0,0,1,46
+recal30_pooled,far_seed7,far,7,MSKCC,159,True,True,90,0.2,inf,0.919476,False,0,0,1,129
+recal30_pooled,far_seed7,far,7,UNC,109,True,True,90,0.2,inf,0.919476,False,0,0,1,79
+recal30,far_seed8,far,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed8,far,8,MSKCC,159,True,False,30,0.1,inf,inf,False,0,0,1,129
+recal30,far_seed8,far,8,MSKCC,159,True,False,30,0.2,inf,inf,False,0,0,1,129
+recal30,far_seed8,far,8,Roswell Park,108,True,False,30,0.1,inf,inf,False,0,0,1,78
+recal30,far_seed8,far,8,Roswell Park,108,True,False,30,0.2,0.901388,inf,True,14,0,0.192636,78
+recal50,far_seed8,far,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed8,far,8,MSKCC,159,True,False,50,0.1,inf,inf,False,0,0,1,109
+recal50,far_seed8,far,8,MSKCC,159,True,False,50,0.2,inf,inf,False,0,0,1,109
+recal50,far_seed8,far,8,Roswell Park,108,True,False,50,0.1,inf,inf,False,0,0,1,58
+recal50,far_seed8,far,8,Roswell Park,108,True,False,50,0.2,0.888019,inf,True,32,2,0.183943,58
+recal30_pooled,far_seed8,far,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed8,far,8,MSKCC,159,True,True,60,0.1,inf,inf,False,0,0,1,129
+recal30_pooled,far_seed8,far,8,Roswell Park,108,True,True,60,0.1,inf,inf,False,0,0,1,78
+recal30_pooled,far_seed8,far,8,MSKCC,159,True,True,60,0.2,0.901388,inf,True,15,0,0.181036,129
+recal30_pooled,far_seed8,far,8,Roswell Park,108,True,True,60,0.2,0.901388,inf,True,15,0,0.181036,78
+recal30,far_seed9,far,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30,far_seed9,far,9,MD Anderson,20,False,,,,,,,,,,
+recal30,far_seed9,far,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,far_seed9,far,9,UCSF,55,False,,,,,,,,,,
+recal30,far_seed9,far,9,University of Florida,20,False,,,,,,,,,,
+recal30,far_seed9,far,9,University of Miami,20,False,,,,,,,,,,
+recal30,far_seed9,far,9,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,far_seed9,far,9,Christiana Healthcare,101,True,False,30,0.2,inf,inf,False,0,0,1,71
+recal50,far_seed9,far,9,Johns Hopkins,54,False,,,,,,,,,,
+recal50,far_seed9,far,9,MD Anderson,20,False,,,,,,,,,,
+recal50,far_seed9,far,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,far_seed9,far,9,UCSF,55,False,,,,,,,,,,
+recal50,far_seed9,far,9,University of Florida,20,False,,,,,,,,,,
+recal50,far_seed9,far,9,University of Miami,20,False,,,,,,,,,,
+recal50,far_seed9,far,9,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,far_seed9,far,9,Christiana Healthcare,101,True,False,50,0.2,inf,inf,False,0,0,1,51
+recal30_pooled,far_seed9,far,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,UCSF,55,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,far_seed9,far,9,Christiana Healthcare,101,True,True,30,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,far_seed9,far,9,Christiana Healthcare,101,True,True,30,0.2,inf,inf,False,0,0,1,71
+recal30,near_seed0,near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30,near_seed0,near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed0,near,0,UCSF,55,False,,,,,,,,,,
+recal30,near_seed0,near,0,University Health Network,20,False,,,,,,,,,,
+recal30,near_seed0,near,0,Christiana Healthcare,101,True,False,30,0.1,inf,0.922328,False,0,0,1,71
+recal30,near_seed0,near,0,Christiana Healthcare,101,True,False,30,0.2,inf,0.902852,False,0,0,1,71
+recal30,near_seed0,near,0,Duke,76,True,False,30,0.1,inf,0.922328,False,0,0,1,46
+recal30,near_seed0,near,0,Duke,76,True,False,30,0.2,inf,0.902852,False,0,0,1,46
+recal50,near_seed0,near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal50,near_seed0,near,0,Duke,76,False,,,,,,,,,,
+recal50,near_seed0,near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed0,near,0,UCSF,55,False,,,,,,,,,,
+recal50,near_seed0,near,0,University Health Network,20,False,,,,,,,,,,
+recal50,near_seed0,near,0,Christiana Healthcare,101,True,False,50,0.1,inf,0.922328,False,0,0,1,51
+recal50,near_seed0,near,0,Christiana Healthcare,101,True,False,50,0.2,inf,0.902852,False,0,0,1,51
+recal30_pooled,near_seed0,near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,near_seed0,near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed0,near,0,UCSF,55,False,,,,,,,,,,
+recal30_pooled,near_seed0,near,0,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,near_seed0,near,0,Christiana Healthcare,101,True,True,60,0.1,inf,0.922328,False,0,0,1,71
+recal30_pooled,near_seed0,near,0,Duke,76,True,True,60,0.1,inf,0.922328,False,0,0,1,46
+recal30_pooled,near_seed0,near,0,Christiana Healthcare,101,True,True,60,0.2,inf,0.902852,False,0,0,1,71
+recal30_pooled,near_seed0,near,0,Duke,76,True,True,60,0.2,inf,0.902852,False,0,0,1,46
+recal30,near_seed1,near,1,MD Anderson,20,False,,,,,,,,,,
+recal30,near_seed1,near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed1,near,1,UCSF,55,False,,,,,,,,,,
+recal30,near_seed1,near,1,University of Miami,20,False,,,,,,,,,,
+recal30,near_seed1,near,1,Washington University,20,False,,,,,,,,,,
+recal30,near_seed1,near,1,Barretos Cancer Hospital,82,True,False,30,0.1,inf,0.917387,False,0,0,1,52
+recal30,near_seed1,near,1,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.903214,False,0,0,1,52
+recal30,near_seed1,near,1,Roswell Park,108,True,False,30,0.1,inf,0.917387,False,0,0,1,78
+recal30,near_seed1,near,1,Roswell Park,108,True,False,30,0.2,inf,0.903214,False,0,0,1,78
+recal50,near_seed1,near,1,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,near_seed1,near,1,MD Anderson,20,False,,,,,,,,,,
+recal50,near_seed1,near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed1,near,1,UCSF,55,False,,,,,,,,,,
+recal50,near_seed1,near,1,University of Miami,20,False,,,,,,,,,,
+recal50,near_seed1,near,1,Washington University,20,False,,,,,,,,,,
+recal50,near_seed1,near,1,Roswell Park,108,True,False,50,0.1,inf,0.917387,False,0,0,1,58
+recal50,near_seed1,near,1,Roswell Park,108,True,False,50,0.2,0.910358,0.903214,True,19,0,0.145869,58
+recal30_pooled,near_seed1,near,1,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,near_seed1,near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed1,near,1,UCSF,55,False,,,,,,,,,,
+recal30_pooled,near_seed1,near,1,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,near_seed1,near,1,Washington University,20,False,,,,,,,,,,
+recal30_pooled,near_seed1,near,1,Barretos Cancer Hospital,82,True,True,60,0.1,inf,0.917387,False,0,0,1,52
+recal30_pooled,near_seed1,near,1,Roswell Park,108,True,True,60,0.1,inf,0.917387,False,0,0,1,78
+recal30_pooled,near_seed1,near,1,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.903214,False,0,0,1,52
+recal30_pooled,near_seed1,near,1,Roswell Park,108,True,True,60,0.2,inf,0.903214,False,0,0,1,78
+recal30,near_seed2,near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30,near_seed2,near,2,University of Pittsburgh,307,True,False,30,0.1,inf,0.929827,False,0,0,1,277
+recal30,near_seed2,near,2,University of Pittsburgh,307,True,False,30,0.2,inf,0.909786,False,0,0,1,277
+recal50,near_seed2,near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal50,near_seed2,near,2,University of Pittsburgh,307,True,False,50,0.1,inf,0.929827,False,0,0,1,257
+recal50,near_seed2,near,2,University of Pittsburgh,307,True,False,50,0.2,inf,0.909786,False,0,0,1,257
+recal30_pooled,near_seed2,near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,near_seed2,near,2,University of Pittsburgh,307,True,True,30,0.1,inf,0.929827,False,0,0,1,277
+recal30_pooled,near_seed2,near,2,University of Pittsburgh,307,True,True,30,0.2,inf,0.909786,False,0,0,1,277
+recal30,near_seed3,near,3,MD Anderson,20,False,,,,,,,,,,
+recal30,near_seed3,near,3,University of Florida,20,False,,,,,,,,,,
+recal30,near_seed3,near,3,Duke,76,True,False,30,0.1,inf,inf,False,0,0,1,46
+recal30,near_seed3,near,3,Duke,76,True,False,30,0.2,inf,0.91446,False,0,0,1,46
+recal30,near_seed3,near,3,Roswell Park,108,True,False,30,0.1,inf,inf,False,0,0,1,78
+recal30,near_seed3,near,3,Roswell Park,108,True,False,30,0.2,inf,0.91446,False,0,0,1,78
+recal30,near_seed3,near,3,UNC,109,True,False,30,0.1,inf,inf,False,0,0,1,79
+recal30,near_seed3,near,3,UNC,109,True,False,30,0.2,inf,0.91446,False,0,0,1,79
+recal50,near_seed3,near,3,Duke,76,False,,,,,,,,,,
+recal50,near_seed3,near,3,MD Anderson,20,False,,,,,,,,,,
+recal50,near_seed3,near,3,University of Florida,20,False,,,,,,,,,,
+recal50,near_seed3,near,3,Roswell Park,108,True,False,50,0.1,inf,inf,False,0,0,1,58
+recal50,near_seed3,near,3,Roswell Park,108,True,False,50,0.2,inf,0.91446,False,0,0,1,58
+recal50,near_seed3,near,3,UNC,109,True,False,50,0.1,inf,inf,False,0,0,1,59
+recal50,near_seed3,near,3,UNC,109,True,False,50,0.2,0.902871,0.91446,True,18,0,0.153318,59
+recal30_pooled,near_seed3,near,3,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,near_seed3,near,3,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,near_seed3,near,3,Duke,76,True,True,90,0.1,inf,inf,False,0,0,1,46
+recal30_pooled,near_seed3,near,3,Roswell Park,108,True,True,90,0.1,inf,inf,False,0,0,1,78
+recal30_pooled,near_seed3,near,3,UNC,109,True,True,90,0.1,inf,inf,False,0,0,1,79
+recal30_pooled,near_seed3,near,3,Duke,76,True,True,90,0.2,0.903547,0.91446,True,20,0,0.139108,46
+recal30_pooled,near_seed3,near,3,Roswell Park,108,True,True,90,0.2,0.903547,0.91446,True,20,0,0.139108,78
+recal30_pooled,near_seed3,near,3,UNC,109,True,True,90,0.2,0.903547,0.91446,True,20,0,0.139108,79
+recal30,near_seed4,near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30,near_seed4,near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed4,near,4,MSKCC,159,True,False,30,0.1,inf,0.928674,False,0,0,1,129
+recal30,near_seed4,near,4,MSKCC,159,True,False,30,0.2,inf,0.914626,False,0,0,1,129
+recal30,near_seed4,near,4,UNC,109,True,False,30,0.1,inf,0.928674,False,0,0,1,79
+recal30,near_seed4,near,4,UNC,109,True,False,30,0.2,inf,0.914626,False,0,0,1,79
+recal50,near_seed4,near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal50,near_seed4,near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed4,near,4,MSKCC,159,True,False,50,0.1,inf,0.928674,False,0,0,1,109
+recal50,near_seed4,near,4,MSKCC,159,True,False,50,0.2,inf,0.914626,False,0,0,1,109
+recal50,near_seed4,near,4,UNC,109,True,False,50,0.1,inf,0.928674,False,0,0,1,59
+recal50,near_seed4,near,4,UNC,109,True,False,50,0.2,inf,0.914626,False,0,0,1,59
+recal30_pooled,near_seed4,near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,near_seed4,near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed4,near,4,MSKCC,159,True,True,60,0.1,inf,0.928674,False,0,0,1,129
+recal30_pooled,near_seed4,near,4,UNC,109,True,True,60,0.1,inf,0.928674,False,0,0,1,79
+recal30_pooled,near_seed4,near,4,MSKCC,159,True,True,60,0.2,inf,0.914626,False,0,0,1,129
+recal30_pooled,near_seed4,near,4,UNC,109,True,True,60,0.2,inf,0.914626,False,0,0,1,79
+recal30,near_seed5,near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,near_seed5,near,5,University of Pittsburgh,307,True,False,30,0.1,inf,0.935209,False,0,0,1,277
+recal30,near_seed5,near,5,University of Pittsburgh,307,True,False,30,0.2,inf,0.909402,False,0,0,1,277
+recal50,near_seed5,near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,near_seed5,near,5,University of Pittsburgh,307,True,False,50,0.1,inf,0.935209,False,0,0,1,257
+recal50,near_seed5,near,5,University of Pittsburgh,307,True,False,50,0.2,inf,0.909402,False,0,0,1,257
+recal30_pooled,near_seed5,near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,near_seed5,near,5,University of Pittsburgh,307,True,True,30,0.1,inf,0.935209,False,0,0,1,277
+recal30_pooled,near_seed5,near,5,University of Pittsburgh,307,True,True,30,0.2,inf,0.909402,False,0,0,1,277
+recal30,near_seed6,near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30,near_seed6,near,6,MD Anderson,20,False,,,,,,,,,,
+recal30,near_seed6,near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,near_seed6,near,6,University Health Network,20,False,,,,,,,,,,
+recal30,near_seed6,near,6,University of Florida,20,False,,,,,,,,,,
+recal30,near_seed6,near,6,Washington University,20,False,,,,,,,,,,
+recal30,near_seed6,near,6,Barretos Cancer Hospital,82,True,False,30,0.1,inf,inf,False,0,0,1,52
+recal30,near_seed6,near,6,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.907759,False,0,0,1,52
+recal30,near_seed6,near,6,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,near_seed6,near,6,Christiana Healthcare,101,True,False,30,0.2,inf,0.907759,False,0,0,1,71
+recal50,near_seed6,near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal50,near_seed6,near,6,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,near_seed6,near,6,MD Anderson,20,False,,,,,,,,,,
+recal50,near_seed6,near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,near_seed6,near,6,University Health Network,20,False,,,,,,,,,,
+recal50,near_seed6,near,6,University of Florida,20,False,,,,,,,,,,
+recal50,near_seed6,near,6,Washington University,20,False,,,,,,,,,,
+recal50,near_seed6,near,6,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,near_seed6,near,6,Christiana Healthcare,101,True,False,50,0.2,inf,0.907759,False,0,0,1,51
+recal30_pooled,near_seed6,near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,Washington University,20,False,,,,,,,,,,
+recal30_pooled,near_seed6,near,6,Barretos Cancer Hospital,82,True,True,60,0.1,inf,inf,False,0,0,1,52
+recal30_pooled,near_seed6,near,6,Christiana Healthcare,101,True,True,60,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,near_seed6,near,6,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.907759,False,0,0,1,52
+recal30_pooled,near_seed6,near,6,Christiana Healthcare,101,True,True,60,0.2,inf,0.907759,False,0,0,1,71
+recal30,near_seed7,near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed7,near,7,University Health Network,20,False,,,,,,,,,,
+recal30,near_seed7,near,7,Duke,76,True,False,30,0.1,inf,0.92135,False,0,0,1,46
+recal30,near_seed7,near,7,Duke,76,True,False,30,0.2,inf,0.912385,False,0,0,1,46
+recal30,near_seed7,near,7,MSKCC,159,True,False,30,0.1,inf,0.92135,False,0,0,1,129
+recal30,near_seed7,near,7,MSKCC,159,True,False,30,0.2,inf,0.912385,False,0,0,1,129
+recal30,near_seed7,near,7,UNC,109,True,False,30,0.1,inf,0.92135,False,0,0,1,79
+recal30,near_seed7,near,7,UNC,109,True,False,30,0.2,inf,0.912385,False,0,0,1,79
+recal50,near_seed7,near,7,Duke,76,False,,,,,,,,,,
+recal50,near_seed7,near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed7,near,7,University Health Network,20,False,,,,,,,,,,
+recal50,near_seed7,near,7,MSKCC,159,True,False,50,0.1,inf,0.92135,False,0,0,1,109
+recal50,near_seed7,near,7,MSKCC,159,True,False,50,0.2,inf,0.912385,False,0,0,1,109
+recal50,near_seed7,near,7,UNC,109,True,False,50,0.1,inf,0.92135,False,0,0,1,59
+recal50,near_seed7,near,7,UNC,109,True,False,50,0.2,inf,0.912385,False,0,0,1,59
+recal30_pooled,near_seed7,near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed7,near,7,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,near_seed7,near,7,Duke,76,True,True,90,0.1,inf,0.92135,False,0,0,1,46
+recal30_pooled,near_seed7,near,7,MSKCC,159,True,True,90,0.1,inf,0.92135,False,0,0,1,129
+recal30_pooled,near_seed7,near,7,UNC,109,True,True,90,0.1,inf,0.92135,False,0,0,1,79
+recal30_pooled,near_seed7,near,7,Duke,76,True,True,90,0.2,inf,0.912385,False,0,0,1,46
+recal30_pooled,near_seed7,near,7,MSKCC,159,True,True,90,0.2,inf,0.912385,False,0,0,1,129
+recal30_pooled,near_seed7,near,7,UNC,109,True,True,90,0.2,inf,0.912385,False,0,0,1,79
+recal30,near_seed8,near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed8,near,8,MSKCC,159,True,False,30,0.1,inf,0.922269,False,0,0,1,129
+recal30,near_seed8,near,8,MSKCC,159,True,False,30,0.2,0.887489,0.911976,True,17,0,0.161566,129
+recal30,near_seed8,near,8,Roswell Park,108,True,False,30,0.1,inf,0.922269,False,0,0,1,78
+recal30,near_seed8,near,8,Roswell Park,108,True,False,30,0.2,inf,0.911976,False,0,0,1,78
+recal50,near_seed8,near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed8,near,8,MSKCC,159,True,False,50,0.1,0.894456,0.922269,True,30,0,0.0950339,109
+recal50,near_seed8,near,8,MSKCC,159,True,False,50,0.2,0.887489,0.911976,True,33,1,0.135851,109
+recal50,near_seed8,near,8,Roswell Park,108,True,False,50,0.1,inf,0.922269,False,0,0,1,58
+recal50,near_seed8,near,8,Roswell Park,108,True,False,50,0.2,inf,0.911976,False,0,0,1,58
+recal30_pooled,near_seed8,near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed8,near,8,MSKCC,159,True,True,60,0.1,inf,0.922269,False,0,0,1,129
+recal30_pooled,near_seed8,near,8,Roswell Park,108,True,True,60,0.1,inf,0.922269,False,0,0,1,78
+recal30_pooled,near_seed8,near,8,MSKCC,159,True,True,60,0.2,0.889584,0.911976,True,34,2,0.173811,129
+recal30_pooled,near_seed8,near,8,Roswell Park,108,True,True,60,0.2,0.889584,0.911976,True,34,2,0.173811,78
+recal30,near_seed9,near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30,near_seed9,near,9,MD Anderson,20,False,,,,,,,,,,
+recal30,near_seed9,near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,near_seed9,near,9,UCSF,55,False,,,,,,,,,,
+recal30,near_seed9,near,9,University of Florida,20,False,,,,,,,,,,
+recal30,near_seed9,near,9,University of Miami,20,False,,,,,,,,,,
+recal30,near_seed9,near,9,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,near_seed9,near,9,Christiana Healthcare,101,True,False,30,0.2,inf,0.914499,False,0,0,1,71
+recal50,near_seed9,near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal50,near_seed9,near,9,MD Anderson,20,False,,,,,,,,,,
+recal50,near_seed9,near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,near_seed9,near,9,UCSF,55,False,,,,,,,,,,
+recal50,near_seed9,near,9,University of Florida,20,False,,,,,,,,,,
+recal50,near_seed9,near,9,University of Miami,20,False,,,,,,,,,,
+recal50,near_seed9,near,9,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,near_seed9,near,9,Christiana Healthcare,101,True,False,50,0.2,inf,0.914499,False,0,0,1,51
+recal30_pooled,near_seed9,near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,UCSF,55,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,near_seed9,near,9,Christiana Healthcare,101,True,True,30,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,near_seed9,near,9,Christiana Healthcare,101,True,True,30,0.2,inf,0.914499,False,0,0,1,71
+recal30,very_near_seed0,very_near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30,very_near_seed0,very_near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed0,very_near,0,UCSF,55,False,,,,,,,,,,
+recal30,very_near_seed0,very_near,0,University Health Network,20,False,,,,,,,,,,
+recal30,very_near_seed0,very_near,0,Christiana Healthcare,101,True,False,30,0.1,inf,0.934416,False,0,0,1,71
+recal30,very_near_seed0,very_near,0,Christiana Healthcare,101,True,False,30,0.2,inf,0.927008,False,0,0,1,71
+recal30,very_near_seed0,very_near,0,Duke,76,True,False,30,0.1,inf,0.934416,False,0,0,1,46
+recal30,very_near_seed0,very_near,0,Duke,76,True,False,30,0.2,0.879251,0.927008,True,16,0,0.17075,46
+recal50,very_near_seed0,very_near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal50,very_near_seed0,very_near,0,Duke,76,False,,,,,,,,,,
+recal50,very_near_seed0,very_near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed0,very_near,0,UCSF,55,False,,,,,,,,,,
+recal50,very_near_seed0,very_near,0,University Health Network,20,False,,,,,,,,,,
+recal50,very_near_seed0,very_near,0,Christiana Healthcare,101,True,False,50,0.1,inf,0.934416,False,0,0,1,51
+recal50,very_near_seed0,very_near,0,Christiana Healthcare,101,True,False,50,0.2,inf,0.927008,False,0,0,1,51
+recal30_pooled,very_near_seed0,very_near,0,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed0,very_near,0,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed0,very_near,0,UCSF,55,False,,,,,,,,,,
+recal30_pooled,very_near_seed0,very_near,0,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed0,very_near,0,Christiana Healthcare,101,True,True,60,0.1,inf,0.934416,False,0,0,1,71
+recal30_pooled,very_near_seed0,very_near,0,Duke,76,True,True,60,0.1,inf,0.934416,False,0,0,1,46
+recal30_pooled,very_near_seed0,very_near,0,Christiana Healthcare,101,True,True,60,0.2,inf,0.927008,False,0,0,1,71
+recal30_pooled,very_near_seed0,very_near,0,Duke,76,True,True,60,0.2,inf,0.927008,False,0,0,1,46
+recal30,very_near_seed1,very_near,1,MD Anderson,20,False,,,,,,,,,,
+recal30,very_near_seed1,very_near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed1,very_near,1,UCSF,55,False,,,,,,,,,,
+recal30,very_near_seed1,very_near,1,University of Miami,20,False,,,,,,,,,,
+recal30,very_near_seed1,very_near,1,Washington University,20,False,,,,,,,,,,
+recal30,very_near_seed1,very_near,1,Barretos Cancer Hospital,82,True,False,30,0.1,inf,inf,False,0,0,1,52
+recal30,very_near_seed1,very_near,1,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.925599,False,0,0,1,52
+recal30,very_near_seed1,very_near,1,Roswell Park,108,True,False,30,0.1,inf,inf,False,0,0,1,78
+recal30,very_near_seed1,very_near,1,Roswell Park,108,True,False,30,0.2,0.897367,0.925599,True,18,0,0.153318,78
+recal50,very_near_seed1,very_near,1,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,MD Anderson,20,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,UCSF,55,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,University of Miami,20,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,Washington University,20,False,,,,,,,,,,
+recal50,very_near_seed1,very_near,1,Roswell Park,108,True,False,50,0.1,inf,inf,False,0,0,1,58
+recal50,very_near_seed1,very_near,1,Roswell Park,108,True,False,50,0.2,0.894219,0.925599,True,29,1,0.153392,58
+recal30_pooled,very_near_seed1,very_near,1,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed1,very_near,1,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed1,very_near,1,UCSF,55,False,,,,,,,,,,
+recal30_pooled,very_near_seed1,very_near,1,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed1,very_near,1,Washington University,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed1,very_near,1,Barretos Cancer Hospital,82,True,True,60,0.1,inf,inf,False,0,0,1,52
+recal30_pooled,very_near_seed1,very_near,1,Roswell Park,108,True,True,60,0.1,inf,inf,False,0,0,1,78
+recal30_pooled,very_near_seed1,very_near,1,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.925599,False,0,0,1,52
+recal30_pooled,very_near_seed1,very_near,1,Roswell Park,108,True,True,60,0.2,inf,0.925599,False,0,0,1,78
+recal30,very_near_seed2,very_near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30,very_near_seed2,very_near,2,University of Pittsburgh,307,True,False,30,0.1,inf,inf,False,0,0,1,277
+recal30,very_near_seed2,very_near,2,University of Pittsburgh,307,True,False,30,0.2,inf,inf,False,0,0,1,277
+recal50,very_near_seed2,very_near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal50,very_near_seed2,very_near,2,University of Pittsburgh,307,True,False,50,0.1,inf,inf,False,0,0,1,257
+recal50,very_near_seed2,very_near,2,University of Pittsburgh,307,True,False,50,0.2,inf,inf,False,0,0,1,257
+recal30_pooled,very_near_seed2,very_near,2,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,very_near_seed2,very_near,2,University of Pittsburgh,307,True,True,30,0.1,inf,inf,False,0,0,1,277
+recal30_pooled,very_near_seed2,very_near,2,University of Pittsburgh,307,True,True,30,0.2,inf,inf,False,0,0,1,277
+recal30,very_near_seed3,very_near,3,MD Anderson,20,False,,,,,,,,,,
+recal30,very_near_seed3,very_near,3,University of Florida,20,False,,,,,,,,,,
+recal30,very_near_seed3,very_near,3,Duke,76,True,False,30,0.1,inf,0.931788,False,0,0,1,46
+recal30,very_near_seed3,very_near,3,Duke,76,True,False,30,0.2,inf,0.921315,False,0,0,1,46
+recal30,very_near_seed3,very_near,3,Roswell Park,108,True,False,30,0.1,inf,0.931788,False,0,0,1,78
+recal30,very_near_seed3,very_near,3,Roswell Park,108,True,False,30,0.2,inf,0.921315,False,0,0,1,78
+recal30,very_near_seed3,very_near,3,UNC,109,True,False,30,0.1,inf,0.931788,False,0,0,1,79
+recal30,very_near_seed3,very_near,3,UNC,109,True,False,30,0.2,inf,0.921315,False,0,0,1,79
+recal50,very_near_seed3,very_near,3,Duke,76,False,,,,,,,,,,
+recal50,very_near_seed3,very_near,3,MD Anderson,20,False,,,,,,,,,,
+recal50,very_near_seed3,very_near,3,University of Florida,20,False,,,,,,,,,,
+recal50,very_near_seed3,very_near,3,Roswell Park,108,True,False,50,0.1,inf,0.931788,False,0,0,1,58
+recal50,very_near_seed3,very_near,3,Roswell Park,108,True,False,50,0.2,0.924077,0.921315,True,17,0,0.161566,58
+recal50,very_near_seed3,very_near,3,UNC,109,True,False,50,0.1,inf,0.931788,False,0,0,1,59
+recal50,very_near_seed3,very_near,3,UNC,109,True,False,50,0.2,inf,0.921315,False,0,0,1,59
+recal30_pooled,very_near_seed3,very_near,3,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed3,very_near,3,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed3,very_near,3,Duke,76,True,True,90,0.1,inf,0.931788,False,0,0,1,46
+recal30_pooled,very_near_seed3,very_near,3,Roswell Park,108,True,True,90,0.1,inf,0.931788,False,0,0,1,78
+recal30_pooled,very_near_seed3,very_near,3,UNC,109,True,True,90,0.1,inf,0.931788,False,0,0,1,79
+recal30_pooled,very_near_seed3,very_near,3,Duke,76,True,True,90,0.2,inf,0.921315,False,0,0,1,46
+recal30_pooled,very_near_seed3,very_near,3,Roswell Park,108,True,True,90,0.2,inf,0.921315,False,0,0,1,78
+recal30_pooled,very_near_seed3,very_near,3,UNC,109,True,True,90,0.2,inf,0.921315,False,0,0,1,79
+recal30,very_near_seed4,very_near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30,very_near_seed4,very_near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed4,very_near,4,MSKCC,159,True,False,30,0.1,inf,0.935208,False,0,0,1,129
+recal30,very_near_seed4,very_near,4,MSKCC,159,True,False,30,0.2,inf,0.926611,False,0,0,1,129
+recal30,very_near_seed4,very_near,4,UNC,109,True,False,30,0.1,inf,0.935208,False,0,0,1,79
+recal30,very_near_seed4,very_near,4,UNC,109,True,False,30,0.2,inf,0.926611,False,0,0,1,79
+recal50,very_near_seed4,very_near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal50,very_near_seed4,very_near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed4,very_near,4,MSKCC,159,True,False,50,0.1,inf,0.935208,False,0,0,1,109
+recal50,very_near_seed4,very_near,4,MSKCC,159,True,False,50,0.2,inf,0.926611,False,0,0,1,109
+recal50,very_near_seed4,very_near,4,UNC,109,True,False,50,0.1,inf,0.935208,False,0,0,1,59
+recal50,very_near_seed4,very_near,4,UNC,109,True,False,50,0.2,inf,0.926611,False,0,0,1,59
+recal30_pooled,very_near_seed4,very_near,4,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed4,very_near,4,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed4,very_near,4,MSKCC,159,True,True,60,0.1,inf,0.935208,False,0,0,1,129
+recal30_pooled,very_near_seed4,very_near,4,UNC,109,True,True,60,0.1,inf,0.935208,False,0,0,1,79
+recal30_pooled,very_near_seed4,very_near,4,MSKCC,159,True,True,60,0.2,inf,0.926611,False,0,0,1,129
+recal30_pooled,very_near_seed4,very_near,4,UNC,109,True,True,60,0.2,inf,0.926611,False,0,0,1,79
+recal30,very_near_seed5,very_near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,very_near_seed5,very_near,5,University of Pittsburgh,307,True,False,30,0.1,inf,inf,False,0,0,1,277
+recal30,very_near_seed5,very_near,5,University of Pittsburgh,307,True,False,30,0.2,inf,0.917498,False,0,0,1,277
+recal50,very_near_seed5,very_near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,very_near_seed5,very_near,5,University of Pittsburgh,307,True,False,50,0.1,inf,inf,False,0,0,1,257
+recal50,very_near_seed5,very_near,5,University of Pittsburgh,307,True,False,50,0.2,inf,0.917498,False,0,0,1,257
+recal30_pooled,very_near_seed5,very_near,5,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,very_near_seed5,very_near,5,University of Pittsburgh,307,True,True,30,0.1,inf,inf,False,0,0,1,277
+recal30_pooled,very_near_seed5,very_near,5,University of Pittsburgh,307,True,True,30,0.2,inf,0.917498,False,0,0,1,277
+recal30,very_near_seed6,very_near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,MD Anderson,20,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,University Health Network,20,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,University of Florida,20,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,Washington University,20,False,,,,,,,,,,
+recal30,very_near_seed6,very_near,6,Barretos Cancer Hospital,82,True,False,30,0.1,inf,inf,False,0,0,1,52
+recal30,very_near_seed6,very_near,6,Barretos Cancer Hospital,82,True,False,30,0.2,inf,0.906988,False,0,0,1,52
+recal30,very_near_seed6,very_near,6,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,very_near_seed6,very_near,6,Christiana Healthcare,101,True,False,30,0.2,inf,0.906988,False,0,0,1,71
+recal50,very_near_seed6,very_near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,Barretos Cancer Hospital,82,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,MD Anderson,20,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,University Health Network,20,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,University of Florida,20,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,Washington University,20,False,,,,,,,,,,
+recal50,very_near_seed6,very_near,6,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,very_near_seed6,very_near,6,Christiana Healthcare,101,True,False,50,0.2,inf,0.906988,False,0,0,1,51
+recal30_pooled,very_near_seed6,very_near,6,Alberta Health Services,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,Mayo Clinic - Rochester,37,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,Washington University,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed6,very_near,6,Barretos Cancer Hospital,82,True,True,60,0.1,inf,inf,False,0,0,1,52
+recal30_pooled,very_near_seed6,very_near,6,Christiana Healthcare,101,True,True,60,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,very_near_seed6,very_near,6,Barretos Cancer Hospital,82,True,True,60,0.2,inf,0.906988,False,0,0,1,52
+recal30_pooled,very_near_seed6,very_near,6,Christiana Healthcare,101,True,True,60,0.2,inf,0.906988,False,0,0,1,71
+recal30,very_near_seed7,very_near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed7,very_near,7,University Health Network,20,False,,,,,,,,,,
+recal30,very_near_seed7,very_near,7,Duke,76,True,False,30,0.1,inf,inf,False,0,0,1,46
+recal30,very_near_seed7,very_near,7,Duke,76,True,False,30,0.2,inf,0.930348,False,0,0,1,46
+recal30,very_near_seed7,very_near,7,MSKCC,159,True,False,30,0.1,inf,inf,False,0,0,1,129
+recal30,very_near_seed7,very_near,7,MSKCC,159,True,False,30,0.2,inf,0.930348,False,0,0,1,129
+recal30,very_near_seed7,very_near,7,UNC,109,True,False,30,0.1,inf,inf,False,0,0,1,79
+recal30,very_near_seed7,very_near,7,UNC,109,True,False,30,0.2,inf,0.930348,False,0,0,1,79
+recal50,very_near_seed7,very_near,7,Duke,76,False,,,,,,,,,,
+recal50,very_near_seed7,very_near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed7,very_near,7,University Health Network,20,False,,,,,,,,,,
+recal50,very_near_seed7,very_near,7,MSKCC,159,True,False,50,0.1,inf,inf,False,0,0,1,109
+recal50,very_near_seed7,very_near,7,MSKCC,159,True,False,50,0.2,inf,0.930348,False,0,0,1,109
+recal50,very_near_seed7,very_near,7,UNC,109,True,False,50,0.1,inf,inf,False,0,0,1,59
+recal50,very_near_seed7,very_near,7,UNC,109,True,False,50,0.2,inf,0.930348,False,0,0,1,59
+recal30_pooled,very_near_seed7,very_near,7,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed7,very_near,7,University Health Network,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed7,very_near,7,Duke,76,True,True,90,0.1,inf,inf,False,0,0,1,46
+recal30_pooled,very_near_seed7,very_near,7,MSKCC,159,True,True,90,0.1,inf,inf,False,0,0,1,129
+recal30_pooled,very_near_seed7,very_near,7,UNC,109,True,True,90,0.1,inf,inf,False,0,0,1,79
+recal30_pooled,very_near_seed7,very_near,7,Duke,76,True,True,90,0.2,inf,0.930348,False,0,0,1,46
+recal30_pooled,very_near_seed7,very_near,7,MSKCC,159,True,True,90,0.2,inf,0.930348,False,0,0,1,129
+recal30_pooled,very_near_seed7,very_near,7,UNC,109,True,True,90,0.2,inf,0.930348,False,0,0,1,79
+recal30,very_near_seed8,very_near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed8,very_near,8,MSKCC,159,True,False,30,0.1,inf,inf,False,0,0,1,129
+recal30,very_near_seed8,very_near,8,MSKCC,159,True,False,30,0.2,inf,0.923221,False,0,0,1,129
+recal30,very_near_seed8,very_near,8,Roswell Park,108,True,False,30,0.1,inf,inf,False,0,0,1,78
+recal30,very_near_seed8,very_near,8,Roswell Park,108,True,False,30,0.2,inf,0.923221,False,0,0,1,78
+recal50,very_near_seed8,very_near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed8,very_near,8,MSKCC,159,True,False,50,0.1,inf,inf,False,0,0,1,109
+recal50,very_near_seed8,very_near,8,MSKCC,159,True,False,50,0.2,inf,0.923221,False,0,0,1,109
+recal50,very_near_seed8,very_near,8,Roswell Park,108,True,False,50,0.1,inf,inf,False,0,0,1,58
+recal50,very_near_seed8,very_near,8,Roswell Park,108,True,False,50,0.2,0.913223,0.923221,True,14,0,0.192636,58
+recal30_pooled,very_near_seed8,very_near,8,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed8,very_near,8,MSKCC,159,True,True,60,0.1,inf,inf,False,0,0,1,129
+recal30_pooled,very_near_seed8,very_near,8,Roswell Park,108,True,True,60,0.1,inf,inf,False,0,0,1,78
+recal30_pooled,very_near_seed8,very_near,8,MSKCC,159,True,True,60,0.2,inf,0.923221,False,0,0,1,129
+recal30_pooled,very_near_seed8,very_near,8,Roswell Park,108,True,True,60,0.2,inf,0.923221,False,0,0,1,78
+recal30,very_near_seed9,very_near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,MD Anderson,20,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,UCSF,55,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,University of Florida,20,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,University of Miami,20,False,,,,,,,,,,
+recal30,very_near_seed9,very_near,9,Christiana Healthcare,101,True,False,30,0.1,inf,inf,False,0,0,1,71
+recal30,very_near_seed9,very_near,9,Christiana Healthcare,101,True,False,30,0.2,inf,0.92751,False,0,0,1,71
+recal50,very_near_seed9,very_near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,MD Anderson,20,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,UCSF,55,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,University of Florida,20,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,University of Miami,20,False,,,,,,,,,,
+recal50,very_near_seed9,very_near,9,Christiana Healthcare,101,True,False,50,0.1,inf,inf,False,0,0,1,51
+recal50,very_near_seed9,very_near,9,Christiana Healthcare,101,True,False,50,0.2,inf,0.92751,False,0,0,1,51
+recal30_pooled,very_near_seed9,very_near,9,Johns Hopkins,54,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,MD Anderson,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,Moffitt Cancer Center,42,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,UCSF,55,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,University of Florida,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,University of Miami,20,False,,,,,,,,,,
+recal30_pooled,very_near_seed9,very_near,9,Christiana Healthcare,101,True,True,30,0.1,inf,inf,False,0,0,1,71
+recal30_pooled,very_near_seed9,very_near,9,Christiana Healthcare,101,True,True,30,0.2,inf,0.92751,False,0,0,1,71

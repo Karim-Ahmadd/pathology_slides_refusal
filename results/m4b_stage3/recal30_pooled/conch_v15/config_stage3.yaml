@@ -1,0 +1,110 @@
+title: M4b Stage 3 at patient level (repairs on unseen-site queries, PathoROB-TCGA,
+  v2.3 splits)
+unit: patient
+dataset: tcga
+splits_dir: results/splits_v23
+levels:
+- far
+- near
+- very_near
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+features_root: features
+similarity_block_patients: 32
+k: 5
+scores:
+- r1
+- r2
+- r2_plain
+- r3
+- r3_rank
+- maha
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  alt_coverage_start: 0.3
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules:
+  - risk_controlled_cov30
+  - risk_controlled_nmin
+  - sgr
+  - handset_no_early_stop
+maha:
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000
+  seed: 2026
+stage1_dir: results/m2b_stage1
+stage2_dir: results/m4a_stage2
+out_dir: results/m4b_stage3
+primary_score:
+  conch_v15: r1
+  resnet50: r3
+repairs:
+  embedding:
+  - centring
+  - combat
+  score:
+  - znorm
+  combat:
+    eb: true
+    parametric: true
+    mean_only: false
+  recalibration:
+    alphas:
+    - 0.1
+    - 0.2
+    seed: 300
+    variants:
+      recal30:
+        n_recal: 30
+        min_patients: 60
+        pooled: false
+      recal50:
+        n_recal: 50
+        min_patients: 100
+        pooled: false
+      recal30_pooled:
+        n_recal: 30
+        min_patients: 60
+        pooled: true
+  reinhard:
+    encoders:
+    - conch_v15
+    features_encoder: conch_v15_reinhard
+    stats_dir: results/m4b_stage3/reinhard
+rq3:
+  seen_dir: results/m2b_stage1
+  rq2_dir: results/m4a_stage2/rq2
+  min_seeds: 3
+  gap_closed_min: 0.5
+  closed_set_max_loss: 0.02
+  embedding_scores:
+  - r1
+  - r2
+  - r3
+  alphas:
+  - 0.1
+  - 0.2
+  out_dir: results/m4b_stage3/rq3
