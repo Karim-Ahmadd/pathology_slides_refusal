@@ -1,0 +1,15 @@
+{
+  "name": "stage3_recalibration",
+  "script": "figures/tables_stage3.py",
+  "git_commit": "8cc53c1f2ad5c0f734322ba338c334c0b5767637",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4b_stage3/recalibration/conch_v15.csv": "1cfcc8cdd94b516be23d9ef1901bd6a0d23c520bf2d9c3fb24fea71141a18770",
+    "results/m4b_stage3/recalibration/resnet50.csv": "86df935d45d3e1ca821c376811b11e6a467c48e22a2918f08e3940f9958ca079"
+  },
+  "outputs": [
+    "figures/out/stage3_recalibration.csv",
+    "figures/out/stage3_recalibration.md",
+    "figures/out/stage3_recalibration.tex"
+  ]
+}

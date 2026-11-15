@@ -1,0 +1,15 @@
+{
+  "name": "stage3_primary",
+  "script": "figures/tables_stage3.py",
+  "git_commit": "8cc53c1f2ad5c0f734322ba338c334c0b5767637",
+  "code_dirty": false,
+  "inputs": {
+    "figures/out/primary_score.json": "712cb058525ec387cd97924c82e633b308ab95912f2159f97b889735e0a877f0",
+    "results/m4b_stage3/rq3/repair_metrics.csv": "6ce67a45e95bad8fa8e9c0d33f021ee30a3e60cd96f0100c85594c34f3c742b0"
+  },
+  "outputs": [
+    "figures/out/stage3_primary.csv",
+    "figures/out/stage3_primary.md",
+    "figures/out/stage3_primary.tex"
+  ]
+}

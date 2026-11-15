@@ -396,3 +396,66 @@ make figures           # adds rq1_rule_pooled, stage2_main_rq2_sensitivity, stag
 | `make test` | `128 passed` at commit `d9e5c4e` |
 
 Tolerance: exact. Bootstrap seeds: 2026 for patients (as in `rq2_stage2.py`) and 2027 for hospitals.
+
+## M4b: Stage 3 (repairs) at patient level (methodology v2.5 §9)
+
+**Image:** `pathorefusal:0.3.0` (neuroCombat 0.2.12 is already pinned). **Hardware:**
+- Reinhard re-encoding: GPU (RTX 3050 Ti 4 GB, fp16, about 1.5 GiB VRAM).
+- Everything else: CPU, about 6 GB RAM.
+
+**Prerequisites:**
+- The cached M1 features (`features/conch_v15/tcga`, `features/resnet50/tcga`).
+- The PathoROB tiles (`data/pathorob`, needed for Reinhard only).
+- The cached, pinned CONCHv1.5 weights (`weights/hf`).
+- The committed M2b / M4a results.
+
+**Time on the laptop:**
+
+| Step | Time |
+|---|---|
+| `make reinhard-encode`: lαβ statistics of all 60,690 tiles (1 min), then 101,340 Group B tiles re-encoded (10 seeds; 20 tiles/s) | about 85 min (GPU) |
+| `scripts/reinhard_identity_check.py` (200 tiles) | about 1 min (GPU) |
+| `make stage3-patient`: per encoder 30 splits (about 15–20 s each on an idle CPU; 65 s while the GPU job ran), then the RQ3 bootstrap (1,000 replicates, 8 workers) | about 10 min per encoder (35 min under load) + about 20 min RQ3 |
+| `make figures` | about 2 min |
+
+**Disk:** `features/conch_v15_reinhard/` holds about 320 MB (not committed; regenerate it with `make reinhard-encode`).
+
+**Releasable outputs (committed):** `results/m4b_stage3/`:
+- `<repair>/<encoder>/per_query/<split>.csv.gz` and `split_metrics.csv`. Repairs: centring, combat, reinhard (CONCHv1.5 only), znorm, recal30, recal50, recal30_pooled.
+- `recalibration/<encoder>.csv`: τ̂_B per hospital, split and α.
+- `checks/<encoder>.json`: archive SHA-256 per split, unchanged-archive flag per repair, ComBat estimates, Z-norm statistics.
+- `reinhard/`: `stats.csv` (lαβ targets and sources), `encode_log.json`, `identity_check/identity_check.json`.
+- `rq3/`: `repair_metrics.csv`, `decisions.csv`.
+
+```bash
+make reinhard-encode   # GPU; resumable (rerun after an interruption)
+# Git Bash: export MSYS_NO_PATHCONV=1 and use $(pwd -W) instead of $(pwd)
+docker run --rm --gpus all -e HF_HUB_OFFLINE=1 -v "$(pwd):/workspace" -w /workspace pathorefusal:0.3.0 \
+    python scripts/reinhard_identity_check.py --config configs/m4b_stage3.yaml --n 200
+make stage3-patient    # both encoders, then scripts/rq3_stage3.py
+make figures
+```
+
+**Replication levels:**
+- **Level 1:** `rq3_stage3.py` and `make figures` run from the committed per-query files.
+- **Level 2:** `run_stage3_patient.py --encoder resnet50` runs from the released ResNet-50 embeddings.
+  - CONCHv1.5 is gated (methodology §14): its embeddings and the Reinhard re-encodings are not released unless the licence allows it.
+  - To rerun CONCHv1.5, request access to `MahmoodLab/conchv1_5`, re-extract its features (M1), then run `make reinhard-encode`. Both need a GPU.
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| `run_stage3_patient.py` | asserts thresholds = `results/m2b_stage1`, no-repair table = `results/m4a_stage2`, archive SHA-256 unchanged; prints `{"archive_unchanged_everywhere": true}` |
+| Reinhard identity control | cosine identity vs original ≥ 0.99999; Reinhard vs stored Reinhard = 1.000; Reinhard vs original mean 0.977 |
+| RQ3 verdicts (`figures/out/stage3_rq3_decision.csv`) | no cell "works" for either encoder |
+| CONCHv1.5 r₁, near: AUROC seen / none / centring / ComBat / Reinhard | 0.809 / 0.761 / 0.733 / 0.727 / 0.752 |
+| CONCHv1.5 closed-set top-5 accuracy change, centring / ComBat / Reinhard, very_near (points) | −9.0 / −9.4 / −0.0 |
+| CONCHv1.5 r₁, near, α = 20%: standardised risk seen / none / Z-norm (%) | 12.7 / 21.2 / 20.3 |
+| Local recalibration (30), CONCHv1.5: τ̂_B certified at α = 10% / 20% | 0/57, 8/57 |
+| `make test` | `145 passed` |
+
+Tolerance:
+- Same features: exact.
+- Re-encoded Reinhard features: cosine ≥ 0.999 to the released ones (GPU nondeterminism in fp16), AUROC ± 0.005.
+- Re-extracted base features: ±0.01 on AUROC.
