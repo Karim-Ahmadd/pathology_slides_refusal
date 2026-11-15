@@ -4,7 +4,8 @@
   AUROC gap (embedding / image repairs, scores r1 / r2 / r3), right column standardised-risk gap at the frozen
   risk-controlled threshold, α = 20% (Z-norm and recalibration, primary score); rows = encoders; filled markers =
   cells where Stage 2 declared degradation, hollow = not declared (shown for reference, no verdict). Dashed lines at
-  0 (no change), 0.5 (the RQ3 bar) and 1 (gap fully closed). Points outside [-2, 2] are clipped to the frame.
+  0 (no change), 0.5 (the RQ3 bar) and 1 (gap fully closed). Points outside [-2, 2] are clipped to the frame. Only cells
+  with a gap in that metric and >= MIN_SEEDS seeds with values on all three sides are drawn (others have no gap closed).
 - stage3_risk_coverage: prevalence-standardised risk–coverage curves of each encoder's primary score: seen sites
   (solid), Group B without repair (dashed) and with each label-free repair (dotted); Group B queries reweighted to the
   seen-site no-match share of the split; mean over seeds.
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fig_risk_coverage import GRID, curve  # noqa: E402
 from fig_stage2 import curve_weighted, prevalence_weights  # noqa: E402
 from figlib import ENCODER_NAMES, OUT, SCORE_NAMES, STAGE3_DIR, TRACKS, save_figure, use_style  # noqa: E402
+from tables_stage2 import MIN_SEEDS  # noqa: E402
 from tables_stage3 import REPAIR_NAMES  # noqa: E402
 
 ENCODERS = ["conch_v15", "resnet50"]
@@ -47,15 +49,14 @@ def gap_closed_figure(d: pd.DataFrame, inputs: list[Path]) -> None:
             for k, (rp, sc) in enumerate(cats):
                 for li, lv in enumerate(LEVELS):
                     r = g[(g.repair == rp) & (g.score == sc) & (g.level == lv)]
-                    if r.empty or not np.isfinite(r.gap_closed.iloc[0]):
+                    if r.empty or not np.isfinite(r.gap_closed.iloc[0]) or r.n_paired_seeds.iloc[0] < MIN_SEEDS:
                         continue
                     r = r.iloc[0]
                     x = k + (li - 1) * 0.22
                     y = float(np.clip(r.gap_closed, -CLIP, CLIP))
                     lo, hi = (float(np.clip(v, -CLIP, CLIP)) for v in (r.gap_closed_ci_low, r.gap_closed_ci_high))
                     ax.errorbar(x, y, yerr=[[max(y - lo, 0)], [max(hi - y, 0)]], fmt="o", ms=4, color=colours[lv],
-                                mfc=colours[lv] if r.stage2_declared else "white", lw=0.9,
-                                label=lv if (k == 0 and i == 0 and j == 0) else None)
+                                mfc=colours[lv] if r.stage2_declared else "white", lw=0.9)
             for yl, ls in ((0, "-"), (0.5, "--"), (1, ":")):
                 ax.axhline(yl, color="black", lw=0.7, ls=ls)
             ax.set_xticks(range(len(cats)), [f"{REPAIR_NAMES[rp]}\n{SCORE_NAMES[sc]}" for rp, sc in cats],
@@ -64,9 +65,11 @@ def gap_closed_figure(d: pd.DataFrame, inputs: list[Path]) -> None:
             ax.set_title(f"{ENCODER_NAMES[enc]}: {'AUROC gap' if metric == 'auroc' else 'std. risk gap, RC α = 0.2'}")
             if j == 0:
                 ax.set_ylabel("Gap closed")
-    handles, labels = axes[0, 0].get_legend_handles_labels()
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="o", ls="", color=colours[lv], label=lv) for lv in LEVELS]
+    handles.append(Line2D([], [], marker="o", ls="", color="grey", mfc="white", label="no Stage 2 degradation"))
     fig.tight_layout()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0))
+    fig.legend(handles=handles, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.0))
     save_figure(fig, "stage3_gap_closed", __file__, inputs)
     plt.close(fig)
 
