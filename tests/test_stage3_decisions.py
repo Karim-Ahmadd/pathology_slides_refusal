@@ -63,7 +63,8 @@ def test_side_values_hand_example():
 def _metrics_row(**kw):
     base = dict(encoder="conch_v15", level="near", repair="centring", score="r1", metric="auroc", rule="", alpha=np.nan,
                 seen=0.87, none=0.82, repaired=0.85, diff=0.03, diff_ci_low=0.01, diff_ci_high=0.05,
-                gap_closed=0.6, gap_closed_ci_low=0.2, gap_closed_ci_high=0.9, wilcoxon_p=0.01, n_seeds=10)
+                gap_closed=0.6, gap_closed_ci_low=0.2, gap_closed_ci_high=0.9, wilcoxon_p=0.01, n_seeds=10,
+                n_paired_seeds=10, gap_in_metric=True)
     return base | kw
 
 
@@ -75,17 +76,30 @@ def test_rq3_decisions():
                       _metrics_row(level="far", gap_closed=0.9), *cs("centring", "far", 0.0),  # not declared
                       _metrics_row(repair="znorm", metric="risk_std", rule="risk_controlled", alpha=0.2, gap_closed=0.4),
                       _metrics_row(repair="znorm", metric="risk_std", rule="risk_controlled", alpha=0.1,
-                                   gap_closed=np.nan)])
+                                   gap_closed=np.nan, gap_in_metric=False)])
     declared = pd.DataFrame([{"encoder": "conch_v15", "level": "near", "score": "r1", "delta_auroc": 0.05, "declared": True},
                              {"encoder": "conch_v15", "level": "far", "score": "r1", "delta_auroc": 0.0, "declared": False}])
-    rq = {"alphas": [0.1, 0.2], "gap_closed_min": 0.5, "closed_set_max_loss": 0.02}
+    rq = {"alphas": [0.1, 0.2], "gap_closed_min": 0.5, "closed_set_max_loss": 0.02, "min_seeds": 3}
     d = rq3.decisions(m, declared, rq)
     v = {(r.level, r.repair): r.verdict for r in d[d.metric == "auroc"].itertuples()}
     assert v[("near", "centring")] == "works"
     assert v[("near", "combat")] == "does not work"
     assert v[("far", "centring")] == "no degradation declared"
     z = d[d.repair == "znorm"].set_index("alpha").verdict
-    assert z[0.2] == "does not work" and z[0.1] == "no gap / not computable"
+    assert z[0.2] == "does not work" and z[0.1] == "no gap in this metric"
+    m2 = m.copy()
+    m2.loc[m2.repair == "centring", "n_paired_seeds"] = 2
+    d2 = rq3.decisions(m2, declared, rq)
+    assert d2[(d2.repair == "centring") & (d2.level == "near")].verdict.iloc[0].startswith("not computable")
+
+
+def test_gap_closed_direction():
+    g = rq3.gap_closed
+    assert g("auroc", 0.87, 0.82, 0.85) == pytest.approx(0.6)
+    assert np.isnan(g("auroc", 0.80, 0.82, 0.85))                # no AUROC gap: none better than seen
+    assert g("risk_std", 0.08, 0.12, 0.10) == pytest.approx(0.5)
+    # reviewer case: unseen standardised risk already below seen -> no gap, even if a repair moves it towards seen
+    assert np.isnan(g("risk_std", 0.081, 0.049, 0.07))
 
 
 def test_recalibration_excludes_recal_patients_and_eligibility():

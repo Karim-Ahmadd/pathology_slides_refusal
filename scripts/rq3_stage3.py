@@ -17,6 +17,11 @@ RQ3 decision (§13), only where Stage 2 declared degradation (v2.5 rule: ΔAUROC
 risk CI above α with >= min_seeds certified seeds): a repair works if it closes >= gap_closed_min of the gap (AUROC
 for embedding / image repairs; standardised risk at the risk-controlled threshold for Z-norm and recalibration) with
 <= closed_set_max_loss loss in top-5 accuracy and in true-label macro-F1 (point estimates; CIs reported).
+Fixed after the M4b methodology review, before the Stage 3 results were read: gap closed only where no repair is worse
+than seen in that metric ("no gap in this metric" otherwise); seen / none / repaired averaged over the SAME seeds (all
+three finite; e.g. an uncertified tau_B answers nothing and drops that seed); a verdict needs >= min_seeds such seeds.
+For Z-norm and recalibration the verdict uses the standardised risk; the change in standardised coverage is reported
+next to it (open question to the human whether coverage must not fall).
 
 Writes <rq3.out_dir>/{repair_metrics,decisions}.csv.
 
@@ -59,6 +64,18 @@ def _wilcoxon(d) -> float:
 
 def _div(a, b):
     return a / b if b > 0 else np.nan
+
+
+HIGHER_IS_BETTER = {"auroc", "coverage", "coverage_std", "top5_accuracy", "top5_macro_f1_true_labels"}
+
+
+def gap_closed(metric: str, seen: float, none: float, repaired: float) -> float:
+    """(repaired - none) / (seen - none), only where there is a gap in this metric: no repair is WORSE than seen
+    (AUROC / coverage / accuracy: seen > none; risk, FPIR, wrong votes: none > seen); NaN otherwise."""
+    if not (np.isfinite(seen) and np.isfinite(none) and np.isfinite(repaired)):
+        return np.nan
+    gap = (seen - none) if metric in HIGHER_IS_BETTER else (none - seen)
+    return (repaired - none) / (seen - none) if gap > 0 else np.nan
 
 
 def side_values(q: pd.DataFrame, w: np.ndarray, scores, specs, pi: float | None, closed_set: bool,
@@ -139,18 +156,21 @@ def _worker(job):
             xs = np.array([p[0][k] for p in per], float)
             xn = np.array([p[1][k] for p in per], float)
             xr = np.array([p[2][k] for p in per], float)
-            ms, mn, mr = (np.nanmean(x) if np.isfinite(x).any() else np.nan for x in (xs, xn, xr))
+            ok = np.isfinite(xs) & np.isfinite(xn) & np.isfinite(xr)     # paired: the same seeds on all three sides
+            ms, mn, mr = (x[ok].mean() if ok.any() else np.nan for x in (xs, xn, xr))
             res[("seen",) + k], res[("none",) + k], res[("repaired",) + k] = ms, mn, mr
-            res[("diff",) + k] = np.nanmean(xr - xn) if np.isfinite(xr - xn).any() else np.nan
-            res[("gap_closed",) + k] = (mr - mn) / (ms - mn) if np.isfinite(ms - mn) and ms != mn else np.nan
+            res[("diff",) + k] = mr - mn
+            res[("n_paired",) + k] = float(ok.sum())
+            res[("gap_closed",) + k] = gap_closed(k[0], ms, mn, mr)
         return res, per
 
     point, per = evaluate(None)
     keys = list(point)
     boot = np.array([[r.get(k, np.nan) for k in keys] for r in (evaluate(counts.iloc[b])[0] for b in range(len(counts)))])
     rows = []
-    for k in dict.fromkeys(k[1:] for k in keys):
+    for k in dict.fromkeys(k[1:] for k in keys if k[0] != "n_paired"):
         j = {side: keys.index((side,) + k) for side in ("seen", "none", "repaired", "diff", "gap_closed")}
+        n_paired = int(point[("n_paired",) + k])
         d = [p[2][k] - p[1][k] for p in per]
         row = {"encoder": enc, "level": level, "repair": repair, "metric": k[0], "score": k[1], "rule": k[2],
                "alpha": k[3] if k[2] else np.nan, "n_seeds": len(per)}
@@ -158,6 +178,9 @@ def _worker(job):
             row[side] = point[(side,) + k]
             row[f"{side}_ci_low"], row[f"{side}_ci_high"] = _ci(boot[:, i])
         row["seeds_with_values"] = int(np.isfinite(d).sum())
+        row["n_paired_seeds"] = n_paired
+        gap = (row["seen"] - row["none"]) if k[0] in HIGHER_IS_BETTER else (row["none"] - row["seen"])
+        row["gap_in_metric"] = bool(np.isfinite(gap) and gap > 0)
         row["wilcoxon_p"] = _wilcoxon(d)
         rows.append(row)
     return rows
@@ -194,10 +217,15 @@ def decisions(m: pd.DataFrame, declared: pd.DataFrame, rq: dict) -> pd.DataFrame
                 continue
             r = r.iloc[0]
             gc = r.gap_closed
+            cov = g[(g.metric == "coverage_std") & (g.rule.fillna("") == rule)
+                    & np.isclose(g.alpha.astype(float), a)] if rule else g.iloc[:0]
+            cov_change = float(cov["diff"].iloc[0]) if len(cov) else np.nan
             if not is_decl:
                 verdict = "no degradation declared"
-            elif not np.isfinite(gc):
-                verdict = "no gap / not computable"
+            elif r.n_paired_seeds < rq["min_seeds"]:
+                verdict = "not computable (< %d seeds with values on all sides)" % rq["min_seeds"]
+            elif not r.gap_in_metric:
+                verdict = "no gap in this metric"
             else:
                 verdict = "works" if gc >= rq["gap_closed_min"] and loss_ok else "does not work"
             rows.append({"encoder": enc, "level": level, "repair": repair, "score": score, "metric": metric,
@@ -206,7 +234,9 @@ def decisions(m: pd.DataFrame, declared: pd.DataFrame, rq: dict) -> pd.DataFrame
                          "gap_closed_ci_high": r.gap_closed_ci_high, "diff": r["diff"], "diff_ci_low": r.diff_ci_low,
                          "diff_ci_high": r.diff_ci_high, "wilcoxon_p": r.wilcoxon_p,
                          "closed_set_loss_top5_accuracy": loss["top5_accuracy"],
-                         "closed_set_loss_top5_macro_f1": loss["top5_macro_f1_true_labels"], "verdict": verdict})
+                         "closed_set_loss_top5_macro_f1": loss["top5_macro_f1_true_labels"],
+                         "n_paired_seeds": int(r.n_paired_seeds), "coverage_std_change": cov_change,
+                         "verdict": verdict})
     return pd.DataFrame(rows)
 
 

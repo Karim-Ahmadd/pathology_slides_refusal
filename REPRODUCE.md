@@ -387,7 +387,7 @@ make figures           # adds rq1_rule_pooled, stage2_main_rq2_sensitivity, stag
 
 | Check | Expected |
 |---|---|
-| Point ΔAUROC of every post hoc variant with unit weights | equals `results/m4a_stage2/rq2/delta_auroc.csv` (main) exactly |
+| Point ΔAUROC of the hospital-cluster variant | equals `results/m4a_stage2/rq2/delta_auroc.csv` (main) exactly (the other variants change the point by design) |
 | Cells declared degraded (r-scores, of 9): primary / hospital-cluster / without Barretos / diagnosis-standardised | CONCHv1.5 7 / 0 / 6 / 2; ResNet-50 7 / 4 / 7 / 6 |
 | CONCHv1.5 near r₁ ΔAUROC, hospital-cluster bootstrap | +0.048 [−0.025, 0.107] |
 | CONCHv1.5 very_near r₁, diagnosis-standardised ΔAUROC | +0.024 [−0.003, 0.054] |

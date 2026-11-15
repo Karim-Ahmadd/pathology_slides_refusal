@@ -62,6 +62,8 @@ def decision_table(d: pd.DataFrame) -> pd.DataFrame:
             if r.stage2_declared else "–",
             "Closed-set loss, top-5 acc. / macro-F1 (points)":
                 f"{100 * r.closed_set_loss_top5_accuracy:.1f} / {100 * r.closed_set_loss_top5_macro_f1:.1f}",
+            "Seeds (all sides)": r.n_paired_seeds,
+            "Std. coverage change (points)": "–" if pd.isna(r.coverage_std_change) else f"{100 * r.coverage_std_change:+.1f}",
             "RQ3 verdict": r.verdict})
     return pd.DataFrame(rows)
 
@@ -112,7 +114,9 @@ def recal_table(rc: pd.DataFrame) -> pd.DataFrame:
         el = hosp[hosp.eligible.astype(bool)]
         per_split = el.groupby("split").size().reindex(sorted(g.split.unique()), fill_value=0)
         for a, x in g[g.eligible.astype(bool)].groupby("alpha"):
-            labelled = x.drop_duplicates(["split", "n_recal"] if variant.endswith("pooled") else ["split", "hospital"])
+            pooled = variant.endswith("pooled")
+            labelled = x.drop_duplicates(["split", "n_recal"] if pooled else ["split", "hospital"])
+            cert = x.drop_duplicates("split") if pooled else x                 # one pooled tau_B per split
             rows.append({
                 "Encoder": ENCODER_NAMES[enc], "Variant": REPAIR_NAMES[variant], "α": f"{a:g}",
                 "Splits": n_splits,
@@ -120,7 +124,7 @@ def recal_table(rc: pd.DataFrame) -> pd.DataFrame:
                 "Group B hospitals eligible (%)": f"{100 * len(el) / len(hosp):.0f}",
                 "Group B patients in eligible hospitals (%)": f"{100 * el.n_patients.sum() / hosp.n_patients.sum():.0f}",
                 "Labelled patients per split, mean": f"{labelled.n_recal.sum() / n_splits:.1f}",
-                "τ̂_B certified (hospital × split)": f"{int(x.certified.astype(bool).sum())}/{len(x)}",
+                "τ̂_B certified (hospital × split; pooled: per split)": f"{int(cert.certified.astype(bool).sum())}/{len(cert)}",
                 "Test patients per split, mean": f"{x.drop_duplicates(['split', 'hospital']).n_test.sum() / n_splits:.1f}"})
     return pd.DataFrame(rows)
 

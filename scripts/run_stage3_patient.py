@@ -13,9 +13,10 @@ to the committed Stage 2 one). Then each repair is switched on alone, on Group B
 - recal30 / recal50 / recal30_pooled (threshold): per eligible Group B hospital, n_recal randomly chosen LABELLED
   patients select τ̂_B with the §6 risk-controlled rule (same grid, start rule and δ); the hospital's other patients
   are the test queries, compared with the frozen threshold on the same patients.
-Checks (asserted, recorded in checks.json): archive embeddings byte-identical before / after every repair; thresholds
-unchanged; recalibration patients disjoint from the test queries; no Group B label used by a label-free repair
-(their inputs are features, hospital names and scores only).
+Checks asserted at run time (recorded in checks.json): archive embeddings byte-identical before / after every repair;
+thresholds unchanged; no-repair table equal to Stage 2; recalibration patients disjoint from the test queries. That no
+Group B label enters a label-free repair holds by construction (their inputs are features, hospital names and scores
+only) and is unit-tested (tests/test_repairs.py: permuting Group B labels leaves the repaired scores unchanged).
 
 Writes <out_dir>/<repair>/<encoder>/per_query/<split>.csv.gz (+ split_metrics.csv for repairs with frozen
 thresholds), <out_dir>/recalibration/<encoder>/recalibration.csv, <out_dir>/checks/<encoder>.json.
