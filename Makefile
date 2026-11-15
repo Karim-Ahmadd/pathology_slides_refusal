@@ -27,7 +27,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
-        stage1-counts splits-4x4 stage2-patient stage2-posthoc
+        stage1-counts splits-4x4 stage2-patient stage2-posthoc \n        reinhard-encode stage3-patient
 
 dirs:
 	@mkdir -p data weights features results
@@ -135,6 +135,18 @@ stage2-patient: dirs
 # hospital-out, diagnosis-standardised ΔAUROC) from the committed per-query files -> results/m4a_stage2/rq2_posthoc/ (CPU)
 stage2-posthoc: dirs
 	$(RUN) $(IMAGE) python scripts/rq2_posthoc.py --config configs/m4a_posthoc.yaml
+
+# M4b Stage 3, image-level repair (GPU, ~85 min on an RTX 3050 Ti; resumable): Reinhard-normalise every Group B tile to
+# its seed's archive lαβ statistics and re-encode it with CONCHv1.5 -> features/conch_v15_reinhard/tcga_seed<k>/,
+# statistics -> results/m4b_stage3/reinhard/. HF_HUB_OFFLINE uses the cached, pinned CONCHv1.5 weights.
+reinhard-encode: dirs
+	$(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml
+
+# M4b Stage 3 at patient level (CPU, cached features, ~1 h; needs reinhard-encode): every repair on the Group B queries
+# of the v2.3 splits, then the RQ3 analysis -> results/m4b_stage3/
+stage3-patient: dirs
+	for e in $(STAGE1_ENCODERS); do 	    $(RUN) $(IMAGE) python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder $$e || exit 1; 	done
+	$(RUN) $(IMAGE) python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

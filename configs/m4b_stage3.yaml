@@ -1,0 +1,61 @@
+# M4b Stage 3 (RQ3, repairs) at PATIENT level (methodology v2.5 §9, §12, §13). CPU, except the Reinhard
+# re-encoding (scripts/reinhard_encode.py, GPU). Every repair acts on Group B (unseen-hospital) queries only, with
+# statistics from each Group B hospital's unlabelled query tiles; the archive, the Group A calibration set and the
+# frozen Stage 1 thresholds are never changed (asserted). Everything from `unit` to `bootstrap` is identical to
+# configs/m4a_stage2.yaml, so the no-repair baseline is recomputed exactly and checked against Stage 2.
+title: M4b Stage 3 at patient level (repairs on unseen-site queries, PathoROB-TCGA, v2.3 splits)
+unit: patient
+dataset: tcga
+splits_dir: results/splits_v23         # from scripts/make_splits.py (configs/m2b_splits.yaml)
+levels: [far, near, very_near]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+features_root: features
+similarity_block_patients: 32          # query patients per matrix block (memory only; result is exact)
+k: 5                                   # top-5 archive patients, majority vote
+scores: [r1, r2, r2_plain, r3, r3_rank, maha]   # maha = Mahalanobis gate on the mean tile embedding per patient
+thresholds:
+  grid_points: 100                     # quantiles of the archive leave-one-patient-out scores, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10             # v2.3 §6 step 4 (main rules)
+  alt_coverage_start: 0.30             # v2.2 start, sensitivity rule risk_controlled_cov30
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: [risk_controlled_cov30, risk_controlled_nmin, sgr, handset_no_early_stop]
+maha:
+  shrinkage: ledoit_wolf               # sklearn LedoitWolf on the archive patients' mean embeddings
+  archive_folds: 5                     # archive scores for the grid: cross-fit over archive patients
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000                         # patient-level (§13): Poisson(1) count per patient, shared across seeds
+  seed: 2026
+stage1_dir: results/m2b_stage1         # frozen thresholds must match these
+stage2_dir: results/m4a_stage2         # no-repair Group B per-query files must match these
+out_dir: results/m4b_stage3
+primary_score: {conch_v15: r1, resnet50: r3}   # §5 v2.4 (figures/out/primary_score.json checks it)
+repairs:
+  embedding: [centring, combat]        # every encoder; scores r1, r2, r3 (+ maha baseline)
+  score: [znorm]                       # primary score only
+  combat: {eb: true, parametric: true, mean_only: false}   # neuroCombat, reference batch = archive
+  recalibration:                       # primary score, risk-controlled rule (§6: same grid, start rule, delta)
+    alphas: [0.10, 0.20]               # 5% is not certifiable with 30-50 cases (§9)
+    seed: 300                          # rng([seed, split seed, crc32(hospital)]): same patients at every level
+    variants:
+      recal30: {n_recal: 30, min_patients: 60, pooled: false}          # main
+      recal50: {n_recal: 50, min_patients: 100, pooled: false}         # sensitivity
+      recal30_pooled: {n_recal: 30, min_patients: 60, pooled: true}    # sensitivity: one tau_B for all of Group B
+  reinhard:                            # image level, CONCHv1.5 only; re-encoded by scripts/reinhard_encode.py
+    encoders: [conch_v15]
+    features_encoder: conch_v15_reinhard      # features/conch_v15_reinhard/tcga_seed<k>/ (one store per seed)
+    stats_dir: results/m4b_stage3/reinhard    # lαβ source (per seed x Group B hospital) and target statistics
+# RQ3 analysis (scripts/rq3_stage3.py): repair vs no repair on the same Group B queries, gap closed (§12) where
+# Stage 2 declared degradation (v2.5 rule), closed-set change; joint patient bootstrap (bootstrap: above).
+rq3:
+  seen_dir: results/m2b_stage1
+  rq2_dir: results/m4a_stage2/rq2
+  min_seeds: 3                         # Stage 2 risk part counted only with >= 3 certified seeds (v2.5)
+  gap_closed_min: 0.5                  # RQ3: closes >= 50% of the gap ...
+  closed_set_max_loss: 0.02            # ... with <= 2 points closed-set loss (top-5 accuracy, true-label macro-F1)
+  embedding_scores: [r1, r2, r3]
+  alphas: [0.10, 0.20]
+  out_dir: results/m4b_stage3/rq3

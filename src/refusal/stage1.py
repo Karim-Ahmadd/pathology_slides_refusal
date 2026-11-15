@@ -13,6 +13,7 @@ evaluate (test), never inside a score (CLAUDE.md rule 5).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Callable
 from functools import partial
 
 import numpy as np
@@ -104,6 +105,13 @@ class SplitResult:
     point: dict                   # metric key (metric, score, rule, alpha) -> value
     per_query_unseen: pd.DataFrame | None = None   # Stage 2: Group B queries, same archive, same frozen taus
     point_unseen: dict | None = None
+    # Stage 3 (v2.5 §9), patient track with unseen=True only: label-free inputs of the repairs
+    scores_archive: dict | None = None             # archive leave-one-patient-out scores (threshold grid, §6 step 2)
+    scores_cal: dict | None = None                 # Group A calibration queries' scores (Z-norm m_A, σ_A)
+    taus: dict | None = None                       # {(score, rule, alpha): tau} frozen on calibration data
+    # rescore_unseen(sim_ua, xmean_u) -> per-query table of the Group B queries from a (repaired) Group B x archive
+    # patient similarity and mean embeddings, with the same archive, frozen thresholds and columns as Stage 2
+    rescore_unseen: Callable[[np.ndarray, np.ndarray], pd.DataFrame] | None = None
 
 
 def _scores_for(res, arch_labels):
@@ -305,6 +313,16 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
         sc_u["maha"] = m_u
         out.per_query_unseen = table(uns, res_u, sc_u, top_u)
         out.point_unseen = query_metrics(out.per_query_unseen, taus, cfg)
+        out.scores_archive, out.scores_cal, out.taus = sc_a, sc_c, taus
+        mu, prec = _maha_fit(xmean[arch])                             # the full-archive fit used for m_u above
+
+        def rescore(sim_ua: np.ndarray, xmean_u: np.ndarray) -> pd.DataFrame:
+            assert sim_ua.shape == (len(uns), len(arch)) and xmean_u.shape[0] == len(uns)
+            r = search_patients(sim_ua, la, L, k=cfg["k"])
+            sc, top = _scores_for(r, la)
+            sc["maha"] = _maha_score(xmean_u, mu, prec)
+            return table(uns, r, sc, top)
+        out.rescore_unseen = rescore
     return out
 
 
