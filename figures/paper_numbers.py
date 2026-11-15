@@ -8,13 +8,20 @@ Writes figures/out/paper_numbers.json:
       pooled_fnir.<score>.<fpir>} and stage2.<comparison>.h6.<level>.<score>.<quantity>[.<rule>.<alpha>]
                                                  from results/m4a_stage2/rq2/*.csv
   primary_score.<encoder>                        from figures/out/primary_score.json
+  stage2.posthoc.<variant>.<encoder>.<level>.<metric>.<score>[.<rule>.<alpha>]
+                                                 from results/m4a_stage2/rq2_posthoc/sensitivity.csv (v2.5 post hoc)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
+
+v2.5: paper_numbers.json keeps only the numbers the text quotes (QUOTED filter below: main tracks, main scores and
+rules, CI fields); every number is also in the full export figures/out/paper_numbers_full.json.gz (gzip, mtime 0 so
+reruns are byte-identical).
 
     python figures/paper_numbers.py
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import sys
@@ -44,6 +51,31 @@ def _num(v):
     if v is None or (isinstance(v, float) and not math.isfinite(v)):
         return None
     return round(float(v), 6)
+
+
+# --- QUOTED filter (v2.5): what goes into paper_numbers.json --------------------------------------------------
+Q_TRACKS = {"tile", "patient", "patient_v22splits", "unseen"}
+Q_METRICS = {"auroc", "aurc", "fnir_at_fpir_0.05", "fpr_at_95tpr", "risk", "coverage", "false_refusal_rate",
+             "top1_macro_f1", "top5_macro_f1", "top5_macro_f1_true_labels", "top5_accuracy", "nomatch_share"}
+Q_SCORES = {"r1", "r2", "r3", "maha", "none", "", "hospital_share"}
+Q_RULES = {"handset", "risk_controlled", "no_refusal", ""}
+Q_FIELDS = {"mean", "ci_low", "ci_high", "n_seeds", "seeds_certified", "n_splits"}
+Q_STAGE2_FULL = {"main", "posthoc"}            # stage2.<comparison>: every row; the TCGA 4x4 checks: ΔAUROC only
+
+
+def quoted(key: str, value) -> tuple[bool, object]:
+    """(keep?, value restricted to the quoted fields)."""
+    p = key.split(".")
+    if p[0] == "stage1":
+        track, metric = p[1], p[4]
+        score = p[5] if len(p) > 5 else ""
+        rule = p[6] if len(p) > 6 else ""
+        if track not in Q_TRACKS or metric not in Q_METRICS or score not in Q_SCORES or rule not in Q_RULES:
+            return False, None
+        return True, {k: v for k, v in value.items() if k in Q_FIELDS}
+    if p[0] == "stage2":
+        return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
+    return p[0] in {"splits", "primary_score", "stage3"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -82,16 +114,34 @@ def main() -> int:
             key = ".".join(x for x in parts if x)
             out[key] = {k: (_num(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
                         for k, v in r.items() if k not in {"comparison", *cols}}
+    post = ROOT / "results" / "m4a_stage2" / "rq2_posthoc" / "sensitivity.csv"
+    if post.is_file():
+        inputs.append(post)
+        for r in pd.read_csv(post).to_dict("records"):
+            parts = ["stage2", "posthoc", r["variant"].replace(" ", "_"), r["encoder"], r["level"], r["metric"], r["score"],
+                     r["rule"] if isinstance(r["rule"], str) else "", _part(r["alpha"])]
+            out[".".join(x for x in parts if x)] = {k: _num(v) for k, v in r.items()
+                                                     if k in {"value", "ci_low", "ci_high", "wilcoxon_p",
+                                                              "seeds_certified", "unseen_support_share"}}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)
         for enc, sc in json.loads(primary.read_text(encoding="utf-8"))["primary_score"].items():
             out[f"primary_score.{enc}"] = sc
     OUT.mkdir(parents=True, exist_ok=True)
+    full = OUT / "paper_numbers_full.json.gz"
+    text = json.dumps(dict(sorted(out.items())), indent=1, ensure_ascii=False) + "\n"
+    with open(full, "wb") as fh, gzip.GzipFile(filename="", mode="wb", fileobj=fh, mtime=0) as gz:
+        gz.write(text.encode("utf-8"))
+    sel = {}
+    for k, v in sorted(out.items()):
+        keep, val = quoted(k, v)
+        if keep:
+            sel[k] = val
     path = OUT / "paper_numbers.json"
-    path.write_text(json.dumps(dict(sorted(out.items())), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    write_sidecar("paper_numbers_meta", __file__, inputs, [path])
-    print(f"{len(out)} numbers -> {path.relative_to(ROOT).as_posix()}")
+    path.write_text(json.dumps(sel, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_sidecar("paper_numbers_meta", __file__, inputs, [path, full])
+    print(f"{len(sel)} quoted numbers -> {path.relative_to(ROOT).as_posix()}; {len(out)} in {full.name}")
     return 0
 
 

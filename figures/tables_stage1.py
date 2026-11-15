@@ -1,7 +1,11 @@
 """Stage 1 tables per track (tile = M2, patient = M2b, patient on v2.2 splits) from results/<track>/summary.csv,
 wilcoxon.csv and differences.csv (written by scripts/summarise_stage1.py).
 
-Outputs figures/out/stage1_<track>_{level1,level2,level2_sensitivity,baselines,comparisons}.{csv,md,tex,json}.
+Outputs figures/out/stage1_<track>_{level1,level2,level2_sensitivity,baselines,comparisons}.{csv,md,tex,json} for the
+Stage 1 tracks, and stage2_<track>_... for the Stage 2 tracks (unseen sites, TCGA 4x4; v2.5). The Stage 2 versions
+leave out the per-split FNIR@FPIR 1% (about one no-match patient per split; use the pooled values in
+stage2_<comparison>_pooled_fnir) and the hospital-only AUROC (trivially 0.5 at unseen sites, where every query's
+hospital is absent from the archive).
 
     python figures/tables_stage1.py
 """
@@ -14,8 +18,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from figlib import (ENCODER_NAMES, LEVEL_ORDER, SCORE_NAMES, TRACK_NAMES, available_tracks, fmt_ci,  # noqa: E402
-                    n_seeds_per_level, read_summary, save_table)
+from figlib import (ENCODER_NAMES, LEVEL_ORDER, SCORE_NAMES, STAGE1_TRACKS, TRACK_NAMES, available_tracks,  # noqa: E402
+                    fmt_ci, n_seeds_per_level, read_summary, save_table)
 
 LEVEL1 = [("auroc", "AUROC"), ("fpr_at_95tpr", "FPR@95%TPR"), ("fnir_at_fpir_0.01", "FNIR@FPIR 1%"),
           ("fnir_at_fpir_0.05", "FNIR@FPIR 5%"), ("aurc", "AURC")]
@@ -36,13 +40,13 @@ def _sorted(df: pd.DataFrame) -> pd.DataFrame:
     return df.sort_values(["encoder", *keys], kind="mergesort").drop(columns=list(keys))
 
 
-def level1(s: pd.DataFrame) -> pd.DataFrame:
+def level1(s: pd.DataFrame, metrics=LEVEL1) -> pd.DataFrame:
     rows = []
-    for (enc, level, sc), g in _sorted(s[s.metric.isin([m for m, _ in LEVEL1])]).groupby(
+    for (enc, level, sc), g in _sorted(s[s.metric.isin([m for m, _ in metrics])]).groupby(
             ["encoder", "level", "score"], sort=False):
         gi = g.set_index("metric")
         rows.append({"Encoder": ENCODER_NAMES[enc], "Level": level, "Score": SCORE_NAMES[sc],
-                     **{name: fmt_ci(*gi.loc[m, ["mean", "ci_low", "ci_high"]]) for m, name in LEVEL1}})
+                     **{name: fmt_ci(*gi.loc[m, ["mean", "ci_low", "ci_high"]]) for m, name in metrics}})
     return pd.DataFrame(rows)
 
 
@@ -65,16 +69,18 @@ def level2(s: pd.DataFrame, rules: list[str], n_seeds: dict[str, int], scores=No
     return pd.DataFrame(rows)
 
 
-def baselines(s: pd.DataFrame) -> pd.DataFrame:
+def baselines(s: pd.DataFrame, hospital_only: bool = True) -> pd.DataFrame:
     rows = []
     for (enc, level), g in _sorted(s).groupby(["encoder", "level"], sort=False):
         def get(metric, score, pct=False):
             r = g[(g.metric == metric) & (g.score == score)].iloc[0]
             return fmt_ci(r["mean"], r.ci_low, r.ci_high, pct=pct)
-        rows.append({"Encoder": ENCODER_NAMES[enc], "Level": level,
-                     "No-refusal risk (%)": get("risk", "none", True), "Top-1 macro-F1": get("top1_macro_f1", ""),
-                     "Top-5 macro-F1": get("top5_macro_f1", ""), "No-match share (%)": get("nomatch_share", "", True),
-                     "Hospital-only AUROC": get("hospital_only_auroc", "hospital_share")})
+        row = {"Encoder": ENCODER_NAMES[enc], "Level": level,
+               "No-refusal risk (%)": get("risk", "none", True), "Top-1 macro-F1": get("top1_macro_f1", ""),
+               "Top-5 macro-F1": get("top5_macro_f1", ""), "No-match share (%)": get("nomatch_share", "", True)}
+        if hospital_only:
+            row["Hospital-only AUROC"] = get("hospital_only_auroc", "hospital_share")
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -102,18 +108,23 @@ def main() -> int:
         cfg_rules = sorted(set(s.rule) - {"", "no_refusal"})
         main_rules = [r for r in ("handset", "risk_controlled") if r in cfg_rules]
         sens = [r for r in RULE_NAMES if r in cfg_rules and r not in main_rules]
-        save_table(level1(s), f"stage1_{track}_level1", __file__, inputs,
-                   f"Stage 1, {name}: Level 1 score quality, mean over seeds [95% patient-bootstrap CI].")
-        save_table(level2(s, main_rules, n), f"stage1_{track}_level2", __file__, inputs,
-                   f"Stage 1, {name}: Level 2 frozen thresholds, main rules. Test risk over seeds where the "
+        st1 = track in STAGE1_TRACKS
+        stage = "stage1" if st1 else "stage2"
+        title = f"{'Stage 1' if st1 else 'Stage 2'}, {name}"
+        l1 = LEVEL1 if st1 else [m for m in LEVEL1 if m[0] != "fnir_at_fpir_0.01"]
+        save_table(level1(s, l1), f"{stage}_{track}_level1", __file__, inputs,
+                   f"{title}: Level 1 score quality, mean over seeds [95% patient-bootstrap CI]."
+                   + ("" if st1 else " FNIR@FPIR 1% only pooled over seeds (stage2_<comparison>_pooled_fnir)."))
+        save_table(level2(s, main_rules, n), f"{stage}_{track}_level2", __file__, inputs,
+                   f"{title}: Level 2 frozen thresholds, main rules. Test risk over seeds where the "
                    "threshold answers something; uncertified seeds refuse everything (coverage 0).")
-        save_table(level2(s, sens, n, scores=["r1", "r2", "r3"]), f"stage1_{track}_level2_sensitivity", __file__, inputs,
-                   f"Stage 1, {name}: Level 2, sensitivity rules (r₁, r₂, r₃).")
-        save_table(baselines(s), f"stage1_{track}_baselines", __file__, inputs,
-                   f"Stage 1, {name}: baselines and closed-set check (top-k macro-F1 on match queries).")
+        save_table(level2(s, sens, n, scores=["r1", "r2", "r3"]), f"{stage}_{track}_level2_sensitivity", __file__, inputs,
+                   f"{title}: Level 2, sensitivity rules (r₁, r₂, r₃).")
+        save_table(baselines(s, hospital_only=st1), f"{stage}_{track}_baselines", __file__, inputs,
+                   f"{title}: baselines and closed-set check (top-k macro-F1 on match queries).")
         cin = [d / "wilcoxon.csv", d / "differences.csv"]
-        save_table(comparisons(d), f"stage1_{track}_comparisons", __file__, cin,
-                   f"Stage 1, {name}: paired comparisons (mean difference over seeds, bootstrap CI, Wilcoxon).")
+        save_table(comparisons(d), f"{stage}_{track}_comparisons", __file__, cin,
+                   f"{title}: paired comparisons (mean difference over seeds, bootstrap CI, Wilcoxon).")
         print(f"tables for {track}")
     return 0
 

@@ -83,12 +83,37 @@ def test_rq2_decision_table_cases():
     assert "not certifiable" in t.loc["very_near", "Unseen risk, risk-controlled"]
     f2 = pd.DataFrame([_frozen_row(level="far", seeds_certified=2, seeds_answering_unseen=2)])
     t2 = tables_stage2.decision_table(d.iloc[:1], f2)
-    assert "(few seeds)" in t2["Unseen risk, risk-controlled"].iloc[0]
+    assert "(few seeds, not counted)" in t2["Unseen risk, risk-controlled"].iloc[0]
+    # v2.5: a risk verdict on < 3 certified seeds is not counted
+    f3 = pd.DataFrame([_frozen_row(level="near", seeds_certified=2, seeds_answering_unseen=2, degradation_risk=True)])
+    t3 = tables_stage2.decision_table(d.iloc[1:2], f3)
+    assert t3["Degradation declared (§13)"].iloc[0] == "no"
 
 
 def test_rq1_rule_verdict():
     v = table_rq1.rule_verdict
     assert v(1.0, 0.6, 10, 0.05) == "yes"                                   # RC always holds, HS fails 4/10
     assert v(0.9, 0.6, 10, 0.05) == "no"                                    # one failure in 10 > delta
-    assert v(1.0, 1.0, 10, 0.05) == "holds, no advantage over HS"           # tie
+    assert v(1.0, 1.0, 10, 0.05) == "no (tie with HS)"                      # tie = not met (v2.5)
     assert v(1.0, float("nan"), 0, 0.05) == "yes"                           # HS answers in no seed
+
+
+def test_rq1_pooled_rule():
+    rule = pd.DataFrame([
+        {"Track": "t", "Encoder": "E", "α": "0.1", "RC: seeds answering": 10, "RC: risk > α": 0,
+         "HS: seeds answering": 10, "HS: risk > α": 4},
+        {"Track": "t", "Encoder": "E", "α": "0.1", "RC: seeds answering": 10, "RC: risk > α": 1,
+         "HS: seeds answering": 10, "HS: risk > α": 6},
+        {"Track": "t", "Encoder": "E", "α": "0.2", "RC: seeds answering": 0, "RC: risk > α": 0,
+         "HS: seeds answering": 5, "HS: risk > α": 1}])
+    t = table_rq1.pooled_rule(rule, 0.05)
+    r = t.iloc[0]
+    assert r["Cells pooled"] == 2
+    assert r["RC: runs with risk > α [CP 95% CI]"].startswith("1/20 = 0.050 [0.001, 0.249]")
+    assert r["HS: runs with risk > α [CP 95% CI]"].startswith("10/20 = 0.500")
+    assert float(r["Fisher exact p (RC vs HS)"]) < 0.01                      # 1/20 vs 10/20
+    assert r["RC consistent with ≤ δ = 0.05 failures"] == "yes"
+    assert t.iloc[1]["RC: runs with risk > α [CP 95% CI]"] == "–"
+    from refusal.metrics import clopper_pearson_interval
+    lo, hi = clopper_pearson_interval(0, 10)
+    assert lo == 0.0 and hi == pytest.approx(1 - 0.025 ** 0.1, abs=1e-6)

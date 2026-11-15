@@ -27,7 +27,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
-        stage1-counts splits-4x4 stage2-patient
+        stage1-counts splits-4x4 stage2-patient stage2-posthoc
 
 dirs:
 	@mkdir -p data weights features results
@@ -130,6 +130,11 @@ stage2-patient: dirs
 	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m4a_tcga4x4.yaml --out-dir results/m4a_tcga4x4/$$d || exit 1; \
 	done
 	$(RUN) $(IMAGE) python scripts/rq2_stage2.py --config configs/m4a_stage2.yaml
+
+# M4a follow-up (v2.5 post hoc): RQ2 sensitivity checks (hospital-cluster bootstrap, without Barretos, leave-one-
+# hospital-out, diagnosis-standardised ΔAUROC) from the committed per-query files -> results/m4a_stage2/rq2_posthoc/ (CPU)
+stage2-posthoc: dirs
+	$(RUN) $(IMAGE) python scripts/rq2_posthoc.py --config configs/m4a_posthoc.yaml
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

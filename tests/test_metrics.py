@@ -7,6 +7,7 @@ import pytest
 
 from refusal.metrics import (
     auroc,
+    auroc_weighted,
     clopper_pearson_upper,
     coverage_start_n,
     fnir_at_fpir,
@@ -14,6 +15,7 @@ from refusal.metrics import (
     macro_f1,
     min_n_certifiable,
     risk_coverage,
+    risk_coverage_weighted,
     select_threshold_from_counts,
     select_threshold_handset,
     select_threshold_risk_controlled,
@@ -393,3 +395,35 @@ def test_fnir_at_fpir():
     # a match score equal to the (k+1)-th no-match score is refused
     fnir_tie, _, _ = fnir_at_fpir([0.99], [True], nomatch, 0.01)
     assert fnir_tie == 1.0
+
+
+# --- Weighted AUROC / risk–coverage (v2.5 post hoc: diagnosis- and prevalence-standardised) ----------------
+def test_auroc_weighted_unit_weights_match_auroc():
+    m, u = [0.9, 0.8, 0.6, 0.7], [0.7, 0.5, 0.4]
+    assert auroc_weighted(m, u, np.ones(4), np.ones(3)) == pytest.approx(auroc(m, u))
+
+
+def test_auroc_weighted_integer_weights_equal_repetition():
+    m, u = np.array([0.9, 0.8, 0.6]), np.array([0.7, 0.5, 0.4, 0.8])
+    w, v = np.array([2, 0, 3]), np.array([1, 2, 0, 1])
+    assert auroc_weighted(m, u, w, v) == pytest.approx(auroc(np.repeat(m, w), np.repeat(u, v)))
+
+
+def test_auroc_weighted_hand_example():
+    # match 0.9 (w=1), 0.6 (w=3); no-match 0.7 (v=1), 0.6 (v=1): pairs 0.9>both (1*2), 0.6<0.7 (0), 0.6=0.6 (3*0.5)
+    assert auroc_weighted([0.9, 0.6], [0.7, 0.6], [1, 3], [1, 1]) == pytest.approx((2 + 1.5) / (4 * 2))
+    assert math.isnan(auroc_weighted([0.9], [0.1], [0.0], [1.0]))
+
+
+def test_risk_coverage_weighted():
+    cov, risk = risk_coverage_weighted([0.9, 0.8, 0.7, 0.6], [False, True, False, True], [1, 1, 1, 1])
+    rc = risk_coverage([0.9, 0.8, 0.7, 0.6], [False, True, False, True])
+    np.testing.assert_allclose(cov, rc.coverage)
+    np.testing.assert_allclose(risk, rc.risk)
+    # error weighted x3: coverage 1/6, 4/6, 5/6, 1; risk 0, 3/4, 3/5, 4/6
+    cov, risk = risk_coverage_weighted([0.9, 0.8, 0.7, 0.6], [False, True, False, True], [1, 3, 1, 1])
+    np.testing.assert_allclose(cov, [1 / 6, 4 / 6, 5 / 6, 1.0])
+    np.testing.assert_allclose(risk, [0.0, 0.75, 0.6, 4 / 6])
+    cov, risk = risk_coverage_weighted([0.9, 0.9, 0.5], [False, True, True], [1, 2, 1])   # ties grouped
+    np.testing.assert_allclose(cov, [0.75, 1.0])
+    np.testing.assert_allclose(risk, [2 / 3, 0.75])

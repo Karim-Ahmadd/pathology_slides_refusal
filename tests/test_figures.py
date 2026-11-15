@@ -38,7 +38,8 @@ def test_save_table_writes_sidecar_with_input_hashes(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("name", ["table_splits", "tables_stage1", "table_tile_vs_patient", "table_rq1",
                                   "fig_risk_coverage", "fig_threshold_calibration", "paper_numbers", "primary_score",
-                                  "table_heldout_units", "tables_stage2", "table_stage2_hospitals", "fig_stage2"])
+                                  "table_heldout_units", "tables_stage2", "table_stage2_hospitals", "fig_stage2",
+                                  "table_rq2_sensitivity"])
 def test_figure_scripts_hard_code_no_numbers(name):
     # every result number must come from results/; a crude guard against typed-in values with decimals
     src = (Path(figlib.__file__).parent / f"{name}.py").read_text(encoding="utf-8")

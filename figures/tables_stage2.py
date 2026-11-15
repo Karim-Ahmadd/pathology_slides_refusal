@@ -9,7 +9,8 @@ unseen centres only) the outputs are:
   stage2_<comp>_pooled_fnir    FNIR@FPIR 1% / 5% pooled over seeds, seen and unseen
   stage2_<comp>_closed_set     closed-set top-1 / top-5 macro-F1 (true-label set) and top-5 accuracy, seen vs unseen
   stage2_h6                    CONCHv1.5 vs ResNet-50: ΔAUROC difference and coverage-drop difference
-MIN_SEEDS: verdicts resting on fewer certified seeds are marked "(few seeds)".
+MIN_SEEDS (v2.5): risk verdicts resting on fewer certified seeds are marked "(few seeds, not counted)" and do
+not count towards the decision.
 
     python figures/tables_stage2.py
 """
@@ -81,8 +82,15 @@ def frozen_table(f: pd.DataFrame, scores=("r1", "r2", "r3")) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def risk_counted(g: pd.DataFrame) -> bool:
+    """RQ2 risk part (v2.5 §13): risk-controlled rule, CI above α at any α, counted only with >= MIN_SEEDS certified
+    seeds ("few seeds" cells are shown but not counted)."""
+    return bool((g.degradation_risk.astype(bool) & (g.seeds_certified >= MIN_SEEDS)).any())
+
+
 def decision_table(d: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:
-    """RQ2 per encoder × level × score: AUROC drop (CI > 0) or unseen risk CI above α (risk-controlled rule)."""
+    """RQ2 per encoder × level × score: AUROC drop (CI > 0) or unseen risk CI above α (risk-controlled rule, >= 3
+    certified seeds)."""
     rows = []
     rc = f[f.rule == "risk_controlled"]
     for r in _sort(d).itertuples():
@@ -94,10 +102,10 @@ def decision_table(d: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:
             elif a.seeds_answering_unseen == 0:
                 risk.append(f"α={a.alpha:g}: no unseen query answered")
             else:
-                few = " (few seeds)" if a.seeds_certified < MIN_SEEDS else ""
+                few = " (few seeds, not counted)" if a.seeds_certified < MIN_SEEDS else ""
                 risk.append(f"α={a.alpha:g}: {'above α' if a.degradation_risk else 'not above α'} "
                             f"[{a.seeds_unseen_risk_gt_alpha}/{a.seeds_answering_unseen} seeds > α]{few}")
-        declared = r.degradation_auroc or bool(g.degradation_risk.any())
+        declared = r.degradation_auroc or risk_counted(g)
         rows.append({"Encoder": ENCODER_NAMES[r.encoder], "Level": r.level, "Score": SCORE_NAMES[r.score],
                      "ΔAUROC [95% CI]": fmt_ci(r.delta_auroc, r.ci_low, r.ci_high),
                      "Wilcoxon p": _p(r.wilcoxon_p),
@@ -174,7 +182,8 @@ def main() -> int:
         save_table(decision_table(dc, fc), f"stage2_{comp}_rq2_decision", __file__,
                    [files["delta_auroc"], files["frozen_thresholds"]],
                    f"RQ2 decision (§13), {cname}: degradation declared if the ΔAUROC CI lies above 0 or the CI of the "
-                   "unseen-site test risk at the frozen risk-controlled threshold lies above α.")
+                   "unseen-site test risk at the frozen risk-controlled threshold lies above α at any α; the risk "
+                   f"part counts only with ≥ {MIN_SEEDS} certified seeds (v2.5).")
         save_table(pooled_table(pc), f"stage2_{comp}_pooled_fnir", __file__, [files["pooled_fnir"]],
                    f"Stage 2, {cname}: FNIR@FPIR pooled over the seeds of a level (oracle threshold on the pooled "
                    "no-match scores), seen vs unseen sites, 95% patient-bootstrap CI.")

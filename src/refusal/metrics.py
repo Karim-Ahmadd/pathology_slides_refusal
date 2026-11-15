@@ -45,6 +45,16 @@ def clopper_pearson_upper(e: int, n: int, delta: float) -> float:
     return float(stats.beta.ppf(1.0 - delta, e + 1, n - e))
 
 
+def clopper_pearson_interval(k: int, n: int, level: float = 0.95) -> tuple[float, float]:
+    """Two-sided Clopper–Pearson interval for k successes in n (reporting only; NaN when n == 0)."""
+    if n == 0:
+        return float("nan"), float("nan")
+    a = (1 - level) / 2
+    lo = float(stats.beta.ppf(a, k, n - k + 1)) if k > 0 else 0.0
+    hi = float(stats.beta.ppf(1 - a, k + 1, n - k)) if k < n else 1.0
+    return lo, hi
+
+
 def min_n_certifiable(alpha: float, delta: float) -> int:
     """Smallest n for which 0 errors in n gives a CP upper bound <= alpha.
 
@@ -74,6 +84,48 @@ def auroc(match_scores: ArrayLike, nomatch_scores: ArrayLike) -> float:
     ranks = stats.rankdata(np.concatenate([m, u]))
     u_stat = ranks[: m.size].sum() - m.size * (m.size + 1) / 2.0
     return float(u_stat / (m.size * u.size))
+
+
+def auroc_weighted(match_scores: ArrayLike, nomatch_scores: ArrayLike, match_weights: ArrayLike,
+                   nomatch_weights: ArrayLike) -> float:
+    """AUROC with non-negative query weights: sum_ij w_i v_j ([m_i > u_j] + ½[m_i = u_j]) / (sum w · sum v).
+
+    Integer weights give the AUROC of the data with each query repeated (patient bootstrap); real weights give a
+    reweighted query mix (v2.5 diagnosis-standardised ΔAUROC). NaN if a side has zero total weight.
+    """
+    m = _finite(match_scores, "match_scores")
+    u = _finite(nomatch_scores, "nomatch_scores")
+    w = np.asarray(match_weights, dtype=float)
+    v = np.asarray(nomatch_weights, dtype=float)
+    if w.shape != m.shape or v.shape != u.shape or np.any(w < 0) or np.any(v < 0):
+        raise ValueError("weights must be non-negative and match the scores")
+    sw, sv = w.sum(), v.sum()
+    if sw == 0 or sv == 0:
+        return float("nan")
+    order = np.argsort(u, kind="mergesort")
+    us, cv = u[order], np.r_[0.0, np.cumsum(v[order])]
+    below = cv[np.searchsorted(us, m, side="left")]           # weight of no-match scores < m_i
+    tied = cv[np.searchsorted(us, m, side="right")] - below    # weight of no-match scores == m_i
+    return float(np.sum(w * (below + 0.5 * tied)) / (sw * sv))
+
+
+def risk_coverage_weighted(scores: ArrayLike, errors: ArrayLike, weights: ArrayLike) -> tuple[np.ndarray, np.ndarray]:
+    """(coverage, risk) at every unique score used as tau (strict -> loose), with query weights.
+
+    coverage = answered weight / total weight; risk = error weight among answered / answered weight. With all
+    weights 1 this equals ``risk_coverage(...).coverage / .risk``. Used for the prevalence-standardised
+    risk–coverage curves (v2.5 §13): unseen-site queries reweighted to the seen-site no-match share.
+    """
+    s = _finite(scores, "scores")
+    err = np.asarray(errors, dtype=bool)
+    w = np.asarray(weights, dtype=float)
+    if s.shape != err.shape or s.shape != w.shape or s.size == 0 or np.any(w < 0) or w.sum() == 0:
+        raise ValueError("scores, errors and weights must be non-empty, the same shape, weights >= 0")
+    order = np.argsort(-s, kind="mergesort")
+    ss, cw, ce = s[order], np.cumsum(w[order]), np.cumsum(w[order] * err[order])
+    last = np.r_[np.nonzero(np.diff(ss))[0], ss.size - 1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return cw[last] / cw[-1], ce[last] / cw[last]
 
 
 def fpr_at_tpr(match_scores: ArrayLike, nomatch_scores: ArrayLike, tpr: float = 0.95) -> float:

@@ -1,0 +1,16 @@
+# M4a follow-up (methodology v2.5 §13 "post hoc additions"): RQ2 sensitivity checks on the committed Stage 1 /
+# Stage 2 per-query files (scripts/rq2_posthoc.py). CPU only, no features needed. The v2.4 rule stays the
+# primary RQ2 decision (results/m4a_stage2/rq2); everything here is labelled post hoc.
+title: M4a post hoc RQ2 sensitivity checks (v2.5)
+seen: results/m2b_stage1                # seen-site per-query files + frozen thresholds
+unseen: results/m4a_stage2              # unseen-site (Group B) per-query files
+scores: [r1, r2, r3, maha]
+rules: [risk_controlled]                # RQ2 risk part: risk-controlled rule only (v2.5)
+alphas: [0.05, 0.10, 0.20]
+min_seeds: 3                            # risk part counted only with >= 3 certified seeds (v2.5)
+bootstrap:
+  n_boot: 1000
+  patient_seed: 2026                    # same patient Poisson counts as scripts/rq2_stage2.py (paired replicates)
+  hospital_seed: 2027                   # hospital-cluster bootstrap: Poisson(1) per Group B hospital x patient count
+leave_out_hospital: Barretos Cancer Hospital   # full bootstrap without this hospital's queries (M4a per-hospital view)
+out_dir: results/m4a_stage2/rq2_posthoc
