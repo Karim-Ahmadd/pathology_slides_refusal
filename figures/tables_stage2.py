@@ -9,6 +9,7 @@ unseen centres only) the outputs are:
   stage2_<comp>_pooled_fnir    FNIR@FPIR 1% / 5% pooled over seeds, seen and unseen
   stage2_<comp>_closed_set     closed-set top-1 / top-5 macro-F1 (true-label set) and top-5 accuracy, seen vs unseen
   stage2_h6                    CONCHv1.5 vs ResNet-50: ΔAUROC difference and coverage-drop difference
+  stage2_h6_margin             H6, descriptive (v2.5): share of the above-chance AUROC margin lost per encoder
 MIN_SEEDS (v2.5): risk verdicts resting on fewer certified seeds are marked "(few seeds, not counted)" and do
 not count towards the decision.
 
@@ -146,6 +147,22 @@ def h6_table(h: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:
         "Wilcoxon p": h.wilcoxon_p.map(_p), "Note": [note(r) for r in h.itertuples()]})
 
 
+def h6_margin_table(d: pd.DataFrame) -> pd.DataFrame:
+    """H6, descriptive (v2.5): the drop in (AUROC − 0.5) equals ΔAUROC; the share of the above-chance margin that is
+    lost, ΔAUROC / (AUROC_seen − 0.5), puts encoders that start at different distances from chance side by side."""
+    rows = []
+    for (lv, sc), g in _sort(d.assign(encoder="")).groupby(["level", "score"], sort=False):
+        row = {"Level": lv, "Score": SCORE_NAMES[sc]}
+        for enc in ("conch_v15", "resnet50"):
+            r = g[g.encoder_orig == enc].iloc[0]
+            margin = r.auroc_seen - 0.5
+            row[f"{ENCODER_NAMES[enc]}: AUROC seen − 0.5"] = f"{margin:+.3f}"
+            row[f"{ENCODER_NAMES[enc]}: ΔAUROC"] = f"{r.delta_auroc:+.3f}"
+            row[f"{ENCODER_NAMES[enc]}: share of margin lost"] = f"{r.delta_auroc / margin:+.2f}" if margin > 0 else "– (at or below chance)"
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def closed_set_table(seen: pd.DataFrame, unseen: pd.DataFrame) -> pd.DataFrame:
     rows = []
     keys = seen[["encoder", "level"]].drop_duplicates()
@@ -198,6 +215,11 @@ def main() -> int:
                "H6: CONCHv1.5 vs ResNet-50. ΔAUROC = seen − unseen; coverage drop = seen − unseen coverage at the "
                "frozen risk-controlled threshold (negative = more answered at unseen sites, where the no-match "
                "share is lower). Differences paired per bootstrap replicate (same patients).")
+    dm = d[d.comparison == "main"]
+    save_table(h6_margin_table(dm.assign(encoder_orig=dm.encoder)), "stage2_h6_margin", __file__, [files["delta_auroc"]],
+               "H6, descriptive only (v2.5: decided after M3 with four encoders), v2.3 splits: the drop in (AUROC − 0.5) "
+               "equals ΔAUROC; 'share of margin lost' = ΔAUROC / (AUROC_seen − 0.5), comparable between encoders that "
+               "start at different distances from chance (values above 1: unseen AUROC below chance).")
     print("Stage 2 tables")
     return 0
 
