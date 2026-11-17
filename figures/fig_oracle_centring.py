@@ -76,6 +76,8 @@ def figure(m: pd.DataFrame, inputs) -> None:
         ax.set_xticks(range(len(levels)), levels)
         ax.set_title(ENCODER_NAMES[enc])
     axes[0].set_ylabel("Top-5 accuracy change (points)")
+    axes[-1].text(len(levels) - 0.5, -2, "RQ3 limit (−2 points)", ha="right", va="bottom", fontsize=7)
+    fig.suptitle("Supplement: oracle check, uses Group B labels, not a deployable repair", fontsize=9)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.tight_layout()
     fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0))
