@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -40,10 +39,10 @@ REPAIR = "oracle_centring_dx"
 
 
 def _rq3():
-    spec = importlib.util.spec_from_file_location("rq3_stage3", Path(__file__).with_name("rq3_stage3.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    """scripts/rq3_stage3.py as an importable module (its worker must be picklable for the process pool)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import rq3_stage3
+    return rq3_stage3
 
 
 def run_encoder(cfg: dict, data_cfg: dict, enc: str, out: Path) -> None:
@@ -95,13 +94,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", default="results/m4b_stage3_oracle")
     ap.add_argument("--n-boot", type=int)
     ap.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 1))
+    ap.add_argument("--analysis-only", action="store_true", help="reuse the per-query files under --out-dir")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     data_cfg = yaml.safe_load(Path(args.data_config).read_text(encoding="utf-8"))
     out = Path(args.out_dir)
     encoders = sorted(cfg["primary_score"])
-    for enc in encoders:
-        run_encoder(cfg, data_cfg, enc, out)
+    if not args.analysis_only:
+        for enc in encoders:
+            run_encoder(cfg, data_cfg, enc, out)
     # analysis: the RQ3 metrics (same bootstrap, paired seeds), oracle vs no repair
     rq3 = _rq3()
     start_run(out.relative_to("results").as_posix(), {"oracle_analysis": cfg}, results_root="results")
