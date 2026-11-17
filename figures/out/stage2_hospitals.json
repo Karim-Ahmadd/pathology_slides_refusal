@@ -1,7 +1,7 @@
 {
   "name": "stage2_hospitals",
   "script": "figures/table_stage2_hospitals.py",
-  "git_commit": "8cc53c1f2ad5c0f734322ba338c334c0b5767637",
+  "git_commit": "ae30eb459c9f7bd64f1d879255d40793ee7dcdaa",
   "code_dirty": false,
   "inputs": {
     "figures/out/primary_score.json": "712cb058525ec387cd97924c82e633b308ab95912f2159f97b889735e0a877f0",

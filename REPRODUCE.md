@@ -459,3 +459,27 @@ Tolerance:
 - Same features: exact.
 - Re-encoded Reinhard features: cosine ≥ 0.999 to the released ones (GPU nondeterminism in fp16), AUROC ± 0.005.
 - Re-extracted base features: ±0.01 on AUROC.
+
+### M4b follow-up: oracle diagnosis-balanced centring (v2.6, supplement; CPU)
+
+**What it is:** an oracle check that uses Group B labels; it is not a deployable repair. **Prerequisites:** the cached M1 features and the committed M4b results. **Time:** about 12 min (Stage 1 recomputation and the oracle for both encoders), then about 10 min for the bootstrap.
+
+**Releasable outputs (committed):** `results/m4b_stage3_oracle/`:
+- `oracle_centring_dx/<encoder>/per_query/*.csv.gz`;
+- `oracle_metrics.csv`.
+
+```bash
+make oracle-centring   # = $R python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
+make figures           # oracle_centring table, oracle_centring_closed figure
+```
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| Thresholds recomputed per split | equal to `results/m2b_stage1` (asserted); archive embeddings unchanged (asserted) |
+| CONCHv1.5 top-5 accuracy change, centring / oracle (points): far, near, very_near | −5.6 / −5.4; −6.6 / −6.8; −9.0 / −9.5 |
+| ResNet-50 top-5 accuracy change, centring / oracle (points): far, near, very_near | −1.9 / −2.3; −4.2 / −3.6; −4.5 / −4.3 |
+| `make test` | `147 passed` |
+
+Tolerance: exact with the same features.

@@ -1,7 +1,7 @@
 {
   "name": "stage3_closed_set",
   "script": "figures/fig_stage3.py",
-  "git_commit": "8cc53c1f2ad5c0f734322ba338c334c0b5767637",
+  "git_commit": "ae30eb459c9f7bd64f1d879255d40793ee7dcdaa",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/rq3/repair_metrics.csv": "6ce67a45e95bad8fa8e9c0d33f021ee30a3e60cd96f0100c85594c34f3c742b0"
