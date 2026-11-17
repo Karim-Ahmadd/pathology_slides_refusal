@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3_oracle",
+  "git_commit": "9e04eb0463bc713871c86f2ae8fc2e568eb8f37a",
+  "git_dirty": false,
+  "code_sha256": "6fc382ffe679b3989b7a9e319d090d22dddddd92f3153b44463d0a2ff2d273c9",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-17T00:37:35+00:00",
+  "host": "de3614ee6933",
+  "python": "3.11.10"
+}
