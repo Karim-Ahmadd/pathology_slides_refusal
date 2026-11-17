@@ -1,31 +1,27 @@
-# Next instructions: M4a follow-ups + M4b — Stage 3 (repairs) at patient level, ResNet-50 + CONCHv1.5
+# Next instructions: M4b follow-up + M3 — UNI2-h and Virchow2 through Stages 1–3
 
-First commit the documentation changes I made (docs/methodology.md v2.5 and this file) on their own: "Docs: methodology v2.5, M4b instructions".
+First commit the documentation changes I made (docs/methodology.md v2.6 and this file) on their own: "Docs: methodology v2.6, M3 instructions".
 
-Read `docs/methodology.md` **v2.5** (version history, §9 Stage 3 protocol, §13 post hoc additions). Everything was fixed **before** Stage 3 was run. UNI2-h and Virchow2 (M3) come later and will then go through Stages 1–3 with the same scripts. Do not start M7.
+Read `docs/methodology.md` **v2.6** (version history, §9 oracle check). Do not start M7.
 
-## Decisions on the M4a open questions
-1. **RQ1 rule part:** keep the v2.4 per-cell rule as pre-registered (ties = not met). Add the pooled binomial version (§13 post hoc) next to it.
-2. **RQ2 inference:** keep the v2.4 rule as the primary decision. Add the sensitivity versions (Wilcoxon also required; hospital-cluster bootstrap; leave-one-Group-B-hospital-out).
-3. **Confound:** standardised risk, FPIR and wrong-vote rate are the main way to show it. Add the diagnosis-standardised ΔAUROC. **The Stage 2 risk–coverage figure is misleading as it stands** (unseen curves sit below seen ones only because Group B has fewer no-match patients): make the main version prevalence-standardised and keep the raw one for the supplement.
-4. **RQ2 risk part:** the risk-controlled rule, at any α, counted only with ≥ 3 certified seeds.
-5. **H6:** decided after M3; keep the ResNet-50 comparison descriptive and add the (AUROC − 0.5) drop.
-6. **4×4 deviations:** accepted; supportive only.
-7. **Not-done suggestions:** drop the trivial hospital-only AUROC and the per-split FNIR@1% from the Stage 2 tables, rename the `stage1_*` prefix of Stage 2 tables to `stage2_*`, and shrink `paper_numbers.json` to the numbers actually quoted (keep a full export separately if useful).
+## Decisions on the M4b open questions
+1. **RQ3 for Z-norm / recalibration:** keep the verdict categories as implemented (no post hoc rule change). In the text, describe an uncertified τ̂_B as "refuses everything at that hospital" and always give the coverage next to the risk.
+2. **Case mix:** add the oracle diagnosis-balanced centring (§9 v2.6), supplement only, clearly labelled "oracle — uses Group B labels, not a deployable repair".
+3. **Pooled τ̂_B:** keep as implemented (eligible hospitals only).
+4. **Reinhard target:** per-seed target accepted; no rerun.
+5. **Z-norm reference:** keep as in §9, with the case-mix caveat in the report.
+6. **Hospital-cluster bootstrap:** primary CI for every cross-site claim **from now on** (new encoders, H6, M7, M5). M4a/M4b keep their pre-registered decisions, with the cluster version next to them.
 
-## Part A — M4a follow-ups (separate commit)
-Implement items 1, 2, 3 and 7 above, regenerate figures and tables, and add a short "M4a addendum" section at the end of `reports/M4a_stage2_patient.md` with the new numbers. Every table and figure from `figures/` scripts.
+## Part A — M4b follow-up (separate commit)
+1. Oracle diagnosis-balanced centring for both encoders (all levels, scores r₁/r₂/r₃): AUROC and closed-set change vs plain centring and no repair. Table + figure from `figures/`, short "M4b addendum" in the M4b report.
 
-## Part B — M4b: Stage 3 (repairs), following §9 v2.5
-1. **Repairs** (each switched on alone, on Group B queries only, statistics per Group B hospital from its unlabelled query tiles):
-   - centring; ComBat with the archive as reference batch (empirical Bayes; record the package and version);
-   - Z-norm on each encoder's primary score (CONCHv1.5 r₁, ResNet-50 r₃);
-   - local recalibration (30 labelled patients per eligible hospital, ≥ 60 patients; sensitivity: 50 cases, and one pooled τ̂_B);
-   - Reinhard, CONCHv1.5 only: normalise each Group B hospital's tiles to the split archive's lαβ statistics (tissue pixels only), re-encode on the laptop GPU. Estimate the time first: about 10 seeds × ~9,000 tiles at ~20 tiles/s ≈ 75 min, which I approve. Store the re-encoded features under `features/conch_v15_reinhard/` with the encoder fingerprint, and make it resumable.
-2. **Metrics:** all Stage 2 metrics per repair vs no repair on the same queries, for r₁ / r₂ / r₃ (embedding and image repairs) and the primary score (Z-norm, recalibration); gap closed (§12) where Stage 2 declared degradation; closed-set top-5 accuracy and true-label macro-F1 vs no repair.
-3. **RQ3 decision (§13):** a repair "works" if it closes ≥ 50% of the gap with ≤ 2 points closed-set loss (Z-norm and recalibration: gap closed in standardised risk and coverage terms). Per encoder × level × score, with CIs and Wilcoxon.
-4. **Checks:** assert the archive embeddings and the Stage 1 thresholds are byte-identical before and after each repair; assert no Group B label enters any repair except the recalibration patients, which are excluded from that hospital's test queries; a test that centring is ComBat with the scale fixed to 1 and no shrinkage.
-5. **Outputs:** `results/m4b_stage3/`, `make stage3-patient`; figures (gap closed per repair, prevalence-standardised risk–coverage with/without repair, closed-set change) and tables from `figures/` only; `paper_numbers.json` updated.
-6. **Report** `reports/M4b_stage3_patient.md`: RQ3 per cell, which repair helps where, what recalibration costs (labelled cases, eligible hospitals), the per-hospital view (including Barretos), plausibility, deviations and open questions.
+## Part B — M3: UNI2-h and Virchow2
+1. **Access check first:** confirm (without printing the token) that `HF_TOKEN` can download `MahmoodLab/UNI2-h` and `paige-ai/Virchow2` at the pinned revisions. If either is refused, stop and tell me which.
+2. **Where to run:** on the laptop, unless you estimate it won't fit. The weights are about 5.2 GB in total, which I approve, and may take several hours to download on this connection; it's resumable, so run it overnight if needed. Extraction of all 60,690 PathoROB-TCGA tiles is about 30 min per encoder at the benchmarked speed. Virchow2 uses `half_weights: true` on the 4 GB GPU; record it as a deviation. A rented GPU is only needed if the laptop fails; tell me before renting.
+3. Pin both weights' SHA-256 in the configs and `data/MANIFEST.yaml`; 10-tile `check-features` for both; record throughput and VRAM.
+4. **Stages 1–3 for both new encoders** with the frozen v2.5/v2.6 rules and the existing scripts: Stage 1 (patient level, v2.3 splits), primary score by the §5 rule (computed by script before Stage 2 is run, written to `figures/out/primary_score.json`), Stage 2 (RQ2 with the pre-registered patient bootstrap **and** the hospital-cluster bootstrap as primary for these encoders), Stage 3 (centring, ComBat, Z-norm, recalibration; Reinhard stays CONCHv1.5 only).
+5. **H6 (now decidable, §13 v2.5):** all four encoders: ΔAUROC and the drop in (AUROC − 0.5), with hospital-cluster CIs; does seen-site quality (PathoROB's robustness ranking) predict a smaller drop?
+6. **Outputs, figures and tables** as before, all from `figures/` scripts, with the four encoders side by side; `paper_numbers.json` updated.
+7. **Report** `reports/M3_encoders.md`: extraction details, Stage 1–3 results for the new encoders, the four-encoder comparison, H6 decision, plausibility, deviations, open questions.
 
 Reviewer subagent, REPRODUCE.md section, commit, push, stop.
