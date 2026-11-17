@@ -59,6 +59,19 @@ def centring(xb: np.ndarray, hospitals: np.ndarray, mu_archive: np.ndarray) -> n
     return l2_normalise(out.astype(np.float32))
 
 
+def centring_dx_balanced_oracle(xb: np.ndarray, hospitals: np.ndarray, labels: np.ndarray,
+                                mu_archive: np.ndarray) -> np.ndarray:
+    """ORACLE (v2.6 §9, supplement only; uses Group B labels, not a deployable repair): centring with
+    μ_B = mean of the hospital's per-diagnosis mean tile embeddings, so the hospital's diagnosis mix does not enter
+    μ_B. x − μ_B + μ_A, then L2-normalised; μ_A as in ``centring`` (archive tile mean)."""
+    out = np.empty_like(xb, dtype=np.float64)
+    for h in np.unique(hospitals):
+        m = hospitals == h
+        mu_b = np.mean([xb[m & (labels == d)].mean(axis=0) for d in np.unique(labels[m])], axis=0)
+        out[m] = xb[m] - mu_b + mu_archive
+    return l2_normalise(out.astype(np.float32))
+
+
 def _np_int_shim():
     """neuroCombat 0.2.12 calls ``np.int`` on its reference-batch path, removed in numpy >= 1.24; alias it to int."""
     if not hasattr(np, "int"):

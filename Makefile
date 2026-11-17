@@ -28,7 +28,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
-        reinhard-encode stage3-patient
+        reinhard-encode stage3-patient oracle-centring
 
 dirs:
 	@mkdir -p data weights features results
@@ -150,6 +150,10 @@ stage3-patient: dirs
 	    $(RUN) $(IMAGE) python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder $$e || exit 1; \
 	done
 	$(RUN) $(IMAGE) python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
+
+# M4b follow-up (v2.6 §9, supplement): ORACLE diagnosis-balanced centring (uses Group B labels; not a repair), CPU ~25 min
+oracle-centring: dirs
+	$(RUN) $(IMAGE) python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

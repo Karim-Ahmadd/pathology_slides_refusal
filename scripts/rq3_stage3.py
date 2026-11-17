@@ -137,7 +137,7 @@ def _worker(job):
             assert (qr.patient_id.to_numpy() == qn.patient_id.to_numpy()).all(), "repair changed the query set"
         data.append((f.name, qs, qn, qr))
     with_auroc = repair not in RECAL
-    closed = repair in EMBEDDING
+    closed = repair in EMBEDDING or repair.startswith("oracle_")   # v2.6 oracle check: an embedding change
 
     def evaluate(cb):
         per = []

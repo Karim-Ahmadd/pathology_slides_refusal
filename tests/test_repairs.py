@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from refusal.repairs import (centring, combat_reference, lab_to_rgb, pooled_lab_stats, query_patient_similarity,
+from refusal.repairs import (centring, centring_dx_balanced_oracle, combat_reference, lab_to_rgb, pooled_lab_stats, query_patient_similarity,
                              reinhard_normalise, rgb_to_lab, tile_lab_stats, tissue_mask, znorm)
 from refusal.retrieval import l2_normalise
 from refusal.retrieval_patient import patient_mean_embeddings, patient_similarity
@@ -155,3 +155,17 @@ def test_label_free_repairs_ignore_group_b_labels(repair):
     _, p2r = _repair_scores(run_split_patient, x, codes, p2, split, cfg, repair)
     for sc in cfg["scores"]:
         np.testing.assert_array_equal(p1[sc].to_numpy(), p2r[sc].to_numpy())
+
+
+def test_oracle_centring_balances_diagnoses():
+    # hospital B1: 3 tiles of diagnosis a at (1,0), 1 tile of b at (0,1); plain mean (0.75, 0.25), balanced (0.5, 0.5)
+    xb = np.array([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    hosp = np.array(["B1"] * 4)
+    lab = np.array(["a", "a", "a", "b"])
+    mu_a = np.array([0.2, 0.2])
+    got = centring_dx_balanced_oracle(xb, hosp, lab, mu_a)
+    exp = xb - np.array([0.5, 0.5]) + mu_a
+    np.testing.assert_allclose(got, l2_normalise(exp.astype(np.float32)), atol=1e-6)
+    # with one diagnosis per hospital it equals plain centring
+    np.testing.assert_allclose(centring_dx_balanced_oracle(xb[:3], hosp[:3], lab[:3], mu_a),
+                               centring(xb[:3], hosp[:3], mu_a), atol=1e-6)
