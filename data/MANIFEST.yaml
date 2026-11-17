@@ -146,6 +146,16 @@ sources:
   access: open
   notes: pinned by git commit (content-addressed); not copied into this repo (NoDerivatives); the Docker image contains it
     verbatim -> attribution in README
+- name: model-virchow2
+  dataset: Virchow2 tile encoder weights (Paige)
+  url: https://huggingface.co/paige-ai/Virchow2/resolve/3158645804b69e3f3bc4439d4116edddf0840a72/model.safetensors
+  version_or_revision: 3158645804b69e3f3bc4439d4116edddf0840a72
+  licence: CC-BY-NC-ND-4.0
+  size_bytes: 2525001112
+  sha256: 8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b
+  local_path: weights/hf/hub/models--paige-ai--Virchow2 (Hugging Face cache)
+  access: 'gated (automatic approval): accept the terms at https://huggingface.co/paige-ai/Virchow2, then set HF_TOKEN in .env'
+  notes: access confirmed 2026-11-17 (scripts/check_hf_access.py); not downloaded yet (M3 paused, UNI2-h access refused); sha256 from the HF LFS metadata; never redistribute the weights or their embeddings
 - name: model-uni2_h
   dataset: UNI2-h tile encoder weights (Mahmood Lab)
   url: https://huggingface.co/MahmoodLab/UNI2-h/resolve/d517a8dd47902dd7c308b3c36f63bce47e7b9a43/pytorch_model.bin
