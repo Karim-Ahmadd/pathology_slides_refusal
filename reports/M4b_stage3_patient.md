@@ -300,3 +300,15 @@ At the threshold, centring and ComBat lower the standardised risk at near, but o
 - **Decisions (v2.7 instructions):** the norm diagnostic is added (above); the oracle comparison keeps the patient bootstrap; no diagnosis-balanced μ_A is computed.
 
 **Open questions (addendum):** none left from the oracle check. The case-mix explanation stays open: the only stronger oracle would condition on the diagnoses present, i.e. compare each hospital only with the archive restricted to its own diagnoses, and that was ruled out together with a balanced μ_A.
+
+## M4b addendum 2 (v2.7): Reinhard for ResNet-50
+- **Why:** v2.7 applies Reinhard to all four encoders (the M4b run was CONCHv1.5 only). ResNet-50's other Stage 3 results are unchanged; only its Reinhard rows are new.
+- **Provenance:** code `cc18039`, clean clone; results `93d599a`. `results/m4b_stage3/reinhard/resnet50/`, `reinhard/encode_resnet50/`, `reinhard/identity_check_resnet50/`, `checks/resnet50_only_reinhard.json`.
+  - The RQ3 rows were recomputed in the M3 aggregate run (`6721c54`); every earlier row of `rq3/*.csv` is unchanged.
+- **Method:** the same per-seed archive targets and Group B source statistics as CONCHv1.5. The recomputed `stats.csv` was asserted equal to the committed one.
+- **Identity control:** cosine 1.000 (identity mapping vs original). Reinhard vs original 0.993 on average.
+- **Result** (primary score r₃; `stage3_primary.md`, `stage3_closed_set.md`):
+  - AUROC change vs no repair: −0.002 / −0.010 / −0.005 (far / near / very_near). Every patient-bootstrap CI includes 0.
+  - Top-5 accuracy change: +2.5 / +1.1 / +1.0 points.
+  - RQ3 verdict: "does not work" wherever Stage 2 declared degradation. Gap closed at most 10.4% (near r₂); all others ≤ 5.4% or negative.
+  - As for CONCHv1.5, Reinhard costs no closed-set accuracy and does not help refusal.

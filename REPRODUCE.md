@@ -486,3 +486,57 @@ make figures           # oracle_centring and oracle_norm_diagnostic tables, orac
 | `make test` | `147 passed` |
 
 Tolerance: exact with the same features.
+
+## M3: UNI2-h and Virchow2 through Stages 1–3; four-encoder comparison, H6 (methodology v2.7)
+
+**Prerequisites:**
+- Gated access on Hugging Face for the account that owns `HF_TOKEN`: accept the terms at https://huggingface.co/MahmoodLab/UNI2-h and https://huggingface.co/paige-ai/Virchow2 (automatic approval).
+- `HF_TOKEN` in the git-ignored `.env`; check it with `python scripts/check_hf_access.py configs/encoders/uni2_h.yaml configs/encoders/virchow2.yaml`, which never prints the token.
+- The M1 features and the committed M2b / M4a / M4b results.
+- Never redistribute the weights or their embeddings (CC-BY-NC-ND-4.0).
+
+**Hardware and time (laptop, RTX 3050 Ti 4 GB, Docker VM 7.6 GB RAM):**
+- Weights: 5.25 GB, about 2 h on a 0.5 MB/s line; resumable.
+- Extraction: about 45 min per encoder.
+- Reinhard re-encoding: about 80 min per encoder; ResNet-50 3 min.
+- CPU stages: about 1 h per encoder for Stage 1 + 2, 1–3 h for Stage 3.
+- Aggregate analyses: about 70 min.
+- Do not run a CPU stage while UNI2-h is loading on the GPU: the 2.7 GB checkpoint needs host RAM.
+
+```bash
+make m3-weights                                   # scripts/download_weights.py: pinned revisions, SHA-256 checked
+make m3-extract                                   # per encoder: full TCGA extraction, 10-tile check, Reinhard + identity control
+make reinhard-encode REINHARD_ENCODERS=resnet50   # v2.7: ResNet-50 Reinhard (+ identity control)
+$R python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder resnet50 --only reinhard
+make m3-stage1                                    # Stage 1 for the new encoders, 4-encoder summary, primary score (§5)
+#   -> figures/out/primary_score.json gives uni2_h: r1, virchow2: r3; these are in configs/m4b_stage3.yaml primary_score
+make m3-stage23                                   # Stage 2 + TCGA 4x4, summaries, RQ2, RQ2 post hoc, Stage 3, RQ3 (patient +
+                                                  # cluster bootstrap), oracle centring + norm diagnostic (all four encoders)
+make figures                                      # incl. m3_extraction, m3_rq2, m3_h6, m3_h6_rank, m3_rq3, m3_h6.png
+```
+
+**Releasable outputs (committed):**
+- `results/m3_extract_<enc>_tcga_full/`, `results/m3_check_<enc>_tcga/`;
+- `results/m2b_stage1/<enc>/`, `results/m4a_stage2/<enc>/`, `results/m4a_tcga4x4/*/<enc>/`, `results/m4b_stage3/*/<enc>/`;
+- `results/m4b_stage3/rq3/*_cluster.csv`;
+- `results/m4b_stage3/reinhard/{encode,identity_check}_<enc>/`;
+- `results/m4b_stage3_oracle/`;
+- external input `configs/pathorob_robustness.yaml` (PathoROB robustness index, cited there).
+
+**Expected:**
+
+| Check | Expected |
+|---|---|
+| Extraction, UNI2-h / Virchow2 | 60,690 tiles each; 1536-d / 2560-d; 10-tile min cosine ≥ 0.999 (0.999995 / 0.999998) |
+| Reinhard statistics per encoder | equal to the committed `results/m4b_stage3/reinhard/stats.csv` (asserted) |
+| Reinhard identity control (all encoders) | identity vs original cosine ≥ 0.9999; Reinhard vs original mean 0.949 (UNI2-h), 0.986 (Virchow2), 0.993 (ResNet-50) |
+| Primary score (§5) | UNI2-h r₁ (mean AURC 0.257), Virchow2 r₃ (0.331) |
+| Old encoders' rows in every rebuilt summary / RQ2 / RQ3 / oracle file | byte-identical to M2b–M4b |
+| RQ2, degradation cells (of 12), patient / cluster bootstrap | CONCHv1.5 9 / 0, ResNet-50 8 / 5, UNI2-h 7 / 1, Virchow2 8 / 1 |
+| H6, UNI2-h r₁ far ΔAUROC [cluster CI] | 0.010 [−0.033, 0.066] |
+| RQ3 | no "works" verdict for any encoder, either bootstrap |
+| `make test` | `150 passed` |
+
+**Tolerance:**
+- Analyses: exact with the same features.
+- Re-extracted features: cosine ≥ 0.999 (fp16 GPU nondeterminism); AUROC ± 0.01.
