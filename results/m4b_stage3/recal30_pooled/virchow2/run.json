@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3/recal30_pooled/virchow2",
+  "git_commit": "86eef00bd9baf31c06023d31415338d6cf092d2b",
+  "git_dirty": false,
+  "code_sha256": "f8ea03e380bf9e32500e55d9ae4844a2299c7c3df62330de659bea681b326f61",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-18T03:57:48+00:00",
+  "host": "ea27b0337478",
+  "python": "3.11.10"
+}

@@ -1,0 +1,1672 @@
+{
+  "encoder": "virchow2",
+  "neuroCombat": "0.2.12",
+  "numpy": "2.1.2",
+  "splits": {
+    "far_seed0": {
+      "archive_sha256": "87f176f47c2fbf09f90ac5e8070a183967fc07b7f9f78ca9100ac280035ee1d8",
+      "n_archive_tiles": 21210,
+      "n_groupb_tiles": 9420,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Christiana Healthcare",
+            "Duke",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.2632445057800599,
+          "mean_delta_star": 0.9796067267416333
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.650873786407767,
+          "sd_a": 0.241946422682316,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.55,
+              "sd_b": 0.16583123951776998
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.8217821782178217,
+              "sd_b": 0.22142828908505913
+            },
+            "Duke": {
+              "m_b": 0.7394736842105262,
+              "sd_b": 0.21769059850140582
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.6380952380952382,
+              "sd_b": 0.2319199173692556
+            },
+            "UCSF": {
+              "m_b": 0.7381818181818182,
+              "sd_b": 0.23470748455425341
+            },
+            "University Health Network": {
+              "m_b": 0.61,
+              "sd_b": 0.19467922333931786
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed1": {
+      "archive_sha256": "0853f209fecbc32277af3d5db18bbb91005ce6604b727a21d6f86fbbad1e31ff",
+      "n_archive_tiles": 24120,
+      "n_groupb_tiles": 10410,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Barretos Cancer Hospital",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "UCSF",
+            "University of Miami",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.2121876508114851,
+          "mean_delta_star": 0.936090287044701
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6901345291479822,
+          "sd_a": 0.2635417272304226,
+          "hospitals": {
+            "Barretos Cancer Hospital": {
+              "m_b": 0.6341463414634146,
+              "sd_b": 0.2113946212684922
+            },
+            "MD Anderson": {
+              "m_b": 0.74,
+              "sd_b": 0.25377155080899044
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7952380952380952,
+              "sd_b": 0.21151649823345534
+            },
+            "Roswell Park": {
+              "m_b": 0.7944444444444444,
+              "sd_b": 0.23798277767337658
+            },
+            "UCSF": {
+              "m_b": 0.7818181818181819,
+              "sd_b": 0.2450164440425166
+            },
+            "University of Miami": {
+              "m_b": 0.82,
+              "sd_b": 0.17776388834631177
+            },
+            "Washington University": {
+              "m_b": 0.72,
+              "sd_b": 0.3059411708155671
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed2": {
+      "archive_sha256": "551f713074ea8db5aab2b8c2c011972a3ef91de51e3a0f7f1729f4686e0adfc2",
+      "n_archive_tiles": 23910,
+      "n_groupb_tiles": 10860,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Johns Hopkins",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.1362738232099556,
+          "mean_delta_star": 0.9866501871654011
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.664864864864865,
+          "sd_a": 0.24738220370808453,
+          "hospitals": {
+            "Johns Hopkins": {
+              "m_b": 0.7703703703703704,
+              "sd_b": 0.23853692130525356
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.7120521172638438,
+              "sd_b": 0.2621969767422596
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed3": {
+      "archive_sha256": "cd34d6dd54796cbb5c22af40aefdc6a5a0a37c12099abc23a542696f34822508",
+      "n_archive_tiles": 23340,
+      "n_groupb_tiles": 9990,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MD Anderson",
+            "Roswell Park",
+            "UNC",
+            "University of Florida",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.2557701688126628,
+          "mean_delta_star": 0.9191165987702985
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6846153846153847,
+          "sd_a": 0.25356109350486317,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.6684210526315789,
+              "sd_b": 0.25864552369064453
+            },
+            "MD Anderson": {
+              "m_b": 0.7,
+              "sd_b": 0.2720294101747089
+            },
+            "Roswell Park": {
+              "m_b": 0.825925925925926,
+              "sd_b": 0.2127293404559167
+            },
+            "UNC": {
+              "m_b": 0.6660550458715597,
+              "sd_b": 0.2527718569161747
+            },
+            "University of Florida": {
+              "m_b": 0.43000000000000005,
+              "sd_b": 0.11445523142259596
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed4": {
+      "archive_sha256": "9307802d4a7dba1bd963074b4b4f0ab2978fd2d108d9425c7a989e968a0dd07f",
+      "n_archive_tiles": 24420,
+      "n_groupb_tiles": 9900,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.24949001510137273,
+          "mean_delta_star": 1.0655143134309562
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6769911504424779,
+          "sd_a": 0.2508424212043641,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.55,
+              "sd_b": 0.12449899597988734
+            },
+            "MSKCC": {
+              "m_b": 0.6226415094339622,
+              "sd_b": 0.22203306691857586
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.580952380952381,
+              "sd_b": 0.2084387488403742
+            },
+            "UNC": {
+              "m_b": 0.6220183486238533,
+              "sd_b": 0.2288213910916682
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed5": {
+      "archive_sha256": "d59d541d6fe8e3bfda005293cb6cf510bee1d9c8f34a41adf22bfe2ed5fda08e",
+      "n_archive_tiles": 23160,
+      "n_groupb_tiles": 10350,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Mayo Clinic - Rochester",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.12758116981799425,
+          "mean_delta_star": 0.9742908986253641
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6873118279569893,
+          "sd_a": 0.25440269401151094,
+          "hospitals": {
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.7351351351351352,
+              "sd_b": 0.2029727930326334
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.7322475570032574,
+              "sd_b": 0.26247847242682043
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed6": {
+      "archive_sha256": "11212db905110f74f639b74ddcf70c286c7f5a2ae570b0d30d7a3c83989c0dc8",
+      "n_archive_tiles": 24180,
+      "n_groupb_tiles": 9600,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Barretos Cancer Hospital",
+            "Christiana Healthcare",
+            "MD Anderson",
+            "Mayo Clinic - Rochester",
+            "University Health Network",
+            "University of Florida",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.27684717477480025,
+          "mean_delta_star": 0.8533744681364451
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7362255965292842,
+          "sd_a": 0.2489240732141265,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.5,
+              "sd_b": 0.14832396974191325
+            },
+            "Barretos Cancer Hospital": {
+              "m_b": 0.6780487804878049,
+              "sd_b": 0.2158502135593911
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.8158415841584159,
+              "sd_b": 0.2349352863360617
+            },
+            "MD Anderson": {
+              "m_b": 0.74,
+              "sd_b": 0.26153393661244045
+            },
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.5837837837837838,
+              "sd_b": 0.19934150177930565
+            },
+            "University Health Network": {
+              "m_b": 0.7200000000000001,
+              "sd_b": 0.22271057451320087
+            },
+            "University of Florida": {
+              "m_b": 0.6000000000000001,
+              "sd_b": 0.1788854381999832
+            },
+            "Washington University": {
+              "m_b": 0.78,
+              "sd_b": 0.24413111231467405
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed7": {
+      "archive_sha256": "1bb6769864d87f221d534623c3fcbe4e23645305bb5f4abb8310e5315dcadc38",
+      "n_archive_tiles": 22710,
+      "n_groupb_tiles": 12180,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.26018318534599744,
+          "mean_delta_star": 1.0496791780681618
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6846153846153845,
+          "sd_a": 0.2360850784954451,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.763157894736842,
+              "sd_b": 0.2169417246897363
+            },
+            "MSKCC": {
+              "m_b": 0.620125786163522,
+              "sd_b": 0.23970103869492507
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.6238095238095237,
+              "sd_b": 0.22762701719461179
+            },
+            "UNC": {
+              "m_b": 0.6330275229357798,
+              "sd_b": 0.21759951677612613
+            },
+            "University Health Network": {
+              "m_b": 0.6700000000000002,
+              "sd_b": 0.21236760581595301
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed8": {
+      "archive_sha256": "7926f1eef4811ef8e26c42e0af4e5af0d763c64b8098147cc2d65a3ab177b9e5",
+      "n_archive_tiles": 23550,
+      "n_groupb_tiles": 9270,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.19558291150443535,
+          "mean_delta_star": 1.0216443672754933
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6609243697478991,
+          "sd_a": 0.2518552725548513,
+          "hospitals": {
+            "MSKCC": {
+              "m_b": 0.6176100628930817,
+              "sd_b": 0.22807220284387777
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7476190476190476,
+              "sd_b": 0.25470626895840637
+            },
+            "Roswell Park": {
+              "m_b": 0.774074074074074,
+              "sd_b": 0.2262293045048215
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "far_seed9": {
+      "archive_sha256": "bcdf95042d8f33fb17811b33fbe024b2057c1ba8413d7bff8070ee8c96a7d489",
+      "n_archive_tiles": 24120,
+      "n_groupb_tiles": 9360,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Christiana Healthcare",
+            "Johns Hopkins",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University of Florida",
+            "University of Miami",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.27231394634201267,
+          "mean_delta_star": 0.9351668421443048
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6952789699570815,
+          "sd_a": 0.2541062505202213,
+          "hospitals": {
+            "Christiana Healthcare": {
+              "m_b": 0.7861386138613861,
+              "sd_b": 0.25680045918125294
+            },
+            "Johns Hopkins": {
+              "m_b": 0.7851851851851852,
+              "sd_b": 0.2399131072696541
+            },
+            "MD Anderson": {
+              "m_b": 0.72,
+              "sd_b": 0.2712931993250107
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7714285714285714,
+              "sd_b": 0.23733211036908786
+            },
+            "UCSF": {
+              "m_b": 0.7490909090909091,
+              "sd_b": 0.256460329927352
+            },
+            "University of Florida": {
+              "m_b": 0.48,
+              "sd_b": 0.09797958971132709
+            },
+            "University of Miami": {
+              "m_b": 0.8200000000000001,
+              "sd_b": 0.14
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed0": {
+      "archive_sha256": "c645f5bb76dfeb68cc30e56f981b374ca4e4076974482ee4de40911cb2a1ca5c",
+      "n_archive_tiles": 23520,
+      "n_groupb_tiles": 9420,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Christiana Healthcare",
+            "Duke",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.24014953438255832,
+          "mean_delta_star": 0.9008433301586855
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7088235294117646,
+          "sd_a": 0.24496158666649165,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.7300000000000001,
+              "sd_b": 0.2471841418861655
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.7287128712871285,
+              "sd_b": 0.2279207060584263
+            },
+            "Duke": {
+              "m_b": 0.7789473684210526,
+              "sd_b": 0.21903844259668223
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8047619047619049,
+              "sd_b": 0.22881931003302788
+            },
+            "UCSF": {
+              "m_b": 0.6581818181818181,
+              "sd_b": 0.22457305682392012
+            },
+            "University Health Network": {
+              "m_b": 0.76,
+              "sd_b": 0.2727636339397171
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed1": {
+      "archive_sha256": "3a3d5a77742fa0d2341f24ec2486cc240a102d7f03f5f7c4f3fecc8e8b114a6a",
+      "n_archive_tiles": 20820,
+      "n_groupb_tiles": 10410,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Barretos Cancer Hospital",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "UCSF",
+            "University of Miami",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.22129256339922473,
+          "mean_delta_star": 0.8928273299677894
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6986083499005964,
+          "sd_a": 0.2565601547625626,
+          "hospitals": {
+            "Barretos Cancer Hospital": {
+              "m_b": 0.6439024390243903,
+              "sd_b": 0.22311408050788825
+            },
+            "MD Anderson": {
+              "m_b": 0.74,
+              "sd_b": 0.2764054992217051
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8428571428571426,
+              "sd_b": 0.22054354622684597
+            },
+            "Roswell Park": {
+              "m_b": 0.6888888888888888,
+              "sd_b": 0.28065179867366863
+            },
+            "UCSF": {
+              "m_b": 0.8254545454545456,
+              "sd_b": 0.22256209088144516
+            },
+            "University of Miami": {
+              "m_b": 0.8699999999999999,
+              "sd_b": 0.2027313493271329
+            },
+            "Washington University": {
+              "m_b": 0.8,
+              "sd_b": 0.24494897427831783
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed2": {
+      "archive_sha256": "3ad89bb4b3f079725b5148fa22e7cce6d7d9544c891f34c23c1a8a455d7ac1ec",
+      "n_archive_tiles": 23430,
+      "n_groupb_tiles": 10860,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Johns Hopkins",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.12616969362459016,
+          "mean_delta_star": 0.9588270595981083
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7476718403547673,
+          "sd_a": 0.22624406220171941,
+          "hospitals": {
+            "Johns Hopkins": {
+              "m_b": 0.8333333333333334,
+              "sd_b": 0.20637972912229674
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.7895765472312702,
+              "sd_b": 0.23032794175457574
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed3": {
+      "archive_sha256": "4d5a09da73e2a83844051e9c1b3f7d3aef1394bf7e206475ccf376c1143979d4",
+      "n_archive_tiles": 23490,
+      "n_groupb_tiles": 9990,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MD Anderson",
+            "Roswell Park",
+            "UNC",
+            "University of Florida",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.23502280047350882,
+          "mean_delta_star": 0.8809276719781998
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7045161290322581,
+          "sd_a": 0.24574012030822648,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.8263157894736842,
+              "sd_b": 0.2086096966590149
+            },
+            "MD Anderson": {
+              "m_b": 0.7100000000000001,
+              "sd_b": 0.24062418831031926
+            },
+            "Roswell Park": {
+              "m_b": 0.6703703703703704,
+              "sd_b": 0.24692901186345606
+            },
+            "UNC": {
+              "m_b": 0.7834862385321102,
+              "sd_b": 0.24551528343013185
+            },
+            "University of Florida": {
+              "m_b": 0.89,
+              "sd_b": 0.14798648586948743
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed4": {
+      "archive_sha256": "ea1f34a3e7e2c956132f5961552586d0ee3bdd0a3c12772743e75bebbae9d74a",
+      "n_archive_tiles": 23430,
+      "n_groupb_tiles": 9900,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.20023262221748422,
+          "mean_delta_star": 1.002719698802192
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7142857142857143,
+          "sd_a": 0.2289974707464803,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.7100000000000001,
+              "sd_b": 0.2406241883103193
+            },
+            "MSKCC": {
+              "m_b": 0.7773584905660376,
+              "sd_b": 0.22203306691857586
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7904761904761906,
+              "sd_b": 0.24281045302822785
+            },
+            "UNC": {
+              "m_b": 0.7614678899082568,
+              "sd_b": 0.23536357075136316
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed5": {
+      "archive_sha256": "22515f5774d792b186fb3bee51ba429c026d90275a954927a4450691f2f6898f",
+      "n_archive_tiles": 21540,
+      "n_groupb_tiles": 10350,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Mayo Clinic - Rochester",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.11687549642568218,
+          "mean_delta_star": 0.940869345456013
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6991869918699187,
+          "sd_a": 0.2487353165856578,
+          "hospitals": {
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.7189189189189189,
+              "sd_b": 0.22521801790269896
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.8071661237785016,
+              "sd_b": 0.24014270002819488
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed6": {
+      "archive_sha256": "47b7d071f583ecd7708c4cc060b9409734ab32b93b686d31bd0db20f9e2cf8fe",
+      "n_archive_tiles": 21570,
+      "n_groupb_tiles": 9600,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Barretos Cancer Hospital",
+            "Christiana Healthcare",
+            "MD Anderson",
+            "Mayo Clinic - Rochester",
+            "University Health Network",
+            "University of Florida",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.27402238226814235,
+          "mean_delta_star": 0.8296804618607938
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7285714285714285,
+          "sd_a": 0.24651769724847208,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.89,
+              "sd_b": 0.1609347693943108
+            },
+            "Barretos Cancer Hospital": {
+              "m_b": 0.7365853658536585,
+              "sd_b": 0.2138566850417851
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.8376237623762377,
+              "sd_b": 0.20817523328239884
+            },
+            "MD Anderson": {
+              "m_b": 0.82,
+              "sd_b": 0.20880613017821098
+            },
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.7621621621621623,
+              "sd_b": 0.2783652581531618
+            },
+            "University Health Network": {
+              "m_b": 0.9299999999999999,
+              "sd_b": 0.1452583904633395
+            },
+            "University of Florida": {
+              "m_b": 0.8,
+              "sd_b": 0.16733200530681513
+            },
+            "Washington University": {
+              "m_b": 0.63,
+              "sd_b": 0.1584297951775486
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed7": {
+      "archive_sha256": "2c4c40e066a3f91cc0c5a6d0624c20a2b3654eab226d108b675420fbf4242221",
+      "n_archive_tiles": 21030,
+      "n_groupb_tiles": 12180,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.21875466926700504,
+          "mean_delta_star": 1.0046003906572631
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7290870488322717,
+          "sd_a": 0.24517209792912384,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.7868421052631579,
+              "sd_b": 0.19824367333314954
+            },
+            "MSKCC": {
+              "m_b": 0.7962264150943394,
+              "sd_b": 0.21335498881424902
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8047619047619049,
+              "sd_b": 0.23699746929770102
+            },
+            "UNC": {
+              "m_b": 0.7743119266055045,
+              "sd_b": 0.2513828432778445
+            },
+            "University Health Network": {
+              "m_b": 0.95,
+              "sd_b": 0.10723805294763607
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed8": {
+      "archive_sha256": "af9cc57ec98a82d8f55fc1d4d644b0df6060edb1b590ee7dff3195a715a71e12",
+      "n_archive_tiles": 24480,
+      "n_groupb_tiles": 9270,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.1662912054346587,
+          "mean_delta_star": 0.9838297571276235
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7247826086956521,
+          "sd_a": 0.25262740333331585,
+          "hospitals": {
+            "MSKCC": {
+              "m_b": 0.8276729559748426,
+              "sd_b": 0.20616655344450693
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7952380952380954,
+              "sd_b": 0.2487611026020757
+            },
+            "Roswell Park": {
+              "m_b": 0.7333333333333333,
+              "sd_b": 0.24343224778007386
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "near_seed9": {
+      "archive_sha256": "873767b20c6ab220b34e1f302c6e7faf7813629331dbfe22fa4a6cd1196c800d",
+      "n_archive_tiles": 22770,
+      "n_groupb_tiles": 9360,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Christiana Healthcare",
+            "Johns Hopkins",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University of Florida",
+            "University of Miami",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.25844395424053473,
+          "mean_delta_star": 0.8755108925200865
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6977505112474436,
+          "sd_a": 0.24338918131992476,
+          "hospitals": {
+            "Christiana Healthcare": {
+              "m_b": 0.7069306930693069,
+              "sd_b": 0.23133595036055812
+            },
+            "Johns Hopkins": {
+              "m_b": 0.8148148148148148,
+              "sd_b": 0.2067449738807831
+            },
+            "MD Anderson": {
+              "m_b": 0.71,
+              "sd_b": 0.2718455443813637
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8285714285714285,
+              "sd_b": 0.21633936555429614
+            },
+            "UCSF": {
+              "m_b": 0.72,
+              "sd_b": 0.21439131597067165
+            },
+            "University of Florida": {
+              "m_b": 0.86,
+              "sd_b": 0.16852299546352717
+            },
+            "University of Miami": {
+              "m_b": 0.78,
+              "sd_b": 0.22715633383201092
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed0": {
+      "archive_sha256": "a3dc3a0b1004d7b5768c4bb37dc3f35d982093a7e18bc266983f10cb94ea805b",
+      "n_archive_tiles": 24510,
+      "n_groupb_tiles": 9420,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Christiana Healthcare",
+            "Duke",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.24730420721930133,
+          "mean_delta_star": 0.9446514519151142
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7366812227074236,
+          "sd_a": 0.256120517221359,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.72,
+              "sd_b": 0.24819347291981714
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.8079207920792078,
+              "sd_b": 0.2336465843948347
+            },
+            "Duke": {
+              "m_b": 0.8552631578947368,
+              "sd_b": 0.2190858620688445
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7857142857142857,
+              "sd_b": 0.2632863989862683
+            },
+            "UCSF": {
+              "m_b": 0.8,
+              "sd_b": 0.24120907566221092
+            },
+            "University Health Network": {
+              "m_b": 0.8100000000000002,
+              "sd_b": 0.232163735324878
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed1": {
+      "archive_sha256": "26a464f600885405381d91a16cf698595f38adba3710d002fecc6bf89e389b5d",
+      "n_archive_tiles": 23670,
+      "n_groupb_tiles": 10410,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Barretos Cancer Hospital",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "UCSF",
+            "University of Miami",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.20930190455525782,
+          "mean_delta_star": 0.9133188385549029
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7443708609271524,
+          "sd_a": 0.2505541130493081,
+          "hospitals": {
+            "Barretos Cancer Hospital": {
+              "m_b": 0.6317073170731707,
+              "sd_b": 0.20829039811393235
+            },
+            "MD Anderson": {
+              "m_b": 0.7200000000000001,
+              "sd_b": 0.256124969497314
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8238095238095237,
+              "sd_b": 0.2102260957585154
+            },
+            "Roswell Park": {
+              "m_b": 0.7666666666666666,
+              "sd_b": 0.25312857221987817
+            },
+            "UCSF": {
+              "m_b": 0.8145454545454545,
+              "sd_b": 0.23773031459899857
+            },
+            "University of Miami": {
+              "m_b": 0.8100000000000002,
+              "sd_b": 0.2142428528562855
+            },
+            "Washington University": {
+              "m_b": 0.73,
+              "sd_b": 0.298496231131986
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed2": {
+      "archive_sha256": "3f3d6aee58c969f0a5e4eee73934980291fcfed9e598a6fac914d54f4d6d8493",
+      "n_archive_tiles": 23280,
+      "n_groupb_tiles": 10860,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Johns Hopkins",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.12459714021543551,
+          "mean_delta_star": 0.9702744397050468
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7454945054945056,
+          "sd_a": 0.2512748319641297,
+          "hospitals": {
+            "Johns Hopkins": {
+              "m_b": 0.725925925925926,
+              "sd_b": 0.2836176254678023
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.7719869706840391,
+              "sd_b": 0.24293997293391106
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed3": {
+      "archive_sha256": "dfd9f7dcdb2a8c5466a5321d49d4f6562908960124c2fcd83978cf65777f3465",
+      "n_archive_tiles": 22470,
+      "n_groupb_tiles": 9990,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MD Anderson",
+            "Roswell Park",
+            "UNC",
+            "University of Florida",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.23409843868533986,
+          "mean_delta_star": 0.8811176483713631
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.6925311203319502,
+          "sd_a": 0.24811786130368563,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.8078947368421051,
+              "sd_b": 0.1931478557551843
+            },
+            "MD Anderson": {
+              "m_b": 0.6900000000000001,
+              "sd_b": 0.26438608132804564
+            },
+            "Roswell Park": {
+              "m_b": 0.7092592592592593,
+              "sd_b": 0.2500137170448102
+            },
+            "UNC": {
+              "m_b": 0.7596330275229359,
+              "sd_b": 0.25237196447004
+            },
+            "University of Florida": {
+              "m_b": 0.8500000000000002,
+              "sd_b": 0.1532970971675589
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed4": {
+      "archive_sha256": "7d74d4f304dae928e4171c848e614e02d0f777dd3ef1bfb172e5042c5f6d762e",
+      "n_archive_tiles": 24210,
+      "n_groupb_tiles": 9900,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.2299469508487753,
+          "mean_delta_star": 1.0349641986665452
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7613186813186814,
+          "sd_a": 0.25488290261728563,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.6700000000000002,
+              "sd_b": 0.2703701166919155
+            },
+            "MSKCC": {
+              "m_b": 0.7245283018867925,
+              "sd_b": 0.28166552739870276
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7857142857142857,
+              "sd_b": 0.2406058113649482
+            },
+            "UNC": {
+              "m_b": 0.7431192660550459,
+              "sd_b": 0.25998128813296895
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed5": {
+      "archive_sha256": "def3a436f68537cc2c46b3642f59d6f7a6088351a32f13d6ea568fece7b56119",
+      "n_archive_tiles": 22740,
+      "n_groupb_tiles": 10350,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Mayo Clinic - Rochester",
+            "University of Pittsburgh",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.11474690107239936,
+          "mean_delta_star": 0.9425381636561805
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7216101694915253,
+          "sd_a": 0.24675682924275344,
+          "hospitals": {
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.7783783783783785,
+              "sd_b": 0.2537663696066055
+            },
+            "University of Pittsburgh": {
+              "m_b": 0.7537459283387622,
+              "sd_b": 0.2564045573134551
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed6": {
+      "archive_sha256": "9cc1fb6d7bb62e9cd86172b58047ee82b91b459e420b6339b8dda4b44e0d6ef4",
+      "n_archive_tiles": 24120,
+      "n_groupb_tiles": 9600,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Alberta Health Services",
+            "Barretos Cancer Hospital",
+            "Christiana Healthcare",
+            "MD Anderson",
+            "Mayo Clinic - Rochester",
+            "University Health Network",
+            "University of Florida",
+            "Washington University",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.2725594013854659,
+          "mean_delta_star": 0.8393468383175461
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7605206073752712,
+          "sd_a": 0.2420155561153049,
+          "hospitals": {
+            "Alberta Health Services": {
+              "m_b": 0.76,
+              "sd_b": 0.23323807579381203
+            },
+            "Barretos Cancer Hospital": {
+              "m_b": 0.6853658536585365,
+              "sd_b": 0.23588026686741304
+            },
+            "Christiana Healthcare": {
+              "m_b": 0.6633663366336634,
+              "sd_b": 0.2403474268625546
+            },
+            "MD Anderson": {
+              "m_b": 0.7300000000000001,
+              "sd_b": 0.2628687885618983
+            },
+            "Mayo Clinic - Rochester": {
+              "m_b": 0.7675675675675676,
+              "sd_b": 0.2526123555794146
+            },
+            "University Health Network": {
+              "m_b": 0.8399999999999999,
+              "sd_b": 0.21540659228538017
+            },
+            "University of Florida": {
+              "m_b": 1.0,
+              "sd_b": 0.0
+            },
+            "Washington University": {
+              "m_b": 0.76,
+              "sd_b": 0.24166091947189144
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed7": {
+      "archive_sha256": "690936216b08ba1f86035a2f94be523a1bd99e1f5766f5e338a00135a980cd50",
+      "n_archive_tiles": 23700,
+      "n_groupb_tiles": 12180,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Duke",
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "UNC",
+            "University Health Network",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.23648037349874787,
+          "mean_delta_star": 1.0202344803685286
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7746478873239436,
+          "sd_a": 0.23560030798928208,
+          "hospitals": {
+            "Duke": {
+              "m_b": 0.8315789473684211,
+              "sd_b": 0.22255131065122075
+            },
+            "MSKCC": {
+              "m_b": 0.7270440251572327,
+              "sd_b": 0.23030893514789078
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.8238095238095239,
+              "sd_b": 0.22340388772837905
+            },
+            "UNC": {
+              "m_b": 0.7412844036697247,
+              "sd_b": 0.24125475102963084
+            },
+            "University Health Network": {
+              "m_b": 0.8700000000000001,
+              "sd_b": 0.1705872210923198
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed8": {
+      "archive_sha256": "8428a33afcc301760dcd1b6d4039db3f6cd8ea5a321a1307e3f4ba68ad154f78",
+      "n_archive_tiles": 25020,
+      "n_groupb_tiles": 9270,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "MSKCC",
+            "Moffitt Cancer Center",
+            "Roswell Park",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.17952451108443065,
+          "mean_delta_star": 0.9916910581981611
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7305309734513276,
+          "sd_a": 0.2532036876661257,
+          "hospitals": {
+            "MSKCC": {
+              "m_b": 0.670440251572327,
+              "sd_b": 0.2645878387559541
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.819047619047619,
+              "sd_b": 0.2084387488403742
+            },
+            "Roswell Park": {
+              "m_b": 0.7981481481481482,
+              "sd_b": 0.22026141097168453
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    },
+    "very_near_seed9": {
+      "archive_sha256": "b808eea1592c6e87117b90f17b3f21eda46c82a1da40c45bc4ee7c73f8254756",
+      "n_archive_tiles": 24060,
+      "n_groupb_tiles": 9360,
+      "repairs": {
+        "centring": {
+          "archive_unchanged": true
+        },
+        "combat": {
+          "archive_unchanged": true,
+          "batches": [
+            "Christiana Healthcare",
+            "Johns Hopkins",
+            "MD Anderson",
+            "Moffitt Cancer Center",
+            "UCSF",
+            "University of Florida",
+            "University of Miami",
+            "__archive__"
+          ],
+          "eb": true,
+          "mean_only": false,
+          "mean_abs_gamma_star": 0.25947818504362197,
+          "mean_delta_star": 0.906061344261826
+        },
+        "reinhard": {
+          "archive_unchanged": true
+        },
+        "znorm": {
+          "m_a": 0.7193133047210301,
+          "sd_a": 0.25205669136107905,
+          "hospitals": {
+            "Christiana Healthcare": {
+              "m_b": 0.796039603960396,
+              "sd_b": 0.24692997848197867
+            },
+            "Johns Hopkins": {
+              "m_b": 0.7629629629629631,
+              "sd_b": 0.2555287157134865
+            },
+            "MD Anderson": {
+              "m_b": 0.7000000000000001,
+              "sd_b": 0.25690465157330256
+            },
+            "Moffitt Cancer Center": {
+              "m_b": 0.7857142857142857,
+              "sd_b": 0.20652617564001371
+            },
+            "UCSF": {
+              "m_b": 0.7927272727272727,
+              "sd_b": 0.24409725740855873
+            },
+            "University of Florida": {
+              "m_b": 0.99,
+              "sd_b": 0.04358898943540673
+            },
+            "University of Miami": {
+              "m_b": 0.85,
+              "sd_b": 0.22693611435820432
+            }
+          }
+        }
+      },
+      "thresholds_equal_stage1": true,
+      "baseline_equal_stage2": true
+    }
+  }
+}
