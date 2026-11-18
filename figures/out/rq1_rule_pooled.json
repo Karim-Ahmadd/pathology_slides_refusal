@@ -1,7 +1,7 @@
 {
   "name": "rq1_rule_pooled",
   "script": "figures/table_rq1.py",
-  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/conch_v15/split_metrics.csv": "fa5ac5ef6f78476dccc345e87af184dcfc704cbda0f0eb1edd71908d591d7395",

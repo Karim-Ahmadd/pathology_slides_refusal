@@ -1,7 +1,7 @@
 {
   "name": "risk_coverage_patient_v23_conch_v15",
   "script": "figures/fig_risk_coverage.py",
-  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/conch_v15/per_query/far_seed0.csv.gz": "c063ef6f06acd92d8c3fb97de37606aa82722e443407dac3ab6de8c239c0029f",

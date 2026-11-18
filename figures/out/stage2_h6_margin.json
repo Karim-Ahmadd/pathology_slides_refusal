@@ -1,7 +1,7 @@
 {
   "name": "stage2_h6_margin",
   "script": "figures/tables_stage2.py",
-  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/delta_auroc.csv": "9af3c0b04ae42efc8da3301d296328f5f5ee04e69dd91ea7499801594032c709"
