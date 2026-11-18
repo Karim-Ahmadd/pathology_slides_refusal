@@ -1,0 +1,14 @@
+# External input for H6 (methodology §13 v2.5; prompt M3 item 5): PathoROB's published robustness index (RI) per encoder.
+# NOT a result of this project; copied verbatim from the source below and only used to rank encoders.
+# Source: Kömen et al., "Towards robust foundation models for digital pathology", arXiv:2507.17845v1 (22 Jul 2025),
+#   Appendix B.7, Tables 8 (TCGA 2x2), 9 (Camelyon), 10 (Tolkach ESCA); column "RI" (default, leave-one-case-out, median k).
+#   RI = |SO| / (|SO| + |OS|) among the k nearest neighbours; 0 = not robust, 1 = fully robust (higher = more robust).
+#   The Nature Communications version (doi 10.1038/s41467-026-73923-2) was not accessible (login) and is not verified.
+# ResNet-50 (ImageNet) is not in PathoROB's tables: it has no RI here.
+# The RI is measured on TCGA 2x2 (not the 4x4 design or our v2.3 splits).
+source: "arXiv:2507.17845v1, Appendix B.7, Tables 8-10, column RI"
+robustness_index:
+  tcga_2x2:      {conch_v15: 0.853, uni2_h: 0.836, virchow2: 0.848}
+  camelyon:      {conch_v15: 0.774, uni2_h: 0.544, virchow2: 0.806}
+  tolkach_esca:  {conch_v15: 0.951, uni2_h: 0.923, virchow2: 0.955}
+primary_dataset: tcga_2x2     # same source data as PathoROB-TCGA (our dataset)

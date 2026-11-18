@@ -29,6 +29,7 @@ tpr_for_fpr: 0.95
 bootstrap:
   n_boot: 1000                         # patient-level (§13): Poisson(1) count per patient, shared across seeds
   seed: 2026
+  hospital_seed: 2027                  # v2.6 hospital-cluster bootstrap (as configs/m4a_posthoc.yaml): rq3 *_cluster.csv
 stage1_dir: results/m2b_stage1         # frozen thresholds must match these
 stage2_dir: results/m4a_stage2         # no-repair Group B per-query files must match these
 out_dir: results/m4b_stage3
@@ -54,6 +55,7 @@ repairs:
 rq3:
   seen_dir: results/m2b_stage1
   rq2_dir: results/m4a_stage2/rq2
+  rq2_posthoc_dir: results/m4a_stage2/rq2_posthoc   # cluster-bootstrap Stage 2 declarations (decisions_cluster.csv)
   min_seeds: 3                         # Stage 2 risk part counted only with >= 3 certified seeds (v2.5)
   gap_closed_min: 0.5                  # RQ3: closes >= 50% of the gap ...
   closed_set_max_loss: 0.02            # ... with <= 2 points closed-set loss (top-5 accuracy, true-label macro-F1)

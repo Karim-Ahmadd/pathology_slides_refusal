@@ -10,6 +10,10 @@ frozen thresholds) vs the seen-site queries (Stage 1), per split, then means ove
   repaired − none differences with Wilcoxon over seeds.
 - 95% CIs from the joint patient Poisson bootstrap of scripts/rq2_stage2.py (seed 2026, same patients), so seen,
   none and repaired values are paired per replicate.
+- v2.6/v2.7 (M3): the same analysis with the HOSPITAL-CLUSTER bootstrap of scripts/rq2_posthoc.py (Poisson(1) per
+  Group B hospital, seed bootstrap.hospital_seed, times the same patient counts; seen-site queries keep the patient
+  counts), primary for the new encoders and reported next to the patient bootstrap for all four. Its decisions use
+  the Stage 2 cells declared with the cluster bootstrap (rq2_posthoc sensitivity.csv, variant cluster_bootstrap).
 Repairs: centring / combat / reinhard on r1, r2, r3 (embedding and image level); znorm on the primary score;
 recal30 / recal50 / recal30_pooled on the primary score, risk-controlled rule, on the held-back patients only, with
 "none" = the frozen threshold on the same patients.
@@ -23,7 +27,8 @@ three finite; e.g. an uncertified tau_B answers nothing and drops that seed); a 
 For Z-norm and recalibration the verdict uses the standardised risk; the change in standardised coverage is reported
 next to it (open question to the human whether coverage must not fall).
 
-Writes <rq3.out_dir>/{repair_metrics,decisions}.csv.
+Writes <rq3.out_dir>/{repair_metrics,decisions}.csv (patient bootstrap) and
+<rq3.out_dir>/{repair_metrics,decisions}_cluster.csv (hospital-cluster bootstrap).
 
     python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
 """
@@ -118,7 +123,8 @@ def side_values(q: pd.DataFrame, w: np.ndarray, scores, specs, pi: float | None,
 
 
 def _worker(job):
-    enc, level, repair, scores, specs_rep, specs_none, cfg_paths, counts = job
+    enc, level, repair, scores, specs_rep, specs_none, cfg_paths, counts = job[:8]
+    hcounts = job[8] if len(job) > 8 else None             # hospital-cluster bootstrap (None: patient bootstrap)
     warnings.simplefilter("ignore", RuntimeWarning)
     warnings.simplefilter("ignore", UserWarning)        # scipy wilcoxon: small-sample normal approximation note
     seen_dir, none_dir, root = (Path(p) for p in cfg_paths)
@@ -139,12 +145,15 @@ def _worker(job):
     with_auroc = repair not in RECAL
     closed = repair in EMBEDDING or repair.startswith("oracle_")   # v2.6 oracle check: an embedding change
 
-    def evaluate(cb):
+    def evaluate(cb, hb=None):
         per = []
         for name, qs, qn, qr in data:
             ws = np.ones(len(qs)) if cb is None else cb.reindex(qs.patient_id).to_numpy(float)
             wn = np.ones(len(qn)) if cb is None else cb.reindex(qn.patient_id).to_numpy(float)
             wr = np.ones(len(qr)) if cb is None else cb.reindex(qr.patient_id).to_numpy(float)
+            if hb is not None:                    # cluster: Group B (unseen) sides also weighted by their hospital
+                wn = wn * hb.reindex(qn.hospital).to_numpy(float)
+                wr = wr * hb.reindex(qr.hospital).to_numpy(float)
             assert np.isfinite(ws).all() and np.isfinite(wn).all() and np.isfinite(wr).all(), "patient without a count"
             pi = _div((ws * qs.is_nomatch.to_numpy(bool)).sum(), ws.sum())
             vs = side_values(qs, ws, scores, specs_none, None, closed, with_auroc)
@@ -166,7 +175,8 @@ def _worker(job):
 
     point, per = evaluate(None)
     keys = list(point)
-    boot = np.array([[r.get(k, np.nan) for k in keys] for r in (evaluate(counts.iloc[b])[0] for b in range(len(counts)))])
+    boot = np.array([[r.get(k, np.nan) for k in keys] for r in (
+        evaluate(counts.iloc[b], None if hcounts is None else hcounts.iloc[b])[0] for b in range(len(counts)))])
     rows = []
     for k in dict.fromkeys(k[1:] for k in keys if k[0] != "n_paired"):
         j = {side: keys.index((side,) + k) for side in ("seen", "none", "repaired", "diff", "gap_closed")}
@@ -195,6 +205,18 @@ def stage2_declared(rq2_dir: Path, min_seeds: int) -> pd.DataFrame:
             .groupby(["encoder", "level", "score"]).c.any())
     d = d.set_index(["encoder", "level", "score"])
     d["declared"] = d.degradation_auroc.astype(bool) | risk.reindex(d.index, fill_value=False)
+    return d.reset_index()[["encoder", "level", "score", "delta_auroc", "declared"]]
+
+
+def stage2_declared_cluster(posthoc_dir: Path, min_seeds: int) -> pd.DataFrame:
+    """Stage 2 cells declared with the hospital-cluster bootstrap (same v2.5 rule as ``stage2_declared``)."""
+    s = pd.read_csv(posthoc_dir / "sensitivity.csv")
+    s = s[s.variant == "cluster_bootstrap"]
+    d = s[s.metric == "delta_auroc"].set_index(["encoder", "level", "score"])
+    r = s[(s.metric == "risk_unseen") & (s.rule == "risk_controlled")]
+    risk = (r.assign(c=(r.ci_low > r.alpha) & (r.seeds_certified >= min_seeds))
+            .groupby(["encoder", "level", "score"]).c.any())
+    d = d.assign(delta_auroc=d.value, declared=(d.ci_low > 0) | risk.reindex(d.index, fill_value=False))
     return d.reset_index()[["encoder", "level", "score", "delta_auroc", "declared"]]
 
 
@@ -245,6 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", default="configs/m4b_stage3.yaml")
     ap.add_argument("--n-boot", type=int, help="override bootstrap.n_boot (quick checks)")
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
+    ap.add_argument("--bootstrap", choices=["patient", "cluster", "both"], default="both")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     rq = cfg["rq3"]
@@ -257,6 +280,11 @@ def main(argv: list[str] | None = None) -> int:
     pids = pd.concat([pd.read_csv(p, usecols=["patient_id"]).patient_id for base in (seen, none) for e in encoders
                       for p in sorted((base / e / "per_query").glob("*.csv.gz"))]).unique()
     counts = poisson_patient_counts(pids, n_boot, cfg["bootstrap"]["seed"])
+    # hospital-cluster counts exactly as scripts/rq2_posthoc.py: sorted Group B hospitals, Poisson(1), hospital_seed
+    hosp = np.sort(pd.concat([pd.read_csv(p, usecols=["hospital"]).hospital for e in encoders
+                              for p in sorted((none / e / "per_query").glob("*.csv.gz"))]).unique())
+    hcounts = pd.DataFrame(np.random.default_rng(cfg["bootstrap"]["hospital_seed"]).poisson(1.0, size=(n_boot, len(hosp))),
+                           columns=hosp)
     rules = cfg["thresholds"]["main_rules"]
     alphas = [float(a) for a in rq["alphas"]]
     jobs = []
@@ -272,17 +300,22 @@ def main(argv: list[str] | None = None) -> int:
             specs = [(s, r, a, f"answer_{s}_{r}_{a:g}") for s in scores for r in rr for a in alphas]
             for lv in cfg["levels"]:
                 jobs.append((e, lv, repair, scores, specs, specs, (str(seen), str(none), str(root)), counts))
-    rows = []
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        for job, r in zip(jobs, ex.map(_worker, jobs)):
-            rows += r
-            print(f"  {job[0]} {job[1]} {job[2]}: {n_boot} replicates", flush=True)
-    m = pd.DataFrame(rows)
     out.mkdir(parents=True, exist_ok=True)
     kw = dict(index=False, float_format="%.6g", lineterminator="\n")
-    m.to_csv(out / "repair_metrics.csv", **kw)
-    decisions(m.assign(score=m.score.fillna("")), stage2_declared(Path(rq["rq2_dir"]), rq["min_seeds"]), rq).to_csv(
-        out / "decisions.csv", **kw)
+    kinds = ["patient", "cluster"] if args.bootstrap == "both" else [args.bootstrap]
+    for kind in kinds:
+        rows = []
+        kjobs = [j + (hcounts,) for j in jobs] if kind == "cluster" else jobs
+        with ProcessPoolExecutor(max_workers=args.workers) as ex:
+            for job, r in zip(kjobs, ex.map(_worker, kjobs)):
+                rows += r
+                print(f"  [{kind}] {job[0]} {job[1]} {job[2]}: {n_boot} replicates", flush=True)
+        m = pd.DataFrame(rows)
+        suffix = "" if kind == "patient" else "_cluster"
+        declared = stage2_declared(Path(rq["rq2_dir"]), rq["min_seeds"]) if kind == "patient" else \
+            stage2_declared_cluster(Path(rq["rq2_posthoc_dir"]), rq["min_seeds"])
+        m.to_csv(out / f"repair_metrics{suffix}.csv", **kw)
+        decisions(m.assign(score=m.score.fillna("")), declared, rq).to_csv(out / f"decisions{suffix}.csv", **kw)
     print(f"wrote {out}")
     return 0
 

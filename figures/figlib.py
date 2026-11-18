@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "out"
 STYLE = ROOT / "figures" / "style.mplstyle"
 
-ENCODER_NAMES = {"conch_v15": "CONCHv1.5", "resnet50": "ResNet-50"}
+ENCODER_NAMES = {"conch_v15": "CONCHv1.5", "resnet50": "ResNet-50", "uni2_h": "UNI2-h", "virchow2": "Virchow2"}
 LEVEL_ORDER = ["far", "near", "very_near", "ho_BRCA", "ho_COAD", "ho_LUAD", "ho_LUSC"]   # 4x4: held-out diagnosis
 SCORE_NAMES = {"r1": "r₁", "r2": "r₂", "r2_plain": "r₂-plain", "r3": "r₃", "r3_rank": "r₃-rank",
                "maha": "Mahalanobis gate"}
