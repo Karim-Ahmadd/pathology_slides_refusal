@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3/reinhard/identity_check_virchow2",
+  "git_commit": "97f2ead8cbda977e922b70a381459a1ca05bef8d",
+  "git_dirty": false,
+  "code_sha256": "1d4e1fce9a97cb9b1ee43abfb70b4dcbcf644f4aed04273920fcb7c5394f2e32",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-18T03:20:12+00:00",
+  "host": "57f394d32351",
+  "python": "3.11.10"
+}

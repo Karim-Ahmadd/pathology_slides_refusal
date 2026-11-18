@@ -1,0 +1,67 @@
+{
+  "encoder": "virchow2",
+  "encoder_fingerprint": "8bee3d2f554e1a9b",
+  "device": "cuda",
+  "seeds": {
+    "0": {
+      "tiles": 9420,
+      "encoded_now": 9420,
+      "seconds": 443.1,
+      "fingerprint": "7ab7bb2829eeb9a3a868dafea241afe33d78950ceb49f8e393e3302a166bb45b"
+    },
+    "1": {
+      "tiles": 10410,
+      "encoded_now": 10410,
+      "seconds": 492.3,
+      "fingerprint": "ca5fba0cfe5390d44126c23f11c8b0c67f364d675e109dba2b83ffed9505e5d4"
+    },
+    "2": {
+      "tiles": 10860,
+      "encoded_now": 10860,
+      "seconds": 510.8,
+      "fingerprint": "c9ca2991afe0c98cf433eafbe569f0799e84517375fa3b434346a03962e7c92d"
+    },
+    "3": {
+      "tiles": 9990,
+      "encoded_now": 9990,
+      "seconds": 469.1,
+      "fingerprint": "a8082d5c02ca624505259020d4c322a2a0422e3ef9bc6f7a7d49319a09379a36"
+    },
+    "4": {
+      "tiles": 9900,
+      "encoded_now": 9900,
+      "seconds": 464.3,
+      "fingerprint": "8be358494514bc6fea8a71296fb1148000d0af6b00205c3e765a354cb891bb30"
+    },
+    "5": {
+      "tiles": 10350,
+      "encoded_now": 10350,
+      "seconds": 485.5,
+      "fingerprint": "3d5a7f2f5ca9276d05b576dd5aa315905e0042d16612f3307391255611d4b255"
+    },
+    "6": {
+      "tiles": 9600,
+      "encoded_now": 9600,
+      "seconds": 450.2,
+      "fingerprint": "539b2a7e66f8e345c461d9d234beae43e94e5d6ebe6043e7bd858d100521f9e5"
+    },
+    "7": {
+      "tiles": 12180,
+      "encoded_now": 12180,
+      "seconds": 569.1,
+      "fingerprint": "e59c20301663f6115871231fa86fc7686e45461ec047dbbccbf41519dd8f01b5"
+    },
+    "8": {
+      "tiles": 9270,
+      "encoded_now": 9270,
+      "seconds": 425.3,
+      "fingerprint": "848df594f5251b6eb15cf87691c2260a80516f6dac33f393091392ad60f7465f"
+    },
+    "9": {
+      "tiles": 9360,
+      "encoded_now": 9360,
+      "seconds": 439.6,
+      "fingerprint": "74ade1d31fdc6afc498c3dccbb7c02eec8e1d67c384ff926a63475949554bb61"
+    }
+  }
+}
