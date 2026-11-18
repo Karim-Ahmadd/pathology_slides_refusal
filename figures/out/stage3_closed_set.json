@@ -1,10 +1,10 @@
 {
   "name": "stage3_closed_set",
   "script": "figures/fig_stage3.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
-    "results/m4b_stage3/rq3/repair_metrics.csv": "6ce67a45e95bad8fa8e9c0d33f021ee30a3e60cd96f0100c85594c34f3c742b0"
+    "results/m4b_stage3/rq3/repair_metrics.csv": "0109a237e7ac95ff80d71abeca058a5cf38a684470ed0134b13cba68af523e83"
   },
   "outputs": [
     "figures/out/stage3_closed_set.pdf",

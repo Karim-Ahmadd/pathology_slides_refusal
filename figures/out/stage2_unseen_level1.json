@@ -1,12 +1,14 @@
 {
   "name": "stage2_unseen_level1",
   "script": "figures/tables_stage1.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/conch_v15/thresholds.csv": "21b3cd306a466c5eae6439a992be4e7d50c3217b57c7599afd179e242e7110e5",
     "results/m4a_stage2/resnet50/thresholds.csv": "70af9f43baf3bc0f76e57db4b5d3f13412f1d32453e5ca7b1ec7bf6b4054ff77",
-    "results/m4a_stage2/summary.csv": "00344e3760006a6f6687a255cb195e86c27b1f2ca73181d114a5f53ae8e55bf6"
+    "results/m4a_stage2/summary.csv": "c7fa543fa47e365596bed5819ec0a225dc2006b7e6af39cf10624e361d65ec9f",
+    "results/m4a_stage2/uni2_h/thresholds.csv": "2afdbddeef2728e6f27260f07f092651ef02fde3cf483c05e95437543bb73465",
+    "results/m4a_stage2/virchow2/thresholds.csv": "bca5bf9e7f762e682d7042c5da3df0e8b735ec5d643c923f5a6ef1467373d4b2"
   },
   "outputs": [
     "figures/out/stage2_unseen_level1.csv",

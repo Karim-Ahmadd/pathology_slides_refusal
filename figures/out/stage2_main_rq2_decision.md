@@ -27,3 +27,27 @@ RQ2 decision (§13), v2.3 splits: degradation declared if the ΔAUROC CI lies ab
 | ResNet-50 | very_near | r₂ | 0.080 [0.051, 0.107] | 0.0020 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | yes |
 | ResNet-50 | very_near | r₃ | 0.042 [0.016, 0.068] | 0.0840 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | yes |
 | ResNet-50 | very_near | Mahalanobis gate | -0.012 [-0.041, 0.020] | 0.6953 | no | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | no |
+| UNI2-h | far | r₁ | 0.010 [-0.010, 0.030] | 0.7695 | no | α=0.05: not certifiable; α=0.1: not above α [0/2 seeds > α] (few seeds, not counted); α=0.2: not above α [1/7 seeds > α] | no |
+| UNI2-h | far | r₂ | 0.024 [-0.007, 0.056] | 0.4922 | no | α=0.05: not above α [0/1 seeds > α] (few seeds, not counted); α=0.1: not above α [1/4 seeds > α]; α=0.2: not above α [2/7 seeds > α] | no |
+| UNI2-h | far | r₃ | 0.035 [0.015, 0.060] | 0.1055 | yes | α=0.05: not certifiable; α=0.1: not above α [0/1 seeds > α] (few seeds, not counted); α=0.2: not above α [1/10 seeds > α] | yes |
+| UNI2-h | far | Mahalanobis gate | 0.031 [0.014, 0.050] | 0.2324 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/4 seeds > α] | yes |
+| UNI2-h | near | r₁ | 0.041 [0.023, 0.060] | 0.0195 | yes | α=0.05: not above α [0/1 seeds > α] (few seeds, not counted); α=0.1: not above α [0/5 seeds > α]; α=0.2: not above α [1/10 seeds > α] | yes |
+| UNI2-h | near | r₂ | 0.038 [0.015, 0.062] | 0.1055 | yes | α=0.05: not above α [2/3 seeds > α]; α=0.1: not above α [0/8 seeds > α]; α=0.2: not above α [0/10 seeds > α] | yes |
+| UNI2-h | near | r₃ | 0.032 [0.009, 0.056] | 0.4922 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/8 seeds > α] | yes |
+| UNI2-h | near | Mahalanobis gate | 0.090 [0.060, 0.121] | 0.0039 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/3 seeds > α] | yes |
+| UNI2-h | very_near | r₁ | 0.022 [-0.001, 0.048] | 0.5566 | no | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/7 seeds > α] | no |
+| UNI2-h | very_near | r₂ | 0.043 [0.017, 0.071] | 0.2754 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α] | yes |
+| UNI2-h | very_near | r₃ | 0.008 [-0.017, 0.034] | 0.6953 | no | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/2 seeds > α] (few seeds, not counted) | no |
+| UNI2-h | very_near | Mahalanobis gate | -0.025 [-0.052, 0.002] | 0.3223 | no | α=0.05: not certifiable; α=0.1: not above α [0/1 seeds > α] (few seeds, not counted); α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) | no |
+| Virchow2 | far | r₁ | -0.003 [-0.025, 0.020] | 1.0000 | no | α=0.05: not certifiable; α=0.1: above α [1/1 seeds > α] (few seeds, not counted); α=0.2: not above α [1/2 seeds > α] (few seeds, not counted) | no |
+| Virchow2 | far | r₂ | 0.045 [0.015, 0.077] | 0.2324 | yes | α=0.05: not above α [1/1 seeds > α] (few seeds, not counted); α=0.1: not above α [0/1 seeds > α] (few seeds, not counted); α=0.2: not above α [0/5 seeds > α] | yes |
+| Virchow2 | far | r₃ | 0.052 [0.026, 0.080] | 0.1055 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/7 seeds > α] | yes |
+| Virchow2 | far | Mahalanobis gate | 0.021 [0.004, 0.039] | 0.3750 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | yes |
+| Virchow2 | near | r₁ | 0.067 [0.038, 0.096] | 0.0137 | yes | α=0.05: not certifiable; α=0.1: not above α [0/2 seeds > α] (few seeds, not counted); α=0.2: not above α [0/3 seeds > α] | yes |
+| Virchow2 | near | r₂ | 0.016 [-0.008, 0.042] | 0.3223 | no | α=0.05: not above α [0/2 seeds > α] (few seeds, not counted); α=0.1: not above α [0/5 seeds > α]; α=0.2: not above α [2/10 seeds > α] | no |
+| Virchow2 | near | r₃ | 0.035 [0.012, 0.059] | 0.1055 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/9 seeds > α] | yes |
+| Virchow2 | near | Mahalanobis gate | 0.077 [0.045, 0.108] | 0.0645 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | yes |
+| Virchow2 | very_near | r₁ | 0.017 [-0.008, 0.042] | 1.0000 | no | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/2 seeds > α] (few seeds, not counted) | no |
+| Virchow2 | very_near | r₂ | 0.037 [0.010, 0.066] | 0.1934 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/2 seeds > α] (few seeds, not counted) | yes |
+| Virchow2 | very_near | r₃ | 0.054 [0.028, 0.082] | 0.2754 | yes | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/3 seeds > α] | yes |
+| Virchow2 | very_near | Mahalanobis gate | -0.019 [-0.046, 0.008] | 0.4316 | no | α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable | no |

@@ -1,0 +1,10 @@
+Level,Score,Encoders,Best seen AUROC → worst,Smallest ΔAUROC → largest,"Spearman ρ (seen AUROC, ΔAUROC)","Spearman ρ (PathoROB RI, ΔAUROC), 3 encoders"
+far,r₁,4,UNI2-h > Virchow2 > CONCHv1.5 > ResNet-50,CONCHv1.5 < Virchow2 < UNI2-h < ResNet-50,-0.20,-1.00
+far,r₂,4,UNI2-h > Virchow2 > ResNet-50 > CONCHv1.5,UNI2-h < ResNet-50 < CONCHv1.5 < Virchow2,-0.40,+0.50
+far,r₃,4,CONCHv1.5 > UNI2-h > Virchow2 > ResNet-50,UNI2-h < CONCHv1.5 < Virchow2 < ResNet-50,-0.80,+0.50
+near,r₁,4,UNI2-h > CONCHv1.5 > Virchow2 > ResNet-50,ResNet-50 < UNI2-h < CONCHv1.5 < Virchow2,+0.20,+0.50
+near,r₂,4,UNI2-h > Virchow2 > CONCHv1.5 > ResNet-50,Virchow2 < UNI2-h < CONCHv1.5 < ResNet-50,-0.80,+0.50
+near,r₃,4,UNI2-h > CONCHv1.5 > Virchow2 > ResNet-50,UNI2-h < Virchow2 < CONCHv1.5 < ResNet-50,-0.80,+1.00
+very_near,r₁,4,UNI2-h > Virchow2 > CONCHv1.5 > ResNet-50,Virchow2 < UNI2-h < CONCHv1.5 < ResNet-50,-0.80,+0.50
+very_near,r₂,4,UNI2-h > CONCHv1.5 > Virchow2 > ResNet-50,Virchow2 < UNI2-h < CONCHv1.5 < ResNet-50,-0.40,+0.50
+very_near,r₃,4,UNI2-h > Virchow2 > CONCHv1.5 > ResNet-50,UNI2-h < CONCHv1.5 < ResNet-50 < Virchow2,-0.40,+0.50

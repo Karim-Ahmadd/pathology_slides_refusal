@@ -38,6 +38,38 @@ ResNet-50 & ho\_LUSC & r₁ & 0.080 [-0.135, 0.294] & 0.0039 & no & α=0.05: not
 ResNet-50 & ho\_LUSC & r₂ & 0.027 [-0.114, 0.179] & 0.4922 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
 ResNet-50 & ho\_LUSC & r₃ & 0.025 [-0.130, 0.179] & 0.6953 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
 ResNet-50 & ho\_LUSC & Mahalanobis gate & 0.013 [-0.223, 0.248] & 0.7695 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+UNI2-h & ho\_BRCA & r₁ & 0.102 [-0.016, 0.248] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α] & no \\
+UNI2-h & ho\_BRCA & r₂ & 0.064 [-0.071, 0.214] & 0.1055 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α] & no \\
+UNI2-h & ho\_BRCA & r₃ & 0.024 [-0.064, 0.122] & 0.2754 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α] & no \\
+UNI2-h & ho\_BRCA & Mahalanobis gate & 0.211 [0.061, 0.392] & 0.0020 & yes & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α] & yes \\
+UNI2-h & ho\_COAD & r₁ & -0.017 [-0.056, 0.030] & 0.0488 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α] & no \\
+UNI2-h & ho\_COAD & r₂ & -0.005 [-0.128, 0.139] & 1.0000 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/5 seeds > α] & no \\
+UNI2-h & ho\_COAD & r₃ & 0.019 [-0.116, 0.153] & 0.4316 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α] & no \\
+UNI2-h & ho\_COAD & Mahalanobis gate & 0.086 [-0.049, 0.248] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & no \\
+UNI2-h & ho\_LUAD & r₁ & 0.099 [-0.024, 0.257] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/7 seeds > α] & no \\
+UNI2-h & ho\_LUAD & r₂ & 0.018 [-0.123, 0.176] & 0.3750 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α] & no \\
+UNI2-h & ho\_LUAD & r₃ & 0.086 [-0.077, 0.243] & 0.0098 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+UNI2-h & ho\_LUAD & Mahalanobis gate & 0.098 [-0.069, 0.289] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & no \\
+UNI2-h & ho\_LUSC & r₁ & 0.084 [-0.042, 0.237] & 0.0059 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α] & no \\
+UNI2-h & ho\_LUSC & r₂ & 0.006 [-0.096, 0.116] & 0.6250 & no & α=0.05: not certifiable; α=0.1: not above α [0/1 seeds > α] (few seeds, not counted); α=0.2: not above α [0/10 seeds > α] & no \\
+UNI2-h & ho\_LUSC & r₃ & -0.015 [-0.165, 0.138] & 0.6953 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+UNI2-h & ho\_LUSC & Mahalanobis gate & 0.171 [-0.028, 0.375] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+Virchow2 & ho\_BRCA & r₁ & 0.492 [0.265, 0.677] & 0.0020 & yes & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & yes \\
+Virchow2 & ho\_BRCA & r₂ & 0.063 [-0.083, 0.216] & 0.0840 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α] & no \\
+Virchow2 & ho\_BRCA & r₃ & 0.073 [-0.034, 0.192] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α] & no \\
+Virchow2 & ho\_BRCA & Mahalanobis gate & 0.301 [0.127, 0.489] & 0.0020 & yes & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α] & yes \\
+Virchow2 & ho\_COAD & r₁ & -0.156 [-0.329, 0.054] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+Virchow2 & ho\_COAD & r₂ & -0.027 [-0.156, 0.122] & 0.3223 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/5 seeds > α] & no \\
+Virchow2 & ho\_COAD & r₃ & -0.030 [-0.162, 0.111] & 0.9219 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/2 seeds > α] (few seeds, not counted) & no \\
+Virchow2 & ho\_COAD & Mahalanobis gate & -0.012 [-0.083, 0.081] & 0.2754 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & no \\
+Virchow2 & ho\_LUAD & r₁ & -0.016 [-0.194, 0.213] & 0.5566 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+Virchow2 & ho\_LUAD & r₂ & 0.172 [-0.054, 0.410] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/3 seeds > α] & no \\
+Virchow2 & ho\_LUAD & r₃ & 0.031 [-0.138, 0.218] & 0.0645 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
+Virchow2 & ho\_LUAD & Mahalanobis gate & 0.058 [-0.117, 0.252] & 0.0273 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & no \\
+Virchow2 & ho\_LUSC & r₁ & 0.046 [-0.114, 0.212] & 0.0098 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [3/4 seeds > α] & no \\
+Virchow2 & ho\_LUSC & r₂ & 0.083 [-0.053, 0.245] & 0.0840 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α] & no \\
+Virchow2 & ho\_LUSC & r₃ & 0.111 [-0.030, 0.277] & 0.0059 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted) & no \\
+Virchow2 & ho\_LUSC & Mahalanobis gate & 0.098 [-0.079, 0.287] & 0.0020 & no & α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable & no \\
 \bottomrule
 \end{tabular}
 \end{table}

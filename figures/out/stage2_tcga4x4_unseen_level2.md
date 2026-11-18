@@ -291,3 +291,291 @@ Stage 2, 4x4 design, unseen sites: Level 2 frozen thresholds, main rules. Test r
 | ResNet-50 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
 | ResNet-50 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
 | ResNet-50 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₁ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₁ | hand-set | 0.2 | 10/10 | 9.0 [2.6, 17.7] | 34.1 [26.2, 42.5] | 55.3 [45.8, 65.4] | 0/10 |
+| UNI2-h | ho_BRCA | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₁ | risk-controlled | 0.2 | 4/10 | 0.0 [0.0, 0.0] | 3.8 [1.6, 6.2] | 95.0 [91.8, 97.9] | 0/4 |
+| UNI2-h | ho_BRCA | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂ | hand-set | 0.2 | 10/10 | 15.5 [8.8, 24.3] | 54.2 [45.0, 63.3] | 35.7 [26.0, 46.1] | 3/10 |
+| UNI2-h | ho_BRCA | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂ | risk-controlled | 0.2 | 6/10 | 0.0 [0.0, 0.0] | 12.5 [7.9, 17.7] | 83.3 [77.2, 89.6] | 0/6 |
+| UNI2-h | ho_BRCA | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂-plain | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃ | hand-set | 0.1 | 2/10 | 15.0 [7.7, 23.9] | 11.6 [9.8, 13.4] | 85.8 [84.0, 87.9] | 0/2 |
+| UNI2-h | ho_BRCA | r₃ | hand-set | 0.2 | 10/10 | 9.2 [4.4, 15.7] | 49.4 [40.8, 58.5] | 39.3 [29.6, 49.9] | 0/10 |
+| UNI2-h | ho_BRCA | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃ | risk-controlled | 0.2 | 8/10 | 5.2 [1.2, 10.8] | 33.6 [25.8, 41.9] | 57.2 [48.0, 67.3] | 0/8 |
+| UNI2-h | ho_BRCA | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃-rank | hand-set | 0.2 | 10/10 | 13.4 [7.3, 20.8] | 60.1 [51.9, 69.1] | 29.2 [20.6, 39.1] | 1/10 |
+| UNI2-h | ho_BRCA | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | r₃-rank | risk-controlled | 0.2 | 8/10 | 6.7 [1.8, 13.5] | 37.5 [29.6, 45.2] | 52.8 [44.3, 62.2] | 0/8 |
+| UNI2-h | ho_BRCA | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | Mahalanobis gate | hand-set | 0.1 | 2/10 | 0.0 [0.0, 0.0] | 6.5 [4.5, 8.5] | 91.3 [89.0, 93.8] | 0/2 |
+| UNI2-h | ho_BRCA | Mahalanobis gate | hand-set | 0.2 | 9/10 | 9.5 [3.6, 16.9] | 37.1 [29.0, 44.6] | 52.8 [44.0, 62.4] | 0/9 |
+| UNI2-h | ho_BRCA | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_BRCA | Mahalanobis gate | risk-controlled | 0.2 | 4/10 | 0.0 [0.0, 0.0] | 4.0 [1.9, 6.4] | 94.7 [91.7, 97.5] | 0/4 |
+| UNI2-h | ho_COAD | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₁ | hand-set | 0.1 | 2/10 | 9.2 [2.2, 19.5] | 9.1 [7.1, 11.3] | 87.8 [85.7, 90.0] | 0/2 |
+| UNI2-h | ho_COAD | r₁ | hand-set | 0.2 | 9/10 | 9.2 [2.8, 18.4] | 43.8 [35.5, 52.1] | 41.8 [34.3, 50.3] | 0/9 |
+| UNI2-h | ho_COAD | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₁ | risk-controlled | 0.2 | 3/10 | 3.6 [0.0, 12.7] | 6.1 [4.0, 8.4] | 91.8 [89.2, 94.4] | 0/3 |
+| UNI2-h | ho_COAD | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂ | hand-set | 0.2 | 10/10 | 8.9 [3.8, 15.5] | 43.6 [35.1, 52.5] | 45.5 [35.9, 55.4] | 0/10 |
+| UNI2-h | ho_COAD | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂ | risk-controlled | 0.2 | 5/10 | 1.5 [0.0, 4.6] | 13.6 [9.5, 18.0] | 82.2 [77.0, 87.3] | 0/5 |
+| UNI2-h | ho_COAD | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂-plain | hand-set | 0.2 | 1/10 | 16.7 [0.0, 42.9] | 1.5 [0.8, 2.4] | 98.2 [97.1, 99.1] | 0/1 |
+| UNI2-h | ho_COAD | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃ | hand-set | 0.2 | 9/10 | 7.0 [3.2, 13.1] | 39.0 [30.5, 47.6] | 50.3 [40.8, 60.4] | 1/9 |
+| UNI2-h | ho_COAD | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃ | risk-controlled | 0.2 | 3/10 | 5.2 [1.0, 12.2] | 12.1 [9.0, 15.2] | 84.2 [80.7, 87.8] | 0/3 |
+| UNI2-h | ho_COAD | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃-rank | hand-set | 0.2 | 9/10 | 12.6 [6.7, 20.1] | 48.2 [40.0, 56.7] | 41.8 [32.8, 51.5] | 0/9 |
+| UNI2-h | ho_COAD | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | r₃-rank | risk-controlled | 0.2 | 3/10 | 5.2 [1.0, 12.2] | 12.1 [9.0, 15.2] | 84.2 [80.7, 87.8] | 0/3 |
+| UNI2-h | ho_COAD | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | Mahalanobis gate | hand-set | 0.1 | 2/10 | 12.3 [3.0, 23.7] | 10.2 [8.1, 12.3] | 87.0 [85.0, 89.4] | 0/2 |
+| UNI2-h | ho_COAD | Mahalanobis gate | hand-set | 0.2 | 8/10 | 11.8 [5.7, 19.2] | 34.4 [28.2, 40.2] | 57.2 [52.0, 63.3] | 1/8 |
+| UNI2-h | ho_COAD | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_COAD | Mahalanobis gate | risk-controlled | 0.2 | 1/10 | 0.0 [0.0, 0.0] | 0.1 [0.0, 0.4] | 99.8 [99.4, 100.0] | 0/1 |
+| UNI2-h | ho_LUAD | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₁ | hand-set | 0.1 | 1/10 | 0.0 [0.0, 0.0] | 2.8 [1.7, 3.7] | 96.3 [95.1, 97.6] | 0/1 |
+| UNI2-h | ho_LUAD | r₁ | hand-set | 0.2 | 10/10 | 4.1 [1.2, 9.0] | 41.4 [32.3, 49.9] | 47.2 [36.9, 57.9] | 0/10 |
+| UNI2-h | ho_LUAD | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₁ | risk-controlled | 0.2 | 7/10 | 0.0 [0.0, 0.0] | 11.4 [6.5, 16.7] | 84.8 [78.2, 91.0] | 0/7 |
+| UNI2-h | ho_LUAD | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂ | hand-set | 0.2 | 10/10 | 9.1 [2.9, 17.0] | 57.5 [47.0, 66.1] | 30.3 [20.7, 41.5] | 0/10 |
+| UNI2-h | ho_LUAD | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂ | risk-controlled | 0.2 | 8/10 | 0.7 [0.0, 1.9] | 21.5 [14.7, 28.0] | 71.7 [63.5, 79.8] | 0/8 |
+| UNI2-h | ho_LUAD | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂-plain | hand-set | 0.2 | 1/10 | 18.8 [0.0, 42.1] | 2.0 [1.2, 3.0] | 97.7 [96.5, 98.6] | 0/1 |
+| UNI2-h | ho_LUAD | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃ | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | r₃-rank | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | Mahalanobis gate | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | Mahalanobis gate | hand-set | 0.2 | 10/10 | 0.9 [0.0, 2.7] | 26.8 [18.4, 35.7] | 64.5 [54.2, 75.0] | 0/10 |
+| UNI2-h | ho_LUAD | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUAD | Mahalanobis gate | risk-controlled | 0.2 | 1/10 | 0.0 [0.0, 0.0] | 1.1 [0.5, 1.8] | 98.5 [97.6, 99.4] | 0/1 |
+| UNI2-h | ho_LUSC | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₁ | hand-set | 0.1 | 2/10 | 1.8 [0.0, 5.9] | 6.6 [4.6, 8.7] | 91.3 [88.9, 93.8] | 0/2 |
+| UNI2-h | ho_LUSC | r₁ | hand-set | 0.2 | 10/10 | 2.7 [0.0, 6.8] | 36.0 [26.2, 45.3] | 53.3 [42.4, 64.5] | 0/10 |
+| UNI2-h | ho_LUSC | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₁ | risk-controlled | 0.2 | 3/10 | 0.0 [0.0, 0.0] | 4.0 [2.1, 6.2] | 94.7 [91.8, 97.1] | 0/3 |
+| UNI2-h | ho_LUSC | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂ | hand-set | 0.1 | 5/10 | 7.5 [1.8, 16.2] | 25.0 [19.6, 30.0] | 69.2 [63.8, 75.0] | 0/5 |
+| UNI2-h | ho_LUSC | r₂ | hand-set | 0.2 | 10/10 | 11.0 [5.3, 18.5] | 59.6 [50.1, 68.7] | 29.5 [19.5, 41.2] | 0/10 |
+| UNI2-h | ho_LUSC | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂ | risk-controlled | 0.1 | 1/10 | 0.0 [0.0, 0.0] | 4.1 [3.1, 5.2] | 94.5 [93.2, 95.7] | 0/1 |
+| UNI2-h | ho_LUSC | r₂ | risk-controlled | 0.2 | 10/10 | 3.2 [0.6, 7.4] | 39.2 [29.8, 49.0] | 49.5 [38.3, 60.6] | 0/10 |
+| UNI2-h | ho_LUSC | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂-plain | hand-set | 0.2 | 3/10 | 22.0 [9.6, 36.3] | 6.6 [4.8, 8.8] | 93.0 [90.2, 95.3] | 0/3 |
+| UNI2-h | ho_LUSC | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃ | hand-set | 0.2 | 8/10 | 9.0 [3.5, 16.1] | 48.9 [41.4, 55.9] | 40.7 [33.0, 49.3] | 0/8 |
+| UNI2-h | ho_LUSC | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃ | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃-rank | hand-set | 0.2 | 8/10 | 9.8 [3.8, 17.1] | 50.9 [43.6, 57.7] | 38.8 [31.5, 47.2] | 0/8 |
+| UNI2-h | ho_LUSC | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | r₃-rank | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | Mahalanobis gate | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | Mahalanobis gate | hand-set | 0.2 | 6/10 | 3.8 [0.0, 10.8] | 8.2 [4.3, 12.6] | 89.3 [83.8, 94.4] | 0/6 |
+| UNI2-h | ho_LUSC | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| UNI2-h | ho_LUSC | Mahalanobis gate | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₁ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₁ | hand-set | 0.2 | 10/10 | 21.7 [8.3, 40.0] | 24.4 [16.3, 32.6] | 73.8 [64.3, 83.9] | 6/10 |
+| Virchow2 | ho_BRCA | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₁ | risk-controlled | 0.2 | 1/10 | 10.0 [0.0, 37.5] | 1.2 [0.5, 2.0] | 98.5 [97.5, 99.4] | 0/1 |
+| Virchow2 | ho_BRCA | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂ | hand-set | 0.2 | 9/10 | 18.4 [10.2, 29.1] | 41.5 [34.4, 48.9] | 51.5 [42.4, 60.2] | 4/9 |
+| Virchow2 | ho_BRCA | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂ | risk-controlled | 0.2 | 6/10 | 6.3 [1.6, 12.9] | 17.2 [12.4, 22.5] | 78.0 [71.6, 84.0] | 0/6 |
+| Virchow2 | ho_BRCA | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂-plain | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃ | hand-set | 0.1 | 1/10 | 14.3 [5.5, 25.0] | 6.1 [5.1, 7.2] | 92.5 [91.4, 93.7] | 0/1 |
+| Virchow2 | ho_BRCA | r₃ | hand-set | 0.2 | 10/10 | 10.2 [5.3, 16.3] | 51.5 [43.0, 60.1] | 37.8 [28.5, 48.3] | 0/10 |
+| Virchow2 | ho_BRCA | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃ | risk-controlled | 0.2 | 8/10 | 1.2 [0.0, 2.7] | 30.4 [22.9, 37.8] | 60.0 [51.5, 69.5] | 0/8 |
+| Virchow2 | ho_BRCA | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃-rank | hand-set | 0.1 | 4/10 | 11.2 [4.9, 19.1] | 22.9 [19.4, 26.4] | 71.7 [68.3, 75.6] | 1/4 |
+| Virchow2 | ho_BRCA | r₃-rank | hand-set | 0.2 | 10/10 | 13.5 [7.5, 21.1] | 59.1 [51.0, 67.3] | 28.7 [20.5, 37.7] | 2/10 |
+| Virchow2 | ho_BRCA | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | r₃-rank | risk-controlled | 0.2 | 8/10 | 5.7 [2.4, 10.4] | 36.5 [28.9, 43.9] | 53.3 [45.2, 62.5] | 0/8 |
+| Virchow2 | ho_BRCA | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | Mahalanobis gate | hand-set | 0.1 | 3/10 | 12.4 [4.0, 22.5] | 13.1 [9.7, 16.2] | 83.5 [80.2, 87.3] | 1/3 |
+| Virchow2 | ho_BRCA | Mahalanobis gate | hand-set | 0.2 | 10/10 | 14.0 [6.4, 23.0] | 50.1 [40.5, 59.5] | 38.8 [29.2, 50.3] | 1/10 |
+| Virchow2 | ho_BRCA | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_BRCA | Mahalanobis gate | risk-controlled | 0.2 | 4/10 | 3.2 [0.7, 6.7] | 7.8 [5.0, 10.6] | 90.0 [86.4, 93.5] | 0/4 |
+| Virchow2 | ho_COAD | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₁ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₁ | hand-set | 0.2 | 3/10 | 41.1 [20.0, 61.7] | 6.1 [3.7, 8.7] | 93.0 [89.8, 95.8] | 1/3 |
+| Virchow2 | ho_COAD | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₁ | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂ | hand-set | 0.2 | 8/10 | 10.8 [4.6, 19.5] | 32.4 [25.3, 39.5] | 59.0 [50.6, 66.9] | 0/8 |
+| Virchow2 | ho_COAD | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂ | risk-controlled | 0.2 | 5/10 | 7.2 [1.9, 14.2] | 14.4 [10.4, 18.4] | 81.3 [76.2, 85.9] | 0/5 |
+| Virchow2 | ho_COAD | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂-plain | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃ | hand-set | 0.2 | 8/10 | 4.7 [1.5, 9.3] | 29.1 [21.5, 36.7] | 62.0 [53.0, 70.7] | 0/8 |
+| Virchow2 | ho_COAD | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃ | risk-controlled | 0.2 | 2/10 | 3.9 [0.0, 11.0] | 6.4 [4.7, 8.3] | 91.5 [89.1, 93.6] | 0/2 |
+| Virchow2 | ho_COAD | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃-rank | hand-set | 0.2 | 8/10 | 11.0 [5.1, 18.8] | 35.8 [28.3, 43.1] | 54.8 [46.2, 63.5] | 0/8 |
+| Virchow2 | ho_COAD | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | r₃-rank | risk-controlled | 0.2 | 2/10 | 5.3 [0.0, 13.0] | 6.9 [5.2, 8.9] | 91.0 [88.7, 93.1] | 0/2 |
+| Virchow2 | ho_COAD | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | Mahalanobis gate | hand-set | 0.1 | 1/10 | 12.8 [4.4, 23.9] | 5.9 [4.7, 6.9] | 92.2 [91.2, 93.4] | 0/1 |
+| Virchow2 | ho_COAD | Mahalanobis gate | hand-set | 0.2 | 6/10 | 17.7 [9.8, 26.9] | 32.6 [27.2, 37.8] | 57.3 [53.0, 62.2] | 1/6 |
+| Virchow2 | ho_COAD | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_COAD | Mahalanobis gate | risk-controlled | 0.2 | 1/10 | 12.8 [4.4, 23.9] | 5.9 [4.7, 6.9] | 92.2 [91.2, 93.4] | 0/1 |
+| Virchow2 | ho_LUAD | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₁ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₁ | hand-set | 0.2 | 7/10 | 14.9 [2.9, 32.6] | 19.2 [13.6, 25.1] | 76.0 [69.1, 83.4] | 0/7 |
+| Virchow2 | ho_LUAD | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₁ | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂ | hand-set | 0.1 | 1/10 | 7.5 [0.0, 16.3] | 5.0 [3.9, 6.1] | 93.8 [92.5, 95.2] | 0/1 |
+| Virchow2 | ho_LUAD | r₂ | hand-set | 0.2 | 10/10 | 12.9 [6.8, 21.7] | 60.4 [50.5, 69.3] | 30.2 [20.2, 41.0] | 0/10 |
+| Virchow2 | ho_LUAD | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂ | risk-controlled | 0.2 | 3/10 | 9.3 [1.3, 20.4] | 11.6 [8.8, 14.3] | 86.0 [82.9, 89.1] | 0/3 |
+| Virchow2 | ho_LUAD | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂-plain | hand-set | 0.2 | 1/10 | 28.6 [9.1, 50.0] | 2.6 [1.7, 3.6] | 97.5 [96.3, 98.5] | 0/1 |
+| Virchow2 | ho_LUAD | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃ | hand-set | 0.1 | 1/10 | 15.4 [7.1, 25.5] | 6.5 [5.4, 7.5] | 92.5 [91.4, 93.7] | 0/1 |
+| Virchow2 | ho_LUAD | r₃ | hand-set | 0.2 | 6/10 | 13.5 [6.8, 22.7] | 38.0 [32.1, 43.5] | 55.7 [49.9, 62.3] | 0/6 |
+| Virchow2 | ho_LUAD | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃ | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃-rank | hand-set | 0.1 | 1/10 | 15.4 [7.1, 25.5] | 6.5 [5.4, 7.5] | 92.5 [91.4, 93.7] | 0/1 |
+| Virchow2 | ho_LUAD | r₃-rank | hand-set | 0.2 | 6/10 | 14.8 [8.0, 24.1] | 41.0 [35.4, 46.0] | 53.0 [48.0, 58.7] | 0/6 |
+| Virchow2 | ho_LUAD | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | r₃-rank | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | Mahalanobis gate | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | Mahalanobis gate | hand-set | 0.2 | 6/10 | 7.5 [0.9, 17.2] | 13.5 [8.4, 18.6] | 82.3 [75.9, 88.8] | 0/6 |
+| Virchow2 | ho_LUAD | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUAD | Mahalanobis gate | risk-controlled | 0.2 | 1/10 | 0.0 [0.0, 0.0] | 1.2 [0.5, 2.0] | 98.3 [97.3, 99.3] | 0/1 |
+| Virchow2 | ho_LUSC | r₁ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₁ | hand-set | 0.1 | 1/10 | 20.0 [4.5, 37.5] | 3.1 [2.1, 4.1] | 95.8 [94.5, 97.1] | 0/1 |
+| Virchow2 | ho_LUSC | r₁ | hand-set | 0.2 | 10/10 | 21.5 [9.4, 35.5] | 34.9 [25.0, 44.6] | 56.2 [44.8, 68.1] | 6/10 |
+| Virchow2 | ho_LUSC | r₁ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₁ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₁ | risk-controlled | 0.2 | 4/10 | 14.2 [0.0, 34.1] | 8.1 [4.9, 11.4] | 89.2 [84.9, 93.1] | 0/4 |
+| Virchow2 | ho_LUSC | r₂ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂ | hand-set | 0.2 | 10/10 | 13.0 [5.8, 20.9] | 47.0 [38.7, 55.8] | 46.0 [35.2, 56.2] | 2/10 |
+| Virchow2 | ho_LUSC | r₂ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂ | risk-controlled | 0.2 | 6/10 | 5.7 [0.6, 11.9] | 19.6 [14.6, 25.4] | 75.3 [68.2, 81.8] | 0/6 |
+| Virchow2 | ho_LUSC | r₂-plain | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂-plain | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂-plain | hand-set | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂-plain | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂-plain | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₂-plain | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃ | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃ | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃ | hand-set | 0.2 | 10/10 | 13.3 [6.4, 21.6] | 57.4 [48.9, 66.1] | 33.5 [23.0, 43.8] | 1/10 |
+| Virchow2 | ho_LUSC | r₃ | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃ | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃ | risk-controlled | 0.2 | 1/10 | 12.5 [2.9, 23.5] | 5.0 [4.0, 6.1] | 94.2 [92.9, 95.4] | 0/1 |
+| Virchow2 | ho_LUSC | r₃-rank | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃-rank | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃-rank | hand-set | 0.2 | 10/10 | 15.2 [7.6, 23.7] | 61.5 [53.1, 70.0] | 30.5 [20.5, 40.9] | 2/10 |
+| Virchow2 | ho_LUSC | r₃-rank | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃-rank | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | r₃-rank | risk-controlled | 0.2 | 1/10 | 12.5 [2.9, 23.5] | 5.0 [4.0, 6.1] | 94.2 [92.9, 95.4] | 0/1 |
+| Virchow2 | ho_LUSC | Mahalanobis gate | hand-set | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | Mahalanobis gate | hand-set | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | Mahalanobis gate | hand-set | 0.2 | 7/10 | 14.5 [1.5, 32.5] | 14.2 [9.0, 20.4] | 82.0 [74.6, 88.8] | 1/7 |
+| Virchow2 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.05 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.1 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |
+| Virchow2 | ho_LUSC | Mahalanobis gate | risk-controlled | 0.2 | 0/10 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | – |

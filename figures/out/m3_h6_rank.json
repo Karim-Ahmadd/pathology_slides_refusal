@@ -1,0 +1,17 @@
+{
+  "name": "m3_h6_rank",
+  "script": "figures/fig_m3_encoders.py",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "code_dirty": false,
+  "inputs": {
+    "configs/pathorob_robustness.yaml": "ca763c97dfd1671ff4a38d4f7a2e9fc93d682914441139fdb1f1884e74abeada",
+    "results/m4a_stage2/rq2/delta_auroc.csv": "9af3c0b04ae42efc8da3301d296328f5f5ee04e69dd91ea7499801594032c709",
+    "results/m4a_stage2/rq2/frozen_thresholds.csv": "d0d01678a4790b808a9544e13c58310a8a30699df6c7244e71d8228e9f123c96",
+    "results/m4a_stage2/rq2_posthoc/sensitivity.csv": "48732864ad3beceeb3ff0d5c9f4431ee428c7cf4094ae38e46efd0c933536ed8"
+  },
+  "outputs": [
+    "figures/out/m3_h6_rank.csv",
+    "figures/out/m3_h6_rank.md",
+    "figures/out/m3_h6_rank.tex"
+  ]
+}

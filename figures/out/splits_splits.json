@@ -1,7 +1,7 @@
 {
   "name": "splits_splits",
   "script": "figures/table_splits.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
     "results/splits/summary.csv": "820d60b116cd51600f885256626a60a1b8d99793fb031594f4df864e74270a43"

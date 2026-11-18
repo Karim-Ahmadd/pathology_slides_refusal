@@ -1,12 +1,14 @@
 {
   "name": "stage2_tcga4x4_unseen_gpcc_jhu_baselines",
   "script": "figures/tables_stage1.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
     "results/m4a_tcga4x4/unseen_gpcc_jhu/conch_v15/thresholds.csv": "5c42887f4e0ffedcbfb2726b23099e7d9b13a9cf18e19b06ea7e084b471f983f",
     "results/m4a_tcga4x4/unseen_gpcc_jhu/resnet50/thresholds.csv": "dfc0bd0f42fc462e9c5dac3f1356a0fbda8935a935536454f1fbd1efe49ee097",
-    "results/m4a_tcga4x4/unseen_gpcc_jhu/summary.csv": "be9d0ba567bde3956978c02ea00e42aed391c334ff896a1779b0c67a453866b4"
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/summary.csv": "570a7584a88092e2703a7b09dbbfca338cf4c4c7dbc176f4fcb8ca0c72c09bc7",
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/uni2_h/thresholds.csv": "13f3d334e873470b1f1658ccf2ac48053dfb562712a2e2d5c7ccef6433266d32",
+    "results/m4a_tcga4x4/unseen_gpcc_jhu/virchow2/thresholds.csv": "d8d6dddfdb4978e50367057ef81040e8f6f60b92117cafc0f3a12849b7172c09"
   },
   "outputs": [
     "figures/out/stage2_tcga4x4_unseen_gpcc_jhu_baselines.csv",

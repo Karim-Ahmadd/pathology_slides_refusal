@@ -1,11 +1,11 @@
 {
   "name": "stage1_patient_comparisons",
   "script": "figures/tables_stage1.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
-    "results/m2b_stage1/differences.csv": "4e291501251bec22906d8e3c2c2c9c51edd99663a8dceea3943e02cfaa8ea589",
-    "results/m2b_stage1/wilcoxon.csv": "b0b1fcd9602f975b3d3a2e46828bce92a2f77f422944393417c1511695fe0c1b"
+    "results/m2b_stage1/differences.csv": "4c3b8bfc1eee5c671e721cc1aa6df11429bb748e803e4857b7e22539c3679d13",
+    "results/m2b_stage1/wilcoxon.csv": "089e6ec849b72a3880b1b33dc4797b677fb0d5cd7c513437ae0f4e199db64c9d"
   },
   "outputs": [
     "figures/out/stage1_patient_comparisons.csv",

@@ -347,3 +347,347 @@ Stage 2, 4x4 design, unseen sites GPCC + JHU: paired comparisons (mean differenc
 | ResNet-50 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
 | ResNet-50 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
 | ResNet-50 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2 vs r1 | auroc | -0.0510 [-0.2365, +0.1122] | 0.3139 | no | no |
+| UNI2-h | ho_BRCA | r3 vs r1 | auroc | +0.0062 [-0.1250, +0.1529] | 0.9219 | yes | no |
+| UNI2-h | ho_BRCA | r2 vs r1 | fpr_at_95tpr | +0.0400 [-0.3000, +0.5000] | 0.6746 | no | no |
+| UNI2-h | ho_BRCA | r3 vs r1 | fpr_at_95tpr | +0.1100 [-0.1715, +0.6143] | 0.1500 | no | no |
+| UNI2-h | ho_BRCA | r2 vs r1 | fnir_at_fpir_0.01 | +0.1633 [-0.1334, +0.3438] | 0.0645 | no | no |
+| UNI2-h | ho_BRCA | r3 vs r1 | fnir_at_fpir_0.01 | +0.2567 [-0.1222, +0.3945] | 0.1373 | no | no |
+| UNI2-h | ho_BRCA | r2 vs r1 | fnir_at_fpir_0.05 | +0.1633 [-0.1334, +0.3438] | 0.0645 | no | no |
+| UNI2-h | ho_BRCA | r3 vs r1 | fnir_at_fpir_0.05 | +0.2567 [-0.1222, +0.3945] | 0.1373 | no | no |
+| UNI2-h | ho_BRCA | r2 vs r1 | aurc | +0.0060 [-0.0479, +0.0665] | 0.7695 | no | no |
+| UNI2-h | ho_BRCA | r3 vs r1 | aurc | +0.0239 [-0.0300, +0.0717] | 0.0371 | no | no |
+| UNI2-h | ho_BRCA | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | maha/handset vs r1/handset (alpha 0.1) | coverage | +0.0500 [+0.0243, +0.0781] | 0.1797 | yes | yes |
+| UNI2-h | ho_BRCA | maha/handset vs r1/handset (alpha 0.2) | coverage | +0.0250 [-0.0568, +0.0977] | 0.4065 | yes | no |
+| UNI2-h | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2275 [-0.3270, -0.1388] | 0.0059 | no | yes |
+| UNI2-h | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2450 [-0.3512, -0.1488] | 0.0020 | no | yes |
+| UNI2-h | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.2550 [-0.3659, -0.1533] | 0.0020 | no | yes |
+| UNI2-h | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2550 [-0.3659, -0.1533] | 0.0020 | no | yes |
+| UNI2-h | ho_BRCA | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.3575 [+0.2523, +0.4674] | 0.0020 | yes | yes |
+| UNI2-h | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1325 [-0.2220, -0.0486] | 0.0371 | no | yes |
+| UNI2-h | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.3950 [+0.2930, +0.5049] | 0.0020 | yes | yes |
+| UNI2-h | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1675 [+0.0743, +0.2703] | 0.0840 | yes | yes |
+| UNI2-h | ho_BRCA | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3/handset vs r1/handset (alpha 0.1) | coverage | +0.1250 [+0.1000, +0.1485] | 0.1797 | yes | yes |
+| UNI2-h | ho_BRCA | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.3025 [+0.1929, +0.4156] | 0.0020 | yes | yes |
+| UNI2-h | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1425 [+0.0425, +0.2457] | 0.0840 | yes | yes |
+| UNI2-h | ho_COAD | r2 vs r1 | auroc | -0.1893 [-0.3004, -0.0998] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r3 vs r1 | auroc | -0.2478 [-0.3636, -0.1435] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r2 vs r1 | fpr_at_95tpr | +0.7100 [+0.3699, +0.8751] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r3 vs r1 | fpr_at_95tpr | +0.8800 [+0.5466, +0.9935] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r2 vs r1 | fnir_at_fpir_0.01 | +0.3167 [+0.1499, +0.4032] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r3 vs r1 | fnir_at_fpir_0.01 | +0.6433 [+0.3417, +0.6879] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r2 vs r1 | fnir_at_fpir_0.05 | +0.3167 [+0.1499, +0.4032] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r3 vs r1 | fnir_at_fpir_0.05 | +0.6433 [+0.3417, +0.6879] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r2 vs r1 | aurc | +0.0427 [+0.0136, +0.0872] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | r3 vs r1 | aurc | +0.0935 [+0.0462, +0.1477] | 0.0020 | no | yes |
+| UNI2-h | ho_COAD | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0075 [-0.0359, +0.0220] | 0.1797 | no | no |
+| UNI2-h | ho_COAD | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1150 [-0.2191, -0.0095] | 0.1216 | no | yes |
+| UNI2-h | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.4150 [-0.5325, -0.3028] | 0.0067 | no | yes |
+| UNI2-h | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.3600 [-0.4537, -0.2654] | 0.0074 | no | yes |
+| UNI2-h | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.4000 [-0.5122, -0.2906] | 0.0067 | no | yes |
+| UNI2-h | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.4175 [-0.5333, -0.3055] | 0.0067 | no | yes |
+| UNI2-h | ho_COAD | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r2/handset vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.0550 [+0.0020, +0.1094] | 0.7671 | yes | yes |
+| UNI2-h | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2700 [-0.3548, -0.1878] | 0.0148 | no | yes |
+| UNI2-h | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.1300 [+0.0558, +0.2175] | 0.0840 | yes | yes |
+| UNI2-h | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2775 [-0.3625, -0.1881] | 0.0278 | no | yes |
+| UNI2-h | ho_COAD | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.0325 [-0.0432, +0.1129] | 0.6781 | yes | no |
+| UNI2-h | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0875 [-0.1184, -0.0581] | 0.1797 | no | yes |
+| UNI2-h | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2775 [-0.3625, -0.1881] | 0.0278 | no | yes |
+| UNI2-h | ho_LUAD | r2 vs r1 | auroc | +0.0097 [-0.1135, +0.1459] | 0.4316 | yes | no |
+| UNI2-h | ho_LUAD | r3 vs r1 | auroc | -0.1632 [-0.3245, +0.0179] | 0.0020 | no | no |
+| UNI2-h | ho_LUAD | r2 vs r1 | fpr_at_95tpr | -0.3300 [-0.6500, +0.1310] | 0.0075 | yes | no |
+| UNI2-h | ho_LUAD | r3 vs r1 | fpr_at_95tpr | +0.0200 [-0.2533, +0.4701] | 0.3173 | no | no |
+| UNI2-h | ho_LUAD | r2 vs r1 | fnir_at_fpir_0.01 | +0.1700 [-0.0657, +0.3133] | 0.0077 | no | no |
+| UNI2-h | ho_LUAD | r3 vs r1 | fnir_at_fpir_0.01 | +0.5867 [+0.4452, +0.8257] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r2 vs r1 | fnir_at_fpir_0.05 | +0.1700 [-0.0657, +0.3133] | 0.0077 | no | no |
+| UNI2-h | ho_LUAD | r3 vs r1 | fnir_at_fpir_0.05 | +0.5867 [+0.4452, +0.8257] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r2 vs r1 | aurc | -0.0023 [-0.0493, +0.0394] | 0.6953 | yes | no |
+| UNI2-h | ho_LUAD | r3 vs r1 | aurc | +0.0955 [+0.0162, +0.1657] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1225 [-0.2187, -0.0244] | 0.0195 | no | yes |
+| UNI2-h | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.3100 [-0.4256, -0.2100] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2600 [-0.3546, -0.1811] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.2975 [-0.4180, -0.1928] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.3200 [-0.4404, -0.2156] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r2/handset vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.3250 [+0.2103, +0.4394] | 0.0020 | yes | yes |
+| UNI2-h | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1250 [-0.2000, -0.0559] | 0.1055 | no | yes |
+| UNI2-h | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | -0.3200 [-0.4404, -0.2156] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.3200 [-0.4404, -0.2156] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r3/handset vs r1/handset (alpha 0.2) | coverage | -0.3200 [-0.4404, -0.2156] | 0.0020 | no | yes |
+| UNI2-h | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0175 [-0.0303, -0.0065] | 0.3173 | no | yes |
+| UNI2-h | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.3200 [-0.4404, -0.2156] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | r2 vs r1 | auroc | +0.0807 [-0.0663, +0.2329] | 0.0020 | yes | no |
+| UNI2-h | ho_LUSC | r3 vs r1 | auroc | +0.0162 [-0.1743, +0.2124] | 0.2604 | yes | no |
+| UNI2-h | ho_LUSC | r2 vs r1 | fpr_at_95tpr | -0.1500 [-0.7000, +0.3500] | 0.0111 | yes | no |
+| UNI2-h | ho_LUSC | r3 vs r1 | fpr_at_95tpr | +0.0300 [-0.5637, +0.4750] | 0.3657 | no | no |
+| UNI2-h | ho_LUSC | r2 vs r1 | fnir_at_fpir_0.01 | -0.0567 [-0.3731, +0.1309] | 0.1829 | yes | no |
+| UNI2-h | ho_LUSC | r3 vs r1 | fnir_at_fpir_0.01 | +0.4533 [-0.1910, +0.6773] | 0.0039 | no | no |
+| UNI2-h | ho_LUSC | r2 vs r1 | fnir_at_fpir_0.05 | -0.0567 [-0.3731, +0.1309] | 0.1829 | yes | no |
+| UNI2-h | ho_LUSC | r3 vs r1 | fnir_at_fpir_0.05 | +0.4533 [-0.1910, +0.6773] | 0.0039 | no | no |
+| UNI2-h | ho_LUSC | r2 vs r1 | aurc | -0.0287 [-0.0784, +0.0107] | 0.0020 | yes | no |
+| UNI2-h | ho_LUSC | r3 vs r1 | aurc | +0.0255 [-0.0384, +0.0931] | 0.0059 | no | no |
+| UNI2-h | ho_LUSC | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.2175 [-0.3358, -0.1179] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2725 [-0.4026, -0.1617] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2500 [-0.3614, -0.1511] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.2150 [-0.3362, -0.1115] | 0.0076 | no | yes |
+| UNI2-h | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2725 [-0.4026, -0.1617] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.1925 [+0.1333, +0.2548] | 0.0422 | yes | yes |
+| UNI2-h | ho_LUSC | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.3050 [+0.1975, +0.4226] | 0.0020 | yes | yes |
+| UNI2-h | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0100 [-0.0303, +0.0079] | 0.6547 | no | no |
+| UNI2-h | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0775 [+0.0021, +0.1521] | 0.0357 | yes | yes |
+| UNI2-h | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.2775 [+0.1676, +0.3854] | 0.0098 | yes | yes |
+| UNI2-h | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2725 [-0.4026, -0.1617] | 0.0020 | no | yes |
+| UNI2-h | ho_LUSC | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.2600 [+0.1514, +0.3667] | 0.0098 | yes | yes |
+| UNI2-h | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| UNI2-h | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0450 [-0.0725, -0.0234] | 0.1797 | no | yes |
+| UNI2-h | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2725 [-0.4026, -0.1617] | 0.0020 | no | yes |
+| Virchow2 | ho_BRCA | r2 vs r1 | auroc | +0.3620 [+0.0935, +0.6012] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3 vs r1 | auroc | +0.4378 [+0.2380, +0.6160] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r2 vs r1 | fpr_at_95tpr | -0.2300 [-0.4376, +0.0572] | 0.0114 | yes | no |
+| Virchow2 | ho_BRCA | r3 vs r1 | fpr_at_95tpr | -0.0700 [-0.1667, +0.1333] | 0.0532 | yes | no |
+| Virchow2 | ho_BRCA | r2 vs r1 | fnir_at_fpir_0.01 | -0.2267 [-0.5333, -0.0681] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3 vs r1 | fnir_at_fpir_0.01 | -0.3667 [-0.5278, -0.2259] | 0.0098 | yes | yes |
+| Virchow2 | ho_BRCA | r2 vs r1 | fnir_at_fpir_0.05 | -0.2267 [-0.5333, -0.0681] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3 vs r1 | fnir_at_fpir_0.05 | -0.3667 [-0.5278, -0.2259] | 0.0098 | yes | yes |
+| Virchow2 | ho_BRCA | r2 vs r1 | aurc | -0.1719 [-0.3136, -0.0223] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3 vs r1 | aurc | -0.1784 [-0.3108, -0.0538] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | maha/handset vs r1/handset (alpha 0.1) | coverage | +0.1100 [+0.0697, +0.1522] | 0.1025 | yes | yes |
+| Virchow2 | ho_BRCA | maha/handset vs r1/handset (alpha 0.2) | coverage | +0.2525 [+0.1244, +0.3715] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1225 [-0.2074, -0.0442] | 0.0273 | no | yes |
+| Virchow2 | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1800 [-0.2796, -0.0897] | 0.0020 | no | yes |
+| Virchow2 | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.1850 [-0.2909, -0.0912] | 0.0020 | no | yes |
+| Virchow2 | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1850 [-0.2909, -0.0912] | 0.0020 | no | yes |
+| Virchow2 | ho_BRCA | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.2400 [+0.0999, +0.4000] | 0.0137 | yes | yes |
+| Virchow2 | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0200 [-0.1297, +0.1001] | 0.8457 | no | no |
+| Virchow2 | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | +0.2600 [+0.2083, +0.3111] | 0.0588 | yes | yes |
+| Virchow2 | ho_BRCA | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.4650 [+0.3255, +0.6167] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.2250 [+0.0842, +0.3705] | 0.0195 | yes | yes |
+| Virchow2 | ho_BRCA | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3/handset vs r1/handset (alpha 0.1) | coverage | +0.0700 [+0.0552, +0.0840] | 0.3173 | yes | yes |
+| Virchow2 | ho_BRCA | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.3775 [+0.2348, +0.5341] | 0.0020 | yes | yes |
+| Virchow2 | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_BRCA | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1425 [+0.0054, +0.2919] | 0.0273 | yes | yes |
+| Virchow2 | ho_COAD | r2 vs r1 | auroc | -0.0420 [-0.2251, +0.1537] | 0.2324 | no | no |
+| Virchow2 | ho_COAD | r3 vs r1 | auroc | -0.1155 [-0.2939, +0.0846] | 0.0020 | no | no |
+| Virchow2 | ho_COAD | r2 vs r1 | fpr_at_95tpr | +0.0500 [-0.3375, +0.4875] | 0.1508 | no | no |
+| Virchow2 | ho_COAD | r3 vs r1 | fpr_at_95tpr | +0.3300 [+0.0332, +0.6800] | 0.0020 | no | yes |
+| Virchow2 | ho_COAD | r2 vs r1 | fnir_at_fpir_0.01 | -0.2533 [-0.5182, +0.3402] | 0.0020 | yes | no |
+| Virchow2 | ho_COAD | r3 vs r1 | fnir_at_fpir_0.01 | -0.1833 [-0.3852, +0.4032] | 0.0247 | yes | no |
+| Virchow2 | ho_COAD | r2 vs r1 | fnir_at_fpir_0.05 | -0.2533 [-0.5182, +0.3402] | 0.0020 | yes | no |
+| Virchow2 | ho_COAD | r3 vs r1 | fnir_at_fpir_0.05 | -0.1833 [-0.3852, +0.4032] | 0.0247 | yes | no |
+| Virchow2 | ho_COAD | r2 vs r1 | aurc | -0.1283 [-0.2479, -0.0017] | 0.0020 | yes | yes |
+| Virchow2 | ho_COAD | r3 vs r1 | aurc | -0.0814 [-0.2013, +0.0368] | 0.0020 | yes | no |
+| Virchow2 | ho_COAD | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | maha/handset vs r1/handset (alpha 0.1) | coverage | +0.0550 [+0.0394, +0.0698] | 0.3173 | yes | yes |
+| Virchow2 | ho_COAD | maha/handset vs r1/handset (alpha 0.2) | coverage | +0.2425 [+0.1737, +0.3143] | 0.0273 | yes | yes |
+| Virchow2 | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0150 [-0.0488, +0.0194] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0700 [-0.1071, -0.0333] | 0.1025 | no | yes |
+| Virchow2 | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.0700 [-0.1071, -0.0333] | 0.1025 | no | yes |
+| Virchow2 | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0700 [-0.1071, -0.0333] | 0.1025 | no | yes |
+| Virchow2 | ho_COAD | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.2575 [+0.1500, +0.3686] | 0.0178 | yes | yes |
+| Virchow2 | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0900 [+0.0232, +0.1659] | 0.1380 | yes | yes |
+| Virchow2 | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.2825 [+0.1778, +0.3892] | 0.0116 | yes | yes |
+| Virchow2 | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0025 [-0.0500, +0.0439] | 0.8539 | no | no |
+| Virchow2 | ho_COAD | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.2250 [+0.1184, +0.3378] | 0.0116 | yes | yes |
+| Virchow2 | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_COAD | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0050 [-0.0524, +0.0405] | 0.8539 | no | no |
+| Virchow2 | ho_LUAD | r2 vs r1 | auroc | -0.1687 [-0.4708, +0.1909] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r3 vs r1 | auroc | -0.0682 [-0.3269, +0.2132] | 0.0039 | no | no |
+| Virchow2 | ho_LUAD | r2 vs r1 | fpr_at_95tpr | +0.2900 [-0.2501, +0.7375] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r3 vs r1 | fpr_at_95tpr | +0.2900 [-0.2750, +0.7000] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r2 vs r1 | fnir_at_fpir_0.01 | +0.2133 [-0.4688, +0.7972] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r3 vs r1 | fnir_at_fpir_0.01 | +0.2300 [-0.3356, +0.8267] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r2 vs r1 | fnir_at_fpir_0.05 | +0.2133 [-0.4688, +0.7972] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r3 vs r1 | fnir_at_fpir_0.05 | +0.2300 [-0.3356, +0.8267] | 0.0020 | no | no |
+| Virchow2 | ho_LUAD | r2 vs r1 | aurc | +0.0412 [-0.1590, +0.2194] | 0.0059 | no | no |
+| Virchow2 | ho_LUAD | r3 vs r1 | aurc | -0.0331 [-0.1667, +0.1017] | 0.0273 | yes | no |
+| Virchow2 | ho_LUAD | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | maha/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.0400 [-0.1070, +0.0239] | 0.3441 | no | no |
+| Virchow2 | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1325 [-0.2031, -0.0739] | 0.0171 | no | yes |
+| Virchow2 | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1400 [-0.2147, -0.0793] | 0.0160 | no | yes |
+| Virchow2 | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.1075 [-0.1778, -0.0444] | 0.1189 | no | yes |
+| Virchow2 | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1400 [-0.2147, -0.0793] | 0.0160 | no | yes |
+| Virchow2 | ho_LUAD | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0575 [+0.0425, +0.0737] | 0.3173 | yes | yes |
+| Virchow2 | ho_LUAD | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.5050 [+0.3704, +0.6411] | 0.0020 | yes | yes |
+| Virchow2 | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0250 [-0.0976, +0.0462] | 0.5907 | no | no |
+| Virchow2 | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | +0.0700 [+0.0553, +0.0844] | 0.3173 | yes | yes |
+| Virchow2 | ho_LUAD | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.2775 [+0.1711, +0.3781] | 0.0663 | yes | yes |
+| Virchow2 | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1400 [-0.2147, -0.0793] | 0.0160 | no | yes |
+| Virchow2 | ho_LUAD | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3/handset vs r1/handset (alpha 0.1) | coverage | +0.0700 [+0.0553, +0.0844] | 0.3173 | yes | yes |
+| Virchow2 | ho_LUAD | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.2500 [+0.1412, +0.3548] | 0.0856 | yes | yes |
+| Virchow2 | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUAD | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1400 [-0.2147, -0.0793] | 0.0160 | no | yes |
+| Virchow2 | ho_LUSC | r2 vs r1 | auroc | -0.0443 [-0.2480, +0.1666] | 0.2754 | no | no |
+| Virchow2 | ho_LUSC | r3 vs r1 | auroc | -0.1025 [-0.3013, +0.1233] | 0.0059 | no | no |
+| Virchow2 | ho_LUSC | r2 vs r1 | fpr_at_95tpr | -0.0800 [-0.2858, +0.2462] | 0.0231 | yes | no |
+| Virchow2 | ho_LUSC | r3 vs r1 | fpr_at_95tpr | -0.0100 [-0.1144, +0.3451] | 0.3173 | yes | no |
+| Virchow2 | ho_LUSC | r2 vs r1 | fnir_at_fpir_0.01 | -0.0600 [-0.2636, +0.1841] | 0.0730 | yes | no |
+| Virchow2 | ho_LUSC | r3 vs r1 | fnir_at_fpir_0.01 | +0.4067 [+0.0341, +0.6348] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r2 vs r1 | fnir_at_fpir_0.05 | -0.0600 [-0.2636, +0.1841] | 0.0730 | yes | no |
+| Virchow2 | ho_LUSC | r3 vs r1 | fnir_at_fpir_0.05 | +0.4067 [+0.0341, +0.6348] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r2 vs r1 | aurc | -0.1405 [-0.2650, -0.0303] | 0.0020 | yes | yes |
+| Virchow2 | ho_LUSC | r3 vs r1 | aurc | -0.0667 [-0.1979, +0.0508] | 0.0020 | yes | no |
+| Virchow2 | ho_LUSC | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1925 [-0.3034, -0.0969] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2975 [-0.4327, -0.1709] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2425 [-0.3487, -0.1395] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.2975 [-0.4327, -0.1709] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2975 [-0.4327, -0.1709] | 0.0020 | no | yes |
+| Virchow2 | ho_LUSC | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r2/handset vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.1550 [-0.0225, +0.3379] | 0.0020 | yes | no |
+| Virchow2 | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1175 [-0.2674, +0.0298] | 0.1731 | no | no |
+| Virchow2 | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.3500 [+0.1656, +0.5500] | 0.0020 | yes | yes |
+| Virchow2 | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2475 [-0.3806, -0.1157] | 0.0039 | no | yes |
+| Virchow2 | ho_LUSC | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.3025 [+0.1177, +0.5048] | 0.0020 | yes | yes |
+| Virchow2 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| Virchow2 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0300 [-0.0455, -0.0158] | 0.3173 | no | yes |
+| Virchow2 | ho_LUSC | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.2475 [-0.3806, -0.1157] | 0.0039 | no | yes |

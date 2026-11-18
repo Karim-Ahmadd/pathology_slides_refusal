@@ -1,11 +1,13 @@
 {
   "name": "stage3_recalibration",
   "script": "figures/tables_stage3.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/recalibration/conch_v15.csv": "1cfcc8cdd94b516be23d9ef1901bd6a0d23c520bf2d9c3fb24fea71141a18770",
-    "results/m4b_stage3/recalibration/resnet50.csv": "86df935d45d3e1ca821c376811b11e6a467c48e22a2918f08e3940f9958ca079"
+    "results/m4b_stage3/recalibration/resnet50.csv": "86df935d45d3e1ca821c376811b11e6a467c48e22a2918f08e3940f9958ca079",
+    "results/m4b_stage3/recalibration/uni2_h.csv": "c19ef0b8e7abce05bce4d6fbec8d47dfa7dfe1cd73ba50cd29d5ad350b10665f",
+    "results/m4b_stage3/recalibration/virchow2.csv": "6f1375913473d5203cc6a377e93b2cd27c4eff920e708b8dd00b800a1de86d61"
   },
   "outputs": [
     "figures/out/stage3_recalibration.csv",

@@ -1,0 +1,17 @@
+{
+  "name": "m3_rq3",
+  "script": "figures/fig_m3_encoders.py",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "code_dirty": false,
+  "inputs": {
+    "figures/out/primary_score.json": "c463501dc0c5326b39763c775d5209019727e92d6c4e26dd99f0c24ffbcd7324",
+    "results/m4b_stage3/rq3/decisions.csv": "16d51f023cd30e5e89ce83baf843236d6889aa0228f0b7d1e039b327a6c44e56",
+    "results/m4b_stage3/rq3/decisions_cluster.csv": "51da49b200d1508d45bf6e43f1882171997a183354a784aca448825db899060b",
+    "results/m4b_stage3/rq3/repair_metrics_cluster.csv": "2107c24ba27d2aff712f2a2e7131477520488af36079e42610faa167cb15828f"
+  },
+  "outputs": [
+    "figures/out/m3_rq3.csv",
+    "figures/out/m3_rq3.md",
+    "figures/out/m3_rq3.tex"
+  ]
+}

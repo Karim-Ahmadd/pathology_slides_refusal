@@ -1,10 +1,10 @@
 {
   "name": "stage3_gap_closed",
   "script": "figures/fig_stage3.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
-    "results/m4b_stage3/rq3/decisions.csv": "a0e8f0745a8d1751e35ffaa2f705cba6f3a61a726bc0e40c0edd6ff051a2b627"
+    "results/m4b_stage3/rq3/decisions.csv": "16d51f023cd30e5e89ce83baf843236d6889aa0228f0b7d1e039b327a6c44e56"
   },
   "outputs": [
     "figures/out/stage3_gap_closed.pdf",

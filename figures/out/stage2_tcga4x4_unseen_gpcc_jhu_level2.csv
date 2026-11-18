@@ -287,3 +287,291 @@ ResNet-50,ho_LUSC,Mahalanobis gate,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0
 ResNet-50,ho_LUSC,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
 ResNet-50,ho_LUSC,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
 ResNet-50,ho_LUSC,Mahalanobis gate,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₁,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₁,hand-set,0.2,10/10,"0.0 [0.0, 0.0]","25.5 [15.3, 36.6]","66.0 [52.4, 77.7]",0/10
+UNI2-h,ho_BRCA,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₁,risk-controlled,0.2,4/10,"0.0 [0.0, 0.0]","1.0 [0.0, 2.6]","98.7 [96.4, 100.0]",0/3
+UNI2-h,ho_BRCA,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂,hand-set,0.2,10/10,"11.4 [3.3, 21.5]","61.3 [48.4, 73.1]","27.0 [14.2, 40.3]",1/10
+UNI2-h,ho_BRCA,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂,risk-controlled,0.2,6/10,"0.0 [0.0, 0.0]","12.2 [6.9, 18.3]","83.7 [76.3, 90.3]",0/6
+UNI2-h,ho_BRCA,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂-plain,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃,hand-set,0.1,2/10,"13.8 [4.6, 25.0]","12.5 [10.0, 14.8]","84.7 [82.4, 87.2]",0/2
+UNI2-h,ho_BRCA,r₃,hand-set,0.2,10/10,"8.0 [3.1, 14.6]","55.8 [42.6, 68.1]","30.3 [16.7, 44.7]",0/10
+UNI2-h,ho_BRCA,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃,risk-controlled,0.2,8/10,"3.7 [0.5, 8.5]","39.8 [28.0, 50.5]","48.7 [36.2, 61.7]",0/8
+UNI2-h,ho_BRCA,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃-rank,hand-set,0.2,10/10,"11.7 [4.1, 21.4]","65.0 [53.5, 76.1]","22.7 [11.0, 35.1]",0/10
+UNI2-h,ho_BRCA,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,r₃-rank,risk-controlled,0.2,8/10,"5.4 [0.8, 12.1]","42.2 [31.1, 53.0]","46.0 [34.1, 58.3]",0/8
+UNI2-h,ho_BRCA,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,Mahalanobis gate,hand-set,0.1,2/10,"0.0 [0.0, 0.0]","5.0 [2.4, 7.8]","93.3 [90.0, 96.4]",0/2
+UNI2-h,ho_BRCA,Mahalanobis gate,hand-set,0.2,9/10,"7.2 [0.0, 18.3]","28.0 [17.2, 39.5]","64.7 [50.6, 77.6]",0/9
+UNI2-h,ho_BRCA,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_BRCA,Mahalanobis gate,risk-controlled,0.2,4/10,"0.0 [0.0, 0.0]","2.8 [0.3, 6.1]","96.3 [91.9, 99.6]",0/4
+UNI2-h,ho_COAD,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₁,hand-set,0.1,2/10,"0.0 [0.0, 0.0]","8.8 [5.8, 11.8]","88.3 [84.8, 91.9]",0/2
+UNI2-h,ho_COAD,r₁,hand-set,0.2,9/10,"1.5 [0.0, 3.7]","41.8 [30.5, 53.3]","44.3 [32.5, 56.5]",0/9
+UNI2-h,ho_COAD,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₁,risk-controlled,0.2,3/10,"0.0 [0.0, 0.0]","5.8 [3.1, 8.8]","92.3 [88.5, 95.7]",0/3
+UNI2-h,ho_COAD,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂,hand-set,0.2,10/10,"3.9 [0.4, 9.2]","47.2 [34.8, 60.3]","39.3 [25.6, 53.0]",0/10
+UNI2-h,ho_COAD,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂,risk-controlled,0.2,5/10,"0.0 [0.0, 0.0]","14.8 [8.9, 21.4]","80.3 [72.7, 87.4]",0/5
+UNI2-h,ho_COAD,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂-plain,hand-set,0.2,1/10,"14.3 [0.0, 50.0]","1.8 [0.7, 3.0]","98.0 [96.5, 99.4]",0/1
+UNI2-h,ho_COAD,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃,hand-set,0.2,9/10,"5.7 [1.9, 11.1]","45.0 [33.8, 57.2]","44.0 [29.6, 57.6]",1/9
+UNI2-h,ho_COAD,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃,risk-controlled,0.2,3/10,"3.2 [0.0, 8.3]","14.0 [9.8, 18.4]","82.0 [77.2, 86.8]",0/3
+UNI2-h,ho_COAD,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃-rank,hand-set,0.2,9/10,"12.0 [4.4, 22.7]","54.8 [43.3, 65.9]","36.0 [23.2, 48.8]",1/9
+UNI2-h,ho_COAD,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,r₃-rank,risk-controlled,0.2,3/10,"3.2 [0.0, 8.3]","14.0 [9.8, 18.4]","82.0 [77.2, 86.8]",0/3
+UNI2-h,ho_COAD,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,Mahalanobis gate,hand-set,0.1,2/10,"9.9 [0.0, 27.0]","8.0 [5.1, 11.2]","90.0 [86.4, 93.3]",0/2
+UNI2-h,ho_COAD,Mahalanobis gate,hand-set,0.2,8/10,"9.5 [1.6, 21.9]","30.2 [21.5, 39.2]","63.0 [52.8, 73.3]",0/8
+UNI2-h,ho_COAD,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_COAD,Mahalanobis gate,risk-controlled,0.2,1/10,"0.0 [0.0, 0.0]","0.2 [0.0, 0.8]","99.7 [98.9, 100.0]",0/1
+UNI2-h,ho_LUAD,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₁,hand-set,0.1,1/10,"0.0 [0.0, 0.0]","1.8 [0.6, 3.0]","97.7 [95.9, 99.1]",0/1
+UNI2-h,ho_LUAD,r₁,hand-set,0.2,10/10,"1.9 [0.0, 4.1]","32.0 [21.6, 44.0]","58.3 [44.4, 71.1]",0/10
+UNI2-h,ho_LUAD,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₁,risk-controlled,0.2,7/10,"0.0 [0.0, 0.0]","6.0 [1.6, 12.1]","92.0 [84.0, 97.8]",0/7
+UNI2-h,ho_LUAD,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂,hand-set,0.2,10/10,"12.8 [3.0, 24.4]","64.5 [51.3, 76.8]","25.3 [13.3, 38.1]",0/10
+UNI2-h,ho_LUAD,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂,risk-controlled,0.2,8/10,"1.3 [0.0, 3.1]","19.5 [11.1, 29.5]","74.7 [62.5, 85.0]",0/8
+UNI2-h,ho_LUAD,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂-plain,hand-set,0.2,1/10,"33.3 [0.0, 66.7]","2.2 [1.0, 3.7]","97.7 [96.1, 99.1]",0/1
+UNI2-h,ho_LUAD,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,r₃-rank,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,Mahalanobis gate,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,Mahalanobis gate,hand-set,0.2,10/10,"0.0 [0.0, 0.0]","19.8 [9.8, 31.7]","73.7 [57.7, 86.6]",0/10
+UNI2-h,ho_LUAD,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUAD,Mahalanobis gate,risk-controlled,0.2,1/10,"0.0 [0.0, 0.0]","1.0 [0.2, 2.0]","98.7 [97.3, 99.7]",0/1
+UNI2-h,ho_LUSC,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₁,hand-set,0.1,2/10,"0.0 [0.0, 0.0]","4.5 [2.3, 7.3]","94.0 [90.7, 96.8]",0/2
+UNI2-h,ho_LUSC,r₁,hand-set,0.2,10/10,"0.0 [0.0, 0.0]","27.3 [16.2, 40.3]","63.7 [48.0, 77.3]",0/10
+UNI2-h,ho_LUSC,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₁,risk-controlled,0.2,3/10,"0.0 [0.0, 0.0]","2.2 [0.3, 4.9]","97.0 [93.6, 99.6]",0/3
+UNI2-h,ho_LUSC,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂,hand-set,0.1,5/10,"4.2 [0.0, 14.4]","23.8 [16.9, 31.1]","69.7 [61.6, 77.8]",0/5
+UNI2-h,ho_LUSC,r₂,hand-set,0.2,10/10,"5.4 [0.0, 14.1]","57.8 [44.5, 71.4]","27.3 [14.1, 41.3]",0/10
+UNI2-h,ho_LUSC,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂,risk-controlled,0.1,1/10,"0.0 [0.0, 0.0]","3.5 [2.0, 5.1]","95.3 [93.4, 97.1]",0/1
+UNI2-h,ho_LUSC,r₂,risk-controlled,0.2,10/10,"1.2 [0.0, 4.2]","35.0 [23.2, 48.0]","54.0 [38.7, 68.3]",0/10
+UNI2-h,ho_LUSC,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂-plain,hand-set,0.2,3/10,"15.1 [0.0, 36.1]","5.8 [2.9, 8.9]","93.3 [89.4, 96.9]",0/3
+UNI2-h,ho_LUSC,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃,hand-set,0.2,8/10,"9.7 [1.5, 20.8]","53.2 [43.3, 63.1]","36.0 [27.3, 46.3]",0/8
+UNI2-h,ho_LUSC,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃-rank,hand-set,0.2,8/10,"10.4 [1.7, 21.4]","55.0 [45.3, 64.7]","34.3 [25.6, 44.2]",0/8
+UNI2-h,ho_LUSC,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,r₃-rank,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,Mahalanobis gate,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,Mahalanobis gate,hand-set,0.2,6/10,"4.2 [0.0, 33.3]","5.5 [1.2, 11.1]","92.7 [84.8, 98.4]",1/6
+UNI2-h,ho_LUSC,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+UNI2-h,ho_LUSC,Mahalanobis gate,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₁,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₁,hand-set,0.2,10/10,"33.3 [5.4, 70.8]","18.5 [9.1, 29.1]","84.0 [72.1, 93.3]",9/10
+Virchow2,ho_BRCA,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₁,risk-controlled,0.2,1/10,"0.0 [0.0, 0.0]","0.5 [0.0, 1.3]","99.3 [98.2, 100.0]",0/1
+Virchow2,ho_BRCA,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂,hand-set,0.2,9/10,"16.2 [5.6, 30.4]","42.5 [32.9, 53.3]","51.7 [39.2, 63.2]",3/9
+Virchow2,ho_BRCA,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂,risk-controlled,0.2,6/10,"8.0 [1.0, 19.2]","16.5 [10.6, 23.2]","79.7 [71.2, 87.3]",0/6
+Virchow2,ho_BRCA,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂-plain,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃,hand-set,0.1,1/10,"14.3 [0.0, 28.0]","7.0 [5.5, 8.4]","91.7 [90.4, 93.1]",0/1
+Virchow2,ho_BRCA,r₃,hand-set,0.2,10/10,"12.0 [4.3, 21.0]","56.2 [45.1, 68.3]","33.7 [21.1, 45.2]",1/10
+Virchow2,ho_BRCA,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃,risk-controlled,0.2,8/10,"0.7 [0.0, 2.2]","32.8 [22.7, 43.9]","56.7 [44.5, 68.0]",0/8
+Virchow2,ho_BRCA,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃-rank,hand-set,0.1,4/10,"13.3 [3.8, 25.5]","26.0 [20.8, 31.1]","69.0 [64.5, 73.5]",1/4
+Virchow2,ho_BRCA,r₃-rank,hand-set,0.2,10/10,"14.6 [5.5, 25.6]","65.0 [53.8, 76.3]","24.3 [12.8, 35.7]",1/10
+Virchow2,ho_BRCA,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,r₃-rank,risk-controlled,0.2,8/10,"6.6 [1.5, 13.1]","41.0 [30.7, 51.5]","48.3 [36.8, 58.9]",0/8
+Virchow2,ho_BRCA,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,Mahalanobis gate,hand-set,0.1,3/10,"13.8 [0.0, 31.2]","11.0 [7.0, 15.2]","86.3 [81.0, 91.1]",1/3
+Virchow2,ho_BRCA,Mahalanobis gate,hand-set,0.2,10/10,"17.8 [5.9, 33.7]","43.8 [30.8, 57.8]","49.3 [33.1, 64.2]",5/10
+Virchow2,ho_BRCA,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_BRCA,Mahalanobis gate,risk-controlled,0.2,4/10,"2.1 [0.0, 7.1]","6.2 [2.9, 10.3]","92.0 [86.9, 96.3]",0/4
+Virchow2,ho_COAD,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₁,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₁,hand-set,0.2,3/10,"40.0 [8.3, 70.1]","7.0 [3.3, 10.7]","91.7 [87.4, 96.0]",1/3
+Virchow2,ho_COAD,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₁,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂,hand-set,0.2,8/10,"12.2 [4.0, 23.1]","32.8 [22.4, 42.7]","59.7 [47.5, 71.8]",2/8
+Virchow2,ho_COAD,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂,risk-controlled,0.2,5/10,"5.6 [0.0, 12.9]","16.0 [10.2, 21.9]","79.3 [71.9, 86.7]",0/5
+Virchow2,ho_COAD,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂-plain,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃,hand-set,0.2,8/10,"5.7 [0.6, 12.2]","29.5 [19.2, 40.3]","61.7 [49.7, 73.6]",0/8
+Virchow2,ho_COAD,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃,risk-controlled,0.2,2/10,"3.1 [0.0, 11.1]","6.5 [4.1, 9.2]","91.3 [88.1, 94.4]",0/2
+Virchow2,ho_COAD,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃-rank,hand-set,0.2,8/10,"12.1 [3.1, 23.0]","35.2 [25.3, 45.6]","56.0 [44.5, 67.8]",0/8
+Virchow2,ho_COAD,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,r₃-rank,risk-controlled,0.2,2/10,"5.9 [0.0, 14.7]","6.8 [4.3, 9.4]","91.3 [88.1, 94.4]",0/2
+Virchow2,ho_COAD,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,Mahalanobis gate,hand-set,0.1,1/10,"13.6 [0.0, 30.0]","5.5 [3.9, 7.0]","92.7 [91.0, 94.3]",0/1
+Virchow2,ho_COAD,Mahalanobis gate,hand-set,0.2,6/10,"21.2 [8.4, 35.9]","31.2 [23.7, 38.6]","59.0 [52.1, 66.2]",2/6
+Virchow2,ho_COAD,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_COAD,Mahalanobis gate,risk-controlled,0.2,1/10,"13.6 [0.0, 30.0]","5.5 [3.9, 7.0]","92.7 [91.0, 94.3]",0/1
+Virchow2,ho_LUAD,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₁,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₁,hand-set,0.2,7/10,"11.7 [1.8, 25.7]","14.0 [7.9, 21.5]","82.0 [72.8, 89.6]",1/7
+Virchow2,ho_LUAD,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₁,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂,hand-set,0.1,1/10,"8.7 [0.0, 22.7]","5.8 [4.2, 7.4]","93.0 [91.2, 94.7]",0/1
+Virchow2,ho_LUAD,r₂,hand-set,0.2,10/10,"17.0 [5.7, 31.6]","64.5 [51.6, 76.8]","29.0 [14.6, 43.5]",3/10
+Virchow2,ho_LUAD,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂,risk-controlled,0.2,3/10,"16.7 [0.0, 38.2]","11.5 [8.2, 15.4]","87.0 [82.7, 90.6]",0/3
+Virchow2,ho_LUAD,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂-plain,hand-set,0.2,1/10,"30.8 [0.0, 58.3]","3.2 [1.8, 4.8]","97.0 [95.2, 98.7]",0/1
+Virchow2,ho_LUAD,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃,hand-set,0.1,1/10,"17.9 [4.0, 33.3]","7.0 [5.5, 8.4]","92.0 [90.6, 93.5]",0/1
+Virchow2,ho_LUAD,r₃,hand-set,0.2,6/10,"12.8 [1.0, 27.3]","39.0 [30.8, 47.2]","54.3 [45.7, 62.7]",0/6
+Virchow2,ho_LUAD,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃-rank,hand-set,0.1,1/10,"17.9 [4.0, 33.3]","7.0 [5.5, 8.4]","92.0 [90.6, 93.5]",0/1
+Virchow2,ho_LUAD,r₃-rank,hand-set,0.2,6/10,"14.7 [3.7, 28.4]","41.8 [33.9, 49.2]","52.3 [44.8, 60.3]",0/6
+Virchow2,ho_LUAD,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,r₃-rank,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,Mahalanobis gate,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,Mahalanobis gate,hand-set,0.2,6/10,"7.6 [0.0, 22.6]","10.0 [4.3, 17.1]","86.7 [77.7, 94.0]",1/6
+Virchow2,ho_LUAD,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUAD,Mahalanobis gate,risk-controlled,0.2,1/10,"0.0 [0.0, 0.0]","0.8 [0.0, 1.8]","99.0 [97.7, 100.0]",0/1
+Virchow2,ho_LUSC,r₁,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₁,hand-set,0.1,1/10,"33.3 [6.1, 62.5]","3.0 [1.6, 4.5]","96.0 [94.1, 97.8]",0/1
+Virchow2,ho_LUSC,r₁,hand-set,0.2,10/10,"29.7 [6.3, 52.3]","29.8 [17.1, 43.3]","60.7 [44.4, 77.6]",9/10
+Virchow2,ho_LUSC,r₁,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₁,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₁,risk-controlled,0.2,4/10,"25.3 [0.0, 66.7]","5.5 [2.2, 9.7]","92.7 [87.1, 97.0]",1/4
+Virchow2,ho_LUSC,r₂,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂,hand-set,0.2,10/10,"10.2 [3.6, 18.4]","45.2 [34.1, 58.8]","46.7 [30.7, 61.2]",2/10
+Virchow2,ho_LUSC,r₂,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂,risk-controlled,0.2,6/10,"0.0 [0.0, 0.0]","18.0 [10.6, 26.9]","76.0 [65.8, 84.7]",0/6
+Virchow2,ho_LUSC,r₂-plain,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂-plain,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂-plain,hand-set,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂-plain,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂-plain,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₂-plain,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃,hand-set,0.2,10/10,"14.8 [4.5, 27.6]","60.0 [48.2, 74.5]","31.7 [15.0, 46.3]",1/10
+Virchow2,ho_LUSC,r₃,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃,risk-controlled,0.2,1/10,"10.0 [0.0, 25.0]","5.0 [3.4, 6.7]","94.0 [92.1, 95.7]",0/1
+Virchow2,ho_LUSC,r₃-rank,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃-rank,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃-rank,hand-set,0.2,10/10,"16.9 [5.6, 29.9]","64.8 [53.0, 78.2]","28.3 [12.4, 42.5]",2/10
+Virchow2,ho_LUSC,r₃-rank,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃-rank,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,r₃-rank,risk-controlled,0.2,1/10,"10.0 [0.0, 25.0]","5.0 [3.4, 6.7]","94.0 [92.1, 95.7]",0/1
+Virchow2,ho_LUSC,Mahalanobis gate,hand-set,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,Mahalanobis gate,hand-set,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,Mahalanobis gate,hand-set,0.2,7/10,"21.4 [0.0, 59.0]","10.5 [4.0, 18.2]","86.0 [75.7, 94.5]",2/7
+Virchow2,ho_LUSC,Mahalanobis gate,risk-controlled,0.05,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,Mahalanobis gate,risk-controlled,0.1,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–
+Virchow2,ho_LUSC,Mahalanobis gate,risk-controlled,0.2,0/10,–,"0.0 [0.0, 0.0]","100.0 [100.0, 100.0]",–

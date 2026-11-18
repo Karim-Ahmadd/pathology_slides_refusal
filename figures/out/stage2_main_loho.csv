@@ -23,3 +23,27 @@ ResNet-50,very_near,r₁,0.067,17,0.056 (MSKCC),0.086 (Moffitt Cancer Center),ye
 ResNet-50,very_near,r₂,0.080,17,0.055 (MSKCC),0.095 (Roswell Park),yes
 ResNet-50,very_near,r₃,0.042,17,0.037 (University of Pittsburgh),0.050 (MSKCC),yes
 ResNet-50,very_near,Mahalanobis gate,-0.012,17,-0.034 (Roswell Park),0.031 (University of Pittsburgh),no
+UNI2-h,far,r₁,0.010,17,-0.004 (Barretos Cancer Hospital),0.018 (University of Florida),no
+UNI2-h,far,r₂,0.024,17,0.011 (Barretos Cancer Hospital),0.088 (University of Pittsburgh),yes
+UNI2-h,far,r₃,0.035,17,0.027 (Barretos Cancer Hospital),0.057 (University of Pittsburgh),yes
+UNI2-h,far,Mahalanobis gate,0.031,17,0.019 (UCSF),0.039 (University of Florida),yes
+UNI2-h,near,r₁,0.041,17,0.035 (Duke),0.050 (Moffitt Cancer Center),yes
+UNI2-h,near,r₂,0.038,17,0.020 (Barretos Cancer Hospital),0.046 (Roswell Park),yes
+UNI2-h,near,r₃,0.032,17,0.010 (Barretos Cancer Hospital),0.043 (Roswell Park),yes
+UNI2-h,near,Mahalanobis gate,0.090,17,0.073 (Duke),0.145 (University of Pittsburgh),yes
+UNI2-h,very_near,r₁,0.022,17,0.014 (Barretos Cancer Hospital),0.033 (UNC),yes
+UNI2-h,very_near,r₂,0.043,17,0.022 (University of Pittsburgh),0.063 (Christiana Healthcare),yes
+UNI2-h,very_near,r₃,0.008,17,-0.003 (Barretos Cancer Hospital),0.029 (Christiana Healthcare),no
+UNI2-h,very_near,Mahalanobis gate,-0.025,17,-0.081 (Roswell Park),0.007 (MSKCC),no
+Virchow2,far,r₁,-0.003,17,-0.019 (Barretos Cancer Hospital),0.007 (Moffitt Cancer Center),no
+Virchow2,far,r₂,0.045,17,0.022 (Moffitt Cancer Center),0.103 (University of Pittsburgh),yes
+Virchow2,far,r₃,0.052,17,0.024 (Moffitt Cancer Center),0.115 (University of Pittsburgh),yes
+Virchow2,far,Mahalanobis gate,0.021,17,0.003 (UCSF),0.030 (Roswell Park),yes
+Virchow2,near,r₁,0.067,17,0.050 (Christiana Healthcare),0.080 (University of Pittsburgh),yes
+Virchow2,near,r₂,0.016,17,0.001 (Barretos Cancer Hospital),0.025 (Roswell Park),yes
+Virchow2,near,r₃,0.035,17,0.015 (Barretos Cancer Hospital),0.053 (Roswell Park),yes
+Virchow2,near,Mahalanobis gate,0.077,17,0.061 (MSKCC),0.132 (University of Pittsburgh),yes
+Virchow2,very_near,r₁,0.017,17,-0.003 (Christiana Healthcare),0.030 (UNC),no
+Virchow2,very_near,r₂,0.037,17,0.016 (University of Pittsburgh),0.071 (Roswell Park),yes
+Virchow2,very_near,r₃,0.054,17,0.045 (Moffitt Cancer Center),0.082 (Roswell Park),yes
+Virchow2,very_near,Mahalanobis gate,-0.019,17,-0.076 (Roswell Park),0.025 (MSKCC),no

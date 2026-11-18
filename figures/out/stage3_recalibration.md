@@ -15,3 +15,15 @@ Stage 3, cost of local recalibration (§9 v2.5): Group B hospitals with ≥ 60 (
 | ResNet-50 | local recalibration (50) | 0.2 | 30 | 1.4 [1, 2] | 29 | 61 | 70.0 | 0/42 | 134.5 |
 | ResNet-50 | recalibration, pooled τ̂_B (30) | 0.1 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/30 | 186.7 |
 | ResNet-50 | recalibration, pooled τ̂_B (30) | 0.2 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/30 | 186.7 |
+| UNI2-h | local recalibration (30) | 0.1 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/57 | 186.7 |
+| UNI2-h | local recalibration (30) | 0.2 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 10/57 | 186.7 |
+| UNI2-h | local recalibration (50) | 0.1 | 30 | 1.4 [1, 2] | 29 | 61 | 70.0 | 3/42 | 134.5 |
+| UNI2-h | local recalibration (50) | 0.2 | 30 | 1.4 [1, 2] | 29 | 61 | 70.0 | 18/42 | 134.5 |
+| UNI2-h | recalibration, pooled τ̂_B (30) | 0.1 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/30 | 186.7 |
+| UNI2-h | recalibration, pooled τ̂_B (30) | 0.2 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 7/30 | 186.7 |
+| Virchow2 | local recalibration (30) | 0.1 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/57 | 186.7 |
+| Virchow2 | local recalibration (30) | 0.2 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 9/57 | 186.7 |
+| Virchow2 | local recalibration (50) | 0.1 | 30 | 1.4 [1, 2] | 29 | 61 | 70.0 | 0/42 | 134.5 |
+| Virchow2 | local recalibration (50) | 0.2 | 30 | 1.4 [1, 2] | 29 | 61 | 70.0 | 15/42 | 134.5 |
+| Virchow2 | recalibration, pooled τ̂_B (30) | 0.1 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 0/30 | 186.7 |
+| Virchow2 | recalibration, pooled τ̂_B (30) | 0.2 | 30 | 1.9 [1, 3] | 39 | 72 | 57.0 | 10/30 | 186.7 |

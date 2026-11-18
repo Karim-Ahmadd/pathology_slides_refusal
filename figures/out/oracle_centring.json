@@ -1,11 +1,11 @@
 {
   "name": "oracle_centring",
   "script": "figures/fig_oracle_centring.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
-    "results/m4b_stage3/rq3/repair_metrics.csv": "6ce67a45e95bad8fa8e9c0d33f021ee30a3e60cd96f0100c85594c34f3c742b0",
-    "results/m4b_stage3_oracle/oracle_metrics.csv": "c7016575a27929dfad93afeb561b79a85d1b9e0145282daaf798f4557d7eab8b"
+    "results/m4b_stage3/rq3/repair_metrics.csv": "0109a237e7ac95ff80d71abeca058a5cf38a684470ed0134b13cba68af523e83",
+    "results/m4b_stage3_oracle/oracle_metrics.csv": "4db8b958d98596d4bd46291fe8939dc70425bec853f057faa243b8d7981171b1"
   },
   "outputs": [
     "figures/out/oracle_centring.csv",

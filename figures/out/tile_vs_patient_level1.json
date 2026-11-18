@@ -1,7 +1,7 @@
 {
   "name": "tile_vs_patient_level1",
   "script": "figures/table_tile_vs_patient.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/conch_v15/thresholds.csv": "b771eca4c0bd3d9627d359075bf6271a7e0cba7aba870f929ecb148eb71c07f6",
@@ -9,7 +9,9 @@
     "results/m2_stage1/summary.csv": "496c115812e1733c4e4b627324f466b0c853151bf5c3c1bd912b30cda6b38862",
     "results/m2b_stage1/conch_v15/thresholds.csv": "21b3cd306a466c5eae6439a992be4e7d50c3217b57c7599afd179e242e7110e5",
     "results/m2b_stage1/resnet50/thresholds.csv": "70af9f43baf3bc0f76e57db4b5d3f13412f1d32453e5ca7b1ec7bf6b4054ff77",
-    "results/m2b_stage1/summary.csv": "16f1d8c30e1badf9ee128e08a396d1fa5e95bcf0b0018655fdebf65a388ab95d",
+    "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e",
+    "results/m2b_stage1/uni2_h/thresholds.csv": "2afdbddeef2728e6f27260f07f092651ef02fde3cf483c05e95437543bb73465",
+    "results/m2b_stage1/virchow2/thresholds.csv": "bca5bf9e7f762e682d7042c5da3df0e8b735ec5d643c923f5a6ef1467373d4b2",
     "results/m2b_stage1_v22splits/conch_v15/thresholds.csv": "9799b7a7c79c96fa7bedef5ac0d9f6b3a582849e311b484c93f18fe74a27a107",
     "results/m2b_stage1_v22splits/resnet50/thresholds.csv": "e6e04a0509909a560970cf8407fa948f314d0964a8075409e643b5379e161fd6",
     "results/m2b_stage1_v22splits/summary.csv": "a31f445cd2865f49d26ddba7dc811405ed4a4cfcb287f7cfb9fcdacd88f5c53f"

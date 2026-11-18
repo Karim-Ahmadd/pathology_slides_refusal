@@ -60,6 +60,9 @@ RQ3 decision (§13 v2.5), Group B queries, v2.3 splits, means over seeds. Gap cl
 | ResNet-50 | far | ComBat | r₁ | AUROC | yes | 0.535 → 0.394 → 0.373 | -0.021 [-0.036, -0.005] | 0.3750 | -0.15 [-0.28, -0.03] | 3.1 / 2.9 | 10 | – | does not work |
 | ResNet-50 | far | ComBat | r₂ | AUROC | no | 0.548 → 0.522 → 0.526 | 0.004 [-0.027, 0.036] | 0.9219 | – | 3.1 / 2.9 | 10 | – | no degradation declared |
 | ResNet-50 | far | ComBat | r₃ | AUROC | yes | 0.664 → 0.599 → 0.584 | -0.015 [-0.041, 0.011] | 0.2324 | -0.22 [-0.84, 0.14] | 3.1 / 2.9 | 10 | – | does not work |
+| ResNet-50 | far | Reinhard | r₁ | AUROC | yes | 0.535 → 0.394 → 0.402 | 0.008 [-0.001, 0.016] | 0.1309 | 0.05 [-0.01, 0.12] | -2.5 / -2.2 | 10 | – | does not work |
+| ResNet-50 | far | Reinhard | r₂ | AUROC | no | 0.548 → 0.522 → 0.508 | -0.014 [-0.040, 0.014] | 0.1055 | – | -2.5 / -2.2 | 10 | – | no degradation declared |
+| ResNet-50 | far | Reinhard | r₃ | AUROC | yes | 0.664 → 0.599 → 0.597 | -0.002 [-0.023, 0.019] | 0.6953 | -0.03 [-0.45, 0.25] | -2.5 / -2.2 | 10 | – | does not work |
 | ResNet-50 | far | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | far | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | 21.1 → 24.8 → 49.7 | 24.8 [8.9, 40.9] | 1.0000 | -6.57 [-46.61, -0.59] | 0.0 / 0.0 | 1 | -0.1 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | far | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
@@ -74,6 +77,9 @@ RQ3 decision (§13 v2.5), Group B queries, v2.3 splits, means over seeds. Gap cl
 | ResNet-50 | near | ComBat | r₁ | AUROC | no | 0.628 → 0.626 → 0.645 | 0.020 [0.008, 0.032] | 0.1602 | – | 5.7 / 6.1 | 10 | – | no degradation declared |
 | ResNet-50 | near | ComBat | r₂ | AUROC | yes | 0.640 → 0.584 → 0.561 | -0.023 [-0.052, 0.006] | 0.2324 | -0.42 [-1.36, 0.09] | 5.7 / 6.1 | 10 | – | does not work |
 | ResNet-50 | near | ComBat | r₃ | AUROC | yes | 0.655 → 0.576 → 0.534 | -0.043 [-0.067, -0.017] | 0.0059 | -0.55 [-1.20, -0.19] | 5.7 / 6.1 | 10 | – | does not work |
+| ResNet-50 | near | Reinhard | r₁ | AUROC | no | 0.628 → 0.626 → 0.622 | -0.003 [-0.011, 0.005] | 0.4922 | – | -1.1 / -1.6 | 10 | – | no degradation declared |
+| ResNet-50 | near | Reinhard | r₂ | AUROC | yes | 0.640 → 0.584 → 0.590 | 0.006 [-0.019, 0.033] | 0.7695 | 0.10 [-0.46, 0.56] | -1.1 / -1.6 | 10 | – | does not work |
+| ResNet-50 | near | Reinhard | r₃ | AUROC | yes | 0.655 → 0.576 → 0.567 | -0.010 [-0.030, 0.010] | 0.0488 | -0.13 [-0.50, 0.13] | -1.1 / -1.6 | 10 | – | does not work |
 | ResNet-50 | near | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | near | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | 12.2 → 36.3 → 44.3 | 8.0 [-6.2, 21.5] | 0.1797 | -0.33 [-2.55, 0.18] | 0.0 / 0.0 | 3 | +0.3 | does not work |
 | ResNet-50 | near | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
@@ -88,6 +94,9 @@ RQ3 decision (§13 v2.5), Group B queries, v2.3 splits, means over seeds. Gap cl
 | ResNet-50 | very_near | ComBat | r₁ | AUROC | yes | 0.588 → 0.521 → 0.488 | -0.033 [-0.044, -0.020] | 0.2324 | -0.49 [-0.96, -0.27] | 4.6 / 4.9 | 10 | – | does not work |
 | ResNet-50 | very_near | ComBat | r₂ | AUROC | yes | 0.579 → 0.499 → 0.502 | 0.003 [-0.025, 0.034] | 0.8457 | 0.03 [-0.37, 0.38] | 4.6 / 4.9 | 10 | – | does not work |
 | ResNet-50 | very_near | ComBat | r₃ | AUROC | yes | 0.615 → 0.573 → 0.562 | -0.011 [-0.034, 0.012] | 0.3223 | -0.27 [-1.43, 0.24] | 4.6 / 4.9 | 10 | – | does not work |
+| ResNet-50 | very_near | Reinhard | r₁ | AUROC | yes | 0.588 → 0.521 → 0.516 | -0.005 [-0.013, 0.002] | 0.1934 | -0.08 [-0.23, 0.03] | -1.0 / -1.9 | 10 | – | does not work |
+| ResNet-50 | very_near | Reinhard | r₂ | AUROC | yes | 0.579 → 0.499 → 0.495 | -0.004 [-0.025, 0.020] | 0.8457 | -0.05 [-0.40, 0.22] | -1.0 / -1.9 | 10 | – | does not work |
+| ResNet-50 | very_near | Reinhard | r₃ | AUROC | yes | 0.615 → 0.573 → 0.569 | -0.005 [-0.024, 0.014] | 0.8457 | -0.11 [-0.80, 0.30] | -1.0 / -1.9 | 10 | – | does not work |
 | ResNet-50 | very_near | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | very_near | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | very_near | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
@@ -96,3 +105,105 @@ RQ3 decision (§13 v2.5), Group B queries, v2.3 splits, means over seeds. Gap cl
 | ResNet-50 | very_near | local recalibration (50) | r₃ | standardised risk, RC α=0.2 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | very_near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
 | ResNet-50 | very_near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.2 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| UNI2-h | far | centring | r₁ | AUROC | no | 0.907 → 0.897 → 0.882 | -0.014 [-0.021, -0.008] | 0.0645 | – | 2.1 / 1.7 | 10 | – | no degradation declared |
+| UNI2-h | far | centring | r₂ | AUROC | no | 0.661 → 0.637 → 0.634 | -0.003 [-0.017, 0.011] | 0.6250 | – | 2.1 / 1.7 | 10 | – | no degradation declared |
+| UNI2-h | far | centring | r₃ | AUROC | yes | 0.836 → 0.801 → 0.773 | -0.028 [-0.041, -0.014] | 0.0488 | -0.79 [-2.11, -0.31] | 2.1 / 1.7 | 10 | – | does not work |
+| UNI2-h | far | ComBat | r₁ | AUROC | no | 0.907 → 0.897 → 0.882 | -0.015 [-0.022, -0.007] | 0.0840 | – | 2.5 / 2.2 | 10 | – | no degradation declared |
+| UNI2-h | far | ComBat | r₂ | AUROC | no | 0.661 → 0.637 → 0.645 | 0.008 [-0.007, 0.023] | 0.1309 | – | 2.5 / 2.2 | 10 | – | no degradation declared |
+| UNI2-h | far | ComBat | r₃ | AUROC | yes | 0.836 → 0.801 → 0.772 | -0.029 [-0.043, -0.015] | 0.0195 | -0.81 [-2.28, -0.33] | 2.5 / 2.2 | 10 | – | does not work |
+| UNI2-h | far | Reinhard | r₁ | AUROC | no | 0.907 → 0.897 → 0.895 | -0.002 [-0.008, 0.003] | 0.7695 | – | -1.1 / -1.7 | 10 | – | no degradation declared |
+| UNI2-h | far | Reinhard | r₂ | AUROC | no | 0.661 → 0.637 → 0.638 | 0.001 [-0.011, 0.013] | 0.8457 | – | -1.1 / -1.7 | 10 | – | no degradation declared |
+| UNI2-h | far | Reinhard | r₃ | AUROC | yes | 0.836 → 0.801 → 0.796 | -0.004 [-0.015, 0.005] | 0.3223 | -0.12 [-0.62, 0.16] | -1.1 / -1.7 | 10 | – | does not work |
+| UNI2-h | far | Z-norm | r₁ | standardised risk, RC α=0.1 | no | 5.8 → 2.4 → 15.3 | 13.0 [3.9, 22.8] | 0.5000 | – | 0.0 / 0.0 | 2 | +1.0 | no degradation declared |
+| UNI2-h | far | Z-norm | r₁ | standardised risk, RC α=0.2 | no | 13.9 → 10.2 → 20.5 | 10.4 [6.3, 14.2] | 0.0277 | – | 0.0 / 0.0 | 7 | +4.2 | no degradation declared |
+| UNI2-h | far | local recalibration (30) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -0.5 | no degradation declared |
+| UNI2-h | far | local recalibration (30) | r₁ | standardised risk, RC α=0.2 | no | 16.9 → 10.6 → 10.6 | 0.0 [-7.7, 7.9] | 1.0000 | – | 0.0 / 0.0 | 3 | -4.3 | no degradation declared |
+| UNI2-h | far | local recalibration (50) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -1.0 | no degradation declared |
+| UNI2-h | far | local recalibration (50) | r₁ | standardised risk, RC α=0.2 | no | 16.9 → 5.4 → 10.2 | 4.9 [-0.1, 10.6] | 0.2500 | – | 0.0 / 0.0 | 3 | +6.2 | no degradation declared |
+| UNI2-h | far | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -0.5 | no degradation declared |
+| UNI2-h | far | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.2 | no | 15.8 → 2.4 → 4.3 | 1.9 [-2.3, 6.4] | 1.0000 | – | 0.0 / 0.0 | 2 | -7.3 | no degradation declared |
+| UNI2-h | near | centring | r₁ | AUROC | yes | 0.888 → 0.847 → 0.817 | -0.030 [-0.040, -0.021] | 0.0273 | -0.74 [-1.36, -0.44] | 2.0 / 2.1 | 10 | – | does not work |
+| UNI2-h | near | centring | r₂ | AUROC | yes | 0.783 → 0.746 → 0.734 | -0.011 [-0.024, 0.002] | 0.0273 | -0.30 [-1.00, 0.05] | 2.0 / 2.1 | 10 | – | does not work |
+| UNI2-h | near | centring | r₃ | AUROC | yes | 0.825 → 0.793 → 0.762 | -0.031 [-0.045, -0.015] | 0.0039 | -0.98 [-3.71, -0.38] | 2.0 / 2.1 | 10 | – | does not work |
+| UNI2-h | near | ComBat | r₁ | AUROC | yes | 0.888 → 0.847 → 0.813 | -0.034 [-0.044, -0.024] | 0.0273 | -0.82 [-1.53, -0.50] | 2.0 / 2.0 | 10 | – | does not work |
+| UNI2-h | near | ComBat | r₂ | AUROC | yes | 0.783 → 0.746 → 0.734 | -0.012 [-0.025, 0.002] | 0.0645 | -0.31 [-1.04, 0.04] | 2.0 / 2.0 | 10 | – | does not work |
+| UNI2-h | near | ComBat | r₃ | AUROC | yes | 0.825 → 0.793 → 0.759 | -0.034 [-0.049, -0.019] | 0.0059 | -1.09 [-4.02, -0.45] | 2.0 / 2.0 | 10 | – | does not work |
+| UNI2-h | near | Reinhard | r₁ | AUROC | yes | 0.888 → 0.847 → 0.851 | 0.004 [-0.002, 0.009] | 0.4316 | 0.09 [-0.04, 0.25] | -0.4 / -0.3 | 10 | – | does not work |
+| UNI2-h | near | Reinhard | r₂ | AUROC | yes | 0.783 → 0.746 → 0.757 | 0.012 [0.001, 0.023] | 0.1055 | 0.31 [0.04, 0.79] | -0.4 / -0.3 | 10 | – | does not work |
+| UNI2-h | near | Reinhard | r₃ | AUROC | yes | 0.825 → 0.793 → 0.801 | 0.007 [-0.004, 0.018] | 0.2324 | 0.23 [-0.18, 0.79] | -0.4 / -0.3 | 10 | – | does not work |
+| UNI2-h | near | Z-norm | r₁ | standardised risk, RC α=0.1 | yes | 5.5 → 5.8 → 10.4 | 4.6 [0.8, 8.4] | 0.4375 | -14.19 [-93.38, -0.12] | 0.0 / 0.0 | 5 | -0.7 | does not work |
+| UNI2-h | near | Z-norm | r₁ | standardised risk, RC α=0.2 | yes | 14.1 → 15.5 → 17.6 | 2.1 [-0.2, 4.5] | 0.5566 | -1.49 [-15.67, 0.15] | 0.0 / 0.0 | 10 | +0.4 | does not work |
+| UNI2-h | near | local recalibration (30) | r₁ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -6.7 | not computable (< 3 seeds with values on all sides) |
+| UNI2-h | near | local recalibration (30) | r₁ | standardised risk, RC α=0.2 | yes | 14.9 → 9.0 → 19.3 | 10.2 [3.3, 17.4] | 0.2500 | – | 0.0 / 0.0 | 4 | -16.8 | no gap in this metric |
+| UNI2-h | near | local recalibration (50) | r₁ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -3.3 | not computable (< 3 seeds with values on all sides) |
+| UNI2-h | near | local recalibration (50) | r₁ | standardised risk, RC α=0.2 | yes | 15.6 → 12.0 → 17.3 | 5.3 [0.4, 10.0] | 0.6875 | – | 0.0 / 0.0 | 6 | -10.3 | no gap in this metric |
+| UNI2-h | near | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | -6.7 | not computable (< 3 seeds with values on all sides) |
+| UNI2-h | near | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.2 | yes | 14.0 → 13.1 → 24.0 | 10.8 [5.3, 16.8] | 0.5000 | – | 0.0 / 0.0 | 2 | -16.5 | not computable (< 3 seeds with values on all sides) |
+| UNI2-h | very_near | centring | r₁ | AUROC | no | 0.803 → 0.781 → 0.789 | 0.008 [0.001, 0.016] | 0.4316 | – | 2.2 / 1.8 | 10 | – | no degradation declared |
+| UNI2-h | very_near | centring | r₂ | AUROC | yes | 0.672 → 0.629 → 0.639 | 0.010 [-0.002, 0.022] | 0.4316 | 0.23 [-0.05, 0.74] | 2.2 / 1.8 | 10 | – | does not work |
+| UNI2-h | very_near | centring | r₃ | AUROC | no | 0.722 → 0.713 → 0.719 | 0.006 [-0.006, 0.018] | 0.6250 | – | 2.2 / 1.8 | 10 | – | no degradation declared |
+| UNI2-h | very_near | ComBat | r₁ | AUROC | no | 0.803 → 0.781 → 0.788 | 0.007 [-0.001, 0.015] | 0.4316 | – | 2.2 / 1.7 | 10 | – | no degradation declared |
+| UNI2-h | very_near | ComBat | r₂ | AUROC | yes | 0.672 → 0.629 → 0.642 | 0.013 [0.001, 0.026] | 0.3223 | 0.30 [0.01, 0.84] | 2.2 / 1.7 | 10 | – | does not work |
+| UNI2-h | very_near | ComBat | r₃ | AUROC | no | 0.722 → 0.713 → 0.718 | 0.005 [-0.007, 0.017] | 0.7695 | – | 2.2 / 1.7 | 10 | – | no degradation declared |
+| UNI2-h | very_near | Reinhard | r₁ | AUROC | no | 0.803 → 0.781 → 0.784 | 0.003 [-0.003, 0.009] | 0.3223 | – | -1.0 / -1.3 | 10 | – | no degradation declared |
+| UNI2-h | very_near | Reinhard | r₂ | AUROC | yes | 0.672 → 0.629 → 0.618 | -0.010 [-0.020, -0.002] | 0.0840 | -0.24 [-0.73, -0.03] | -1.0 / -1.3 | 10 | – | does not work |
+| UNI2-h | very_near | Reinhard | r₃ | AUROC | no | 0.722 → 0.713 → 0.713 | 0.000 [-0.009, 0.009] | 1.0000 | – | -1.0 / -1.3 | 10 | – | no degradation declared |
+| UNI2-h | very_near | Z-norm | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | no degradation declared |
+| UNI2-h | very_near | Z-norm | r₁ | standardised risk, RC α=0.2 | no | 14.6 → 9.4 → 12.2 | 2.8 [1.0, 4.7] | 0.2969 | – | 0.0 / 0.0 | 7 | +1.9 | no degradation declared |
+| UNI2-h | very_near | local recalibration (30) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | no degradation declared |
+| UNI2-h | very_near | local recalibration (30) | r₁ | standardised risk, RC α=0.2 | no | 12.4 → 3.7 → 17.9 | 14.2 [1.5, 25.5] | 0.5000 | – | 0.0 / 0.0 | 2 | -7.8 | no degradation declared |
+| UNI2-h | very_near | local recalibration (50) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +3.2 | no degradation declared |
+| UNI2-h | very_near | local recalibration (50) | r₁ | standardised risk, RC α=0.2 | no | 15.0 → 3.6 → 15.1 | 11.5 [5.3, 18.1] | 0.1250 | – | 0.0 / 0.0 | 5 | +2.6 | no degradation declared |
+| UNI2-h | very_near | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.1 | no | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | no degradation declared |
+| UNI2-h | very_near | recalibration, pooled τ̂_B (30) | r₁ | standardised risk, RC α=0.2 | no | 14.5 → 1.0 → 9.8 | 8.8 [3.7, 14.3] | 0.5000 | – | 0.0 / 0.0 | 2 | -4.9 | no degradation declared |
+| Virchow2 | far | centring | r₁ | AUROC | no | 0.857 → 0.860 → 0.818 | -0.042 [-0.049, -0.035] | 0.0020 | – | 2.4 / 2.1 | 10 | – | no degradation declared |
+| Virchow2 | far | centring | r₂ | AUROC | yes | 0.604 → 0.559 → 0.604 | 0.045 [0.023, 0.066] | 0.0098 | 1.01 [0.51, 2.51] | 2.4 / 2.1 | 10 | – | does not work |
+| Virchow2 | far | centring | r₃ | AUROC | yes | 0.776 → 0.723 → 0.719 | -0.004 [-0.019, 0.011] | 0.6250 | -0.09 [-0.45, 0.22] | 2.4 / 2.1 | 10 | – | does not work |
+| Virchow2 | far | ComBat | r₁ | AUROC | no | 0.857 → 0.860 → 0.816 | -0.044 [-0.051, -0.037] | 0.0020 | – | 3.0 / 2.4 | 10 | – | no degradation declared |
+| Virchow2 | far | ComBat | r₂ | AUROC | yes | 0.604 → 0.559 → 0.605 | 0.046 [0.024, 0.067] | 0.0137 | 1.02 [0.53, 2.57] | 3.0 / 2.4 | 10 | – | does not work |
+| Virchow2 | far | ComBat | r₃ | AUROC | yes | 0.776 → 0.723 → 0.718 | -0.005 [-0.022, 0.012] | 0.6250 | -0.10 [-0.53, 0.21] | 3.0 / 2.4 | 10 | – | does not work |
+| Virchow2 | far | Reinhard | r₁ | AUROC | no | 0.857 → 0.860 → 0.857 | -0.002 [-0.007, 0.002] | 0.5566 | – | -0.3 / -0.8 | 10 | – | no degradation declared |
+| Virchow2 | far | Reinhard | r₂ | AUROC | yes | 0.604 → 0.559 → 0.559 | 0.000 [-0.011, 0.010] | 0.9528 | 0.00 [-0.34, 0.29] | -0.3 / -0.8 | 10 | – | does not work |
+| Virchow2 | far | Reinhard | r₃ | AUROC | yes | 0.776 → 0.723 → 0.725 | 0.001 [-0.008, 0.010] | 0.7695 | 0.02 [-0.18, 0.19] | -0.3 / -0.8 | 10 | – | does not work |
+| Virchow2 | far | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | far | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | 11.4 → 21.0 → 45.0 | 24.0 [17.7, 30.1] | 0.0625 | -2.48 [-5.45, -1.41] | 0.0 / 0.0 | 6 | -13.3 | does not work |
+| Virchow2 | far | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | far | local recalibration (30) | r₃ | standardised risk, RC α=0.2 | yes | 9.7 → 13.0 → 19.8 | 6.8 [0.5, 13.4] | 0.2500 | -2.06 [-28.03, -0.05] | 0.0 / 0.0 | 4 | +0.5 | does not work |
+| Virchow2 | far | local recalibration (50) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | far | local recalibration (50) | r₃ | standardised risk, RC α=0.2 | yes | 10.3 → 13.4 → 22.7 | 9.3 [0.7, 20.3] | 0.1797 | -2.95 [-48.40, 0.01] | 0.0 / 0.0 | 3 | +8.3 | does not work |
+| Virchow2 | far | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | far | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.2 | yes | 7.7 → 6.7 → 10.3 | 3.6 [1.6, 5.8] | 0.3173 | – | 0.0 / 0.0 | 3 | -6.1 | no gap in this metric |
+| Virchow2 | near | centring | r₁ | AUROC | yes | 0.747 → 0.680 → 0.645 | -0.035 [-0.045, -0.026] | 0.0059 | -0.52 [-0.94, -0.32] | 3.5 / 3.3 | 10 | – | does not work |
+| Virchow2 | near | centring | r₂ | AUROC | no | 0.759 → 0.743 → 0.718 | -0.025 [-0.040, -0.010] | 0.0273 | – | 3.5 / 3.3 | 10 | – | no degradation declared |
+| Virchow2 | near | centring | r₃ | AUROC | yes | 0.801 → 0.766 → 0.739 | -0.027 [-0.041, -0.014] | 0.0098 | -0.78 [-2.82, -0.32] | 3.5 / 3.3 | 10 | – | does not work |
+| Virchow2 | near | ComBat | r₁ | AUROC | yes | 0.747 → 0.680 → 0.641 | -0.039 [-0.051, -0.029] | 0.0039 | -0.59 [-1.08, -0.36] | 3.6 / 3.8 | 10 | – | does not work |
+| Virchow2 | near | ComBat | r₂ | AUROC | no | 0.759 → 0.743 → 0.719 | -0.024 [-0.040, -0.008] | 0.0273 | – | 3.6 / 3.8 | 10 | – | no degradation declared |
+| Virchow2 | near | ComBat | r₃ | AUROC | yes | 0.801 → 0.766 → 0.737 | -0.030 [-0.044, -0.016] | 0.0098 | -0.84 [-3.10, -0.32] | 3.6 / 3.8 | 10 | – | does not work |
+| Virchow2 | near | Reinhard | r₁ | AUROC | yes | 0.747 → 0.680 → 0.673 | -0.007 [-0.011, -0.002] | 0.0273 | -0.10 [-0.21, -0.03] | -0.6 / -0.8 | 10 | – | does not work |
+| Virchow2 | near | Reinhard | r₂ | AUROC | no | 0.759 → 0.743 → 0.738 | -0.005 [-0.014, 0.004] | 0.2754 | – | -0.6 / -0.8 | 10 | – | no degradation declared |
+| Virchow2 | near | Reinhard | r₃ | AUROC | yes | 0.801 → 0.766 → 0.766 | -0.001 [-0.008, 0.007] | 0.7695 | -0.01 [-0.39, 0.21] | -0.6 / -0.8 | 10 | – | does not work |
+| Virchow2 | near | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | near | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | 10.2 → 15.1 → 27.1 | 12.0 [6.7, 16.5] | 0.6875 | -2.41 [-9.77, -1.09] | 0.0 / 0.0 | 7 | -23.3 | does not work |
+| Virchow2 | near | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | near | local recalibration (30) | r₃ | standardised risk, RC α=0.2 | yes | 7.0 → 6.9 → 13.6 | 6.7 [-2.8, 15.3] | 1.0000 | – | 0.0 / 0.0 | 2 | -24.6 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | near | local recalibration (50) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | near | local recalibration (50) | r₃ | standardised risk, RC α=0.2 | yes | 9.4 → 6.3 → 6.7 | 0.4 [-2.2, 2.8] | 1.0000 | – | 0.0 / 0.0 | 6 | -11.3 | no gap in this metric |
+| Virchow2 | near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.2 | yes | 8.4 → 11.1 → 16.3 | 5.2 [0.8, 9.5] | 0.1797 | -1.95 [-28.58, -0.12] | 0.0 / 0.0 | 3 | -9.5 | does not work |
+| Virchow2 | very_near | centring | r₁ | AUROC | no | 0.743 → 0.726 → 0.711 | -0.015 [-0.022, -0.007] | 0.1602 | – | 4.4 / 4.6 | 10 | – | no degradation declared |
+| Virchow2 | very_near | centring | r₂ | AUROC | yes | 0.627 → 0.590 → 0.599 | 0.009 [-0.007, 0.025] | 0.3223 | 0.24 [-0.26, 0.98] | 4.4 / 4.6 | 10 | – | does not work |
+| Virchow2 | very_near | centring | r₃ | AUROC | yes | 0.708 → 0.654 → 0.656 | 0.001 [-0.014, 0.016] | 0.6953 | 0.03 [-0.31, 0.31] | 4.4 / 4.6 | 10 | – | does not work |
+| Virchow2 | very_near | ComBat | r₁ | AUROC | no | 0.743 → 0.726 → 0.705 | -0.021 [-0.030, -0.012] | 0.1602 | – | 4.8 / 5.1 | 10 | – | no degradation declared |
+| Virchow2 | very_near | ComBat | r₂ | AUROC | yes | 0.627 → 0.590 → 0.602 | 0.012 [-0.005, 0.028] | 0.3223 | 0.33 [-0.17, 1.23] | 4.8 / 5.1 | 10 | – | does not work |
+| Virchow2 | very_near | ComBat | r₃ | AUROC | yes | 0.708 → 0.654 → 0.655 | 0.001 [-0.013, 0.015] | 0.8457 | 0.02 [-0.30, 0.29] | 4.8 / 5.1 | 10 | – | does not work |
+| Virchow2 | very_near | Reinhard | r₁ | AUROC | no | 0.743 → 0.726 → 0.722 | -0.004 [-0.008, -0.000] | 0.2324 | – | -0.9 / -1.1 | 10 | – | no degradation declared |
+| Virchow2 | very_near | Reinhard | r₂ | AUROC | yes | 0.627 → 0.590 → 0.589 | -0.001 [-0.009, 0.006] | 0.8457 | -0.03 [-0.39, 0.18] | -0.9 / -1.1 | 10 | – | does not work |
+| Virchow2 | very_near | Reinhard | r₃ | AUROC | yes | 0.708 → 0.654 → 0.658 | 0.004 [-0.004, 0.012] | 0.4316 | 0.08 [-0.10, 0.25] | -0.9 / -1.1 | 10 | – | does not work |
+| Virchow2 | very_near | Z-norm | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | Z-norm | r₃ | standardised risk, RC α=0.2 | yes | 14.1 → 38.2 → 17.7 | -20.5 [-26.3, -14.8] | 0.5000 | 0.85 [0.63, 1.14] | 0.0 / 0.0 | 2 | -8.7 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | local recalibration (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | local recalibration (30) | r₃ | standardised risk, RC α=0.2 | yes | 18.8 → 14.6 → 6.5 | -8.1 [-20.5, 4.8] | 1.0000 | – | 0.0 / 0.0 | 1 | -1.9 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | local recalibration (50) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | local recalibration (50) | r₃ | standardised risk, RC α=0.2 | yes | 18.8 → 14.1 → 17.0 | 2.9 [-13.9, 18.6] | 1.0000 | – | 0.0 / 0.0 | 1 | +0.6 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.1 | yes | – | – | 1.0000 | – | 0.0 / 0.0 | 0 | +0.0 | not computable (< 3 seeds with values on all sides) |
+| Virchow2 | very_near | recalibration, pooled τ̂_B (30) | r₃ | standardised risk, RC α=0.2 | yes | 18.8 → 14.6 → 28.8 | 14.2 [4.7, 24.8] | 1.0000 | – | 0.0 / 0.0 | 1 | +4.6 | not computable (< 3 seeds with values on all sides) |

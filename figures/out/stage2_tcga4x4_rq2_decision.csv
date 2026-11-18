@@ -31,3 +31,35 @@ ResNet-50,ho_LUSC,r₁,"0.010 [-0.156, 0.171]",0.5566,no,α=0.05: not certifiabl
 ResNet-50,ho_LUSC,r₂,"0.098 [-0.011, 0.210]",0.0098,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_LUSC,r₃,"0.038 [-0.074, 0.170]",0.3750,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 ResNet-50,ho_LUSC,Mahalanobis gate,"-0.136 [-0.307, 0.032]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+UNI2-h,ho_BRCA,r₁,"0.059 [-0.032, 0.157]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α],no
+UNI2-h,ho_BRCA,r₂,"0.086 [-0.020, 0.195]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α],no
+UNI2-h,ho_BRCA,r₃,"0.072 [-0.018, 0.160]",0.0059,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α],no
+UNI2-h,ho_BRCA,Mahalanobis gate,"0.133 [0.049, 0.226]",0.0020,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α],yes
+UNI2-h,ho_COAD,r₁,"0.002 [-0.037, 0.046]",0.5566,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
+UNI2-h,ho_COAD,r₂,"0.032 [-0.061, 0.138]",0.2324,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/5 seeds > α],no
+UNI2-h,ho_COAD,r₃,"0.012 [-0.093, 0.121]",0.5566,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
+UNI2-h,ho_COAD,Mahalanobis gate,"0.064 [-0.019, 0.160]",0.0020,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+UNI2-h,ho_LUAD,r₁,"0.086 [-0.012, 0.199]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/7 seeds > α],no
+UNI2-h,ho_LUAD,r₂,"0.000 [-0.095, 0.119]",0.6953,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α],no
+UNI2-h,ho_LUAD,r₃,"0.035 [-0.080, 0.173]",0.1309,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+UNI2-h,ho_LUAD,Mahalanobis gate,"0.063 [-0.058, 0.192]",0.0137,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+UNI2-h,ho_LUSC,r₁,"0.070 [-0.032, 0.168]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
+UNI2-h,ho_LUSC,r₂,"0.075 [-0.020, 0.173]",0.0020,no,"α=0.05: not certifiable; α=0.1: not above α [0/1 seeds > α] (few seeds, not counted); α=0.2: not above α [0/10 seeds > α]",no
+UNI2-h,ho_LUSC,r₃,"-0.009 [-0.112, 0.100]",0.6953,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+UNI2-h,ho_LUSC,Mahalanobis gate,"0.008 [-0.139, 0.161]",0.6953,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+Virchow2,ho_BRCA,r₁,"0.314 [0.164, 0.462]",0.0020,yes,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",yes
+Virchow2,ho_BRCA,r₂,"0.053 [-0.049, 0.160]",0.0840,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α],no
+Virchow2,ho_BRCA,r₃,"0.063 [-0.018, 0.145]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α],no
+Virchow2,ho_BRCA,Mahalanobis gate,"0.184 [0.075, 0.303]",0.0020,yes,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α],yes
+Virchow2,ho_COAD,r₁,"-0.005 [-0.163, 0.146]",0.8457,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+Virchow2,ho_COAD,r₂,"-0.020 [-0.111, 0.084]",0.5566,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/5 seeds > α],no
+Virchow2,ho_COAD,r₃,"-0.036 [-0.139, 0.070]",0.4316,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/2 seeds > α] (few seeds, not counted)",no
+Virchow2,ho_COAD,Mahalanobis gate,"-0.019 [-0.080, 0.044]",0.1055,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+Virchow2,ho_LUAD,r₁,"-0.017 [-0.150, 0.133]",0.6250,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+Virchow2,ho_LUAD,r₂,"0.084 [-0.059, 0.239]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/3 seeds > α],no
+Virchow2,ho_LUAD,r₃,"0.033 [-0.087, 0.167]",0.1602,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
+Virchow2,ho_LUAD,Mahalanobis gate,"-0.007 [-0.135, 0.115]",0.9219,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+Virchow2,ho_LUSC,r₁,"0.039 [-0.091, 0.183]",0.0195,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/4 seeds > α],no
+Virchow2,ho_LUSC,r₂,"0.103 [-0.007, 0.213]",0.0098,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/6 seeds > α],no
+Virchow2,ho_LUSC,r₃,"0.087 [-0.023, 0.210]",0.0273,no,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/1 seeds > α] (few seeds, not counted)",no
+Virchow2,ho_LUSC,Mahalanobis gate,"0.021 [-0.127, 0.165]",0.1309,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no

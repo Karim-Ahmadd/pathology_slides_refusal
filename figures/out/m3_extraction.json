@@ -1,0 +1,21 @@
+{
+  "name": "m3_extraction",
+  "script": "figures/fig_m3_encoders.py",
+  "git_commit": "272811e81e8106507924592145eeeb8fe4e5fa0c",
+  "code_dirty": false,
+  "inputs": {
+    "results/m1_check_conch_v15_tcga/check.json": "f80b9a15b7e08aa69cee533dc72382191f1c92d493a8661dcb579f4e503f3f29",
+    "results/m1_check_resnet50_tcga/check.json": "0927045a0ad8c5777ec428b1c4b65c0b80aaf1b773f2efeadfa42a68119a8632",
+    "results/m1_extract_conch_v15_tcga_full/extract_stats.json": "3cdcf97f09b39aa1fea93ad57e298dd2e370b3e69ab155fe898fc21a08e0805e",
+    "results/m1_extract_resnet50_tcga_full/extract_stats.json": "24f9c4d975634d6620a533073015babd5765ada37aa430c892d7a547ed2ad5f4",
+    "results/m3_check_uni2_h_tcga/check.json": "29020a5b1368ab17a677ed9fc01f004de66ba8574099ab9c6057112a579c42fb",
+    "results/m3_check_virchow2_tcga/check.json": "3ae2278faf3e247c724d62e6328b5a27670c13e828bd4a74aee8c3601c5ed15d",
+    "results/m3_extract_uni2_h_tcga_full/extract_stats.json": "0c7e42af0c12a9640bc55eea47f36d57b629de224f4556a02f72162cf7ec0c61",
+    "results/m3_extract_virchow2_tcga_full/extract_stats.json": "e8bccf7520cfa65db624d25a5c926677dfb429a7cd71225b269f7a69388bcdcd"
+  },
+  "outputs": [
+    "figures/out/m3_extraction.csv",
+    "figures/out/m3_extraction.md",
+    "figures/out/m3_extraction.tex"
+  ]
+}
