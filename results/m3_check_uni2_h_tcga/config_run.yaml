@@ -1,0 +1,10 @@
+encoder: configs/encoders/uni2_h.yaml
+data_config: configs/data_pathorob.yaml
+tiles: null
+dataset: tcga
+n: 10
+seed: 0
+features_root: features
+run_id: m3_check_uni2_h_tcga
+min_cosine: 0.999
+device: cuda
