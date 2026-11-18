@@ -39,7 +39,9 @@ def _val(s: pd.DataFrame, enc, level, metric, score="", rule="", alpha=""):
 
 
 def _keys(sums: dict) -> list[tuple[str, str]]:
-    keys = {(e, lv) for s in sums.values() for e, lv in zip(s.encoder, s.level)}
+    # only encoders run on every track (M3: UNI2-h / Virchow2 have no single-tile track by design)
+    encs = set.intersection(*[set(s.encoder) for s in sums.values()])
+    keys = {(e, lv) for s in sums.values() for e, lv in zip(s.encoder, s.level) if e in encs}
     return sorted(keys, key=lambda k: (k[0], LEVEL_ORDER.index(k[1])))
 
 
