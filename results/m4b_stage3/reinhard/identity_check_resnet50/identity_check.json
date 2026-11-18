@@ -1,0 +1,18 @@
+{
+  "n_tiles": 200,
+  "cosine_identity_vs_original": {
+    "mean": 1.0,
+    "min": 0.9999996423721313,
+    "p05": 0.9999998211860657
+  },
+  "cosine_reinhard_vs_original": {
+    "mean": 0.9930504560470581,
+    "min": 0.9803516864776611,
+    "p05": 0.9841017723083496
+  },
+  "cosine_reinhard_vs_stored_reinhard": {
+    "mean": 1.0,
+    "min": 0.9999998211860657,
+    "p05": 0.9999998807907104
+  }
+}

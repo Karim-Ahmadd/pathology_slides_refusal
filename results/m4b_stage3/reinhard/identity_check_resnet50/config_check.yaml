@@ -1,0 +1,5 @@
+config: configs/m4b_stage3.yaml
+data_config: configs/data_pathorob.yaml
+encoder_config: configs/encoders/resnet50.yaml
+n: 200
+seed: 0
