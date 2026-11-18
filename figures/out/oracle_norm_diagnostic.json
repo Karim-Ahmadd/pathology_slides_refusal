@@ -1,7 +1,7 @@
 {
   "name": "oracle_norm_diagnostic",
   "script": "figures/fig_oracle_centring.py",
-  "git_commit": "115e9c359fac41bc5a1233a5c192a5f5235face5",
+  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3_oracle/norm_diagnostic.csv": "0ffdd424b5e01455319cc3954dfd0478eec8ed69bfc9460cc51bbf1ac3ba571e"

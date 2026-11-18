@@ -363,6 +363,13 @@ Both analyses are **post hoc** (v2.8): the H6 ρ summaries and the per-cell RQ1 
 - **A3.** v2.8 names a Clopper–Pearson CI for the pooled check. Because pooled answers repeat patients, I report CP as nominal and decide with the patient-cluster bootstrap CI. Is that acceptable, or should the pooled check be split per score (r₁, r₂, r₃) instead?
 - **A4.** Holm is applied over the 6 pairs **per level × metric** (6 families). v2.8 says "per level × primary score", which I read as the same thing, since each encoder has one primary score. Should the family instead span the 3 levels (18 pairs per metric)? The conclusion would not change: no pair survives even the current, smaller families.
 
+- **A5 (found while fixing the review; affects every hospital-cluster CI since M4a).**
+  - In a cluster replicate, a seed whose Group B hospitals all draw a count of 0 has no unseen queries. Its ΔAUROC is then undefined, and that seed is left out of the replicate's mean over seeds. `rq2_posthoc.py` and `rq3_stage3.py` do the same (`nanmean`), and `h6_pairs.py` keeps it so its CIs equal the committed ones.
+  - This is frequent: 471 (far), 463 (near) and 603 (very_near) of 1000 replicates leave out at least one seed, and up to 4, 7 and 6 of the 10 seeds (`results/m3_h6_pairs/encoder_drops.csv`).
+  - The same seeds are left out for every encoder in a replicate, so the H6 pairing is unaffected.
+  - Within one encoder, though, those replicates average over fewer seeds, which probably widens the cluster CIs somewhat.
+  - Alternatives: resample hospitals once per replicate and compute AUROC on the pooled query set of all seeds; or report this as a caveat only. I have not changed anything, since the cluster CIs are already committed and quoted. Your call.
+
 ### Reviewer subagent (methodology-reviewer) on the addendum, and fixes
 - **Checks that passed:**
   - The pairing is real: all four encoders have identical patient, hospital and no-match sets in all 30 seen and 30 unseen splits.
@@ -376,6 +383,6 @@ Both analyses are **post hoc** (v2.8): the H6 ρ summaries and the per-cell RQ1 
 - **Should-fix, applied:**
   - Results and figures were regenerated from committed code, so `run.json` and the sidecars record a clean commit.
   - A missing `results/m3_h6_pairs/pairs.csv` now stops `make figures` and `make paper-numbers` instead of silently dropping the table.
-  - `h6_pairs.py` asserts that no replicate has a non-finite value (no seed dropped, no share-of-margin replicate dropped), and records `n_nonfinite_replicates` (all 0) in `encoder_drops.csv`.
+  - `h6_pairs.py` asserts that no replicate's ΔAUROC or share of margin lost is undefined (`n_nonfinite_replicates`, all 0). It also records how often a seed is left out of a replicate (see A5).
   - It also asserts each Holm family has exactly 6 finite p-values.
 - **Notes:** the Holm-family wording and the CP level are open questions A2–A4. A REPRODUCE line now says `primary_score.py` must run before `make h6-pairs` on a fully clean rebuild.

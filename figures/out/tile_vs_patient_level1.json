@@ -1,7 +1,7 @@
 {
   "name": "tile_vs_patient_level1",
   "script": "figures/table_tile_vs_patient.py",
-  "git_commit": "115e9c359fac41bc5a1233a5c192a5f5235face5",
+  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/conch_v15/thresholds.csv": "b771eca4c0bd3d9627d359075bf6271a7e0cba7aba870f929ecb148eb71c07f6",
