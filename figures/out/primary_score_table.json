@@ -1,10 +1,10 @@
 {
   "name": "primary_score_table",
   "script": "figures/primary_score.py",
-  "git_commit": "c69cd4715a87a15a3ffdf312fb3ce6170814ee94",
+  "git_commit": "b3369e25f8ee3c90361d26a34c9093d6ae634c33",
   "code_dirty": false,
   "inputs": {
-    "results/m2b_stage1/summary.csv": "89e2ba06b9b1a11cca8f7f1845d9e399bfd989ef7c061cd3880c2ca2206b52ae"
+    "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e"
   },
   "outputs": [
     "figures/out/primary_score_table.csv",
