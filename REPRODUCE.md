@@ -466,11 +466,13 @@ Tolerance:
 
 **Releasable outputs (committed):** `results/m4b_stage3_oracle/`:
 - `oracle_centring_dx/<encoder>/per_query/*.csv.gz`;
-- `oracle_metrics.csv`.
+- `oracle_metrics.csv`;
+- `norm_diagnostic.csv` (v2.7 follow-up: ‖μ_B,oracle − μ_B,plain‖ / ‖μ_B,plain − μ_A‖ per hospital-split; ~2 min).
 
 ```bash
 make oracle-centring   # = $R python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
-make figures           # oracle_centring table, oracle_centring_closed figure
+                       #   then the same with --norm-diagnostic
+make figures           # oracle_centring and oracle_norm_diagnostic tables, oracle_centring_closed figure
 ```
 
 **Expected:**
@@ -480,6 +482,7 @@ make figures           # oracle_centring table, oracle_centring_closed figure
 | Thresholds recomputed per split | equal to `results/m2b_stage1` (asserted); archive embeddings unchanged (asserted) |
 | CONCHv1.5 top-5 accuracy change, centring / oracle (points): far, near, very_near | −5.6 / −5.4; −6.6 / −6.8; −9.0 / −9.5 |
 | ResNet-50 top-5 accuracy change, centring / oracle (points): far, near, very_near | −1.9 / −2.3; −4.2 / −3.6; −4.5 / −4.3 |
+| Norm diagnostic, median ratio (all levels): CONCHv1.5 / ResNet-50 | 0.13 / 0.10; ratio 0 in 35% of hospital-splits |
 | `make test` | `147 passed` |
 
 Tolerance: exact with the same features.

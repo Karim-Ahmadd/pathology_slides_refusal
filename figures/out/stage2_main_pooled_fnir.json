@@ -1,7 +1,7 @@
 {
   "name": "stage2_main_pooled_fnir",
   "script": "figures/tables_stage2.py",
-  "git_commit": "ae30eb459c9f7bd64f1d879255d40793ee7dcdaa",
+  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/pooled_fnir.csv": "5fc6ce1185dd1c50e45aebeb643ec615b2fc6f485abc73cd9cbb2c22edbd47b8"

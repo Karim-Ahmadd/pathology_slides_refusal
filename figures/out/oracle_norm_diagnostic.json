@@ -1,0 +1,14 @@
+{
+  "name": "oracle_norm_diagnostic",
+  "script": "figures/fig_oracle_centring.py",
+  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "code_dirty": false,
+  "inputs": {
+    "results/m4b_stage3_oracle/norm_diagnostic.csv": "cd08d098d0ed40b64efb7d69437f809ca27a9b3f7e78e1a17d0e9462330f4451"
+  },
+  "outputs": [
+    "figures/out/oracle_norm_diagnostic.csv",
+    "figures/out/oracle_norm_diagnostic.md",
+    "figures/out/oracle_norm_diagnostic.tex"
+  ]
+}

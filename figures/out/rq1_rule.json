@@ -1,7 +1,7 @@
 {
   "name": "rq1_rule",
   "script": "figures/table_rq1.py",
-  "git_commit": "ae30eb459c9f7bd64f1d879255d40793ee7dcdaa",
+  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/conch_v15/split_metrics.csv": "fa5ac5ef6f78476dccc345e87af184dcfc704cbda0f0eb1edd71908d591d7395",

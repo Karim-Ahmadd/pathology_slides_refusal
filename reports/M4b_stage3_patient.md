@@ -12,7 +12,7 @@
   - They lower the AUROC of CONCHv1.5 r₁ and r₃ and of ResNet-50 r₃ at far and near. ResNet-50 near r₁, where Stage 2 declared no degradation, is the exception: 0.626 → 0.628 with centring and 0.645 with ComBat.
   - They cost 5.6–9.4 points of closed-set top-5 accuracy for CONCHv1.5 and 1.9–5.7 points for ResNet-50 (`stage3_closed_set.md`).
   - The one cell where they close the AUROC gap (CONCHv1.5 far r₂: 82% and 96%) fails on that closed-set loss.
-  - My first explanation was that a hospital's mean embedding carries its case mix as well as its site signature. **The oracle check in the addendum argues against it:** diagnosis-balanced centring loses as much.
+  - My first explanation was that a hospital's mean embedding carries its case mix as well as its site signature. **The oracle check in the addendum does not settle it:** diagnosis-balanced centring loses as much, but it moves μ_B only a little (median 10–13% of the centring shift; identical in 35% of hospital-splits), so it is a weak test.
 - **Reinhard (image level, CONCHv1.5) costs nothing in closed-set accuracy but does not help refusal:**
   - Closed-set top-5 accuracy change −0.0 to +0.3 points.
   - Small but consistent AUROC decreases for r₁ and r₃ (5 of 6 cells; near r₃ +0.001). The CI excludes 0 in 4 of 9 cells, all of them decreases: far r₁ −0.011, far r₃ −0.014, very_near r₁ −0.016, very_near r₃ −0.012.
@@ -192,7 +192,7 @@ At the threshold, centring and ComBat lower the standardised risk at near, but o
 ## Plausibility
 - **Rescoring control:** recomputing Group B with unrepaired tiles reproduces Stage 2 exactly (asserted), so repair effects are not pipeline artefacts.
 - **Repairs that subtract a per-hospital statistic lose closed-set accuracy, while Reinhard does not.**
-  - My first reading, that Group B hospital means carry case mix, is **not supported by the oracle check** (see the addendum).
+  - My first reading, that Group B hospital means carry case mix, is **neither supported nor refuted**: the oracle check loses as much, but it barely changes μ_B (see the addendum's norm diagnostic).
 - **Z-norm and AUROC:** per-hospital Z-norm is monotone within each hospital, but it changes the pooled Group B AUROC, sometimes by a lot (`stage3_primary.md`).
   - CONCHv1.5 r₁: far 0.805 → 0.714; near 0.761 → 0.762; very_near 0.653 → 0.651.
   - ResNet-50 r₃: far 0.599 → 0.554.
@@ -226,7 +226,7 @@ At the threshold, centring and ComBat lower the standardised risk at near, but o
    - Is a verdict at either α enough?
    - Should an uncertified τ̂_B count as "does not work" (coverage 0) instead of "not computable"?
    - With the current data the answer does not change any verdict to "works", but it changes how recalibration is described.
-2. **Case mix in embedding repairs** (answered by the v2.6 oracle check, see the addendum):
+2. **Case mix in embedding repairs** (checked by the v2.6 oracle; a weak test, not settled, see the addendum):
    - Centring and ComBat with per-hospital statistics remove part of the hospital's diagnosis mix along with its site signature.
    - Should a sensitivity version estimate μ_B on a diagnosis-balanced subsample? That needs Group B labels, which §9 forbids for label-free repairs, so it would be an oracle analysis.
    - Or is the negative result reported as is?
@@ -274,7 +274,14 @@ At the threshold, centring and ComBat lower the standardised risk at near, but o
 | ResNet-50, very_near | −4.5 | −4.3 |
 
 - **AUROC:** within 0.02 of plain centring in every cell (e.g. CONCHv1.5 near r₁: none 0.761, centring 0.733, oracle 0.729).
-- **Conclusion:** the evidence argues against the hospital's diagnosis mix in μ_B being why per-site embedding repairs fail. Removing a per-site mean vector damages retrieval even when that mean is diagnosis-balanced.
+- **Norm diagnostic (v2.7 follow-up; `figures/out/oracle_norm_diagnostic.md`, `results/m4b_stage3_oracle/norm_diagnostic.csv`, run at `96f4a30` from a clean clone):** ratio ‖μ_B,oracle − μ_B,plain‖ / ‖μ_B,plain − μ_A‖ per Group B hospital and split (147 hospital-splits per encoder).
+  - **The two μ_B are close.** Median ratio 0.13 (IQR 0.00–0.26, max 0.59) for CONCHv1.5 and 0.10 (0.00–0.17, max 0.38) for ResNet-50, about the same at every level. The oracle moves μ_B by a median 0.033 (CONCHv1.5) and 0.013 (ResNet-50), against a plain centring shift of 0.22 and 0.10.
+  - **In 35% of hospital-splits the oracle *is* plain centring** (ratio 0). Those hospitals have the same number of tiles for every diagnosis in PathoROB-TCGA, e.g. Alberta Health Services and University Health Network (300 tiles each), so the mean of per-diagnosis means equals the tile mean.
+  - So the oracle changes centring only a little, and the "same loss" result is partly true by construction.
+- **Conclusion (softened after the norm diagnostic):** the oracle check is a **weak test** of the case-mix explanation, and it does not refute it.
+  - What it shows: rebalancing the *proportions* of diagnoses within a hospital does not change the result, but in this dataset that rebalancing barely moves μ_B.
+  - What it cannot test: which diagnoses a hospital has at all. A hospital with two diagnoses still has a μ_B that sits near those two diagnoses, while μ_A covers all of them. Subtracting μ_B and adding μ_A then moves that hospital's tiles towards the other diagnoses, whichever proportions are used.
+  - The case-mix explanation in the summary and in Plausibility is therefore "not tested well", not "argued against".
 - **Other explanations, not tested:**
   - In these embeddings the site signature may not be a common mean shift.
   - The shift needed per diagnosis may differ, so one vector per hospital fits none of them.
@@ -290,8 +297,6 @@ At the threshold, centring and ComBat lower the standardised risk at near, but o
 - **Pooled τ̂_B and Reinhard target:** kept as implemented (eligible hospitals only; per-seed target).
 
 - **CIs:** the patient bootstrap, as in M4b, so the oracle pairs replicate by replicate with the plain-centring numbers. v2.6 makes the hospital-cluster bootstrap primary for new cross-site claims; this supplementary comparison does not use it (open question 2 below).
-- **Not computed:** the size of ‖μ_B,oracle − μ_B,plain‖ relative to ‖μ_B,plain − μ_A‖. If the two μ_B are close, the check could barely differ by construction.
+- **Decisions (v2.7 instructions):** the norm diagnostic is added (above); the oracle comparison keeps the patient bootstrap; no diagnosis-balanced μ_A is computed.
 
-**Open questions (addendum):**
-1. Should a diagnosis-balanced μ_A be tried as well, balancing both sides (still an oracle analysis)? Should the norm diagnostic above be added?
-2. Should the oracle comparison also report hospital-cluster CIs, or stay on the patient bootstrap so that it pairs with M4b?
+**Open questions (addendum):** none left from the oracle check. The case-mix explanation stays open: the only stronger oracle would condition on the diagnoses present, i.e. compare each hospital only with the archive restricted to its own diagnoses, and that was ruled out together with a balanced μ_A.

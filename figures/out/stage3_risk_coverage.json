@@ -1,7 +1,7 @@
 {
   "name": "stage3_risk_coverage",
   "script": "figures/fig_stage3.py",
-  "git_commit": "ae30eb459c9f7bd64f1d879255d40793ee7dcdaa",
+  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
   "code_dirty": false,
   "inputs": {
     "figures/out/primary_score.json": "712cb058525ec387cd97924c82e633b308ab95912f2159f97b889735e0a877f0",
