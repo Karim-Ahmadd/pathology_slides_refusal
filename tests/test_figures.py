@@ -39,12 +39,13 @@ def test_save_table_writes_sidecar_with_input_hashes(tmp_path, monkeypatch):
 @pytest.mark.parametrize("name", ["table_splits", "tables_stage1", "table_tile_vs_patient", "table_rq1",
                                   "fig_risk_coverage", "fig_threshold_calibration", "paper_numbers", "primary_score",
                                   "table_heldout_units", "tables_stage2", "table_stage2_hospitals", "fig_stage2",
-                                  "table_rq2_sensitivity", "tables_stage3", "fig_stage3", "fig_oracle_centring"])
+                                  "table_rq2_sensitivity", "tables_stage3", "fig_stage3", "fig_oracle_centring",
+                                  "fig_m3_encoders"])
 def test_figure_scripts_hard_code_no_numbers(name):
     # every result number must come from results/; a crude guard against typed-in values with decimals
     src = (Path(figlib.__file__).parent / f"{name}.py").read_text(encoding="utf-8")
     import re
     allowed = {"0.0", "1.0", "0.01", "0.02", "0.05", "0.1", "0.2", "0.4", "0.5", "0.75", "0.9", "1e-12",
-               "7.0", "2.8", "3.0", "3.2", "4.6", "0.7", "0.36", "0.45", "0.22", "1.1", "2.0"}   # α levels and layout constants only
+               "7.0", "2.8", "3.0", "3.2", "4.6", "0.7", "0.36", "0.45", "0.22", "1.1", "2.0", "7.2", "2.9", "0.8"}   # α levels and layout constants only
     found = set(re.findall(r"(?<![\w.])\d+\.\d+(?:e-?\d+)?", src)) - allowed
     assert not found, f"{name}: literal decimals {found}"
