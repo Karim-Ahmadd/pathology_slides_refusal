@@ -1,8 +1,8 @@
 {
   "name": "stage3_hospitals",
   "script": "figures/tables_stage3.py",
-  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
-  "code_dirty": false,
+  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
+  "code_dirty": true,
   "inputs": {
     "figures/out/primary_score.json": "c463501dc0c5326b39763c775d5209019727e92d6c4e26dd99f0c24ffbcd7324",
     "results/m4a_stage2/conch_v15/per_query/far_seed0.csv.gz": "0b1548d700ffdb123595bfa94f0169eaf2d963f95dd1728bf5738ca6c8654b96",

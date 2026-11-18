@@ -157,6 +157,9 @@ def main(argv: list[str] | None = None) -> int:
     data_cfg = yaml.safe_load(Path(args.data_config).read_text(encoding="utf-8"))
     out = Path(cfg["out_dir"])
     enc = args.encoder
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from rq3_stage3 import check_primary_scores
+    check_primary_scores(cfg)                                   # §5 rule output == config (M3 review)
     primary = cfg["primary_score"][enc]
     rep = cfg["repairs"]
     t = cfg["thresholds"]

@@ -12,6 +12,10 @@ unseen centres only) the outputs are:
   stage2_h6_margin             H6, descriptive (v2.5): share of the above-chance AUROC margin lost per encoder
 MIN_SEEDS (v2.5): risk verdicts resting on fewer certified seeds are marked "(few seeds, not counted)" and do
 not count towards the decision.
+v2.6 (M3): for the main comparison the tables also give the HOSPITAL-CLUSTER bootstrap (results/m4a_stage2/rq2_posthoc/
+sensitivity.csv, variant cluster_bootstrap) next to the patient bootstrap, for every encoder, and name the primary CI
+per encoder (patient: CONCHv1.5, ResNet-50, pre-registered; cluster: UNI2-h, Virchow2). The TCGA 4x4 checks (4 fixed
+Group B centres) and pooled FNIR stay patient-bootstrap only.
 
     python figures/tables_stage2.py
 """
@@ -27,6 +31,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figlib import ENCODER_NAMES, LEVEL_ORDER, RQ2_DIR, SCORE_NAMES, TRACKS, fmt_ci, read_summary, save_table  # noqa: E402
 
 MAIN_SCORES = ["r1", "r2", "r3", "maha"]
+POSTHOC = RQ2_DIR.parent / "rq2_posthoc" / "sensitivity.csv"
+PRE_REGISTERED = {"conch_v15", "resnet50"}      # patient bootstrap primary (v2.6); other encoders: cluster
+CI_NOTE = (" CIs: patient bootstrap (primary for CONCHv1.5 and ResNet-50, pre-registered) and, for the main comparison, "
+           "hospital-cluster bootstrap (primary for UNI2-h and Virchow2, v2.6) for every encoder.")
+
+
+def primary_ci(enc: str) -> str:
+    return "patient" if enc in PRE_REGISTERED else "cluster"
+
+
+def cluster_frame() -> pd.DataFrame | None:
+    """Cluster-bootstrap rows (main comparison): delta_auroc and risk_unseen (risk-controlled) per encoder x level x score."""
+    if not POSTHOC.is_file():
+        return None
+    s = pd.read_csv(POSTHOC)
+    return s[s.variant == "cluster_bootstrap"]
+
+
+def cluster_declared(c: pd.DataFrame, enc: str, level: str, score: str) -> bool:
+    g = c[(c.encoder == enc) & (c.level == level) & (c.score == score)]
+    d = g[g.metric == "delta_auroc"]
+    r = g[(g.metric == "risk_unseen") & (g.rule == "risk_controlled")]
+    return bool((d.ci_low > 0).any() or ((r.ci_low > r.alpha) & (r.seeds_certified >= MIN_SEEDS)).any())
 RULE_NAMES = {"risk_controlled": "risk-controlled", "handset": "hand-set"}
 MIN_SEEDS = 3
 CLOSED_SET = [("top1_macro_f1_true_labels", "Top-1 macro-F1"), ("top5_macro_f1_true_labels", "Top-5 macro-F1"),
@@ -46,14 +73,21 @@ def _p(p) -> str:
     return "–" if pd.isna(p) else f"{p:.4f}"
 
 
-def delta_table(d: pd.DataFrame) -> pd.DataFrame:
+def delta_table(d: pd.DataFrame, c: pd.DataFrame | None = None) -> pd.DataFrame:
     d = _sort(d)
-    return pd.DataFrame({
+    t = pd.DataFrame({
         "Encoder": d.encoder.map(ENCODER_NAMES), "Level": d.level, "Score": d.score.map(SCORE_NAMES),
         "AUROC seen": d.auroc_seen.map(lambda v: f"{v:.3f}"), "AUROC unseen": d.auroc_unseen.map(lambda v: f"{v:.3f}"),
         "ΔAUROC (seen − unseen) [95% CI]": [fmt_ci(m, lo, hi) for m, lo, hi in zip(d.delta_auroc, d.ci_low, d.ci_high)],
         "SD over seeds": d.sd_over_seeds.map(lambda v: f"{v:.3f}"), "Wilcoxon p": d.wilcoxon_p.map(_p),
         "Degradation (CI > 0)": d.degradation_auroc.map({True: "yes", False: "no"})})
+    if c is not None:
+        cd = c[c.metric == "delta_auroc"].set_index(["encoder", "level", "score"])
+        idx = list(zip(d.encoder, d.level, d.score))
+        t["Cluster CI"] = [f"[{cd.loc[k, 'ci_low']:.3f}, {cd.loc[k, 'ci_high']:.3f}]" if k in cd.index else "–" for k in idx]
+        t["Degradation, cluster (CI > 0)"] = ["yes" if k in cd.index and cd.loc[k, "ci_low"] > 0 else "no" for k in idx]
+        t["Primary CI"] = d.encoder.map(primary_ci).to_numpy()
+    return t
 
 
 def _arrow(a, b) -> str:
@@ -61,14 +95,19 @@ def _arrow(a, b) -> str:
     return f"{f(a)} → {f(b)}"
 
 
-def frozen_table(f: pd.DataFrame, scores=("r1", "r2", "r3")) -> pd.DataFrame:
+def frozen_table(f: pd.DataFrame, scores=("r1", "r2", "r3"), c: pd.DataFrame | None = None) -> pd.DataFrame:
     f = _sort(f[f.score.isin(scores)], extra=("rule", "alpha"))
+    cr = None if c is None else c[(c.metric == "risk_unseen")].set_index(["encoder", "level", "score", "rule", "alpha"])
     rows = []
     for r in f.itertuples():
+        k = (r.encoder, r.level, r.score, r.rule, r.alpha)
+        cl = "–" if cr is None or k not in cr.index or pd.isna(cr.loc[k, "ci_low"]) else \
+            f"[{100 * cr.loc[k, 'ci_low']:.1f}, {100 * cr.loc[k, 'ci_high']:.1f}]"
         rows.append({
             "Encoder": ENCODER_NAMES[r.encoder], "Level": r.level, "Score": SCORE_NAMES[r.score],
             "Rule": RULE_NAMES[r.rule], "α": f"{r.alpha:g}", "Seeds certified": f"{r.seeds_certified}/{r.n_seeds}",
             "Unseen test risk (%)": fmt_ci(r.risk_unseen, r.risk_unseen_ci_low, r.risk_unseen_ci_high, pct=True),
+            **({} if c is None else {"Unseen test risk, cluster CI (%)": cl}),
             "Seen test risk (%)": fmt_ci(r.risk_seen, r.risk_seen_ci_low, r.risk_seen_ci_high, pct=True),
             "Seeds unseen risk > α [CP 95% CI]": (f"{r.seeds_unseen_risk_gt_alpha}/{r.seeds_answering_unseen} "
                                                   f"[{r.share_cp_low:.2f}, {r.share_cp_high:.2f}]")
@@ -79,7 +118,8 @@ def frozen_table(f: pd.DataFrame, scores=("r1", "r2", "r3")) -> pd.DataFrame:
             "False-refusal seen → unseen (%)": f"{100 * r.false_refusal_rate_seen:.1f} → {100 * r.false_refusal_rate_unseen:.1f}",
             "FPIR seen → unseen (%)": _arrow(r.fpir_seen, r.fpir_unseen),
             "Wrong votes among answered matches, seen → unseen (%)": _arrow(r.wrong_vote_rate_seen, r.wrong_vote_rate_unseen),
-            "Risk degradation (CI > α)": "yes" if r.degradation_risk else "no"})
+            "Risk degradation (CI > α)": "yes" if r.degradation_risk else "no",
+            **({} if c is None else {"Primary CI": primary_ci(r.encoder)})})
     return pd.DataFrame(rows)
 
 
@@ -89,7 +129,7 @@ def risk_counted(g: pd.DataFrame) -> bool:
     return bool((g.degradation_risk.astype(bool) & (g.seeds_certified >= MIN_SEEDS)).any())
 
 
-def decision_table(d: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:
+def decision_table(d: pd.DataFrame, f: pd.DataFrame, c: pd.DataFrame | None = None) -> pd.DataFrame:
     """RQ2 per encoder × level × score: AUROC drop (CI > 0) or unseen risk CI above α (risk-controlled rule, >= 3
     certified seeds)."""
     rows = []
@@ -107,12 +147,18 @@ def decision_table(d: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:
                 risk.append(f"α={a.alpha:g}: {'above α' if a.degradation_risk else 'not above α'} "
                             f"[{a.seeds_unseen_risk_gt_alpha}/{a.seeds_answering_unseen} seeds > α]{few}")
         declared = r.degradation_auroc or risk_counted(g)
-        rows.append({"Encoder": ENCODER_NAMES[r.encoder], "Level": r.level, "Score": SCORE_NAMES[r.score],
-                     "ΔAUROC [95% CI]": fmt_ci(r.delta_auroc, r.ci_low, r.ci_high),
-                     "Wilcoxon p": _p(r.wilcoxon_p),
-                     "AUROC drop": "yes" if r.degradation_auroc else "no",
-                     "Unseen risk, risk-controlled": "; ".join(risk),
-                     "Degradation declared (§13)": "yes" if declared else "no"})
+        row = {"Encoder": ENCODER_NAMES[r.encoder], "Level": r.level, "Score": SCORE_NAMES[r.score],
+               "ΔAUROC [95% CI]": fmt_ci(r.delta_auroc, r.ci_low, r.ci_high),
+               "Wilcoxon p": _p(r.wilcoxon_p),
+               "AUROC drop": "yes" if r.degradation_auroc else "no",
+               "Unseen risk, risk-controlled": "; ".join(risk),
+               "Degradation declared (§13)": "yes" if declared else "no"}
+        if c is not None:
+            cd = c[(c.metric == "delta_auroc") & (c.encoder == r.encoder) & (c.level == r.level) & (c.score == r.score)]
+            row["ΔAUROC cluster CI"] = f"[{cd.ci_low.iloc[0]:.3f}, {cd.ci_high.iloc[0]:.3f}]" if len(cd) else "–"
+            row["Degradation declared (§13), cluster"] = "yes" if cluster_declared(c, r.encoder, r.level, r.score) else "no"
+            row["Primary CI"] = primary_ci(r.encoder)
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -182,28 +228,34 @@ def main() -> int:
         print("no Stage 2 results yet; skipped")
         return 0
     d, f, p, h = (pd.read_csv(files[n]) for n in ("delta_auroc", "frozen_thresholds", "pooled_fnir", "h6"))
+    clus = cluster_frame()
     for comp, cname in COMP_NAMES.items():
         dc, fc, pc = d[d.comparison == comp], f[f.comparison == comp], p[p.comparison == comp]
         if dc.empty:
             continue
-        save_table(delta_table(dc), f"stage2_{comp}_delta_auroc", __file__, [files["delta_auroc"]],
+        c = clus if comp == "main" else None
+        cin = [POSTHOC] if c is not None else []
+        note = CI_NOTE if c is not None else " CIs: patient bootstrap only (supportive check, 4 fixed unseen centres)."
+        save_table(delta_table(dc, c), f"stage2_{comp}_delta_auroc", __file__, [files["delta_auroc"]] + cin,
                    f"Stage 2, {cname}: AUROC at seen vs unseen sites, ΔAUROC = seen − unseen (mean over seeds, 95% "
-                   "patient-bootstrap CI, Wilcoxon over seeds). Degradation = CI above 0.")
-        save_table(frozen_table(fc), f"stage2_{comp}_frozen", __file__, [files["frozen_thresholds"]],
+                   "patient-bootstrap CI, Wilcoxon over seeds). Degradation = CI above 0." + note)
+        save_table(frozen_table(fc, c=c), f"stage2_{comp}_frozen", __file__, [files["frozen_thresholds"]] + cin,
                    f"Stage 2, {cname}: thresholds frozen on the seen-site calibration set, applied to unseen-site "
                    "queries. Test risk over the seeds that answer on that side (seen and unseen means may use "
                    "different seeds); seeds with risk > α with a Clopper–Pearson 95% CI. 'At seen no-match share' "
                    "= unseen risk reweighted to the seen-site no-match share of the same split (removes the "
                    "case-mix part of the risk difference). FPIR and wrong-vote rate do not depend on the no-match "
-                   "share. Coverage and rates are means over all seeds.")
-        save_table(decision_table(dc, fc), f"stage2_{comp}_rq2_decision", __file__,
-                   [files["delta_auroc"], files["frozen_thresholds"]],
+                   "share. Coverage and rates are means over all seeds." + note)
+        save_table(decision_table(dc, fc, c), f"stage2_{comp}_rq2_decision", __file__,
+                   [files["delta_auroc"], files["frozen_thresholds"]] + cin,
                    f"RQ2 decision (§13), {cname}: degradation declared if the ΔAUROC CI lies above 0 or the CI of the "
                    "unseen-site test risk at the frozen risk-controlled threshold lies above α at any α; the risk "
-                   f"part counts only with ≥ {MIN_SEEDS} certified seeds (v2.5).")
+                   f"part counts only with ≥ {MIN_SEEDS} certified seeds (v2.5). The decision under each encoder's "
+                   "primary CI is the one that counts." + note)
         save_table(pooled_table(pc), f"stage2_{comp}_pooled_fnir", __file__, [files["pooled_fnir"]],
                    f"Stage 2, {cname}: FNIR@FPIR pooled over the seeds of a level (oracle threshold on the pooled "
-                   "no-match scores), seen vs unseen sites, 95% patient-bootstrap CI.")
+                   "no-match scores), seen vs unseen sites, 95% patient-bootstrap CI. No hospital-cluster version "
+                   "(not primary for UNI2-h / Virchow2; see stage2_main_rq2_decision and m3_rq2).")
         ts, tu = (TRACKS[t] for t in COMP_TRACKS[comp])
         if (ts / "summary.csv").is_file() and (tu / "summary.csv").is_file():
             save_table(closed_set_table(read_summary(ts), read_summary(tu)), f"stage2_{comp}_closed_set", __file__,

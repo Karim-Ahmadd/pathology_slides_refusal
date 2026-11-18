@@ -196,6 +196,16 @@ def _worker(job):
     return rows
 
 
+def check_primary_scores(cfg: dict, path: str = "figures/out/primary_score.json") -> None:
+    """The config's primary scores must equal the §5 rule's output (figures/primary_score.py), when that file exists."""
+    import json
+    f = Path(path)
+    if f.is_file():
+        rule = json.loads(f.read_text(encoding="utf-8"))["primary_score"]
+        bad = {e: (s, rule.get(e)) for e, s in cfg["primary_score"].items() if rule.get(e) != s}
+        assert not bad, f"primary_score in the config differs from {path}: {bad}"
+
+
 def stage2_declared(rq2_dir: Path, min_seeds: int) -> pd.DataFrame:
     """Stage 2 cells where degradation was declared (v2.5: AUROC part, or risk part with >= min_seeds seeds)."""
     d = pd.read_csv(rq2_dir / "delta_auroc.csv")
@@ -275,6 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     start_run(out.relative_to("results").as_posix(), {"rq3": cfg}, results_root="results")
     n_boot = args.n_boot or cfg["bootstrap"]["n_boot"]
     seen, none, root = Path(rq["seen_dir"]), Path(cfg["stage2_dir"]), Path(cfg["out_dir"])
+    check_primary_scores(cfg)                                   # §5 rule output == config (M3 review)
     encoders = sorted(cfg["primary_score"])
     # the same patient set and seed as scripts/rq2_stage2.py (main comparison): replicates are the same patients
     pids = pd.concat([pd.read_csv(p, usecols=["patient_id"]).patient_id for base in (seen, none) for e in encoders

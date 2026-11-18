@@ -1,8 +1,8 @@
 {
   "name": "stage2_tcga4x4_gpcc_jhu_closed_set",
   "script": "figures/tables_stage2.py",
-  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
-  "code_dirty": false,
+  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
+  "code_dirty": true,
   "inputs": {
     "results/m4a_tcga4x4/seen/summary.csv": "509184ff862fb8f1bb17be21a1177eb85d7ddb4279125772d545155e679d3659",
     "results/m4a_tcga4x4/unseen_gpcc_jhu/summary.csv": "570a7584a88092e2703a7b09dbbfca338cf4c4c7dbc176f4fcb8ca0c72c09bc7"

@@ -114,13 +114,13 @@ def _build_conch_v15(cfg: dict) -> tuple[torch.nn.Module, int]:
     return model, 768
 
 
-def uni2_h_architecture() -> torch.nn.Module:
+def uni2_h_architecture(**overrides) -> torch.nn.Module:
     """UNI2-h (MahmoodLab/UNI2-h model card timm kwargs): ViT-g/14 body, 224 px, SwiGLU, 8 register tokens; CLS 1536-d."""
     import timm
-    return timm.create_model("vit_giant_patch14_224", pretrained=False, img_size=224, patch_size=14, depth=24,
-                             num_heads=24, init_values=1e-5, embed_dim=1536, mlp_ratio=2.66667 * 2, num_classes=0,
-                             no_embed_class=True, mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU,
-                             reg_tokens=8, dynamic_img_size=True)
+    kw = dict(img_size=224, patch_size=14, depth=24, num_heads=24, init_values=1e-5, embed_dim=1536,
+              mlp_ratio=2.66667 * 2, num_classes=0, no_embed_class=True, mlp_layer=timm.layers.SwiGLUPacked,
+              act_layer=torch.nn.SiLU, reg_tokens=8, dynamic_img_size=True)
+    return timm.create_model("vit_giant_patch14_224", pretrained=False, **{**kw, **overrides})
 
 
 def _build_uni2_h(cfg: dict) -> tuple[torch.nn.Module, int]:
@@ -143,13 +143,13 @@ class _Virchow2Embedding(torch.nn.Module):
         return torch.cat([t[:, 0], t[:, self.vit.num_prefix_tokens:].mean(1)], dim=-1)
 
 
-def virchow2_architecture() -> torch.nn.Module:
+def virchow2_architecture(**overrides) -> torch.nn.Module:
     """Virchow2 (paige-ai/Virchow2 model card): ViT-H/14, 224 px, SwiGLU, 4 register tokens. The checkpoint's position
     embedding covers the CLS and register tokens too (1 x 261 x 1280 = 5 + 16 x 16), so no_embed_class=False."""
     import timm
     vit = timm.create_model("vit_huge_patch14_224", pretrained=False, img_size=224, init_values=1e-5, num_classes=0,
                             mlp_ratio=5.3375, global_pool="", dynamic_img_size=True, reg_tokens=4, no_embed_class=False,
-                            mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU)
+                            mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU, **overrides)
     return _Virchow2Embedding(vit)
 
 

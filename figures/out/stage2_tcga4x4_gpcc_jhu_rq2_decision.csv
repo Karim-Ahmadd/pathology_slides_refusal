@@ -1,4 +1,4 @@
-Encoder,Level,Score,ΔAUROC [95% CI],Wilcoxon p,AUROC drop,"Unseen risk, risk-controlled",Degradation declared (§13)
+Encoder,Level,Score,ΔAUROC [95% CI],Wilcoxon p,AUROC drop,"Unseen risk, risk-controlled","Degradation declared (§13), patient"
 CONCHv1.5,ho_BRCA,r₁,"0.194 [-0.066, 0.418]",0.0020,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not certifiable,no
 CONCHv1.5,ho_BRCA,r₂,"-0.034 [-0.163, 0.093]",0.1934,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/5 seeds > α],no
 CONCHv1.5,ho_BRCA,r₃,"0.000 [-0.086, 0.090]",1.0000,no,α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [0/8 seeds > α],no

@@ -11,6 +11,10 @@ Outputs:
   stage3_hospitals      per Group B hospital (primary score, all levels pooled): no repair vs each repair, at the
                         risk-controlled threshold α = 10% / 20%: answered share and risk among answered
 
+v2.6 (M3): stage3_rq3_decision and stage3_closed_set also give the HOSPITAL-CLUSTER bootstrap (rq3/*_cluster.csv)
+for every encoder, with the cluster verdict (Stage 2 cells declared under the cluster bootstrap) and the primary CI per
+encoder (patient: CONCHv1.5, ResNet-50; cluster: UNI2-h, Virchow2). stage3_primary shows point estimates only.
+
     python figures/tables_stage3.py
 """
 
@@ -31,6 +35,26 @@ REPAIR_NAMES = {"centring": "centring", "combat": "ComBat", "reinhard": "Reinhar
                 "recal30_pooled": "recalibration, pooled τ̂_B (30)"}
 LABEL_FREE = ["centring", "combat", "reinhard", "znorm"]
 RECAL = ["recal30", "recal50", "recal30_pooled"]
+PRE_REGISTERED = {"conch_v15", "resnet50"}
+KEY = ["encoder", "level", "repair", "score", "metric", "rule", "alpha"]
+CI_NOTE = (" CIs: patient bootstrap (primary for CONCHv1.5 and ResNet-50, pre-registered) and hospital-cluster bootstrap "
+           "(primary for UNI2-h and Virchow2, v2.6), for every encoder.")
+
+
+def primary_ci(enc: str) -> str:
+    return "patient" if enc in PRE_REGISTERED else "cluster"
+
+
+def _with_cluster(d: pd.DataFrame, c: pd.DataFrame | None, cols: list[str]) -> pd.DataFrame:
+    """Left-join the cluster file's ``cols`` (suffix _cl) on the RQ3 key."""
+    if c is None:
+        return d
+    a, b = d.copy(), c.copy()
+    for x in (a, b):
+        x["rule"] = x.rule.fillna("") if "rule" in x else ""
+        x["score"] = x.score.fillna("") if "score" in x else ""
+        x["alpha"] = x.alpha.astype(float).round(6)
+    return a.merge(b[KEY + cols].rename(columns={k: f"{k}_cl" for k in cols}), on=KEY, how="left")
 
 
 def _order(df: pd.DataFrame, extra=()) -> pd.DataFrame:
@@ -43,8 +67,8 @@ def _pts(v) -> str:
     return "–" if pd.isna(v) else f"{100 * v:+.1f}"
 
 
-def decision_table(d: pd.DataFrame) -> pd.DataFrame:
-    d = _order(d, extra=("alpha",))
+def decision_table(d: pd.DataFrame, c: pd.DataFrame | None = None) -> pd.DataFrame:
+    d = _order(_with_cluster(d, c, ["diff_ci_low", "diff_ci_high", "stage2_declared", "verdict"]), extra=("alpha",))
     rows = []
     for r in d.itertuples():
         what = "AUROC" if r.metric == "auroc" else f"standardised risk, RC α={r.alpha:g}"
@@ -64,7 +88,12 @@ def decision_table(d: pd.DataFrame) -> pd.DataFrame:
                 f"{100 * r.closed_set_loss_top5_accuracy:.1f} / {100 * r.closed_set_loss_top5_macro_f1:.1f}",
             "Seeds (all sides)": r.n_paired_seeds,
             "Std. coverage change (points)": "–" if pd.isna(r.coverage_std_change) else f"{100 * r.coverage_std_change:+.1f}",
-            "RQ3 verdict": r.verdict})
+            "RQ3 verdict, patient": r.verdict,
+            **({} if c is None else {
+                "Repaired − none, cluster CI": "–" if pd.isna(r.diff_ci_low_cl) else
+                fmt_ci(r.diff, r.diff_ci_low_cl, r.diff_ci_high_cl, pct=pct).split(" ", 1)[-1],
+                "Stage 2 degradation, cluster": "yes" if r.stage2_declared_cl is True else "no",
+                "RQ3 verdict, cluster": r.verdict_cl, "Primary CI": primary_ci(r.encoder)})})
     return pd.DataFrame(rows)
 
 
@@ -92,8 +121,9 @@ def primary_table(m: pd.DataFrame, primary: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def closed_set_table(m: pd.DataFrame) -> pd.DataFrame:
+def closed_set_table(m: pd.DataFrame, c: pd.DataFrame | None = None) -> pd.DataFrame:
     rows = []
+    m = _with_cluster(m, c, ["diff_ci_low", "diff_ci_high"])
     g = _order(m[m.metric.isin(["top5_accuracy", "top5_macro_f1_true_labels"])].assign(score=""))
     for (enc, level, repair), x in g.groupby(["encoder", "level", "repair"], sort=False):
         x = x.set_index("metric")
@@ -102,6 +132,11 @@ def closed_set_table(m: pd.DataFrame) -> pd.DataFrame:
             r = x.loc[k]
             row[f"{name}: seen / none / repaired"] = f"{r.seen:.3f} / {r.none:.3f} / {r.repaired:.3f}"
             row[f"{name}: change, points [95% CI]"] = fmt_ci(r["diff"], r.diff_ci_low, r.diff_ci_high, pct=True)
+            if c is not None:
+                row[f"{name}: cluster CI"] = "–" if pd.isna(r.diff_ci_low_cl) else \
+                    f"[{100 * r.diff_ci_low_cl:.1f}, {100 * r.diff_ci_high_cl:.1f}]"
+        if c is not None:
+            row["Primary CI"] = primary_ci(enc)
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -165,24 +200,34 @@ def main() -> int:
     m = pd.read_csv(files["m"], dtype={"score": str, "rule": str})
     m[["score", "rule"]] = m[["score", "rule"]].fillna("")
     d = pd.read_csv(files["d"], dtype={"rule": str})
+    cfiles = {"m": rq3 / "repair_metrics_cluster.csv", "d": rq3 / "decisions_cluster.csv"}
+    have_c = all(f.is_file() for f in cfiles.values())
+    mc = pd.read_csv(cfiles["m"], dtype={"score": str, "rule": str}) if have_c else None
+    dc = pd.read_csv(cfiles["d"], dtype={"rule": str}) if have_c else None
+    if have_c:
+        mc[["score", "rule"]] = mc[["score", "rule"]].fillna("")
+    note = CI_NOTE if have_c else ""
     pfile = OUT / "primary_score.json"
     primary = json.loads(pfile.read_text(encoding="utf-8"))["primary_score"]
-    save_table(decision_table(d), "stage3_rq3_decision", __file__, [files["d"]],
+    save_table(decision_table(d, dc), "stage3_rq3_decision", __file__, [files["d"]] + ([cfiles["d"]] if have_c else []),
                "RQ3 decision (§13 v2.5), Group B queries, v2.3 splits, means over seeds. Gap closed = (repaired − none) / "
                "(seen − none) on AUROC (embedding / image repairs) or on the risk at the frozen risk-controlled (RC) "
                "threshold standardised to the seen-site no-match share (Z-norm, recalibration; risk in %). A repair "
                "works if it closes ≥ 50% of the gap with ≤ 2 points loss in closed-set top-5 accuracy and true-label "
                "macro-F1 (point estimates); verdicts only where Stage 2 declared degradation (v2.5 rule). Recalibration: "
                "held-back patients of eligible hospitals only, 'none' = the frozen threshold on the same patients. "
-               "95% CIs from the joint patient bootstrap; Wilcoxon over seeds on repaired − none.")
+               "95% CIs from the joint patient bootstrap; Wilcoxon over seeds on repaired − none. Cluster verdicts use "
+               "the Stage 2 cells declared under the cluster bootstrap; the verdict under each encoder's primary CI is "
+               "the one that counts." + note)
     save_table(primary_table(m, primary), "stage3_primary", __file__, [files["m"], pfile],
                "Stage 3, primary score per encoder (§5): seen-site vs Group B without repair vs with each repair, means "
                "over seeds. Standardised = unseen sides reweighted to the seen-site no-match share of the split. "
-               "Recalibration rows: held-back patients only.")
-    save_table(closed_set_table(m), "stage3_closed_set", __file__, [files["m"]],
+               "Recalibration rows: held-back patients only. Point estimates (identical under both bootstraps); "
+               "CIs in stage3_rq3_decision and m3_rq3.")
+    save_table(closed_set_table(m, mc), "stage3_closed_set", __file__, [files["m"]] + ([cfiles["m"]] if have_c else []),
                "Stage 3, closed-set check on Group B match queries (no refusal): top-5 accuracy and macro-F1 over the "
                "true diagnoses, no repair vs embedding / image repair (change in points, 95% CI). Z-norm and "
-               "recalibration do not change retrieval (no closed-set change).")
+               "recalibration do not change retrieval (no closed-set change)." + note)
     rfiles = sorted((STAGE3_DIR / "recalibration").glob("*.csv"))
     rc = pd.concat([pd.read_csv(f).assign(encoder=f.stem) for f in rfiles], ignore_index=True)
     save_table(recal_table(rc), "stage3_recalibration", __file__, rfiles,

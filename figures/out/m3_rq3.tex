@@ -2,142 +2,142 @@
 \begin{table}
 \caption{RQ3 on each encoder's primary score (§5), four encoders, both CI types (v2.6). Verdicts per bootstrap use the Stage 2 cells declared under that bootstrap; the RQ3 rule itself uses point estimates (gap closed ≥ 50%, ≤ 2 points closed-set loss).}
 \label{tab:m3_rq3}
-\begin{tabular}{lllllllllllll}
+\begin{tabular}{llllllllllllll}
 \toprule
-Encoder & Level & Repair & Score & Target & None → repaired & Change, patient CI & Change, cluster CI & Gap closed & Top-5 acc. loss (pts) & Verdict, patient & Verdict, cluster & Primary CI \\
+Encoder & Level & Repair & Score & Target & None → repaired & Change, patient CI & Change, cluster CI & Gap closed & Std. coverage change (pts) & Top-5 acc. loss (pts) & Verdict, patient & Verdict, cluster & Primary CI \\
 \midrule
-CONCHv1.5 & far & reinhard & r₁ & AUROC & 0.805 → 0.794 & -0.011 [-0.018, -0.004] & -0.011 [-0.028, 0.007] & n/a & -0.1 & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & centring & r₁ & AUROC & 0.805 → 0.721 & -0.084 [-0.098, -0.070] & -0.084 [-0.148, -0.051] & n/a & 5.6 & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & combat & r₁ & AUROC & 0.805 → 0.730 & -0.074 [-0.088, -0.061] & -0.074 [-0.131, -0.045] & n/a & 6.5 & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & znorm & r₁ & std. risk, α = 0.1 & 0.118 → 0.274 & 0.157 [0.092, 0.224] & 0.157 [-0.024, 0.458] & -211\% &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & znorm & r₁ & std. risk, α = 0.2 & 0.177 → 0.239 & 0.061 [0.019, 0.106] & 0.061 [-0.053, 0.200] & -136\% &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal30 & r₁ & std. risk, α = 0.2 & 0.170 → 0.093 & -0.077 [-0.171, 0.023] & -0.077 [-0.195, 0.078] & 1417\% &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal50 & r₁ & std. risk, α = 0.2 & 0.098 → 0.174 & 0.075 [0.014, 0.137] & 0.075 [-0.148, 0.264] & n/a &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & far & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.115 → 0.124 & 0.009 [-0.048, 0.066] & 0.009 [-0.077, 0.210] & n/a &  & no degradation declared & no degradation declared & patient \\
-CONCHv1.5 & near & reinhard & r₁ & AUROC & 0.761 → 0.752 & -0.008 [-0.018, 0.001] & -0.008 [-0.039, 0.015] & -17\% & -0.3 & does not work & no degradation declared & patient \\
-CONCHv1.5 & near & centring & r₁ & AUROC & 0.761 → 0.733 & -0.028 [-0.041, -0.016] & -0.028 [-0.077, -0.002] & -58\% & 6.6 & does not work & no degradation declared & patient \\
-CONCHv1.5 & near & combat & r₁ & AUROC & 0.761 → 0.727 & -0.033 [-0.049, -0.020] & -0.033 [-0.105, 0.001] & -69\% & 7.6 & does not work & no degradation declared & patient \\
-CONCHv1.5 & near & znorm & r₁ & std. risk, α = 0.1 & 0.068 → 0.099 & 0.031 [0.003, 0.062] & 0.031 [-0.012, 0.102] & -251\% &  & does not work & no degradation declared & patient \\
-CONCHv1.5 & near & znorm & r₁ & std. risk, α = 0.2 & 0.212 → 0.203 & -0.009 [-0.038, 0.017] & -0.009 [-0.072, 0.046] & 10\% &  & does not work & no degradation declared & patient \\
-CONCHv1.5 & near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & near & recal30 & r₁ & std. risk, α = 0.2 & 0.051 → 0.159 & 0.109 [0.021, 0.203] & 0.109 [0.023, 0.291] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & near & recal50 & r₁ & std. risk, α = 0.1 & 0.030 → 0.165 & 0.134 [0.024, 0.248] & 0.134 [0.021, 0.320] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & near & recal50 & r₁ & std. risk, α = 0.2 & 0.093 → 0.138 & 0.045 [-0.023, 0.111] & 0.045 [-0.032, 0.238] & n/a &  & no gap in this metric & no degradation declared & patient \\
-CONCHv1.5 & near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.105 → 0.293 & 0.188 [0.111, 0.267] & 0.188 [0.018, 0.263] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & very\_near & reinhard & r₁ & AUROC & 0.653 → 0.637 & -0.016 [-0.024, -0.009] & -0.016 [-0.042, 0.004] & -28\% & 0.0 & does not work & no degradation declared & patient \\
-CONCHv1.5 & very\_near & centring & r₁ & AUROC & 0.653 → 0.653 & 0.001 [-0.013, 0.013] & 0.001 [-0.034, 0.029] & 1\% & 9.0 & does not work & no degradation declared & patient \\
-CONCHv1.5 & very\_near & combat & r₁ & AUROC & 0.653 → 0.653 & -0.000 [-0.014, 0.013] & -0.000 [-0.052, 0.041] & -0\% & 9.4 & does not work & no degradation declared & patient \\
-CONCHv1.5 & very\_near & znorm & r₁ & std. risk, α = 0.1 & 0.049 → 0.034 & -0.015 [-0.061, 0.029] & -0.015 [-0.097, 0.091] & n/a &  & no gap in this metric & no degradation declared & patient \\
-CONCHv1.5 & very\_near & znorm & r₁ & std. risk, α = 0.2 & 0.133 → 0.162 & 0.029 [-0.006, 0.064] & 0.029 [-0.028, 0.115] & -100\% &  & does not work & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal30 & r₁ & std. risk, α = 0.2 & 0.026 → 0.080 & 0.053 [-0.023, 0.131] & 0.053 [-0.057, 0.210] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal50 & r₁ & std. risk, α = 0.2 & 0.076 → 0.062 & -0.014 [-0.077, 0.055] & -0.014 [-0.081, 0.061] & n/a &  & no gap in this metric & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-CONCHv1.5 & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & far & reinhard & r₃ & AUROC & 0.599 → 0.597 & -0.002 [-0.023, 0.019] & -0.002 [-0.044, 0.032] & -3\% & -2.5 & does not work & does not work & patient \\
-ResNet-50 & far & centring & r₃ & AUROC & 0.599 → 0.576 & -0.022 [-0.047, 0.001] & -0.022 [-0.073, 0.021] & -34\% & 1.9 & does not work & does not work & patient \\
-ResNet-50 & far & combat & r₃ & AUROC & 0.599 → 0.584 & -0.015 [-0.041, 0.011] & -0.015 [-0.069, 0.028] & -22\% & 3.1 & does not work & does not work & patient \\
-ResNet-50 & far & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & znorm & r₃ & std. risk, α = 0.2 & 0.248 → 0.497 & 0.248 [0.089, 0.409] & 0.248 [-0.014, 0.577] & -657\% &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & far & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & reinhard & r₃ & AUROC & 0.576 → 0.567 & -0.010 [-0.030, 0.010] & -0.010 [-0.061, 0.033] & -13\% & -1.1 & does not work & does not work & patient \\
-ResNet-50 & near & centring & r₃ & AUROC & 0.576 → 0.536 & -0.040 [-0.064, -0.015] & -0.040 [-0.095, 0.006] & -51\% & 4.2 & does not work & does not work & patient \\
-ResNet-50 & near & combat & r₃ & AUROC & 0.576 → 0.534 & -0.043 [-0.067, -0.017] & -0.043 [-0.103, 0.013] & -55\% & 5.7 & does not work & does not work & patient \\
-ResNet-50 & near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & znorm & r₃ & std. risk, α = 0.2 & 0.363 → 0.443 & 0.080 [-0.062, 0.215] & 0.080 [-0.250, 0.262] & -33\% &  & does not work & does not work & patient \\
-ResNet-50 & near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & near & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
-ResNet-50 & very\_near & reinhard & r₃ & AUROC & 0.573 → 0.569 & -0.005 [-0.024, 0.014] & -0.005 [-0.033, 0.032] & -11\% & -1.0 & does not work & no degradation declared & patient \\
-ResNet-50 & very\_near & centring & r₃ & AUROC & 0.573 → 0.568 & -0.005 [-0.026, 0.017] & -0.005 [-0.040, 0.044] & -13\% & 4.5 & does not work & no degradation declared & patient \\
-ResNet-50 & very\_near & combat & r₃ & AUROC & 0.573 → 0.562 & -0.011 [-0.034, 0.012] & -0.011 [-0.051, 0.036] & -27\% & 4.6 & does not work & no degradation declared & patient \\
-ResNet-50 & very\_near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & znorm & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-ResNet-50 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
-UNI2-h & far & reinhard & r₁ & AUROC & 0.897 → 0.895 & -0.002 [-0.008, 0.003] & -0.002 [-0.011, 0.011] & -18\% & -1.1 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & centring & r₁ & AUROC & 0.897 → 0.882 & -0.014 [-0.021, -0.008] & -0.014 [-0.034, 0.002] & -142\% & 2.1 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & combat & r₁ & AUROC & 0.897 → 0.882 & -0.015 [-0.022, -0.007] & -0.015 [-0.036, 0.005] & -143\% & 2.5 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & znorm & r₁ & std. risk, α = 0.1 & 0.024 → 0.153 & 0.130 [0.039, 0.228] & 0.130 [-0.022, 0.447] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & znorm & r₁ & std. risk, α = 0.2 & 0.102 → 0.205 & 0.104 [0.063, 0.142] & 0.104 [-0.008, 0.194] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal30 & r₁ & std. risk, α = 0.2 & 0.106 → 0.106 & 0.000 [-0.077, 0.079] & 0.000 [-0.088, 0.117] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal50 & r₁ & std. risk, α = 0.2 & 0.054 → 0.102 & 0.049 [-0.001, 0.106] & 0.049 [-0.007, 0.104] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & far & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.024 → 0.043 & 0.019 [-0.023, 0.064] & 0.019 [-0.093, 0.097] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & near & reinhard & r₁ & AUROC & 0.847 → 0.851 & 0.004 [-0.002, 0.009] & 0.004 [-0.009, 0.015] & 9\% & -0.4 & does not work & no degradation declared & cluster \\
-UNI2-h & near & centring & r₁ & AUROC & 0.847 → 0.817 & -0.030 [-0.040, -0.021] & -0.030 [-0.091, -0.006] & -74\% & 2.0 & does not work & no degradation declared & cluster \\
-UNI2-h & near & combat & r₁ & AUROC & 0.847 → 0.813 & -0.034 [-0.044, -0.024] & -0.034 [-0.099, -0.007] & -82\% & 2.0 & does not work & no degradation declared & cluster \\
-UNI2-h & near & znorm & r₁ & std. risk, α = 0.1 & 0.058 → 0.104 & 0.046 [0.008, 0.084] & 0.046 [-0.044, 0.142] & -1419\% &  & does not work & no degradation declared & cluster \\
-UNI2-h & near & znorm & r₁ & std. risk, α = 0.2 & 0.155 → 0.176 & 0.021 [-0.002, 0.045] & 0.021 [-0.047, 0.060] & -149\% &  & does not work & no degradation declared & cluster \\
-UNI2-h & near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-UNI2-h & near & recal30 & r₁ & std. risk, α = 0.2 & 0.090 → 0.193 & 0.102 [0.033, 0.174] & 0.102 [-0.005, 0.247] & n/a &  & no gap in this metric & no degradation declared & cluster \\
-UNI2-h & near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-UNI2-h & near & recal50 & r₁ & std. risk, α = 0.2 & 0.120 → 0.173 & 0.053 [0.004, 0.100] & 0.053 [-0.093, 0.237] & n/a &  & no gap in this metric & no degradation declared & cluster \\
-UNI2-h & near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-UNI2-h & near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.131 → 0.240 & 0.108 [0.053, 0.168] & 0.108 [-0.011, 0.195] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-UNI2-h & very\_near & reinhard & r₁ & AUROC & 0.781 → 0.784 & 0.003 [-0.003, 0.009] & 0.003 [-0.019, 0.020] & 14\% & -1.0 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & centring & r₁ & AUROC & 0.781 → 0.789 & 0.008 [0.001, 0.016] & 0.008 [-0.016, 0.070] & 39\% & 2.2 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & combat & r₁ & AUROC & 0.781 → 0.788 & 0.007 [-0.001, 0.015] & 0.007 [-0.020, 0.071] & 34\% & 2.2 & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & znorm & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & znorm & r₁ & std. risk, α = 0.2 & 0.094 → 0.122 & 0.028 [0.010, 0.047] & 0.028 [-0.007, 0.067] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal30 & r₁ & std. risk, α = 0.2 & 0.037 → 0.179 & 0.142 [0.015, 0.255] & 0.142 [-0.076, 0.503] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal50 & r₁ & std. risk, α = 0.2 & 0.036 → 0.151 & 0.115 [0.053, 0.181] & 0.115 [0.033, 0.222] & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & no degradation declared & no degradation declared & cluster \\
-UNI2-h & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.010 → 0.098 & 0.088 [0.037, 0.143] & 0.088 [0.000, 0.197] & n/a &  & no degradation declared & no degradation declared & cluster \\
-Virchow2 & far & reinhard & r₃ & AUROC & 0.723 → 0.725 & 0.001 [-0.008, 0.010] & 0.001 [-0.020, 0.024] & 2\% & -0.3 & does not work & no degradation declared & cluster \\
-Virchow2 & far & centring & r₃ & AUROC & 0.723 → 0.719 & -0.004 [-0.019, 0.011] & -0.004 [-0.041, 0.045] & -9\% & 2.4 & does not work & no degradation declared & cluster \\
-Virchow2 & far & combat & r₃ & AUROC & 0.723 → 0.718 & -0.005 [-0.022, 0.012] & -0.005 [-0.046, 0.058] & -10\% & 3.0 & does not work & no degradation declared & cluster \\
-Virchow2 & far & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & far & znorm & r₃ & std. risk, α = 0.2 & 0.210 → 0.450 & 0.240 [0.177, 0.301] & 0.240 [0.058, 0.460] & -248\% &  & does not work & no degradation declared & cluster \\
-Virchow2 & far & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & far & recal30 & r₃ & std. risk, α = 0.2 & 0.130 → 0.198 & 0.068 [0.005, 0.134] & 0.068 [-0.006, 0.193] & -206\% &  & does not work & no degradation declared & cluster \\
-Virchow2 & far & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & far & recal50 & r₃ & std. risk, α = 0.2 & 0.134 → 0.227 & 0.093 [0.007, 0.203] & 0.093 [0.000, 0.304] & -295\% &  & does not work & no degradation declared & cluster \\
-Virchow2 & far & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & far & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.067 → 0.103 & 0.036 [0.016, 0.058] & 0.036 [0.000, 0.099] & n/a &  & no gap in this metric & no degradation declared & cluster \\
-Virchow2 & near & reinhard & r₃ & AUROC & 0.766 → 0.766 & -0.001 [-0.008, 0.007] & -0.001 [-0.019, 0.014] & -1\% & -0.6 & does not work & no degradation declared & cluster \\
-Virchow2 & near & centring & r₃ & AUROC & 0.766 → 0.739 & -0.027 [-0.041, -0.014] & -0.027 [-0.069, -0.002] & -78\% & 3.5 & does not work & no degradation declared & cluster \\
-Virchow2 & near & combat & r₃ & AUROC & 0.766 → 0.737 & -0.030 [-0.044, -0.016] & -0.030 [-0.070, -0.003] & -84\% & 3.6 & does not work & no degradation declared & cluster \\
-Virchow2 & near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & near & znorm & r₃ & std. risk, α = 0.2 & 0.151 → 0.271 & 0.120 [0.067, 0.165] & 0.120 [-0.084, 0.224] & -241\% &  & does not work & no degradation declared & cluster \\
-Virchow2 & near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & near & recal30 & r₃ & std. risk, α = 0.2 & 0.069 → 0.136 & 0.067 [-0.028, 0.153] & 0.067 [-0.041, 0.266] & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & near & recal50 & r₃ & std. risk, α = 0.2 & 0.063 → 0.067 & 0.004 [-0.022, 0.028] & 0.004 [-0.028, 0.039] & n/a &  & no gap in this metric & no degradation declared & cluster \\
-Virchow2 & near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
-Virchow2 & near & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.111 → 0.163 & 0.052 [0.008, 0.095] & 0.052 [-0.020, 0.119] & -195\% &  & does not work & no degradation declared & cluster \\
-Virchow2 & very\_near & reinhard & r₃ & AUROC & 0.654 → 0.658 & 0.004 [-0.004, 0.012] & 0.004 [-0.011, 0.023] & 8\% & -0.9 & does not work & does not work & cluster \\
-Virchow2 & very\_near & centring & r₃ & AUROC & 0.654 → 0.656 & 0.001 [-0.014, 0.016] & 0.001 [-0.025, 0.079] & 3\% & 4.4 & does not work & does not work & cluster \\
-Virchow2 & very\_near & combat & r₃ & AUROC & 0.654 → 0.655 & 0.001 [-0.013, 0.015] & 0.001 [-0.023, 0.077] & 2\% & 4.8 & does not work & does not work & cluster \\
-Virchow2 & very\_near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & znorm & r₃ & std. risk, α = 0.2 & 0.382 → 0.177 & -0.205 [-0.263, -0.148] & -0.205 [-0.352, 0.047] & 85\% &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal30 & r₃ & std. risk, α = 0.2 & 0.146 → 0.065 & -0.081 [-0.205, 0.048] & -0.081 [-0.295, 0.077] & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal50 & r₃ & std. risk, α = 0.2 & 0.141 → 0.170 & 0.029 [-0.139, 0.186] & 0.029 [-0.117, 0.204] & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
-Virchow2 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.146 → 0.288 & 0.142 [0.047, 0.248] & 0.142 [0.025, 0.288] & n/a &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+CONCHv1.5 & far & reinhard & r₁ & AUROC & 0.805 → 0.794 & -0.011 [-0.018, -0.004] & -0.011 [-0.028, 0.007] & n/a &  & -0.1 & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & centring & r₁ & AUROC & 0.805 → 0.721 & -0.084 [-0.098, -0.070] & -0.084 [-0.148, -0.051] & n/a &  & 5.6 & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & combat & r₁ & AUROC & 0.805 → 0.730 & -0.074 [-0.088, -0.061] & -0.074 [-0.131, -0.045] & n/a &  & 6.5 & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & znorm & r₁ & std. risk, α = 0.1 & 0.118 → 0.274 & 0.157 [0.092, 0.224] & 0.157 [-0.024, 0.458] & -211\% & +0.6 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & znorm & r₁ & std. risk, α = 0.2 & 0.177 → 0.239 & 0.061 [0.019, 0.106] & 0.061 [-0.053, 0.200] & -136\% & -0.7 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -4.7 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal30 & r₁ & std. risk, α = 0.2 & 0.170 → 0.093 & -0.077 [-0.171, 0.023] & -0.077 [-0.195, 0.078] & 1417\% & -10.2 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -0.6 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal50 & r₁ & std. risk, α = 0.2 & 0.098 → 0.174 & 0.075 [0.014, 0.137] & 0.075 [-0.148, 0.264] & n/a & +3.0 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -4.7 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & far & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.115 → 0.124 & 0.009 [-0.048, 0.066] & 0.009 [-0.077, 0.210] & n/a & -10.1 &  & no degradation declared & no degradation declared & patient \\
+CONCHv1.5 & near & reinhard & r₁ & AUROC & 0.761 → 0.752 & -0.008 [-0.018, 0.001] & -0.008 [-0.039, 0.015] & -17\% &  & -0.3 & does not work & no degradation declared & patient \\
+CONCHv1.5 & near & centring & r₁ & AUROC & 0.761 → 0.733 & -0.028 [-0.041, -0.016] & -0.028 [-0.077, -0.002] & -58\% &  & 6.6 & does not work & no degradation declared & patient \\
+CONCHv1.5 & near & combat & r₁ & AUROC & 0.761 → 0.727 & -0.033 [-0.049, -0.020] & -0.033 [-0.105, 0.001] & -69\% &  & 7.6 & does not work & no degradation declared & patient \\
+CONCHv1.5 & near & znorm & r₁ & std. risk, α = 0.1 & 0.068 → 0.099 & 0.031 [0.003, 0.062] & 0.031 [-0.012, 0.102] & -251\% & -3.2 &  & does not work & no degradation declared & patient \\
+CONCHv1.5 & near & znorm & r₁ & std. risk, α = 0.2 & 0.212 → 0.203 & -0.009 [-0.038, 0.017] & -0.009 [-0.072, 0.046] & 10\% & -2.2 &  & does not work & no degradation declared & patient \\
+CONCHv1.5 & near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -12.8 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & near & recal30 & r₁ & std. risk, α = 0.2 & 0.051 → 0.159 & 0.109 [0.021, 0.203] & 0.109 [0.023, 0.291] & n/a & -23.9 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & near & recal50 & r₁ & std. risk, α = 0.1 & 0.030 → 0.165 & 0.134 [0.024, 0.248] & 0.134 [0.021, 0.320] & n/a & -11.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & near & recal50 & r₁ & std. risk, α = 0.2 & 0.093 → 0.138 & 0.045 [-0.023, 0.111] & 0.045 [-0.032, 0.238] & n/a & -20.3 &  & no gap in this metric & no degradation declared & patient \\
+CONCHv1.5 & near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -12.8 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.105 → 0.293 & 0.188 [0.111, 0.267] & 0.188 [0.018, 0.263] & n/a & -18.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & very\_near & reinhard & r₁ & AUROC & 0.653 → 0.637 & -0.016 [-0.024, -0.009] & -0.016 [-0.042, 0.004] & -28\% &  & 0.0 & does not work & no degradation declared & patient \\
+CONCHv1.5 & very\_near & centring & r₁ & AUROC & 0.653 → 0.653 & 0.001 [-0.013, 0.013] & 0.001 [-0.034, 0.029] & 1\% &  & 9.0 & does not work & no degradation declared & patient \\
+CONCHv1.5 & very\_near & combat & r₁ & AUROC & 0.653 → 0.653 & -0.000 [-0.014, 0.013] & -0.000 [-0.052, 0.041] & -0\% &  & 9.4 & does not work & no degradation declared & patient \\
+CONCHv1.5 & very\_near & znorm & r₁ & std. risk, α = 0.1 & 0.049 → 0.034 & -0.015 [-0.061, 0.029] & -0.015 [-0.097, 0.091] & n/a & +0.2 &  & no gap in this metric & no degradation declared & patient \\
+CONCHv1.5 & very\_near & znorm & r₁ & std. risk, α = 0.2 & 0.133 → 0.162 & 0.029 [-0.006, 0.064] & 0.029 [-0.028, 0.115] & -100\% & +0.6 &  & does not work & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -2.8 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal30 & r₁ & std. risk, α = 0.2 & 0.026 → 0.080 & 0.053 [-0.023, 0.131] & 0.053 [-0.057, 0.210] & n/a & -8.6 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -3.2 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal50 & r₁ & std. risk, α = 0.2 & 0.076 → 0.062 & -0.014 [-0.077, 0.055] & -0.014 [-0.081, 0.061] & n/a & -8.3 &  & no gap in this metric & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -2.8 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+CONCHv1.5 & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -13.1 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & far & reinhard & r₃ & AUROC & 0.599 → 0.597 & -0.002 [-0.023, 0.019] & -0.002 [-0.044, 0.032] & -3\% &  & -2.5 & does not work & does not work & patient \\
+ResNet-50 & far & centring & r₃ & AUROC & 0.599 → 0.576 & -0.022 [-0.047, 0.001] & -0.022 [-0.073, 0.021] & -34\% &  & 1.9 & does not work & does not work & patient \\
+ResNet-50 & far & combat & r₃ & AUROC & 0.599 → 0.584 & -0.015 [-0.041, 0.011] & -0.015 [-0.069, 0.028] & -22\% &  & 3.1 & does not work & does not work & patient \\
+ResNet-50 & far & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & znorm & r₃ & std. risk, α = 0.2 & 0.248 → 0.497 & 0.248 [0.089, 0.409] & 0.248 [-0.014, 0.577] & -657\% & -0.1 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -1.3 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -1.4 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & far & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -1.3 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & reinhard & r₃ & AUROC & 0.576 → 0.567 & -0.010 [-0.030, 0.010] & -0.010 [-0.061, 0.033] & -13\% &  & -1.1 & does not work & does not work & patient \\
+ResNet-50 & near & centring & r₃ & AUROC & 0.576 → 0.536 & -0.040 [-0.064, -0.015] & -0.040 [-0.095, 0.006] & -51\% &  & 4.2 & does not work & does not work & patient \\
+ResNet-50 & near & combat & r₃ & AUROC & 0.576 → 0.534 & -0.043 [-0.067, -0.017] & -0.043 [-0.103, 0.013] & -55\% &  & 5.7 & does not work & does not work & patient \\
+ResNet-50 & near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & znorm & r₃ & std. risk, α = 0.2 & 0.363 → 0.443 & 0.080 [-0.062, 0.215] & 0.080 [-0.250, 0.262] & -33\% & +0.3 &  & does not work & does not work & patient \\
+ResNet-50 & near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -0.9 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -1.1 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & near & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & -0.9 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & patient \\
+ResNet-50 & very\_near & reinhard & r₃ & AUROC & 0.573 → 0.569 & -0.005 [-0.024, 0.014] & -0.005 [-0.033, 0.032] & -11\% &  & -1.0 & does not work & no degradation declared & patient \\
+ResNet-50 & very\_near & centring & r₃ & AUROC & 0.573 → 0.568 & -0.005 [-0.026, 0.017] & -0.005 [-0.040, 0.044] & -13\% &  & 4.5 & does not work & no degradation declared & patient \\
+ResNet-50 & very\_near & combat & r₃ & AUROC & 0.573 → 0.562 & -0.011 [-0.034, 0.012] & -0.011 [-0.051, 0.036] & -27\% &  & 4.6 & does not work & no degradation declared & patient \\
+ResNet-50 & very\_near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & znorm & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal30 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal50 & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+ResNet-50 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.2 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & patient \\
+UNI2-h & far & reinhard & r₁ & AUROC & 0.897 → 0.895 & -0.002 [-0.008, 0.003] & -0.002 [-0.011, 0.011] & -18\% &  & -1.1 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & centring & r₁ & AUROC & 0.897 → 0.882 & -0.014 [-0.021, -0.008] & -0.014 [-0.034, 0.002] & -142\% &  & 2.1 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & combat & r₁ & AUROC & 0.897 → 0.882 & -0.015 [-0.022, -0.007] & -0.015 [-0.036, 0.005] & -143\% &  & 2.5 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & znorm & r₁ & std. risk, α = 0.1 & 0.024 → 0.153 & 0.130 [0.039, 0.228] & 0.130 [-0.022, 0.447] & n/a & +1.0 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & znorm & r₁ & std. risk, α = 0.2 & 0.102 → 0.205 & 0.104 [0.063, 0.142] & 0.104 [-0.008, 0.194] & n/a & +4.2 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -0.5 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal30 & r₁ & std. risk, α = 0.2 & 0.106 → 0.106 & 0.000 [-0.077, 0.079] & 0.000 [-0.088, 0.117] & n/a & -4.3 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -1.0 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal50 & r₁ & std. risk, α = 0.2 & 0.054 → 0.102 & 0.049 [-0.001, 0.106] & 0.049 [-0.007, 0.104] & n/a & +6.2 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -0.5 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & far & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.024 → 0.043 & 0.019 [-0.023, 0.064] & 0.019 [-0.093, 0.097] & n/a & -7.3 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & near & reinhard & r₁ & AUROC & 0.847 → 0.851 & 0.004 [-0.002, 0.009] & 0.004 [-0.009, 0.015] & 9\% &  & -0.4 & does not work & no degradation declared & cluster \\
+UNI2-h & near & centring & r₁ & AUROC & 0.847 → 0.817 & -0.030 [-0.040, -0.021] & -0.030 [-0.091, -0.006] & -74\% &  & 2.0 & does not work & no degradation declared & cluster \\
+UNI2-h & near & combat & r₁ & AUROC & 0.847 → 0.813 & -0.034 [-0.044, -0.024] & -0.034 [-0.099, -0.007] & -82\% &  & 2.0 & does not work & no degradation declared & cluster \\
+UNI2-h & near & znorm & r₁ & std. risk, α = 0.1 & 0.058 → 0.104 & 0.046 [0.008, 0.084] & 0.046 [-0.044, 0.142] & -1419\% & -0.7 &  & does not work & no degradation declared & cluster \\
+UNI2-h & near & znorm & r₁ & std. risk, α = 0.2 & 0.155 → 0.176 & 0.021 [-0.002, 0.045] & 0.021 [-0.047, 0.060] & -149\% & +0.4 &  & does not work & no degradation declared & cluster \\
+UNI2-h & near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -6.7 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+UNI2-h & near & recal30 & r₁ & std. risk, α = 0.2 & 0.090 → 0.193 & 0.102 [0.033, 0.174] & 0.102 [-0.005, 0.247] & n/a & -16.8 &  & no gap in this metric & no degradation declared & cluster \\
+UNI2-h & near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -3.3 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+UNI2-h & near & recal50 & r₁ & std. risk, α = 0.2 & 0.120 → 0.173 & 0.053 [0.004, 0.100] & 0.053 [-0.093, 0.237] & n/a & -10.3 &  & no gap in this metric & no degradation declared & cluster \\
+UNI2-h & near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & -6.7 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+UNI2-h & near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.131 → 0.240 & 0.108 [0.053, 0.168] & 0.108 [-0.011, 0.195] & n/a & -16.5 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+UNI2-h & very\_near & reinhard & r₁ & AUROC & 0.781 → 0.784 & 0.003 [-0.003, 0.009] & 0.003 [-0.019, 0.020] & 14\% &  & -1.0 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & centring & r₁ & AUROC & 0.781 → 0.789 & 0.008 [0.001, 0.016] & 0.008 [-0.016, 0.070] & 39\% &  & 2.2 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & combat & r₁ & AUROC & 0.781 → 0.788 & 0.007 [-0.001, 0.015] & 0.007 [-0.020, 0.071] & 34\% &  & 2.2 & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & znorm & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & znorm & r₁ & std. risk, α = 0.2 & 0.094 → 0.122 & 0.028 [0.010, 0.047] & 0.028 [-0.007, 0.067] & n/a & +1.9 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal30 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal30 & r₁ & std. risk, α = 0.2 & 0.037 → 0.179 & 0.142 [0.015, 0.255] & 0.142 [-0.076, 0.503] & n/a & -7.8 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal50 & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +3.2 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal50 & r₁ & std. risk, α = 0.2 & 0.036 → 0.151 & 0.115 [0.053, 0.181] & 0.115 [0.033, 0.222] & n/a & +2.6 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & no degradation declared & no degradation declared & cluster \\
+UNI2-h & very\_near & recal30\_pooled & r₁ & std. risk, α = 0.2 & 0.010 → 0.098 & 0.088 [0.037, 0.143] & 0.088 [0.000, 0.197] & n/a & -4.9 &  & no degradation declared & no degradation declared & cluster \\
+Virchow2 & far & reinhard & r₃ & AUROC & 0.723 → 0.725 & 0.001 [-0.008, 0.010] & 0.001 [-0.020, 0.024] & 2\% &  & -0.3 & does not work & no degradation declared & cluster \\
+Virchow2 & far & centring & r₃ & AUROC & 0.723 → 0.719 & -0.004 [-0.019, 0.011] & -0.004 [-0.041, 0.045] & -9\% &  & 2.4 & does not work & no degradation declared & cluster \\
+Virchow2 & far & combat & r₃ & AUROC & 0.723 → 0.718 & -0.005 [-0.022, 0.012] & -0.005 [-0.046, 0.058] & -10\% &  & 3.0 & does not work & no degradation declared & cluster \\
+Virchow2 & far & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & far & znorm & r₃ & std. risk, α = 0.2 & 0.210 → 0.450 & 0.240 [0.177, 0.301] & 0.240 [0.058, 0.460] & -248\% & -13.3 &  & does not work & no degradation declared & cluster \\
+Virchow2 & far & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & far & recal30 & r₃ & std. risk, α = 0.2 & 0.130 → 0.198 & 0.068 [0.005, 0.134] & 0.068 [-0.006, 0.193] & -206\% & +0.5 &  & does not work & no degradation declared & cluster \\
+Virchow2 & far & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & far & recal50 & r₃ & std. risk, α = 0.2 & 0.134 → 0.227 & 0.093 [0.007, 0.203] & 0.093 [0.000, 0.304] & -295\% & +8.3 &  & does not work & no degradation declared & cluster \\
+Virchow2 & far & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & far & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.067 → 0.103 & 0.036 [0.016, 0.058] & 0.036 [0.000, 0.099] & n/a & -6.1 &  & no gap in this metric & no degradation declared & cluster \\
+Virchow2 & near & reinhard & r₃ & AUROC & 0.766 → 0.766 & -0.001 [-0.008, 0.007] & -0.001 [-0.019, 0.014] & -1\% &  & -0.6 & does not work & no degradation declared & cluster \\
+Virchow2 & near & centring & r₃ & AUROC & 0.766 → 0.739 & -0.027 [-0.041, -0.014] & -0.027 [-0.069, -0.002] & -78\% &  & 3.5 & does not work & no degradation declared & cluster \\
+Virchow2 & near & combat & r₃ & AUROC & 0.766 → 0.737 & -0.030 [-0.044, -0.016] & -0.030 [-0.070, -0.003] & -84\% &  & 3.6 & does not work & no degradation declared & cluster \\
+Virchow2 & near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & near & znorm & r₃ & std. risk, α = 0.2 & 0.151 → 0.271 & 0.120 [0.067, 0.165] & 0.120 [-0.084, 0.224] & -241\% & -23.3 &  & does not work & no degradation declared & cluster \\
+Virchow2 & near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & near & recal30 & r₃ & std. risk, α = 0.2 & 0.069 → 0.136 & 0.067 [-0.028, 0.153] & 0.067 [-0.041, 0.266] & n/a & -24.6 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & near & recal50 & r₃ & std. risk, α = 0.2 & 0.063 → 0.067 & 0.004 [-0.022, 0.028] & 0.004 [-0.028, 0.039] & n/a & -11.3 &  & no gap in this metric & no degradation declared & cluster \\
+Virchow2 & near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & no degradation declared & cluster \\
+Virchow2 & near & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.111 → 0.163 & 0.052 [0.008, 0.095] & 0.052 [-0.020, 0.119] & -195\% & -9.5 &  & does not work & no degradation declared & cluster \\
+Virchow2 & very\_near & reinhard & r₃ & AUROC & 0.654 → 0.658 & 0.004 [-0.004, 0.012] & 0.004 [-0.011, 0.023] & 8\% &  & -0.9 & does not work & does not work & cluster \\
+Virchow2 & very\_near & centring & r₃ & AUROC & 0.654 → 0.656 & 0.001 [-0.014, 0.016] & 0.001 [-0.025, 0.079] & 3\% &  & 4.4 & does not work & does not work & cluster \\
+Virchow2 & very\_near & combat & r₃ & AUROC & 0.654 → 0.655 & 0.001 [-0.013, 0.015] & 0.001 [-0.023, 0.077] & 2\% &  & 4.8 & does not work & does not work & cluster \\
+Virchow2 & very\_near & znorm & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & znorm & r₃ & std. risk, α = 0.2 & 0.382 → 0.177 & -0.205 [-0.263, -0.148] & -0.205 [-0.352, 0.047] & 85\% & -8.7 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal30 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal30 & r₃ & std. risk, α = 0.2 & 0.146 → 0.065 & -0.081 [-0.205, 0.048] & -0.081 [-0.295, 0.077] & n/a & -1.9 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal50 & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal50 & r₃ & std. risk, α = 0.2 & 0.141 → 0.170 & 0.029 [-0.139, 0.186] & 0.029 [-0.117, 0.204] & n/a & +0.6 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.1 & nan → nan & – & – & n/a & +0.0 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
+Virchow2 & very\_near & recal30\_pooled & r₃ & std. risk, α = 0.2 & 0.146 → 0.288 & 0.142 [0.047, 0.248] & 0.142 [0.025, 0.288] & n/a & +4.6 &  & not computable (< 3 seeds with values on all sides) & not computable (< 3 seeds with values on all sides) & cluster \\
 \bottomrule
 \end{tabular}
 \end{table}

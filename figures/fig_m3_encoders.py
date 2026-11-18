@@ -45,6 +45,7 @@ from figlib import (ENCODER_NAMES, LEVEL_ORDER, OUT, ROOT, RQ2_DIR, SCORE_NAMES,
 
 ENCODERS = ["conch_v15", "resnet50", "uni2_h", "virchow2"]
 PRE_REGISTERED = {"conch_v15", "resnet50"}          # patient bootstrap primary (v2.6); the others: cluster
+PRE_REGISTERED_BASELINE = ["resnet50"]               # the ImageNet baseline (not a foundation model)
 LEVELS = ["far", "near", "very_near"]
 MAIN = ["r1", "r2", "r3"]
 POSTHOC = ROOT / "results" / "m4a_stage2" / "rq2_posthoc" / "sensitivity.csv"
@@ -172,8 +173,11 @@ def h6_rank_values(h: pd.DataFrame) -> list[dict]:
             if len(g) < 3:
                 continue
             ri = g.pathorob_ri.dropna()
+            fm = g.drop(index=[e for e in PRE_REGISTERED_BASELINE if e in g.index])
             rows.append({"level": lv, "score": sc, "n_encoders": len(g),
                          "spearman_seen_auroc_vs_delta": spearmanr(g.auroc_seen, g.delta_auroc).statistic,
+                         "spearman_seen_auroc_vs_delta_foundation_only": spearmanr(fm.auroc_seen, fm.delta_auroc).statistic
+                         if len(fm) >= 3 else np.nan,
                          "spearman_pathorob_ri_vs_delta": spearmanr(ri, g.delta_auroc.reindex(ri.index)).statistic
                          if len(ri) >= 3 else np.nan})
     return rows
@@ -190,10 +194,12 @@ def h6_rank(h: pd.DataFrame) -> pd.DataFrame:
             by_drop = g.delta_auroc.sort_values()
             v = next(x for x in h6_rank_values(h) if x["level"] == lv and x["score"] == sc)
             rho, rho_ri = v["spearman_seen_auroc_vs_delta"], v["spearman_pathorob_ri_vs_delta"]
+            rho_fm = v["spearman_seen_auroc_vs_delta_foundation_only"]
             rows.append({"Level": lv, "Score": SCORE_NAMES[sc], "Encoders": len(g),
                          "Best seen AUROC → worst": " > ".join(ENCODER_NAMES[e] for e in by_seen.index),
                          "Smallest ΔAUROC → largest": " < ".join(ENCODER_NAMES[e] for e in by_drop.index),
                          "Spearman ρ (seen AUROC, ΔAUROC)": f"{rho:+.2f}",
+                         "ρ, foundation models only (3)": f"{rho_fm:+.2f}" if np.isfinite(rho_fm) else "n/a",
                          "Spearman ρ (PathoROB RI, ΔAUROC), 3 encoders": f"{rho_ri:+.2f}" if np.isfinite(rho_ri) else "n/a"})
     return pd.DataFrame(rows)
 
@@ -235,9 +241,8 @@ def h6_figure(h: pd.DataFrame, inputs) -> None:
 def rq3_table(primary: dict) -> pd.DataFrame:
     p = pd.read_csv(STAGE3_DIR / "rq3" / "decisions.csv", dtype={"rule": str})
     c = pd.read_csv(STAGE3_DIR / "rq3" / "decisions_cluster.csv", dtype={"rule": str})
-    mp = pd.read_csv(STAGE3_DIR / "rq3" / "repair_metrics_cluster.csv", dtype={"rule": str, "score": str})
     k = ["encoder", "level", "repair", "score", "metric", "rule", "alpha"]
-    for d in (p, c, mp):
+    for d in (p, c):
         d["rule"] = d.rule.fillna("")
     m = p.merge(c[k + ["verdict", "stage2_declared", "diff_ci_low", "diff_ci_high"]], on=k, suffixes=("", "_cl"))
     rows = []
@@ -250,10 +255,13 @@ def rq3_table(primary: dict) -> pd.DataFrame:
                     target = "AUROC" if r.metric == "auroc" else f"std. risk, α = {r.alpha:g}"
                     rows.append({"Encoder": ENCODER_NAMES[e], "Level": lv, "Repair": rep,
                                  "Score": SCORE_NAMES[r.score], "Target": target,
-                                 "None → repaired": f"{r.none:.3f} → {r.repaired:.3f}",
+                                 "None → repaired": f"{r.none:.3f} → {r.repaired:.3f}"
+                                 if np.isfinite(r.none) and np.isfinite(r.repaired) else "–",
                                  "Change, patient CI": fmt_ci(r["diff"], r.diff_ci_low, r.diff_ci_high),
                                  "Change, cluster CI": fmt_ci(r["diff"], r.diff_ci_low_cl, r.diff_ci_high_cl),
                                  "Gap closed": f"{r.gap_closed:.0%}" if np.isfinite(r.gap_closed) else "n/a",
+                                 "Std. coverage change (pts)": f"{100 * r.coverage_std_change:+.1f}"
+                                 if np.isfinite(r.coverage_std_change) else "",
                                  "Top-5 acc. loss (pts)": f"{100 * r.closed_set_loss_top5_accuracy:.1f}"
                                  if r.metric == "auroc" else "",
                                  "Verdict, patient": r.verdict, "Verdict, cluster": r.verdict_cl,
@@ -286,17 +294,17 @@ def main() -> int:
                "the published robustness index on TCGA 2x2 (Kömen et al., arXiv preprint v1, Table 8; ResNet-50 not "
                "reported; external input, configs/pathorob_robustness.yaml).")
     save_table(h6_rank(h), "m3_h6_rank", __file__, h_in,
-               "H6, descriptive: encoder order by seen-site AUROC and by ΔAUROC per level and score. A negative Spearman "
-               "ρ (seen AUROC, ΔAUROC) means better seen-site encoders drop less; with 4 (or 3) encoders ρ is "
-               "descriptive only (no test).")
+               "H6, descriptive (post hoc summary; §13 gives no H6 decision rule): encoder order by seen-site AUROC and "
+               "by ΔAUROC per level and score. A negative Spearman ρ (seen AUROC, ΔAUROC) means better seen-site "
+               "encoders drop less; with 4 (or 3) encoders ρ has no inferential weight. No paired between-encoder "
+               "comparison of ΔAUROC is made here.")
     use_style()
     h6_figure(h, h_in)
     pfile = OUT / "primary_score.json"
     primary = json.loads(pfile.read_text(encoding="utf-8"))["primary_score"]
     if (STAGE3_DIR / "rq3" / "decisions_cluster.csv").is_file():
         save_table(rq3_table(primary), "m3_rq3", __file__,
-                   [STAGE3_DIR / "rq3" / f for f in ("decisions.csv", "decisions_cluster.csv",
-                                                     "repair_metrics_cluster.csv")] + [pfile],
+                   [STAGE3_DIR / "rq3" / f for f in ("decisions.csv", "decisions_cluster.csv")] + [pfile],
                    "RQ3 on each encoder's primary score (§5), four encoders, both CI types (v2.6). Verdicts per "
                    "bootstrap use the Stage 2 cells declared under that bootstrap; the RQ3 rule itself uses point "
                    "estimates (gap closed ≥ 50%, ≤ 2 points closed-set loss).")
