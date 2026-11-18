@@ -157,6 +157,7 @@ def h6_table(h: pd.DataFrame) -> pd.DataFrame:
                 rows.append({"Encoder": ENCODER_NAMES[e], "Level": lv, "Score": SCORE_NAMES[sc],
                              "AUROC seen": f"{r.auroc_seen:.3f}", "AUROC unseen": f"{r.auroc_unseen:.3f}",
                              "ΔAUROC = drop in (AUROC − 0.5) [cluster CI]": fmt_ci(r.delta_auroc, r.cl_low, r.cl_high),
+                             "Patient CI": f"[{r.ci_low:.3f}, {r.ci_high:.3f}]",
                              "Share of margin lost": f"{r.share_lost:.2f}" if np.isfinite(r.share_lost) else "n/a",
                              "PathoROB RI (TCGA 2x2)": f"{r.pathorob_ri:.3f}" if np.isfinite(r.pathorob_ri) else "not reported"})
     return pd.DataFrame(rows)
@@ -281,7 +282,7 @@ def main() -> int:
     h_in = rq2_in + [PATHOROB]
     save_table(h6_table(h), "m3_h6", __file__, h_in,
                "H6 (§13 v2.5), four encoders, v2.3 splits. ΔAUROC = seen − unseen = the drop in (AUROC − 0.5); 95% "
-               "hospital-cluster bootstrap CI (v2.6). Share of margin lost = ΔAUROC / (AUROC_seen − 0.5). PathoROB RI = "
+               "hospital-cluster bootstrap CI (v2.6, primary for H6) and patient bootstrap CI. Share of margin lost = ΔAUROC / (AUROC_seen − 0.5). PathoROB RI = "
                "the published robustness index on TCGA 2x2 (Kömen et al., arXiv preprint v1, Table 8; ResNet-50 not "
                "reported; external input, configs/pathorob_robustness.yaml).")
     save_table(h6_rank(h), "m3_h6_rank", __file__, h_in,
