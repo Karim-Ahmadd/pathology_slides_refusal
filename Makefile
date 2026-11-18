@@ -154,6 +154,7 @@ stage3-patient: dirs
 # M4b follow-up (v2.6 §9, supplement): ORACLE diagnosis-balanced centring (uses Group B labels; not a repair), CPU ~25 min
 oracle-centring: dirs
 	$(RUN) $(IMAGE) python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
+	$(RUN) $(IMAGE) python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle --norm-diagnostic
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs
