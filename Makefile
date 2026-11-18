@@ -28,7 +28,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
-        reinhard-encode stage3-patient oracle-centring
+        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23
 
 dirs:
 	@mkdir -p data weights features results
@@ -163,6 +163,47 @@ stage3-patient: dirs
 oracle-centring: dirs
 	$(RUN) $(IMAGE) python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
 	$(RUN) $(IMAGE) python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle --norm-diagnostic
+
+# M3 (GPU): UNI2-h and Virchow2 weights (pinned, SHA-256 checked; ~5.2 GB, resumable), full PathoROB-TCGA extraction
+# (~30-50 min each on an RTX 3050 Ti), the 10-tile re-extraction check, Reinhard re-encoding + identity control
+M3_ENCODERS ?= uni2_h virchow2
+m3-weights: dirs
+	$(RUN) $(ENV_FLAGS) $(IMAGE) python scripts/download_weights.py $(foreach e,$(M3_ENCODERS),configs/encoders/$(e).yaml)
+m3-extract: dirs
+	for e in $(M3_ENCODERS); do \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/extract_features.py --encoder configs/encoders/$$e.yaml \
+	        --dataset tcga --num-workers 4 --run-id m3_extract_$${e}_tcga_full || exit 1; \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$$e.yaml \
+	        --dataset tcga --n 10 --seed 0 --run-id m3_check_$${e}_tcga || exit 1; \
+	done
+	$(MAKE) reinhard-encode REINHARD_ENCODERS="$(M3_ENCODERS)"
+
+# M3 (CPU, cached features): Stage 1 for the new encoders and the 4-encoder summary, then the primary score (§5; must
+# be added to configs/m4b_stage3.yaml primary_score before m3-stage23), then Stage 2 / 4x4 / RQ2 / post hoc,
+# Stage 3 (all repairs incl. Reinhard), RQ3 (patient + cluster bootstrap) and the oracle check for all four encoders.
+m3-stage1: dirs
+	for e in $(M3_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/run_stage1_patient.py --config configs/m2b_stage1.yaml --encoder $$e || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m2b_stage1.yaml
+	$(RUN) $(IMAGE) python figures/primary_score.py
+m3-stage23: dirs
+	for e in $(M3_ENCODERS); do \
+	    for c in m4a_stage2 m4a_tcga4x4; do \
+	        $(RUN) $(IMAGE) python scripts/run_stage2_patient.py --config configs/$$c.yaml --encoder $$e || exit 1; \
+	    done; \
+	done
+	$(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m4a_stage2.yaml
+	for d in seen unseen unseen_gpcc_jhu; do \
+	    $(RUN) $(IMAGE) python scripts/summarise_stage1.py --config configs/m4a_tcga4x4.yaml --out-dir results/m4a_tcga4x4/$$d || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/rq2_stage2.py --config configs/m4a_stage2.yaml
+	$(RUN) $(IMAGE) python scripts/rq2_posthoc.py --config configs/m4a_posthoc.yaml
+	for e in $(M3_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder $$e || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
+	$(MAKE) oracle-centring
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs
