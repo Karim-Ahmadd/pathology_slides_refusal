@@ -1,0 +1,10 @@
+{
+  "run_id": "m4a_tcga4x4/seen/uni2_h",
+  "git_commit": "200bb86daa615d1d7e792544a31cbbf3fb59653d",
+  "git_dirty": false,
+  "code_sha256": "d0ab749bba3042fe1a164486229970cb64d6db02ff597d4b8111da5baf23c9de",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-18T06:22:47+00:00",
+  "host": "de90f82c105f",
+  "python": "3.11.10"
+}

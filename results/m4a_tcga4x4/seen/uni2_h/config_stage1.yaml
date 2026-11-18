@@ -1,0 +1,89 @@
+splits:
+  hospitals: configs/hospitals_tcga.yaml
+  diagnoses: configs/diagnoses_tcga.yaml
+  diagnoses_4x4:
+  - Breast_invasive_carcinoma
+  - Colon_adenocarcinoma
+  - Lung_adenocarcinoma
+  - Lung_squamous_cell_carcinoma
+  group_a_centres:
+  - Asterand
+  - Christiana Healthcare
+  - Roswell Park
+  - University of Pittsburgh
+  group_b_centres:
+  - Cureline
+  - Greater Poland Cancer Center
+  - International Genomics Consortium
+  - Johns Hopkins
+  match_shares:
+    archive: 0.6
+    calibration: 0.2
+    test_seen: 0.2
+  nomatch_shares:
+    calibration: 0.5
+    test_seen: 0.5
+title: M4a confound-free check, TCGA 4x4 design at patient level
+unit: patient
+dataset: tcga
+splits_dir: results/splits_4x4
+levels:
+- ho_BRCA
+- ho_COAD
+- ho_LUAD
+- ho_LUSC
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+features_root: features
+similarity_block_patients: 32
+k: 5
+scores:
+- r1
+- r2
+- r2_plain
+- r3
+- r3_rank
+- maha
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  alt_coverage_start: 0.3
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules:
+  - risk_controlled_cov30
+  - risk_controlled_nmin
+  - sgr
+  - handset_no_early_stop
+maha:
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000
+  seed: 2026
+stage1_dir: null
+write_seen: true
+unseen_hospital_variants:
+  gpcc_jhu:
+  - Greater Poland Cancer Center
+  - Johns Hopkins
+out_dir: results/m4a_tcga4x4
