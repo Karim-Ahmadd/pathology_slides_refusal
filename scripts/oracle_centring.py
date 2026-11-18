@@ -11,7 +11,12 @@ for the oracle repair vs no repair; plain centring comes from results/m4b_stage3
 
 Writes <out_dir>/oracle_centring_dx/<encoder>/per_query/<split>.csv.gz and <out_dir>/oracle_metrics.csv.
 
+Norm diagnostic (--norm-diagnostic; v2.7 follow-up): per encoder x split x Group B hospital, how far the oracle μ_B
+moves from the plain μ_B relative to the plain centring shift: ‖μ_B,oracle − μ_B,plain‖ / ‖μ_B,plain − μ_A‖
+(tile means of the L2-normalised embeddings, as the repairs use them) -> <out_dir>/norm_diagnostic.csv.
+
     python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle
+    python scripts/oracle_centring.py --config configs/m4b_stage3.yaml --out-dir results/m4b_stage3_oracle --norm-diagnostic
 """
 
 from __future__ import annotations
@@ -87,6 +92,33 @@ def run_encoder(cfg: dict, data_cfg: dict, enc: str, out: Path) -> None:
         print(f"{enc} {name}: {len(uns)} Group B patients", flush=True)
 
 
+def norm_diagnostic(cfg: dict, data_cfg: dict, enc: str) -> list[dict]:
+    """‖μ_B,oracle − μ_B,plain‖ and ‖μ_B,plain − μ_A‖ per split x Group B hospital (§9 oracle; uses Group B labels)."""
+    meta = load_tile_metadata(data_cfg["root"], cfg["dataset"]).sort_values("tile_id", kind="mergesort").reset_index(drop=True)
+    ids, x = FeatureStore(cfg["features_root"], enc, cfg["dataset"]).load(meta.tile_id.tolist())
+    assert ids == meta.tile_id.tolist()
+    x = l2_normalise(x).astype(np.float64)
+    labels = meta.label.to_numpy()
+    rows = []
+    for name in [f"{lv}_seed{s}" for lv in cfg["levels"] for s in cfg["seeds"]]:
+        level, seed = name.rsplit("_seed", 1)
+        split = pd.read_csv(Path(cfg["splits_dir"]) / f"{name}.csv", dtype={"cal_tile_id": str}).set_index("patient_id")
+        role = meta.patient_id.map(split.role).to_numpy()
+        hosp = meta.patient_id.map(split.hospital).to_numpy()
+        mu_a = x[role == "archive"].mean(axis=0)                       # as in centring: archive tile mean
+        for h in sorted(np.unique(hosp[role == "test_unseen"])):
+            m = (role == "test_unseen") & (hosp == h)
+            lab = labels[m]
+            mu_plain = x[m].mean(axis=0)
+            mu_or = np.mean([x[m][lab == d].mean(axis=0) for d in np.unique(lab)], axis=0)
+            shift, move = np.linalg.norm(mu_plain - mu_a), np.linalg.norm(mu_or - mu_plain)
+            rows.append({"encoder": enc, "split": name, "level": level, "seed": int(seed), "hospital": h,
+                         "n_tiles": int(m.sum()), "n_patients": int(meta.patient_id[m].nunique()),
+                         "n_diagnoses": int(len(np.unique(lab))), "norm_plain_shift": shift,
+                         "norm_oracle_move": move, "ratio": move / shift})
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/m4b_stage3.yaml")
@@ -95,11 +127,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n-boot", type=int)
     ap.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 1))
     ap.add_argument("--analysis-only", action="store_true", help="reuse the per-query files under --out-dir")
+    ap.add_argument("--norm-diagnostic", action="store_true", help="only the μ_B norm diagnostic")
+    ap.add_argument("--encoders", nargs="+", help="default: every encoder in the config's primary_score")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     data_cfg = yaml.safe_load(Path(args.data_config).read_text(encoding="utf-8"))
     out = Path(args.out_dir)
-    encoders = sorted(cfg["primary_score"])
+    encoders = sorted(args.encoders or cfg["primary_score"])
+    if args.norm_diagnostic:
+        start_run((out / "norm_diagnostic").relative_to("results").as_posix(), {"oracle_norm_diagnostic": cfg},
+                  results_root="results")
+        rows = [r for e in encoders for r in norm_diagnostic(cfg, data_cfg, e)]
+        pd.DataFrame(rows).to_csv(out / "norm_diagnostic.csv", index=False, float_format="%.6g", lineterminator="\n")
+        print(f"wrote {out / 'norm_diagnostic.csv'}")
+        return 0
     if not args.analysis_only:
         for enc in encoders:
             run_encoder(cfg, data_cfg, enc, out)
