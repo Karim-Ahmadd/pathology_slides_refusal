@@ -427,3 +427,23 @@ def test_risk_coverage_weighted():
     cov, risk = risk_coverage_weighted([0.9, 0.9, 0.5], [False, True, True], [1, 2, 1])   # ties grouped
     np.testing.assert_allclose(cov, [0.75, 1.0])
     np.testing.assert_allclose(risk, [2 / 3, 0.75])
+
+
+def test_holm_adjust_hand_computed():
+    from refusal.metrics import holm_adjust
+    # sorted 0.01, 0.02, 0.04, 0.30 -> 4*0.01, 3*0.02, max(0.06, 2*0.04), max(0.08, 1*0.30)
+    got = holm_adjust([0.04, 0.01, 0.30, 0.02])
+    np.testing.assert_allclose(got, [0.08, 0.04, 0.30, 0.06])
+    np.testing.assert_allclose(holm_adjust([0.5, 0.6]), [1.0, 1.0])     # capped at 1, monotone
+    got = holm_adjust([np.nan, 0.01, 0.03])                              # NaN not counted in the family
+    assert np.isnan(got[0])
+    np.testing.assert_allclose(got[1:], [0.02, 0.03])
+
+
+def test_bootstrap_p_two_sided_hand_computed():
+    from refusal.metrics import bootstrap_p_two_sided
+    # 9 replicates, 1 <= 0, 8 >= 0: p = 2 * (1 + 1) / 10 = 0.4
+    assert bootstrap_p_two_sided([-1, 1, 2, 3, 4, 5, 6, 7, 8]) == pytest.approx(0.4)
+    assert bootstrap_p_two_sided(np.ones(99)) == pytest.approx(2 / 100)    # all positive: smallest possible p
+    assert bootstrap_p_two_sided([-1, 1]) == 1.0
+    assert np.isnan(bootstrap_p_two_sided([np.nan]))

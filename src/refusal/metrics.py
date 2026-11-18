@@ -460,3 +460,36 @@ def select_threshold_sgr(
         else:
             hi = mid - 1  # fails: search stricter (mid > lo, so hi >= lo)
     return best
+
+
+# ---------------------------------------------------------------------------
+# Paired bootstrap tests (methodology v2.8 §13, H6: post hoc)
+# ---------------------------------------------------------------------------
+def bootstrap_p_two_sided(replicates: ArrayLike) -> float:
+    """Two-sided bootstrap p-value for "the difference is 0" from replicates of a paired difference.
+
+    p = min(1, 2 · min((1 + #{D_b ≤ 0}) / (B + 1), (1 + #{D_b ≥ 0}) / (B + 1))), non-finite replicates dropped.
+    The +1 keeps p > 0 with B replicates (smallest possible p = 2 / (B + 1)).
+    """
+    d = np.asarray(replicates, dtype=float)
+    d = d[np.isfinite(d)]
+    if d.size == 0:
+        return float("nan")
+    b = d.size
+    lo = (1 + np.sum(d <= 0)) / (b + 1)
+    hi = (1 + np.sum(d >= 0)) / (b + 1)
+    return float(min(1.0, 2 * min(lo, hi)))
+
+
+def holm_adjust(p_values: ArrayLike) -> np.ndarray:
+    """Holm step-down adjusted p-values (family-wise error), in the input order; NaN stays NaN and is not counted."""
+    p = np.asarray(p_values, dtype=float)
+    out = np.full(p.shape, np.nan)
+    ok = np.flatnonzero(np.isfinite(p))
+    m = ok.size
+    if m == 0:
+        return out
+    order = ok[np.argsort(p[ok], kind="mergesort")]
+    adj = np.minimum(1.0, np.maximum.accumulate((m - np.arange(m)) * p[order]))
+    out[order] = adj
+    return out

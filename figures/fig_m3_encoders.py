@@ -21,6 +21,9 @@ Outputs:
                        with the cluster CI, share of the above-chance margin lost, PathoROB RI (TCGA 2x2)
   m3_h6_rank           table: H6, per level x score: encoders ordered by seen AUROC, by ΔAUROC, and Spearman ρ between
                        seen AUROC and ΔAUROC over the four encoders (descriptive; n = 4)
+  m3_h6_pairs          table: H6 test (v2.8, POST HOC): paired encoder differences of ΔAUROC and of the share of margin
+                       lost, each encoder on its primary score, hospital-cluster bootstrap with shared replicates,
+                       raw and Holm-adjusted p over the 6 pairs per level x metric (results/m3_h6_pairs, scripts/h6_pairs.py)
   m3_h6                figure: ΔAUROC (cluster CI) against seen AUROC, per level, primary-score-independent (r₁, r₂, r₃)
   m3_rq3               table: RQ3 on each encoder's primary score: repaired − none (patient and cluster CIs), gap closed,
                        closed-set loss, verdict under each bootstrap
@@ -50,6 +53,7 @@ LEVELS = ["far", "near", "very_near"]
 MAIN = ["r1", "r2", "r3"]
 POSTHOC = ROOT / "results" / "m4a_stage2" / "rq2_posthoc" / "sensitivity.csv"
 PATHOROB = ROOT / "configs" / "pathorob_robustness.yaml"
+H6_PAIRS = ROOT / "results" / "m3_h6_pairs" / "pairs.csv"
 MIN_SEEDS = 3
 
 
@@ -204,6 +208,20 @@ def h6_rank(h: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def h6_pairs_table(p: pd.DataFrame) -> pd.DataFrame:
+    """v2.8 H6 test: one row per level x metric x encoder pair (A − B; positive = A loses more)."""
+    names = {"delta_auroc": "ΔAUROC", "share_lost": "Share of margin lost"}
+    rows = []
+    for r in p.itertuples():
+        rows.append({"Level": r.level, "Metric": names[r.metric],
+                     "A (score)": f"{ENCODER_NAMES[r.encoder_a]} ({SCORE_NAMES[r.score_a]})",
+                     "B (score)": f"{ENCODER_NAMES[r.encoder_b]} ({SCORE_NAMES[r.score_b]})",
+                     "A": f"{r.value_a:+.3f}", "B": f"{r.value_b:+.3f}",
+                     "A − B [cluster 95% CI]": f"{r.difference:+.3f} [{r.ci_low:+.3f}, {r.ci_high:+.3f}]",
+                     "p (raw)": f"{r.p_raw:.3f}", "p (Holm, 6 pairs)": f"{r.p_holm:.3f}"})
+    return pd.DataFrame(rows)
+
+
 def h6_figure(h: pd.DataFrame, inputs) -> None:
     import matplotlib.pyplot as plt
     encs = _present(h.encoder)
@@ -298,6 +316,15 @@ def main() -> int:
                "by ΔAUROC per level and score. A negative Spearman ρ (seen AUROC, ΔAUROC) means better seen-site "
                "encoders drop less; with 4 (or 3) encoders ρ has no inferential weight. No paired between-encoder "
                "comparison of ΔAUROC is made here.")
+    assert H6_PAIRS.is_file(), f"missing {H6_PAIRS} (make h6-pairs)"
+    if True:
+        pairs = pd.read_csv(H6_PAIRS)
+        save_table(h6_pairs_table(pairs), "m3_h6_pairs", __file__, [H6_PAIRS],
+                   "H6 test (POST HOC, v2.8 §13; the descriptive ρ summaries were seen first): paired differences between "
+                   "encoders, each on its primary score (§5), of the cross-site drop ΔAUROC (= drop in AUROC − 0.5) and of "
+                   "the share of the seen above-chance margin lost. Hospital-cluster bootstrap with replicates shared by "
+                   f"all encoders ({int(pairs.n_boot.iloc[0])} replicates), percentile 95% CI (not multiplicity-adjusted), "
+                   "two-sided bootstrap p, Holm-adjusted over the 6 pairs per level × metric. Positive = A loses more.")
     use_style()
     h6_figure(h, h_in)
     pfile = OUT / "primary_score.json"

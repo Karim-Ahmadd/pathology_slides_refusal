@@ -297,3 +297,85 @@ UNI2-h's embedding is the most stain-sensitive of the four.
   - a fresh clone reproduces every figure, table and `paper_numbers.json` byte for byte;
   - every report number it checked matches;
   - commit order confirms each primary score was committed before that encoder's Stage 2.
+
+## M3 addendum (methodology v2.8; 2026-11-19)
+Both analyses are **post hoc** (v2.8): the H6 ρ summaries and the per-cell RQ1 results above were seen first. No Stage 1–3 rerun; everything comes from committed per-query files.
+
+### Decisions applied (prompts/next.md)
+- **RQ2 wording:** cross-site degradation for the foundation models is **not established under the hospital-cluster bootstrap (point estimates mostly positive)**.
+  - UNI2-h and Virchow2 each have 1 of 12 cells declared under the cluster bootstrap (primary for them); CONCHv1.5 has 0 of 12.
+  - The ΔAUROC point estimates are positive in 11 of 12 (UNI2-h) and 10 of 12 (Virchow2) cells.
+  - The patient-bootstrap results (7, 8 and 9 of 12 cells for UNI2-h, Virchow2 and CONCHv1.5) are evidence **within this pool of 17 Group B hospitals** only.
+  - ResNet-50 keeps 5 of 12 cells under the cluster bootstrap.
+- **UNI2-h and Reinhard:** one sentence for the paper. Reinhard moves UNI2-h's features the most of the four encoders (mean cosine 0.949), but its retrieval and refusal do not change.
+- **Supplement only:** Virchow2 r₁ as a primary-score sensitivity; the Virchow2 very_near Z-norm cell.
+- **PathoROB robustness index:** you are checking it against the published version.
+
+### H6 test (`figures/out/m3_h6_pairs.md`; `scripts/h6_pairs.py`, `results/m3_h6_pairs/`)
+- **Method (v2.8):**
+  - Each encoder on its primary score: CONCHv1.5 r₁, ResNet-50 r₃, UNI2-h r₁, Virchow2 r₃.
+  - Per level, the cross-site drop is ΔAUROC (= drop in AUROC − 0.5) and the share of the seen above-chance margin lost.
+  - For each of the 6 encoder pairs, the difference A − B is bootstrapped with the hospital-cluster bootstrap, using replicates shared by all encoders, so the differences are paired.
+  - The replicates are exactly those of `rq2_posthoc.py`: the script asserts that each encoder's own ΔAUROC and cluster CI equal the committed `sensitivity.csv`, and they do.
+  - Reported: 95% percentile CI, two-sided bootstrap p, and p Holm-adjusted over the 6 pairs per level × metric (1000 replicates; smallest possible p = 0.002).
+- **Result: no pair of encoders differs in its cross-site drop after Holm correction**, at any level, for either metric.
+  - ΔAUROC: the smallest Holm-adjusted p is 0.34 (far, CONCHv1.5 − ResNet-50 = −0.083 [−0.196, +0.001]). No unadjusted CI excludes 0.
+  - Share of margin lost: the smallest Holm-adjusted p values are 0.072 (far) and 0.096 (near), both ResNet-50 − UNI2-h (+0.37 [+0.12, +0.75] and +0.40 [+0.08, +0.96]).
+  - Unadjusted CIs exclude 0 in 5 of 18 share-of-margin pairs, all ResNet-50 vs a foundation model at far or near (ResNet-50 loses more). They do not survive Holm.
+- **H6 statement for the paper:** "With four encoders and 17 unseen hospitals, the cross-site AUROC drop could not be shown to differ between encoders (paired hospital-cluster bootstrap, Holm over six pairs, post hoc). The ImageNet baseline tends to lose the largest share of its above-chance margin, but this does not survive multiplicity correction. The ρ summaries are descriptive only."
+  - H6 is therefore **not supported**: better seen-site encoders are not shown to degrade less.
+
+### RQ1 guarantee check at small answered sets (`figures/out/rq1_rule_pooled_errors.md`; `figures/table_rq1_guarantee.py`)
+- **Method (v2.8):**
+  - Per track, encoder, α and rule, all certified runs (seed × level × r₁/r₂/r₃) that answer at least one test query are pooled.
+  - **Pooled:** Σ errors / Σ answered, with the two-sided Clopper–Pearson 95% CI that v2.8 names.
+    - That CI is only nominal. The same patients are answered in several runs (seeds, levels, r₁/r₂/r₃; e.g. UNI2-h α = 20%: 8,407 answers from 1,576 patients), and CP treats repeated answers as independent.
+    - So I added a patient-cluster bootstrap 95% CI: one Poisson(1) count per patient, shared by all runs, with the n_boot and seed of `rq2_stage2.py`. This CI decides "below α" (upper end ≤ α), "above α" (lower end > α) or "includes α".
+  - **Per run:** a failure only if the lower end of the two-sided CP 95% CI of that run's test risk exceeds α (my choice of level; see open question A2).
+  - Counts are recomputed from the per-query files and match `split_metrics.csv` (asserted in code).
+- **Tile track:** the risk-controlled rule certifies no run at any α (CONCHv1.5, ResNet-50), so there is nothing to check there. The hand-set rule's 4 CONCHv1.5 runs at α = 20% have pooled risk 0.232 [0.207, 0.257] (tiles resampled by patient), above α.
+- **Patient track, risk-controlled rule:**
+  - **No run fails** under the per-run CP criterion, for any encoder at any α.
+  - **The pooled risk is never above α.** It is below α in every cell except α = 5% for UNI2-h and Virchow2, where the CI includes α. The CIs below are the patient-cluster CIs.
+
+    | Encoder | α = 5%: runs, median answered, pooled risk | α = 10% | α = 20% |
+    |---|---|---|---|
+    | CONCHv1.5 | 3 runs, 54 patients, 2/173 = 0.012 [0.000, 0.031] | 18, 66, 0.057 [0.040, 0.075] | 56, 114, 0.118 [0.106, 0.132] |
+    | ResNet-50 | not certifiable | not certifiable | 4, 51, 0.147 [0.101, 0.196] |
+    | UNI2-h | 5 runs, 65 patients, 14/331 = 0.042 [0.023, 0.065] | 20, 74, 0.059 [0.046, 0.075] | 64, 144, 0.129 [0.116, 0.142] |
+    | Virchow2 | 3 runs, 68 patients, 6/215 = 0.028 [0.009, 0.052] | 9, 66, 0.056 [0.039, 0.075] | 43, 128, 0.128 [0.113, 0.144] |
+
+- **This revises the α = 5% reading in the Summary above.**
+  - UNI2-h's 2 of 5 "failures" at α = 5% are runs with about 60 answered patients each. Neither run's CP lower bound exceeds 5%, and the pooled risk of all 5 runs is 4.2%.
+  - So the raw failures are consistent with test-sample noise. The data do not show the guarantee failing at α = 5%. But with 3–5 certified runs and 54–68 answered patients per run, they cannot confirm it either.
+- **Hand-set rule, for comparison:**
+  - Its pooled risk is close to α (CI includes α) at α = 5% and 10% for every foundation model, and it is above α for ResNet-50 at α = 10% (0.147 [0.101, 0.196]).
+  - Per-run CP failures: 0–4 runs per cell, e.g. Virchow2 α = 10% 4/30, UNI2-h α = 5% 3/28. The CI on the share of failing runs is nominal too, because runs share patients.
+  - This is the expected behaviour of a threshold set without a bound.
+
+### Checks
+- `pytest`: 154 passed (new: Holm and bootstrap-p unit tests on hand-computed examples; figure scripts registered in the hard-coded-number guard).
+- `make figures` from scratch: every earlier figure and table is byte-identical; only their sidecars (commit hash) changed. New outputs: `m3_h6_pairs`, `rq1_rule_pooled_errors`, and the new `paper_numbers.json` keys `m3.h6_pairs.*` and `rq1_guarantee.*`.
+
+### Open questions (addendum)
+- **A1.** The H6 test supports "no difference shown". Should the paper also say that the ResNet-50 share-of-margin result is suggestive (unadjusted p 0.012 and 0.016), or leave it to the table?
+- **A2.** For the per-run failure I used the lower end of the **two-sided** CP 95% interval (one-sided 97.5%), matching the other CIs. v2.8 does not fix the level. I checked a one-sided 95% bound with a one-off script (not committed, not quoted in the paper). It changes no risk-controlled result (still 0 failing runs everywhere); only the hand-set counts rise by 1–2 runs in 7 cells (e.g. UNI2-h α = 10%: 1 → 3 of 55). Keep two-sided? v2.8 also does not define "compared with α" for the pooled check; I used the CI's upper end ≤ α for "below α".
+- **A3.** v2.8 names a Clopper–Pearson CI for the pooled check. Because pooled answers repeat patients, I report CP as nominal and decide with the patient-cluster bootstrap CI. Is that acceptable, or should the pooled check be split per score (r₁, r₂, r₃) instead?
+- **A4.** Holm is applied over the 6 pairs **per level × metric** (6 families). v2.8 says "per level × primary score", which I read as the same thing, since each encoder has one primary score. Should the family instead span the 3 levels (18 pairs per metric)? The conclusion would not change: no pair survives even the current, smaller families.
+
+### Reviewer subagent (methodology-reviewer) on the addendum, and fixes
+- **Checks that passed:**
+  - The pairing is real: all four encoders have identical patient, hospital and no-match sets in all 30 seen and 30 unseen splits.
+  - The bootstrap p-value agrees with the CI; the Holm correction and its family are correct.
+  - The share of margin lost matches `m3_h6`.
+  - No leakage; the §4 error definition is used.
+  - The `split_metrics.csv` check actually ran (677 certified rows).
+  - Certified-run counts and raw "risk > α" counts equal `rq1_rule_pooled`.
+  - Every report number it spot-checked matches; no hard-coded numbers; sidecars present.
+- **Blocking, fixed:** the pooled CP CI treats repeated patients as independent. CP is now labelled nominal, and a patient-cluster bootstrap CI decides the comparison with α (see above). The only verdict that changed: ResNet-50 risk-controlled at α = 20% moves from "includes α" to "below α".
+- **Should-fix, applied:**
+  - Results and figures were regenerated from committed code, so `run.json` and the sidecars record a clean commit.
+  - A missing `results/m3_h6_pairs/pairs.csv` now stops `make figures` and `make paper-numbers` instead of silently dropping the table.
+  - `h6_pairs.py` asserts that no replicate has a non-finite value (no seed dropped, no share-of-margin replicate dropped), and records `n_nonfinite_replicates` (all 0) in `encoder_drops.csv`.
+  - It also asserts each Holm family has exactly 6 finite p-values.
+- **Notes:** the Holm-family wording and the CP level are open questions A2–A4. A REPRODUCE line now says `primary_score.py` must run before `make h6-pairs` on a fully clean rebuild.

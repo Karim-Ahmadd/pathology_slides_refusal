@@ -1,0 +1,14 @@
+# M3 addendum (methodology v2.8 §13, H6, POST HOC): paired between-encoder differences of the cross-site drop under
+# the hospital-cluster bootstrap with SHARED replicates (scripts/h6_pairs.py). CPU only, committed per-query files.
+# The replicates are exactly those of scripts/rq2_posthoc.py (configs/m4a_posthoc.yaml, variant cluster_bootstrap):
+# same patient set, n_boot and seeds, so each encoder's own ΔAUROC CI equals the committed one (checked in code).
+title: M3 addendum, H6 paired encoder differences (v2.8, post hoc)
+posthoc_config: configs/m4a_posthoc.yaml   # seen / unseen folders and bootstrap (n_boot, patient_seed, hospital_seed)
+posthoc_sensitivity: results/m4a_stage2/rq2_posthoc/sensitivity.csv   # for the per-encoder CI identity check
+primary_score_config: configs/m4b_stage3.yaml   # primary_score per encoder (asserted = figures/out/primary_score.json)
+encoders: [conch_v15, resnet50, uni2_h, virchow2]   # pair order: A − B for A before B in this list
+levels: [far, near, very_near]
+metrics: [delta_auroc, share_lost]   # ΔAUROC = drop in (AUROC − 0.5); share of the seen above-chance margin lost
+holm_family: pairs                   # Holm over the 6 encoder pairs, separately per level x metric (v2.8)
+ci_level: 0.95
+out_dir: results/m3_h6_pairs

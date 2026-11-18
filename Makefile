@@ -28,7 +28,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
-        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23
+        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs
 
 dirs:
 	@mkdir -p data weights features results
@@ -204,6 +204,10 @@ m3-stage23: dirs
 	done
 	$(RUN) $(IMAGE) python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
 	$(MAKE) oracle-centring
+
+# M3 addendum (v2.8, post hoc): H6 paired encoder differences, hospital-cluster bootstrap (CPU, ~10 min)
+h6-pairs: dirs
+	$(RUN) $(IMAGE) python scripts/h6_pairs.py --config configs/m3_h6_pairs.yaml
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

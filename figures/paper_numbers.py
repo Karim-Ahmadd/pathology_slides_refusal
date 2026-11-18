@@ -20,6 +20,10 @@ Writes figures/out/paper_numbers.json:
   m3.h6.<encoder>.<level>.<score>.<field>        ΔAUROC with patient and cluster CIs, share of margin lost, PathoROB RI
   m3.h6_rank.<level>.<score>.<field>             Spearman ρ (seen AUROC, ΔAUROC) over the encoders (descriptive)
                                                  (M3; computed with the functions of figures/fig_m3_encoders.py)
+  m3.h6_pairs.<level>.<metric>.<encoder A>_vs_<encoder B>   v2.8 H6 test (post hoc): A − B with the cluster CI, raw and
+                                                 Holm p, from results/m3_h6_pairs/pairs.csv
+  rq1_guarantee.<track>.<encoder>.<alpha>.<rule> v2.8 guarantee check (post hoc): pooled errors / answered with CP CI,
+                                                 per-run CP failures, answered per run (figures/table_rq1_guarantee.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
 
 v2.5: paper_numbers.json keeps only the numbers the text quotes (QUOTED filter below: main tracks, main scores and
@@ -86,7 +90,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -174,6 +178,19 @@ def main() -> int:
                                            ("pathorob_ri_tcga_2x2", "pathorob_ri"))}
         for r in m3.h6_rank_values(h):
             out[f"m3.h6_rank.{r['level']}.{r['score']}"] = {k: _num(v) for k, v in r.items() if k not in ("level", "score")}
+    assert m3.H6_PAIRS.is_file(), f"missing {m3.H6_PAIRS} (make h6-pairs)"   # v2.8 H6 test (post hoc)
+    inputs.append(m3.H6_PAIRS)
+    for r in pd.read_csv(m3.H6_PAIRS).to_dict("records"):
+        out[f"m3.h6_pairs.{r['level']}.{r['metric']}.{r['encoder_a']}_vs_{r['encoder_b']}"] = {
+            k: _num(r[k]) for k in ("value_a", "value_b", "difference", "ci_low", "ci_high", "p_raw", "p_holm")}
+    import table_rq1_guarantee as g1                             # v2.8 guarantee check (post hoc)
+    g, g_in = g1.guarantee_frame()
+    inputs += g_in
+    for r in g.to_dict("records"):
+        out[f"rq1_guarantee.{r['track']}.{r['encoder']}.{r['alpha']:g}.{r['rule']}"] = {
+            k: (_num(r[k]) if k in r else None) for k in ("runs", "errors", "answered", "pooled_risk", "pooled_lo",
+                                                          "pooled_hi", "boot_lo", "boot_hi", "unique_patients", "raw_fail", "cp_fail", "cp_fail_lo", "cp_fail_hi",
+                                                          "median_answered", "min_answered", "max_answered")}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

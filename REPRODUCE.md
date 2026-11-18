@@ -551,8 +551,28 @@ make figures                                      # incl. m3_extraction, m3_rq2,
 | RQ2, degradation cells (of 12), patient / cluster bootstrap | CONCHv1.5 9 / 0, ResNet-50 8 / 5, UNI2-h 7 / 1, Virchow2 8 / 1 |
 | H6, UNI2-h r₁ far ΔAUROC [cluster CI] | 0.010 [−0.033, 0.066] |
 | RQ3 | no "works" verdict for any encoder, either bootstrap |
-| `make test` | `151 passed` |
+| `make test` | `154 passed` (after the M3 addendum) |
 
 **Tolerance:**
 - Analyses: exact with the same features.
 - Re-extracted features: cosine ≥ 0.999 (fp16 GPU nondeterminism); AUROC ± 0.01.
+
+### M3 addendum (v2.8, post hoc; CPU, no features needed)
+H6 paired encoder test and the RQ1 guarantee check at small answered sets, from the committed per-query files.
+```bash
+make h6-pairs        # scripts/h6_pairs.py -> results/m3_h6_pairs/{pairs,encoder_drops}.csv (~10 min, 6 workers)
+make figures         # incl. m3_h6_pairs and rq1_rule_pooled_errors (figures/table_rq1_guarantee.py, ~1 min)
+make paper-numbers   # keys m3.h6_pairs.* and rq1_guarantee.*
+```
+`h6_pairs.py` rebuilds the cluster-bootstrap replicates of `rq2_posthoc.py` and asserts that each encoder's own ΔAUROC
+and cluster CI equal `results/m4a_stage2/rq2_posthoc/sensitivity.csv`; `table_rq1_guarantee.py` asserts its recomputed
+answered / error counts equal `split_metrics.csv`. `h6_pairs.py` reads the committed `figures/out/primary_score.json`;
+on a rebuild without it, run `figures/primary_score.py` (part of `make figures`) before `make h6-pairs`.
+
+| Check | Expected |
+|---|---|
+| H6 pairs, smallest Holm-adjusted p | ΔAUROC 0.336 (far, CONCHv1.5 − ResNet-50); share of margin lost 0.072 (far, ResNet-50 − UNI2-h) |
+| Guarantee, patient track, risk-controlled, α = 5% UNI2-h | 5 runs, median 65 answered, pooled 14/331 = 0.042, CP [0.023, 0.070], patient-cluster [0.023, 0.065], 0 per-run CP failures |
+| Guarantee, risk-controlled, any encoder / α | 0 runs with CP lower bound > α; pooled risk never above α |
+
+Tolerance: exact (fixed seeds 2026 / 2027, 1000 replicates).
