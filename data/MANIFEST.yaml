@@ -155,7 +155,7 @@ sources:
   sha256: 8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b
   local_path: weights/hf/hub/models--paige-ai--Virchow2 (Hugging Face cache)
   access: 'gated (automatic approval): accept the terms at https://huggingface.co/paige-ai/Virchow2, then set HF_TOKEN in .env'
-  notes: access confirmed 2026-11-17 (scripts/check_hf_access.py); not downloaded yet (M3 paused, UNI2-h access refused); sha256 from the HF LFS metadata; never redistribute the weights or their embeddings
+  notes: downloaded 2026-11-18 by scripts/download_weights.py (make m3-weights), sha256 verified on download and by refusal.encoders on load; M3 extraction on the laptop GPU with half_weights (fp16 weights); never redistribute the weights or their embeddings
 - name: model-uni2_h
   dataset: UNI2-h tile encoder weights (Mahmood Lab)
   url: https://huggingface.co/MahmoodLab/UNI2-h/resolve/d517a8dd47902dd7c308b3c36f63bce47e7b9a43/pytorch_model.bin
@@ -165,4 +165,4 @@ sources:
   sha256: 6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e
   local_path: weights/hf/hub/models--MahmoodLab--UNI2-h (Hugging Face cache)
   access: 'gated (automatic approval): accept the terms at https://huggingface.co/MahmoodLab/UNI2-h, then set HF_TOKEN in .env'
-  notes: not downloaded yet (extraction in M3 on a rented GPU); sha256 from the HF LFS metadata; never redistribute the weights or their embeddings
+  notes: access approved and confirmed 2026-11-18 (scripts/check_hf_access.py); downloaded by scripts/download_weights.py (make m3-weights), sha256 verified on download and by refusal.encoders on load; M3 extraction on the laptop GPU; never redistribute the weights or their embeddings

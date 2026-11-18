@@ -1,0 +1,10 @@
+name: virchow2
+arch: virchow2
+hf_repo: paige-ai/Virchow2
+revision: 3158645804b69e3f3bc4439d4116edddf0840a72
+weights_sha256: 8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b
+input_size: 224
+interpolation: bicubic
+dtype: float16
+half_weights: true
+batch_size: 16

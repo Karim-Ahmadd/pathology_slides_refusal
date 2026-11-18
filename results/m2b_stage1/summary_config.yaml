@@ -60,3 +60,4 @@ config:
 encoders:
 - conch_v15
 - resnet50
+- virchow2

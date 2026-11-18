@@ -42,6 +42,24 @@ Mean over the 10 seeds of each difficulty level; 95% CI from a patient-level Poi
 | resnet50 | very_near | r2 | 0.579 [0.558, 0.600] | 0.937 [0.919, 0.951] | 0.962 [0.943, 0.975] | 0.905 [0.872, 0.920] | 0.521 [0.497, 0.549] |
 | resnet50 | very_near | r3_rank | 0.614 [0.593, 0.633] | 0.955 [0.929, 0.968] | 0.990 [0.926, 0.991] | 0.826 [0.803, 0.869] | 0.469 [0.444, 0.495] |
 | resnet50 | very_near | r3 | 0.615 [0.597, 0.635] | 1.000 [0.964, 1.000] | 0.990 [0.929, 0.991] | 0.888 [0.861, 0.906] | 0.518 [0.494, 0.542] |
+| virchow2 | far | maha | 0.940 [0.927, 0.952] | 0.183 [0.151, 0.221] | 0.767 [0.666, 0.815] | 0.542 [0.467, 0.603] | 0.320 [0.294, 0.348] |
+| virchow2 | far | r1 | 0.857 [0.838, 0.877] | 0.535 [0.465, 0.600] | 0.786 [0.738, 0.826] | 0.645 [0.591, 0.703] | 0.323 [0.298, 0.350] |
+| virchow2 | far | r2_plain | 0.363 [0.343, 0.384] | 0.973 [0.959, 0.982] | 0.999 [0.997, 1.000] | 0.994 [0.987, 0.997] | 0.643 [0.616, 0.669] |
+| virchow2 | far | r2 | 0.604 [0.580, 0.628] | 0.927 [0.907, 0.942] | 0.896 [0.867, 0.927] | 0.806 [0.776, 0.836] | 0.371 [0.346, 0.400] |
+| virchow2 | far | r3_rank | 0.769 [0.749, 0.789] | 0.847 [0.797, 0.877] | 1.000 [1.000, 1.000] | 0.791 [0.732, 0.961] | 0.297 [0.274, 0.323] |
+| virchow2 | far | r3 | 0.776 [0.756, 0.796] | 0.929 [0.914, 0.943] | 1.000 [1.000, 1.000] | 0.791 [0.736, 0.961] | 0.332 [0.308, 0.358] |
+| virchow2 | near | maha | 0.733 [0.712, 0.754] | 0.671 [0.626, 0.707] | 0.907 [0.877, 0.923] | 0.806 [0.765, 0.840] | 0.391 [0.368, 0.417] |
+| virchow2 | near | r1 | 0.747 [0.729, 0.765] | 0.755 [0.711, 0.797] | 0.825 [0.772, 0.849] | 0.699 [0.668, 0.729] | 0.347 [0.325, 0.373] |
+| virchow2 | near | r2_plain | 0.458 [0.438, 0.476] | 0.952 [0.938, 0.964] | 0.992 [0.981, 0.994] | 0.965 [0.949, 0.973] | 0.573 [0.548, 0.598] |
+| virchow2 | near | r2 | 0.759 [0.741, 0.776] | 0.868 [0.834, 0.896] | 0.692 [0.645, 0.731] | 0.548 [0.513, 0.584] | 0.286 [0.268, 0.308] |
+| virchow2 | near | r3_rank | 0.800 [0.783, 0.817] | 0.835 [0.793, 0.871] | 1.000 [1.000, 1.000] | 0.878 [0.665, 0.945] | 0.288 [0.268, 0.311] |
+| virchow2 | near | r3 | 0.801 [0.784, 0.819] | 0.963 [0.950, 0.971] | 1.000 [1.000, 1.000] | 0.878 [0.668, 0.945] | 0.322 [0.301, 0.345] |
+| virchow2 | very_near | maha | 0.744 [0.721, 0.768] | 0.529 [0.482, 0.573] | 0.933 [0.904, 0.945] | 0.857 [0.821, 0.883] | 0.395 [0.369, 0.422] |
+| virchow2 | very_near | r1 | 0.743 [0.722, 0.764] | 0.764 [0.709, 0.810] | 0.906 [0.864, 0.929] | 0.802 [0.760, 0.836] | 0.336 [0.311, 0.362] |
+| virchow2 | very_near | r2_plain | 0.417 [0.397, 0.437] | 0.967 [0.953, 0.976] | 0.996 [0.993, 0.999] | 0.985 [0.975, 0.991] | 0.583 [0.557, 0.610] |
+| virchow2 | very_near | r2 | 0.627 [0.605, 0.649] | 0.915 [0.885, 0.936] | 0.966 [0.908, 0.980] | 0.845 [0.808, 0.879] | 0.357 [0.332, 0.384] |
+| virchow2 | very_near | r3_rank | 0.702 [0.681, 0.723] | 0.885 [0.841, 0.915] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.318 [0.296, 0.342] |
+| virchow2 | very_near | r3 | 0.708 [0.687, 0.730] | 0.965 [0.955, 0.973] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.339 [0.317, 0.363] |
 
 ## Level 2: frozen thresholds (main rules)
 
@@ -265,6 +283,114 @@ Risk, coverage and false-refusal rate in %. *>α* = share of seeds whose test ri
 | resnet50 | very_near | r3 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
 | resnet50 | very_near | r3 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
 | resnet50 | very_near | r3 | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | maha | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | maha | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | maha | handset | 0.2 | 16.2 [10.1, 23.1] | 3.1 [2.6, 3.6] | 95.0 [94.2, 95.7] | 0.1 | 8 |
+| virchow2 | far | maha | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | maha | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | maha | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r1 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r1 | handset | 0.1 | 16.6 [10.4, 23.6] | 3.3 [2.8, 3.8] | 94.6 [93.8, 95.4] | 0.2 | 8 |
+| virchow2 | far | r1 | handset | 0.2 | 18.6 [14.1, 22.9] | 16.8 [15.3, 18.3] | 72.6 [70.2, 74.7] | 0.2 | 0 |
+| virchow2 | far | r1 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r1 | risk_controlled | 0.1 | 5.6 [0.0, 12.8] | 1.2 [0.9, 1.6] | 97.9 [97.4, 98.4] | 0.0 | 9 |
+| virchow2 | far | r1 | risk_controlled | 0.2 | 16.0 [9.9, 22.6] | 3.5 [3.0, 4.1] | 94.2 [93.4, 95.0] | 0.1 | 8 |
+| virchow2 | far | r2_plain | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2_plain | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2_plain | handset | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2_plain | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2_plain | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2_plain | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r2 | handset | 0.05 | 9.2 [4.4, 14.7] | 3.1 [2.6, 3.6] | 95.2 [94.4, 96.0] | 0.2 | 8 |
+| virchow2 | far | r2 | handset | 0.1 | 9.6 [6.0, 13.2] | 6.9 [6.1, 7.8] | 89.4 [87.9, 90.6] | 0.2 | 5 |
+| virchow2 | far | r2 | handset | 0.2 | 19.0 [15.2, 23.0] | 14.9 [13.6, 16.1] | 79.4 [77.4, 81.2] | 0.3 | 3 |
+| virchow2 | far | r2 | risk_controlled | 0.05 | 5.9 [1.4, 11.8] | 1.6 [1.2, 1.9] | 97.5 [97.0, 98.1] | 0.1 | 9 |
+| virchow2 | far | r2 | risk_controlled | 0.1 | 6.8 [1.5, 12.7] | 1.7 [1.3, 2.1] | 97.3 [96.7, 97.9] | 0.0 | 9 |
+| virchow2 | far | r2 | risk_controlled | 0.2 | 10.6 [7.1, 14.3] | 7.3 [6.5, 8.1] | 89.0 [87.5, 90.3] | 0.0 | 5 |
+| virchow2 | far | r3_rank | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3_rank | handset | 0.1 | 7.6 [3.0, 13.2] | 2.5 [2.1, 2.9] | 96.2 [95.6, 96.8] | 0.0 | 9 |
+| virchow2 | far | r3_rank | handset | 0.2 | 18.6 [16.1, 21.5] | 37.7 [35.7, 39.8] | 44.3 [41.5, 47.0] | 0.3 | 0 |
+| virchow2 | far | r3_rank | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3_rank | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3_rank | risk_controlled | 0.2 | 11.1 [8.5, 14.1] | 20.3 [18.8, 21.8] | 67.6 [65.4, 69.6] | 0.0 | 3 |
+| virchow2 | far | r3 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3 | handset | 0.1 | 7.6 [3.0, 13.2] | 2.5 [2.1, 2.9] | 96.2 [95.6, 96.8] | 0.0 | 9 |
+| virchow2 | far | r3 | handset | 0.2 | 12.1 [9.7, 14.8] | 29.7 [27.7, 31.6] | 53.7 [51.0, 56.5] | 0.1 | 0 |
+| virchow2 | far | r3 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | far | r3 | risk_controlled | 0.2 | 10.8 [8.2, 13.9] | 19.6 [18.2, 21.1] | 68.6 [66.4, 70.6] | 0.0 | 3 |
+| virchow2 | near | maha | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | maha | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | maha | handset | 0.2 | 25.7 [17.8, 33.4] | 3.1 [2.6, 3.6] | 94.8 [93.9, 95.7] | 0.3 | 7 |
+| virchow2 | near | maha | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | maha | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | maha | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r1 | handset | 0.05 | 10.2 [5.4, 15.2] | 3.2 [2.7, 3.8] | 94.2 [93.3, 95.1] | 0.2 | 8 |
+| virchow2 | near | r1 | handset | 0.1 | 14.3 [9.8, 19.1] | 5.3 [4.6, 6.0] | 90.6 [89.5, 91.8] | 0.3 | 7 |
+| virchow2 | near | r1 | handset | 0.2 | 20.4 [16.7, 24.4] | 19.6 [18.1, 21.2] | 68.2 [65.9, 70.4] | 0.6 | 1 |
+| virchow2 | near | r1 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r1 | risk_controlled | 0.1 | 7.9 [3.3, 13.3] | 2.5 [2.0, 3.0] | 95.5 [94.7, 96.2] | 0.0 | 8 |
+| virchow2 | near | r1 | risk_controlled | 0.2 | 15.4 [11.0, 20.2] | 5.6 [4.9, 6.3] | 90.2 [89.0, 91.4] | 0.0 | 7 |
+| virchow2 | near | r2_plain | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2_plain | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2_plain | handset | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2_plain | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2_plain | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2_plain | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r2 | handset | 0.05 | 3.8 [2.4, 5.4] | 14.4 [13.0, 15.8] | 73.9 [71.8, 76.1] | 0.4 | 2 |
+| virchow2 | near | r2 | handset | 0.1 | 9.5 [7.7, 11.7] | 25.1 [23.3, 27.0] | 56.3 [53.5, 59.0] | 0.4 | 0 |
+| virchow2 | near | r2 | handset | 0.2 | 18.6 [16.4, 20.8] | 35.3 [33.3, 37.3] | 44.2 [41.6, 46.6] | 0.3 | 0 |
+| virchow2 | near | r2 | risk_controlled | 0.05 | 1.4 [0.0, 3.9] | 3.4 [2.8, 3.9] | 94.3 [93.5, 95.2] | 0.0 | 8 |
+| virchow2 | near | r2 | risk_controlled | 0.1 | 4.2 [2.4, 6.1] | 9.4 [8.4, 10.3] | 84.1 [82.6, 85.6] | 0.0 | 5 |
+| virchow2 | near | r2 | risk_controlled | 0.2 | 13.8 [11.8, 15.9] | 30.2 [28.3, 32.2] | 49.8 [47.1, 52.4] | 0.1 | 0 |
+| virchow2 | near | r3_rank | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3_rank | handset | 0.1 | 10.5 [8.0, 13.2] | 17.0 [15.7, 18.1] | 71.7 [70.0, 73.3] | 0.4 | 5 |
+| virchow2 | near | r3_rank | handset | 0.2 | 20.7 [18.3, 23.0] | 40.5 [38.6, 42.3] | 37.9 [35.5, 40.1] | 0.4 | 1 |
+| virchow2 | near | r3_rank | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3_rank | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3_rank | risk_controlled | 0.2 | 15.0 [12.9, 17.3] | 35.4 [33.4, 37.2] | 42.5 [40.1, 44.9] | 0.0 | 1 |
+| virchow2 | near | r3 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3 | handset | 0.1 | 9.8 [7.5, 12.6] | 16.6 [15.4, 17.8] | 72.1 [70.4, 73.7] | 0.4 | 5 |
+| virchow2 | near | r3 | handset | 0.2 | 11.7 [9.8, 13.8] | 31.9 [30.1, 33.8] | 46.5 [44.0, 48.9] | 0.1 | 1 |
+| virchow2 | near | r3 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | near | r3 | risk_controlled | 0.2 | 10.0 [8.1, 12.0] | 30.2 [28.3, 32.1] | 48.3 [45.7, 50.7] | 0.0 | 1 |
+| virchow2 | very_near | maha | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | maha | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | maha | handset | 0.2 | 17.1 [6.7, 30.0] | 0.9 [0.7, 1.2] | 98.5 [98.1, 98.9] | 0.0 | 9 |
+| virchow2 | very_near | maha | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | maha | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | maha | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r1 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r1 | handset | 0.1 | 11.6 [5.1, 18.4] | 2.0 [1.6, 2.4] | 96.9 [96.3, 97.6] | 0.1 | 8 |
+| virchow2 | very_near | r1 | handset | 0.2 | 21.1 [17.1, 25.0] | 13.6 [12.5, 14.8] | 80.4 [78.8, 82.1] | 0.3 | 4 |
+| virchow2 | very_near | r1 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r1 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r1 | risk_controlled | 0.2 | 11.6 [5.1, 18.4] | 2.0 [1.6, 2.4] | 96.9 [96.3, 97.6] | 0.0 | 8 |
+| virchow2 | very_near | r2_plain | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2_plain | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2_plain | handset | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2_plain | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2_plain | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2_plain | risk_controlled | 0.2 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2 | handset | 0.1 | 15.2 [8.9, 21.8] | 3.7 [3.1, 4.2] | 94.2 [93.4, 95.0] | 0.2 | 8 |
+| virchow2 | very_near | r2 | handset | 0.2 | 21.4 [16.8, 25.9] | 13.5 [12.4, 14.9] | 81.0 [79.2, 82.7] | 0.4 | 4 |
+| virchow2 | very_near | r2 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r2 | risk_controlled | 0.2 | 17.1 [10.7, 23.7] | 4.0 [3.5, 4.6] | 93.7 [92.8, 94.5] | 0.0 | 8 |
+| virchow2 | very_near | r3_rank | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3_rank | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3_rank | handset | 0.2 | 21.5 [18.7, 24.3] | 27.1 [25.5, 28.6] | 62.6 [60.7, 64.5] | 0.4 | 4 |
+| virchow2 | very_near | r3_rank | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3_rank | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3_rank | risk_controlled | 0.2 | 15.8 [12.4, 19.4] | 12.0 [11.1, 12.9] | 81.8 [80.7, 82.9] | 0.0 | 7 |
+| virchow2 | very_near | r3 | handset | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3 | handset | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3 | handset | 0.2 | 18.4 [15.5, 21.3] | 23.8 [22.4, 25.2] | 66.2 [64.3, 68.1] | 0.2 | 4 |
+| virchow2 | very_near | r3 | risk_controlled | 0.05 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3 | risk_controlled | 0.1 | – | 0.0 [0.0, 0.0] | 100.0 [100.0, 100.0] | 0.0 | 10 |
+| virchow2 | very_near | r3 | risk_controlled | 0.2 | 15.6 [12.3, 19.4] | 11.7 [10.8, 12.6] | 82.2 [81.0, 83.3] | 0.0 | 7 |
 
 ## Baselines and closed-set check
 
@@ -276,6 +402,9 @@ Risk, coverage and false-refusal rate in %. *>α* = share of seeds whose test ri
 | resnet50 | far | 67.4 [65.3, 69.6] | 0.460 [0.423, 0.475] | 0.501 [0.463, 0.520] | 42.6 [40.2, 45.0] | 0.568 [0.541, 0.595] |
 | resnet50 | near | 66.7 [65.0, 68.6] | 0.548 [0.511, 0.563] | 0.562 [0.527, 0.577] | 46.6 [44.7, 48.6] | 0.511 [0.489, 0.532] |
 | resnet50 | very_near | 66.3 [64.5, 68.2] | 0.486 [0.450, 0.503] | 0.515 [0.479, 0.532] | 41.4 [39.4, 43.5] | 0.536 [0.513, 0.559] |
+| virchow2 | far | 54.3 [52.0, 56.5] | 0.719 [0.679, 0.736] | 0.710 [0.677, 0.729] | 42.6 [40.2, 45.0] | 0.568 [0.541, 0.595] |
+| virchow2 | near | 54.6 [52.6, 56.6] | 0.786 [0.758, 0.801] | 0.802 [0.774, 0.819] | 46.6 [44.7, 48.6] | 0.511 [0.489, 0.532] |
+| virchow2 | very_near | 51.6 [49.5, 53.8] | 0.751 [0.717, 0.767] | 0.785 [0.752, 0.801] | 41.4 [39.4, 43.5] | 0.536 [0.513, 0.559] |
 
 ## Paired comparisons (mean difference over seeds, bootstrap CI, Wilcoxon across seeds)
 
@@ -539,3 +668,132 @@ Risk, coverage and false-refusal rate in %. *>α* = share of seeds whose test ri
 | resnet50 | very_near | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
 | resnet50 | very_near | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
 | resnet50 | very_near | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r2 vs r1 | auroc | -0.2527 [-0.2817, -0.2220] | 0.0020 | no | yes |
+| virchow2 | far | r3 vs r1 | auroc | -0.0812 [-0.1085, -0.0533] | 0.0020 | no | yes |
+| virchow2 | far | r2 vs r1 | fpr_at_95tpr | +0.3919 [+0.3208, +0.4619] | 0.0020 | no | yes |
+| virchow2 | far | r3 vs r1 | fpr_at_95tpr | +0.3934 [+0.3260, +0.4661] | 0.0020 | no | yes |
+| virchow2 | far | r2 vs r1 | fnir_at_fpir_0.01 | +0.1102 [+0.0650, +0.1631] | 0.0039 | no | yes |
+| virchow2 | far | r3 vs r1 | fnir_at_fpir_0.01 | +0.2142 [+0.1721, +0.2622] | 0.0020 | no | yes |
+| virchow2 | far | r2 vs r1 | fnir_at_fpir_0.05 | +0.1605 [+0.1025, +0.2177] | 0.0020 | no | yes |
+| virchow2 | far | r3 vs r1 | fnir_at_fpir_0.05 | +0.1461 [+0.0703, +0.3275] | 0.1934 | no | yes |
+| virchow2 | far | r2 vs r1 | aurc | +0.0487 [+0.0280, +0.0700] | 0.0020 | no | yes |
+| virchow2 | far | r3 vs r1 | aurc | +0.0094 [-0.0087, +0.0255] | 0.2754 | no | no |
+| virchow2 | far | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1367 [-0.1510, -0.1229] | 0.0020 | no | yes |
+| virchow2 | far | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1676 [-0.1835, -0.1527] | 0.0020 | no | yes |
+| virchow2 | far | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0205 [-0.0246, -0.0167] | 0.1797 | no | yes |
+| virchow2 | far | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1321 [-0.1455, -0.1195] | 0.0020 | no | yes |
+| virchow2 | far | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.1676 [-0.1835, -0.1527] | 0.0020 | no | yes |
+| virchow2 | far | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1676 [-0.1835, -0.1527] | 0.0020 | no | yes |
+| virchow2 | far | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0311 [+0.0260, +0.0363] | 0.1797 | yes | yes |
+| virchow2 | far | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0362 [+0.0274, +0.0454] | 0.3454 | yes | yes |
+| virchow2 | far | r2/handset vs r1/handset (alpha 0.2) | coverage | -0.0189 [-0.0347, -0.0022] | 0.5566 | no | yes |
+| virchow2 | far | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0156 [+0.0122, +0.0191] | 0.3173 | yes | yes |
+| virchow2 | far | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0159 [-0.0211, -0.0108] | 0.1797 | no | yes |
+| virchow2 | far | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0948 [-0.1095, -0.0796] | 0.0059 | no | yes |
+| virchow2 | far | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0079 [-0.0142, -0.0015] | 1.0000 | no | yes |
+| virchow2 | far | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.2096 [+0.1896, +0.2303] | 0.0020 | yes | yes |
+| virchow2 | far | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0353 [+0.0183, +0.0519] | 0.5566 | yes | yes |
+| virchow2 | far | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0079 [-0.0142, -0.0015] | 1.0000 | no | yes |
+| virchow2 | far | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.1290 [+0.1093, +0.1487] | 0.0020 | yes | yes |
+| virchow2 | far | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | far | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0329 [-0.0381, -0.0277] | 0.1797 | no | yes |
+| virchow2 | far | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.0285 [+0.0119, +0.0448] | 0.6250 | yes | yes |
+| virchow2 | near | r2 vs r1 | auroc | +0.0121 [-0.0098, +0.0332] | 0.9219 | yes | no |
+| virchow2 | near | r3 vs r1 | auroc | +0.0539 [+0.0311, +0.0757] | 0.0137 | yes | yes |
+| virchow2 | near | r2 vs r1 | fpr_at_95tpr | +0.1125 [+0.0619, +0.1644] | 0.0020 | no | yes |
+| virchow2 | near | r3 vs r1 | fpr_at_95tpr | +0.2077 [+0.1630, +0.2531] | 0.0020 | no | yes |
+| virchow2 | near | r2 vs r1 | fnir_at_fpir_0.01 | -0.1328 [-0.1763, -0.0693] | 0.0039 | yes | yes |
+| virchow2 | near | r3 vs r1 | fnir_at_fpir_0.01 | +0.1752 [+0.1387, +0.2274] | 0.0020 | no | yes |
+| virchow2 | near | r2 vs r1 | fnir_at_fpir_0.05 | -0.1509 [-0.1900, -0.1106] | 0.0059 | yes | yes |
+| virchow2 | near | r3 vs r1 | fnir_at_fpir_0.05 | +0.1793 [-0.0277, +0.2521] | 0.0645 | no | no |
+| virchow2 | near | r2 vs r1 | aurc | -0.0607 [-0.0755, -0.0478] | 0.0020 | yes | yes |
+| virchow2 | near | r3 vs r1 | aurc | -0.0251 [-0.0394, -0.0126] | 0.0840 | yes | yes |
+| virchow2 | near | maha/handset vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1646 [-0.1807, -0.1497] | 0.0077 | no | yes |
+| virchow2 | near | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1958 [-0.2120, -0.1811] | 0.0077 | no | yes |
+| virchow2 | near | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0279 [-0.0332, -0.0232] | 0.1088 | no | yes |
+| virchow2 | near | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1397 [-0.1525, -0.1275] | 0.0077 | no | yes |
+| virchow2 | near | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.1958 [-0.2120, -0.1811] | 0.0077 | no | yes |
+| virchow2 | near | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1958 [-0.2120, -0.1811] | 0.0077 | no | yes |
+| virchow2 | near | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.1120 [+0.0994, +0.1249] | 0.0117 | yes | yes |
+| virchow2 | near | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.1982 [+0.1811, +0.2158] | 0.0020 | yes | yes |
+| virchow2 | near | r2/handset vs r1/handset (alpha 0.2) | coverage | +0.1571 [+0.1359, +0.1787] | 0.0020 | yes | yes |
+| virchow2 | near | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0013 [-0.0052, +0.0073] | 1.0000 | yes | no |
+| virchow2 | near | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | +0.0411 [+0.0299, +0.0514] | 0.3980 | yes | yes |
+| virchow2 | near | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1063 [+0.0859, +0.1262] | 0.0137 | yes | yes |
+| virchow2 | near | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | +0.1169 [+0.1048, +0.1288] | 0.1159 | yes | yes |
+| virchow2 | near | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.2088 [+0.1891, +0.2276] | 0.0039 | yes | yes |
+| virchow2 | near | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1578 [+0.1380, +0.1766] | 0.0059 | yes | yes |
+| virchow2 | near | r3/handset vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r3/handset vs r1/handset (alpha 0.1) | coverage | +0.1131 [+0.1013, +0.1252] | 0.1159 | yes | yes |
+| virchow2 | near | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.1237 [+0.1048, +0.1423] | 0.0137 | yes | yes |
+| virchow2 | near | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | -0.0323 [-0.0382, -0.0274] | 0.1797 | no | yes |
+| virchow2 | near | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0526 [-0.0601, -0.0460] | 0.1088 | no | yes |
+| virchow2 | near | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | +0.1063 [+0.0872, +0.1252] | 0.0195 | yes | yes |
+| virchow2 | very_near | r2 vs r1 | auroc | -0.1160 [-0.1418, -0.0897] | 0.0098 | no | yes |
+| virchow2 | very_near | r3 vs r1 | auroc | -0.0345 [-0.0596, -0.0054] | 0.1309 | no | yes |
+| virchow2 | very_near | r2 vs r1 | fpr_at_95tpr | +0.1503 [+0.0930, +0.2074] | 0.0077 | no | yes |
+| virchow2 | very_near | r3 vs r1 | fpr_at_95tpr | +0.2009 [+0.1539, +0.2567] | 0.0020 | no | yes |
+| virchow2 | very_near | r2 vs r1 | fnir_at_fpir_0.01 | +0.0599 [+0.0050, +0.0861] | 0.0371 | no | yes |
+| virchow2 | very_near | r3 vs r1 | fnir_at_fpir_0.01 | +0.0940 [+0.0710, +0.1358] | 0.0020 | no | yes |
+| virchow2 | very_near | r2 vs r1 | fnir_at_fpir_0.05 | +0.0426 [+0.0012, +0.0867] | 0.1602 | no | yes |
+| virchow2 | very_near | r3 vs r1 | fnir_at_fpir_0.05 | +0.1978 [+0.1592, +0.2383] | 0.0020 | no | yes |
+| virchow2 | very_near | r2 vs r1 | aurc | +0.0209 [+0.0009, +0.0393] | 0.1934 | no | yes |
+| virchow2 | very_near | r3 vs r1 | aurc | +0.0037 [-0.0130, +0.0194] | 0.4922 | no | no |
+| virchow2 | very_near | maha/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | maha/handset vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | maha/handset vs r1/handset (alpha 0.2) | coverage | -0.1270 [-0.1387, -0.1155] | 0.0277 | no | yes |
+| virchow2 | very_near | maha/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | maha/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | maha/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1365 [-0.1484, -0.1249] | 0.0277 | no | yes |
+| virchow2 | very_near | r1/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r1/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r1/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1167 [-0.1278, -0.1067] | 0.0277 | no | yes |
+| virchow2 | very_near | r2_plain/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r2_plain/handset vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r2_plain/handset vs r1/handset (alpha 0.2) | coverage | -0.1365 [-0.1484, -0.1249] | 0.0277 | no | yes |
+| virchow2 | very_near | r2_plain/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r2_plain/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r2_plain/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.1365 [-0.1484, -0.1249] | 0.0277 | no | yes |
+| virchow2 | very_near | r2/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r2/handset vs r1/handset (alpha 0.1) | coverage | +0.0168 [+0.0105, +0.0234] | 0.4652 | yes | yes |
+| virchow2 | very_near | r2/handset vs r1/handset (alpha 0.2) | coverage | -0.0011 [-0.0161, +0.0132] | 0.6744 | no | no |
+| virchow2 | very_near | r2/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r2/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r2/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0960 [-0.1088, -0.0840] | 0.1763 | no | yes |
+| virchow2 | very_near | r3_rank/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r3_rank/handset vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r3_rank/handset vs r1/handset (alpha 0.2) | coverage | +0.1346 [+0.1195, +0.1498] | 0.0630 | yes | yes |
+| virchow2 | very_near | r3_rank/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r3_rank/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r3_rank/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0164 [-0.0299, -0.0046] | 1.0000 | no | yes |
+| virchow2 | very_near | r3/handset vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r3/handset vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r3/handset vs r1/handset (alpha 0.2) | coverage | +0.1018 [+0.0864, +0.1163] | 0.0630 | yes | yes |
+| virchow2 | very_near | r3/risk_controlled vs r1/handset (alpha 0.05) | coverage | +0.0000 [+0.0000, +0.0000] | 1.0000 | no | no |
+| virchow2 | very_near | r3/risk_controlled vs r1/handset (alpha 0.1) | coverage | -0.0197 [-0.0241, -0.0156] | 0.1797 | no | yes |
+| virchow2 | very_near | r3/risk_controlled vs r1/handset (alpha 0.2) | coverage | -0.0191 [-0.0324, -0.0075] | 1.0000 | no | yes |

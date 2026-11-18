@@ -1,7 +1,7 @@
 # Virchow2 (Paige; methodology §3). Gated: accept the terms at https://huggingface.co/paige-ai/Virchow2 and provide HF_TOKEN.
 # Never redistribute the weights or their embeddings (methodology §14 release policy).
 name: virchow2
-arch: virchow2                 # builder added in M3 (timm ViT-H/14, SwiGLU, 4 register tokens; CLS + mean patch = 2560-d)
+arch: virchow2                 # refusal.encoders._build_virchow2 (timm ViT-H/14, SwiGLU, 4 register tokens; CLS + mean patch = 2560-d)
 hf_repo: paige-ai/Virchow2
 revision: 3158645804b69e3f3bc4439d4116edddf0840a72   # main on 2026-11-17 (access check); licence CC-BY-NC-ND-4.0
 weights_sha256: 8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b   # model.safetensors, 2,525,001,112 B (HF LFS metadata)

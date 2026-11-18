@@ -1,0 +1,10 @@
+{
+  "n_tiles": 60690,
+  "n_patients": 2022,
+  "dim": 2560,
+  "seconds": 68.5,
+  "tiles_per_patient": {
+    "30": 2021,
+    "60": 1
+  }
+}

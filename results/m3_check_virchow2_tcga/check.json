@@ -1,0 +1,6 @@
+{
+  "device": "cuda",
+  "min_cosine": 0.9999977350234985,
+  "required": 0.999,
+  "passed": true
+}
