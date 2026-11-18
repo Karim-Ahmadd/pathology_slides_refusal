@@ -140,8 +140,16 @@ stage2-posthoc: dirs
 # M4b Stage 3, image-level repair (GPU, ~85 min on an RTX 3050 Ti; resumable): Reinhard-normalise every Group B tile to
 # its seed's archive lαβ statistics and re-encode it with CONCHv1.5 -> features/conch_v15_reinhard/tcga_seed<k>/,
 # statistics -> results/m4b_stage3/reinhard/. HF_HUB_OFFLINE uses the cached, pinned CONCHv1.5 weights.
+# v2.7: all four encoders, the same per-seed targets (ResNet-50 ~3 min, UNI2-h / Virchow2 ~50 min each)
+# -> features/<encoder>_reinhard/; then the identity-mapping control per encoder (~1 min each).
+REINHARD_ENCODERS ?= conch_v15 resnet50 uni2_h virchow2
 reinhard-encode: dirs
-	$(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml
+	for e in $(REINHARD_ENCODERS); do \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml \
+	        --encoder-config configs/encoders/$$e.yaml || exit 1; \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/reinhard_identity_check.py --config configs/m4b_stage3.yaml \
+	        --n 200 --encoder-config configs/encoders/$$e.yaml || exit 1; \
+	done
 
 # M4b Stage 3 at patient level (CPU, cached features, ~1 h; needs reinhard-encode): every repair on the Group B queries
 # of the v2.3 splits, then the RQ3 analysis -> results/m4b_stage3/

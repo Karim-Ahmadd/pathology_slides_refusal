@@ -2,11 +2,13 @@
 
 A random sample of Group B tiles (seed 0) goes through ``reinhard_normalise`` with source = target (identity mapping:
 uint8 -> lαβ -> uint8 round trip of the tissue pixels) and through the real Reinhard mapping of seed 0, and is encoded
-with CONCHv1.5 exactly as in scripts/reinhard_encode.py. Reported: cosine of each to the stored (unnormalised)
-CONCHv1.5 features, and the cosine of the real Reinhard features to the stored Reinhard features of seed 0
-(re-extraction check). GPU, about 1 min.
+with the encoder exactly as in scripts/reinhard_encode.py. Reported: cosine of each to the stored (unnormalised)
+features, and the cosine of the real Reinhard features to the stored Reinhard features of seed 0
+(re-extraction check). GPU, about 1 min. Output: <stats_dir>/identity_check/ for CONCHv1.5 (M4b),
+<stats_dir>/identity_check_<encoder>/ for the other encoders (v2.7).
 
     python scripts/reinhard_identity_check.py --config configs/m4b_stage3.yaml --n 200
+    python scripts/reinhard_identity_check.py --config configs/m4b_stage3.yaml --n 200 --encoder-config configs/encoders/resnet50.yaml
 """
 
 from __future__ import annotations
@@ -42,7 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     enc_cfg = yaml.safe_load(Path(args.encoder_config).read_text(encoding="utf-8"))
     rh = cfg["repairs"]["reinhard"]
     out = Path(rh["stats_dir"])
-    start_run((out / "identity_check").relative_to("results").as_posix(),
+    sub = "identity_check" if enc_cfg["name"] == "conch_v15" else f"identity_check_{enc_cfg['name']}"
+    start_run((out / sub).relative_to("results").as_posix(),
               {"stage3": cfg, "encoder": enc_cfg, "check": vars(args)}, results_root="results")
     stats = pd.read_csv(out / "stats.csv")
     st = stats[stats.seed == 0]
@@ -71,7 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         return np.concatenate([enc(torch.stack(xs[i:i + 8]).to(device)).cpu().numpy() for i in range(0, len(xs), 8)])
     fi, fr = l2_normalise(encode(ident)), l2_normalise(encode(real))
     _, orig = FeatureStore(cfg["features_root"], enc_cfg["name"], cfg["dataset"]).load(ids)
-    _, stored_r = FeatureStore(cfg["features_root"], rh["features_encoder"], f"{cfg['dataset']}_seed0").load(ids)
+    _, stored_r = FeatureStore(cfg["features_root"], rh["features_encoder"].format(encoder=enc_cfg["name"]),
+                               f"{cfg['dataset']}_seed0").load(ids)
     orig, stored_r = l2_normalise(orig), l2_normalise(stored_r)
 
     def summ(c):
@@ -80,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
            "cosine_identity_vs_original": summ((fi * orig).sum(1)),
            "cosine_reinhard_vs_original": summ((fr * orig).sum(1)),
            "cosine_reinhard_vs_stored_reinhard": summ((fr * stored_r).sum(1))}
-    write_json(out / "identity_check" / "identity_check.json", res)
+    write_json(out / sub / "identity_check.json", res)
     print(res)
     return 0
 

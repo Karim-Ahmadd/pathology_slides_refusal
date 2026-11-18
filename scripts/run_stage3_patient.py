@@ -6,7 +6,7 @@ to the committed Stage 2 one). Then each repair is switched on alone, on Group B
 - centring, combat (embedding): Group B tile features repaired with per-hospital statistics from the hospital's
   unlabelled query tiles (archive = reference), L2-normalised, patient similarities to the SAME archive recomputed
   (§3b), scores and the vote recomputed, the FROZEN thresholds applied;
-- reinhard (image, CONCHv1.5): Group B tiles colour-normalised to the archive's lαβ statistics and re-encoded by
+- reinhard (image; every encoder in repairs.reinhard.encoders, v2.7): Group B tiles colour-normalised to the archive's lαβ statistics and re-encoded by
   scripts/reinhard_encode.py; then as an embedding repair;
 - znorm (score): the primary score of each Group B hospital's queries mapped to the calibration queries' score
   mean / SD (unlabelled), frozen thresholds applied;
@@ -22,6 +22,10 @@ Writes <out_dir>/<repair>/<encoder>/per_query/<split>.csv.gz (+ split_metrics.cs
 thresholds), <out_dir>/recalibration/<encoder>/recalibration.csv, <out_dir>/checks/<encoder>.json.
 
     python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder conch_v15
+    python scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder resnet50 --only reinhard
+
+--only <embedding repairs>: run just those (no Z-norm, no recalibration); the other repairs' outputs are left as they
+are, and the run checks go to <out_dir>/checks/<encoder>_only_<repairs>.json (v2.7: ResNet-50's Reinhard addendum).
 """
 
 from __future__ import annotations
@@ -145,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--splits", nargs="*", help="only these split names (default: all levels x seeds)")
     ap.add_argument("--out-dir", help="override out_dir (quick checks)")
     ap.add_argument("--no-reinhard", action="store_true", help="skip the Reinhard repair (quick checks only)")
+    ap.add_argument("--only", nargs="+", help="only these embedding repairs (no Z-norm / recalibration)")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     if args.out_dir:
@@ -175,7 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     use_reinhard = enc in rh.get("encoders", []) and not args.no_reinhard
     emb = list(rep["embedding"]) + (["reinhard"] if use_reinhard else [])
     recal = rep["recalibration"]
-    outs = {r: Out(out, r, enc, cfg) for r in emb + list(rep["score"]) + list(recal["variants"])}
+    if args.only:
+        assert set(args.only) <= set(emb), f"--only {args.only}: not embedding repairs run for {enc} ({emb})"
+        emb = [r for r in emb if r in args.only]
+    others = [] if args.only else list(rep["score"]) + list(recal["variants"])
+    outs = {r: Out(out, r, enc, cfg) for r in emb + others}
     recal_rows, checks = [], {"encoder": enc, "neuroCombat": importlib.metadata.version("neuroCombat"),
                               "numpy": np.__version__, "splits": {}}
     rule = rules_from_config(t)["risk_controlled"]
@@ -230,30 +239,32 @@ def main(argv: list[str] | None = None) -> int:
                 xb_rep, info = combat_reference(xa, x[b_rows], hosp_tile, eb=c["eb"], mean_only=c["mean_only"])
                 finish(repair, xb_rep, info)
             elif repair == "reinhard":
-                store = FeatureStore(cfg["features_root"], rh["features_encoder"], f"{cfg['dataset']}_seed{seed}")
+                store = FeatureStore(cfg["features_root"], rh["features_encoder"].format(encoder=enc),
+                                     f"{cfg['dataset']}_seed{seed}")
                 rid, xr = store.load(meta.tile_id.iloc[b_rows].tolist())
                 assert rid == meta.tile_id.iloc[b_rows].tolist()
                 finish(repair, l2_normalise(xr))
-        # Z-norm on the primary score (unlabelled per-hospital query scores; calibration scores for m_A, sigma_A)
-        zc = r.scores_cal[primary]
-        m_a, sd_a = float(np.mean(zc)), float(np.std(zc))
-        per = base.copy()
-        zstats = {}
-        for h, g in per.groupby("hospital"):
-            v = g[primary].to_numpy(float)
-            m_b, sd_b = float(v.mean()), float(v.std())
-            per.loc[g.index, primary] = znorm(v, m_b, sd_b, m_a, sd_a)
-            zstats[h] = {"m_b": m_b, "sd_b": sd_b}
-        per = answer_cols(per, primary, r.taus, t["main_rules"])
-        outs["znorm"].add(name, level, seed, enc, per, query_metrics(per, r.taus, cfg))
-        ck["repairs"]["znorm"] = {"m_a": m_a, "sd_a": sd_a, "hospitals": zstats}
-        # local recalibration (labelled recalibration patients only)
-        grid = threshold_grid_from_scores(r.scores_archive[primary], n_points=t["grid_points"])
-        fr = {a: r.taus[(primary, "risk_controlled", a)] for a in alphas_rc}
-        for vname, v in recal["variants"].items():
-            test, rows = recalibrate(base, primary, grid, rule, alphas_rc, fr, v, recal["seed"], seed)
-            outs[vname].add(name, level, seed, enc, test, None)
-            recal_rows += [{"variant": vname, "split": name, "level": level, "seed": seed, **row} for row in rows]
+        if not args.only:
+            # Z-norm on the primary score (unlabelled per-hospital query scores; calibration scores for m_A, sigma_A)
+            zc = r.scores_cal[primary]
+            m_a, sd_a = float(np.mean(zc)), float(np.std(zc))
+            per = base.copy()
+            zstats = {}
+            for h, g in per.groupby("hospital"):
+                v = g[primary].to_numpy(float)
+                m_b, sd_b = float(v.mean()), float(v.std())
+                per.loc[g.index, primary] = znorm(v, m_b, sd_b, m_a, sd_a)
+                zstats[h] = {"m_b": m_b, "sd_b": sd_b}
+            per = answer_cols(per, primary, r.taus, t["main_rules"])
+            outs["znorm"].add(name, level, seed, enc, per, query_metrics(per, r.taus, cfg))
+            ck["repairs"]["znorm"] = {"m_a": m_a, "sd_a": sd_a, "hospitals": zstats}
+            # local recalibration (labelled recalibration patients only)
+            grid = threshold_grid_from_scores(r.scores_archive[primary], n_points=t["grid_points"])
+            fr = {a: r.taus[(primary, "risk_controlled", a)] for a in alphas_rc}
+            for vname, v in recal["variants"].items():
+                test, rows = recalibrate(base, primary, grid, rule, alphas_rc, fr, v, recal["seed"], seed)
+                outs[vname].add(name, level, seed, enc, test, None)
+                recal_rows += [{"variant": vname, "split": name, "level": level, "seed": seed, **row} for row in rows]
         # nothing changed upstream: archive embeddings and frozen thresholds
         assert sha(x[a_rows]) == a_hash, "archive embeddings changed"
         assert sha(r.thresholds.to_numpy(dtype=str)) == thr_hash
@@ -265,11 +276,12 @@ def main(argv: list[str] | None = None) -> int:
               f"({time.time() - t1:.0f} s)", flush=True)
     for o in outs.values():
         o.close()
-    (out / "recalibration").mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(recal_rows).to_csv(out / "recalibration" / f"{enc}.csv", index=False, lineterminator="\n",
-                                    float_format="%.6g")
+    if not args.only:
+        (out / "recalibration").mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(recal_rows).to_csv(out / "recalibration" / f"{enc}.csv", index=False, lineterminator="\n",
+                                        float_format="%.6g")
     (out / "checks").mkdir(parents=True, exist_ok=True)
-    write_json(out / "checks" / f"{enc}.json", checks)
+    write_json(out / "checks" / (f"{enc}_only_{'_'.join(emb)}.json" if args.only else f"{enc}.json"), checks)
     print(json.dumps({"archive_unchanged_everywhere": all(
         v["archive_unchanged"] for c in checks["splits"].values() for k, v in c["repairs"].items()
         if "archive_unchanged" in v)}))

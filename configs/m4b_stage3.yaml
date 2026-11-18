@@ -44,9 +44,10 @@ repairs:
       recal30: {n_recal: 30, min_patients: 60, pooled: false}          # main
       recal50: {n_recal: 50, min_patients: 100, pooled: false}         # sensitivity
       recal30_pooled: {n_recal: 30, min_patients: 60, pooled: true}    # sensitivity: one tau_B for all of Group B
-  reinhard:                            # image level, CONCHv1.5 only; re-encoded by scripts/reinhard_encode.py
-    encoders: [conch_v15]
-    features_encoder: conch_v15_reinhard      # features/conch_v15_reinhard/tcga_seed<k>/ (one store per seed)
+  reinhard:                            # image level; re-encoded by scripts/reinhard_encode.py
+    encoders: [conch_v15, resnet50, uni2_h, virchow2]   # v2.7: all four (M4b: CONCHv1.5 only)
+    features_encoder: "{encoder}_reinhard"    # features/<encoder>_reinhard/tcga_seed<k>/ (one store per seed)
+    lab_stats_cache: features/conch_v15_reinhard/tile_lab_stats.npz   # per-tile lαβ sums (CPU cache, shared)
     stats_dir: results/m4b_stage3/reinhard    # lαβ source (per seed x Group B hospital) and target statistics
 # RQ3 analysis (scripts/rq3_stage3.py): repair vs no repair on the same Group B queries, gap closed (§12) where
 # Stage 2 declared degradation (v2.5 rule), closed-set change; joint patient bootstrap (bootstrap: above).

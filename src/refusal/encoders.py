@@ -8,6 +8,9 @@ commit hash and sets the input resolution, resize interpolation and dtype.
 - ``conch_v15``: CONCHv1.5 vision tower (ViT-L/16 + attentional pooler, 768-d). The model code
   is TRIDENT's unmodified ``conchv1_5.py`` from a pinned TRIDENT install (CC-BY-NC-ND, so it is
   used, not copied); weights come from the gated MahmoodLab/conchv1_5 repo.
+- ``uni2_h``: UNI2-h (gated MahmoodLab/UNI2-h), timm ViT with the model card's kwargs; CLS token, 1536-d.
+- ``virchow2``: Virchow2 (gated paige-ai/Virchow2), timm ViT-H/14; CLS token concatenated with the mean patch token
+  (register tokens skipped), 2560-d, as on the model card.
 """
 
 from __future__ import annotations
@@ -111,7 +114,53 @@ def _build_conch_v15(cfg: dict) -> tuple[torch.nn.Module, int]:
     return model, 768
 
 
-_BUILDERS = {"resnet50_trunc": _build_resnet50_trunc, "conch_v15": _build_conch_v15}
+def uni2_h_architecture() -> torch.nn.Module:
+    """UNI2-h (MahmoodLab/UNI2-h model card timm kwargs): ViT-g/14 body, 224 px, SwiGLU, 8 register tokens; CLS 1536-d."""
+    import timm
+    return timm.create_model("vit_giant_patch14_224", pretrained=False, img_size=224, patch_size=14, depth=24,
+                             num_heads=24, init_values=1e-5, embed_dim=1536, mlp_ratio=2.66667 * 2, num_classes=0,
+                             no_embed_class=True, mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU,
+                             reg_tokens=8, dynamic_img_size=True)
+
+
+def _build_uni2_h(cfg: dict) -> tuple[torch.nn.Module, int]:
+    path = _download_weights(cfg, "pytorch_model.bin")
+    model = uni2_h_architecture()
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
+    return model, 1536                       # timm forward with num_classes=0, global_pool="token": the CLS token
+
+
+class _Virchow2Embedding(torch.nn.Module):
+    """Virchow2 model card: concat(CLS token, mean of the patch tokens), register tokens skipped -> 2 x 1280 = 2560-d."""
+
+    def __init__(self, vit: torch.nn.Module):
+        super().__init__()
+        self.vit = vit
+
+    def forward(self, x):
+        t = self.vit.forward_features(x)                       # (B, 1 + 4 reg + 256 patches, 1280), final norm applied
+        return torch.cat([t[:, 0], t[:, self.vit.num_prefix_tokens:].mean(1)], dim=-1)
+
+
+def virchow2_architecture() -> torch.nn.Module:
+    """Virchow2 (paige-ai/Virchow2 config.json + model card): ViT-H/14, 224 px, SwiGLU, 4 register tokens."""
+    import timm
+    vit = timm.create_model("vit_huge_patch14_224", pretrained=False, img_size=224, init_values=1e-5, num_classes=0,
+                            mlp_ratio=5.3375, global_pool="", dynamic_img_size=True, reg_tokens=4, no_embed_class=True,
+                            mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU)
+    return _Virchow2Embedding(vit)
+
+
+def _build_virchow2(cfg: dict) -> tuple[torch.nn.Module, int]:
+    from safetensors.torch import load_file
+    path = _download_weights(cfg, "model.safetensors")
+    model = virchow2_architecture()
+    model.vit.load_state_dict(load_file(path), strict=True)
+    return model, 2560
+
+
+_BUILDERS = {"resnet50_trunc": _build_resnet50_trunc, "conch_v15": _build_conch_v15,
+             "uni2_h": _build_uni2_h, "virchow2": _build_virchow2}
 
 
 def build_encoder(cfg: dict, device: str | torch.device = "cuda") -> Encoder:

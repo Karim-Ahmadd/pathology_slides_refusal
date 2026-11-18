@@ -1,4 +1,9 @@
-"""Reinhard colour normalisation of Group B tiles + CONCHv1.5 re-encoding (methodology v2.5 §9, image-level repair).
+"""Reinhard colour normalisation of Group B tiles + re-encoding (methodology v2.5/v2.7 §9, image-level repair).
+
+v2.7: every encoder (--encoder-config). The lαβ statistics and per-seed targets are shared by all encoders: the first
+run (CONCHv1.5, M4b) wrote <stats_dir>/stats.csv; later runs recompute them and assert they equal the committed file.
+Per encoder: features/<features_encoder with {encoder}>/tcga_seed<k>/; run info and encode log in <stats_dir>/ for
+CONCHv1.5 (M4b layout) and in <stats_dir>/encode_<encoder>/ for the other encoders.
 
 1. lαβ sufficient statistics of the tissue pixels of every PathoROB-TCGA tile (CPU, cached in
    features/<features_encoder>/tile_lab_stats.npz; refusal.repairs.tile_lab_stats).
@@ -10,10 +15,11 @@
    - source = pooled lαβ mean / SD over each Group B hospital's tiles in the seed (unlabelled).
    Written to <stats_dir>/stats.csv (committed).
 3. Each Group B tile: tissue pixels mapped source -> target (background kept), then encoded with the frozen
-   CONCHv1.5 exactly as in scripts/extract_features.py (fp16). Stored in features/<features_encoder>/tcga_seed<k>/
+   encoder exactly as in scripts/extract_features.py (fp16). Stored in features/<features_encoder>/tcga_seed<k>/
    (FeatureStore: resumable, fingerprint = encoder config + Reinhard settings + that seed's statistics).
 
     python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml               # GPU, ~85 min on an RTX 3050 Ti
+    python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml --encoder-config configs/encoders/resnet50.yaml
     python scripts/reinhard_encode.py --config configs/m4b_stage3.yaml --stats-only  # CPU, steps 1-2
 """
 
@@ -104,13 +110,15 @@ def main(argv: list[str] | None = None) -> int:
     assert enc_cfg["name"] in rh["encoders"]
     seeds = args.seeds if args.seeds is not None else cfg["seeds"]
     stats_dir = Path(rh["stats_dir"])
-    start_run(stats_dir.relative_to("results").as_posix(),
+    enc_name = enc_cfg["name"]
+    run_dir = stats_dir if enc_name == "conch_v15" else stats_dir / f"encode_{enc_name}"   # M4b layout kept for CONCHv1.5
+    start_run(run_dir.relative_to("results").as_posix(),
               {"stage3": cfg, "encoder": enc_cfg, "reinhard": {"tissue_max_luminance": TISSUE_MAX_LUMINANCE,
                                                                 "seeds": seeds, "stats_only": args.stats_only}},
               results_root="results")
-    feat_root = Path(cfg["features_root"]) / rh["features_encoder"]
+    features_encoder = rh["features_encoder"].format(encoder=enc_name)
     meta = load_tile_metadata(data_cfg["root"], cfg["dataset"])
-    st = tile_stats(data_cfg["root"], cfg["dataset"], feat_root / "tile_lab_stats.npz", args.stats_workers)
+    st = tile_stats(data_cfg["root"], cfg["dataset"], Path(rh["lab_stats_cache"]), args.stats_workers)
     assert set(st.index) == set(meta.tile_id), "tile statistics do not cover the dataset"
     tiles_of = meta.groupby("patient_id").tile_id.apply(list)
 
@@ -130,8 +138,14 @@ def main(argv: list[str] | None = None) -> int:
         per_seed[seed] = (b, src)
     stats = pd.DataFrame(rows)
     stats_dir.mkdir(parents=True, exist_ok=True)
-    stats.to_csv(stats_dir / "stats.csv", index=False, lineterminator="\n", float_format="%.8g")
-    print(f"wrote {stats_dir / 'stats.csv'}", flush=True)
+    text = stats.to_csv(index=False, lineterminator="\n", float_format="%.8g")
+    if enc_name != "conch_v15" and (stats_dir / "stats.csv").is_file():
+        # v2.7: the same targets and sources for every encoder (asserted equal to the committed M4b statistics)
+        assert (stats_dir / "stats.csv").read_text(encoding="utf-8") == text, "Reinhard statistics differ from M4b"
+        print(f"statistics equal to {stats_dir / 'stats.csv'}", flush=True)
+    else:
+        (stats_dir / "stats.csv").write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {stats_dir / 'stats.csv'}", flush=True)
     if args.stats_only:
         return 0
 
@@ -175,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
                                                 default=str).encode()).hexdigest(),
               "config": {"encoder": {k: v for k, v in enc_cfg.items() if k != "batch_size"},
                          "encoder_fingerprint": enc_fp, "reinhard": rcfg}}
-        store = FeatureStore(cfg["features_root"], rh["features_encoder"], f"{cfg['dataset']}_seed{seed}", fp)
+        store = FeatureStore(cfg["features_root"], features_encoder, f"{cfg['dataset']}_seed{seed}", fp)
         wanted = set(params) - store.done_ids()
         print(f"[seed {seed}] {len(params)} Group B tiles, {len(params) - len(wanted)} already done", flush=True)
         t0, n_done = time.perf_counter(), 0
@@ -200,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         assert set(params) <= store.done_ids()
         log["seeds"][seed] = {"tiles": len(params), "encoded_now": n_done,
                               "seconds": round(time.perf_counter() - t0, 1), "fingerprint": fp["hash"]}
-        write_json(stats_dir / "encode_log.json", log)
+        write_json(run_dir / "encode_log.json", log)
     return 0
 
 
