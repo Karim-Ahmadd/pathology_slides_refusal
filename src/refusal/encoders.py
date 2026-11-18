@@ -143,10 +143,11 @@ class _Virchow2Embedding(torch.nn.Module):
 
 
 def virchow2_architecture() -> torch.nn.Module:
-    """Virchow2 (paige-ai/Virchow2 config.json + model card): ViT-H/14, 224 px, SwiGLU, 4 register tokens."""
+    """Virchow2 (paige-ai/Virchow2 model card): ViT-H/14, 224 px, SwiGLU, 4 register tokens. The checkpoint's position
+    embedding covers the CLS and register tokens too (1 x 261 x 1280 = 5 + 16 x 16), so no_embed_class=False."""
     import timm
     vit = timm.create_model("vit_huge_patch14_224", pretrained=False, img_size=224, init_values=1e-5, num_classes=0,
-                            mlp_ratio=5.3375, global_pool="", dynamic_img_size=True, reg_tokens=4, no_embed_class=True,
+                            mlp_ratio=5.3375, global_pool="", dynamic_img_size=True, reg_tokens=4, no_embed_class=False,
                             mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU)
     return _Virchow2Embedding(vit)
 
