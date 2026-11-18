@@ -1,23 +1,19 @@
-# Next instructions: M3 addendum (H6 test, guarantee check) — small follow-up before M7
+# Next instructions: cluster-bootstrap sensitivity (A5) — small follow-up before M7
 
-First commit the documentation changes I made (docs/methodology.md v2.8 and this file) on their own: "Docs: methodology v2.8, M3 addendum instructions".
+First commit the documentation changes I made (docs/methodology.md v2.9 and this file) on their own: "Docs: methodology v2.9, A5 instructions".
 
-Read `docs/methodology.md` **v2.8** (version history). Do not start M7 yet: its literature check is being done separately, and its instructions will follow.
+Read the v2.9 entry in the version history. Do not start M7 yet (its instructions follow after the literature check).
 
-## Decisions on the M3 open questions
-1. **H6:** option (a) — paired between-encoder ΔAUROC differences under the hospital-cluster bootstrap (shared replicates), Holm-corrected over the 6 encoder pairs, per level and each encoder's primary score; also the same for the share of margin lost. Labelled post hoc. Keep the ρ summaries as descriptive only.
-2. **RQ2 wording:** yes — "degradation not established under the hospital-cluster bootstrap (point estimates mostly positive)"; patient-bootstrap results described as evidence within this hospital pool.
-3. **Virchow2 r₁:** supplement sensitivity only.
-4. **UNI2-h and Reinhard:** yes, one sentence (largest feature shift, no retrieval/refusal change).
-5. **Virchow2 very-near Z-norm:** supplement only; not highlighted.
-6. **PathoROB robustness index:** I'll check the published version myself.
+## Decisions on the M3 addendum questions
+- **A1:** one cautious sentence in the paper ("ResNet-50 tends to lose a larger share of its margin; not significant after Holm correction"); the numbers stay in the table.
+- **A2:** keep the two-sided CP 95% lower bound per run, and "upper end ≤ α" for "below α" in the pooled check. Don't commit the one-sided script.
+- **A3:** accepted: CP reported as nominal; the patient-cluster bootstrap decides. No per-score split needed.
+- **A4:** keep Holm over 6 pairs per level × metric.
+- **A5:** add the sensitivity version below; the committed CIs stay as the primary ones.
 
 ## Tasks
-1. **H6 test** as in decision 1: table `m3_h6_pairs` (difference, cluster CI, raw and Holm-adjusted p) and an updated `m3_h6` figure if useful.
-2. **Guarantee check at small answered sets (v2.8), all four encoders, both tracks where certified runs exist, α ∈ {5%, 10%, 20%}:**
-   - pooled: Σ errors / Σ answered over all certified risk-controlled runs (and hand-set runs), Clopper–Pearson CI, compared with α;
-   - per run: a failure only if the CP lower bound of that run's test risk exceeds α; share of such failures with CP CI;
-   - report the median number of answered test patients per certified run, especially at α = 5%.
-   Table `rq1_rule_pooled_errors` (+ captions), from committed per-query files (no rerun of Stages 1–3).
-3. **Report:** a short "M3 addendum" at the end of `reports/M3_encoders.md` with the new tables, the reworded RQ2 summary and the H6 statement.
-4. Every table from `figures/` scripts; `paper_numbers.json` updated; reviewer subagent; REPRODUCE.md; commit, push, stop.
+1. **Pooled-AUROC cluster bootstrap (v2.9):** per replicate, use the same shared hospital (and patient) weights, but compute each AUROC on the pooled queries of all 10 seeds of a level (seen queries pooled likewise), so no replicate loses a seed. Point estimate = pooled AUROC difference on the original data.
+2. Apply it to: RQ2 ΔAUROC for all four encoders (main scores + Mahalanobis gate), the H6 pairs (with Holm as before), and the RQ3 AUROC gap closed for the embedding/image repairs.
+3. **Table** `cluster_bootstrap_variants` (and per-analysis columns): committed CI vs pooled-variant CI, and the decision under each. List every cell where a conclusion differs.
+4. **Report:** a short "M3 addendum 2" in `reports/M3_encoders.md`: what changed, if anything, in the RQ2 / RQ3 / H6 statements.
+5. Tables from `figures/` scripts, `paper_numbers.json`, reviewer subagent, REPRODUCE.md; commit, push, stop.
