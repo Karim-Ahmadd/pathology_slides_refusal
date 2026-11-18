@@ -1,7 +1,7 @@
 {
   "name": "stage2_main_frozen",
   "script": "figures/tables_stage2.py",
-  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
+  "git_commit": "115e9c359fac41bc5a1233a5c192a5f5235face5",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/frozen_thresholds.csv": "d0d01678a4790b808a9544e13c58310a8a30699df6c7244e71d8228e9f123c96",

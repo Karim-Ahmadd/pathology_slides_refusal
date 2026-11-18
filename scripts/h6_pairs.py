@@ -44,17 +44,18 @@ def _auroc(q: pd.DataFrame, s: str, w: np.ndarray) -> float:
     return auroc_weighted(v[~nm], v[nm], w[~nm], w[nm])
 
 
-def drop_values(data, score: str, cb: pd.Series, hb: pd.Series) -> tuple[float, float, float]:
-    """(ΔAUROC, mean seen AUROC, share_lost) for one replicate (cb: patient counts, hb: hospital counts)."""
+def drop_values(data, score: str, cb: pd.Series, hb: pd.Series) -> tuple[float, float, float, float]:
+    """(ΔAUROC, mean seen AUROC, share_lost, seeds left out) for one replicate (cb: patient counts, hb: hospital counts)."""
     seen, delta = [], []
     for qs, qu in data:
         a_s = _auroc(qs, score, cb.reindex(qs.patient_id).to_numpy(float))
         a_u = _auroc(qu, score, cb.reindex(qu.patient_id).to_numpy(float) * hb.reindex(qu.hospital).to_numpy(float))
         seen.append(a_s)
         delta.append(a_s - a_u)
-    assert np.isfinite(delta).all(), "a seed's AUROC is undefined in this replicate"   # no silent drop of a seed
-    d, s = float(np.mean(delta)), float(np.mean(seen))
-    return d, s, (d / (s - 0.5) if s > 0.5 else np.nan)
+    # as scripts/rq2_posthoc.py: a seed whose unseen AUROC is undefined in a replicate (its Group B hospitals all drew
+    # count 0, or no match / no-match query left) is left out of that replicate's mean; the count is recorded
+    d, s = float(np.nanmean(delta)), float(np.nanmean(seen))
+    return d, s, (d / (s - 0.5) if s > 0.5 else np.nan), float(np.sum(~np.isfinite(delta)))
 
 
 def _worker(job):
@@ -116,7 +117,9 @@ def main(argv: list[str] | None = None) -> int:
                 lo, hi = np.nanpercentile(boot[:, j], [100 * a, 100 * (1 - a)])
                 drops.append({"encoder": e, "level": lv, "score": primary[e], "metric": m, "value": point[j],
                               "auroc_seen": point[1], "ci_low": lo, "ci_high": hi, "n_seeds": n, "n_boot": n_boot,
-                              "n_nonfinite_replicates": n_bad})
+                              "n_nonfinite_replicates": n_bad,
+                              "replicates_with_seed_left_out": int((boot[:, 3] > 0).sum()),
+                              "max_seeds_left_out": int(boot[:, 3].max())})
             block = []
             for ea, eb in itertools.combinations(cfg["encoders"], 2):
                 d = res[(ea, lv)][1][:, j] - res[(eb, lv)][1][:, j]       # shared replicates: paired
