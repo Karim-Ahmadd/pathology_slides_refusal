@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3_oracle/norm_diagnostic",
+  "git_commit": "96f4a307fc779e58ff57fcdd6fcbee60e74454ce",
+  "git_dirty": false,
+  "code_sha256": "280fed348cd1bd7e77b9f9e5e0548db1bf8ac4c2a3206d2ac4a0d1beca92e39d",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-18T00:08:39+00:00",
+  "host": "a11cd213d73d",
+  "python": "3.11.10"
+}
