@@ -33,7 +33,8 @@ bootstrap:
 stage1_dir: results/m2b_stage1         # frozen thresholds must match these
 stage2_dir: results/m4a_stage2         # no-repair Group B per-query files must match these
 out_dir: results/m4b_stage3
-primary_score: {conch_v15: r1, resnet50: r3}   # §5 v2.4 (figures/out/primary_score.json checks it)
+primary_score: {conch_v15: r1, resnet50: r3, virchow2: r3}   # §5 v2.4 (figures/out/primary_score.json checks it);
+                                       # virchow2 set by the rule (M3, before its Stage 2), uni2_h added the same way
 repairs:
   embedding: [centring, combat]        # every encoder; scores r1, r2, r3 (+ maha baseline)
   score: [znorm]                       # primary score only

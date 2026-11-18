@@ -1,11 +1,11 @@
 {
   "name": "primary_score_meta",
   "script": "figures/primary_score.py",
-  "git_commit": "e3a15021d787c67f3f53f2b26e3b68e63e46631c",
+  "git_commit": "c69cd4715a87a15a3ffdf312fb3ce6170814ee94",
   "code_dirty": false,
   "inputs": {
     "configs/m4a_stage2.yaml": "91fab38fcc0904b5037530687bc883f7abae08f83f12e04e7c974946f58fc3b7",
-    "results/m2b_stage1/summary.csv": "16f1d8c30e1badf9ee128e08a396d1fa5e95bcf0b0018655fdebf65a388ab95d"
+    "results/m2b_stage1/summary.csv": "89e2ba06b9b1a11cca8f7f1845d9e399bfd989ef7c061cd3880c2ca2206b52ae"
   },
   "outputs": [
     "figures/out/primary_score.json"
