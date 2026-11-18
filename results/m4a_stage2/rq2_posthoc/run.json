@@ -1,10 +1,10 @@
 {
   "run_id": "m4a_stage2/rq2_posthoc",
-  "git_commit": "d9e5c4e5b9a3e9bd62f5cfe0fb9a24991e769ddd",
+  "git_commit": "b198e5e89a2978e4850fc31f7751975b6681a1b8",
   "git_dirty": false,
-  "code_sha256": "6df9367fb4c63074e596521200d05d6faea56794965218385ff6167347b0b254",
+  "code_sha256": "d0ab749bba3042fe1a164486229970cb64d6db02ff597d4b8111da5baf23c9de",
   "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
-  "started_utc": "2026-11-15T03:04:31+00:00",
-  "host": "a1d78c1c39ea",
+  "started_utc": "2026-11-18T06:55:38+00:00",
+  "host": "332ebc410443",
   "python": "3.11.10"
 }

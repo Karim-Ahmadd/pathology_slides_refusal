@@ -1,10 +1,10 @@
 {
   "run_id": "m4b_stage3_oracle/oracle_centring_dx/conch_v15",
-  "git_commit": "79111504d88d4605f250d46bbb262e2ea553fc81",
+  "git_commit": "b198e5e89a2978e4850fc31f7751975b6681a1b8",
   "git_dirty": false,
-  "code_sha256": "589f3bfb72a68f256dfb4762b2b70d549efa708a0820eb6714b5ee22526acf35",
+  "code_sha256": "d0ab749bba3042fe1a164486229970cb64d6db02ff597d4b8111da5baf23c9de",
   "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
-  "started_utc": "2026-11-17T00:31:01+00:00",
-  "host": "02e400f3db7f",
+  "started_utc": "2026-11-18T07:24:56+00:00",
+  "host": "7ed700006e56",
   "python": "3.11.10"
 }

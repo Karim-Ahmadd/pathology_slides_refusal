@@ -1,0 +1,205 @@
+encoder,level,repair,score,metric,rule,alpha,stage2_declared,seen,none,repaired,gap_closed,gap_closed_ci_low,gap_closed_ci_high,diff,diff_ci_low,diff_ci_high,wilcoxon_p,closed_set_loss_top5_accuracy,closed_set_loss_top5_macro_f1,n_paired_seeds,coverage_std_change,verdict
+conch_v15,far,centring,r1,auroc,,,False,0.786809,0.804545,0.720793,,-213.385,-0.603992,-0.0837516,-0.147912,-0.0509555,0.00195312,0.0561739,0.048276,10,,no degradation declared
+conch_v15,far,centring,r2,auroc,,,False,0.546663,0.502628,0.538546,0.815666,-4.41903,3.57391,0.0359179,-0.0679621,0.0930407,0.0195312,0.0561739,0.048276,10,,no degradation declared
+conch_v15,far,centring,r3,auroc,,,False,0.839899,0.803902,0.750636,-1.47971,-14.1377,-0.313823,-0.0532656,-0.125143,-0.024136,0.0136719,0.0561739,0.048276,10,,no degradation declared
+conch_v15,near,centring,r1,auroc,,,False,0.808545,0.76059,0.732542,-0.584871,-12.9309,-0.018939,-0.0280476,-0.0770589,-0.00204371,0.0644531,0.0657672,0.066786,10,,no degradation declared
+conch_v15,near,centring,r2,auroc,,,False,0.711208,0.670211,0.664507,-0.139114,-6.75758,1.52235,-0.00570331,-0.0603036,0.0423712,0.769531,0.0657672,0.066786,10,,no degradation declared
+conch_v15,near,centring,r3,auroc,,,False,0.80608,0.762005,0.716241,-1.0383,-24.1574,-0.061587,-0.0457635,-0.10476,-0.00671906,0.0839844,0.0657672,0.066786,10,,no degradation declared
+conch_v15,very_near,centring,r1,auroc,,,False,0.711406,0.652877,0.653394,0.00883684,-2.71956,0.734409,0.00051721,-0.0343219,0.0286484,0.921875,0.0897822,0.0937544,10,,no degradation declared
+conch_v15,very_near,centring,r2,auroc,,,False,0.626891,0.555992,0.576685,0.29187,-1.50163,1.32861,0.0206935,-0.0446253,0.0969684,0.160156,0.0897822,0.0937544,10,,no degradation declared
+conch_v15,very_near,centring,r3,auroc,,,False,0.672673,0.663918,0.667576,0.417816,-5.05161,7.41626,0.00365798,-0.0323382,0.0744915,0.625,0.0897822,0.0937544,10,,no degradation declared
+conch_v15,far,combat,r1,auroc,,,False,0.786809,0.804545,0.730481,,-166.217,-0.562492,-0.0740636,-0.131159,-0.0452518,0.00585938,0.0648426,0.0570715,10,,no degradation declared
+conch_v15,far,combat,r2,auroc,,,False,0.546663,0.502628,0.54477,0.957003,-3.23204,3.68242,0.0421417,-0.0488468,0.0895409,0.00976562,0.0648426,0.0570715,10,,no degradation declared
+conch_v15,far,combat,r3,auroc,,,False,0.839899,0.803902,0.743594,-1.67534,-15.2169,-0.322282,-0.0603077,-0.136802,-0.0283997,0.00976562,0.0648426,0.0570715,10,,no degradation declared
+conch_v15,near,combat,r1,auroc,,,False,0.808545,0.76059,0.727279,-0.694614,-16.6305,0.0250376,-0.0333103,-0.104913,0.000503156,0.0488281,0.0762634,0.0771419,10,,no degradation declared
+conch_v15,near,combat,r2,auroc,,,False,0.711208,0.670211,0.6655,-0.1149,-7.81561,1.19447,-0.00471058,-0.0695645,0.0457656,0.845703,0.0762634,0.0771419,10,,no degradation declared
+conch_v15,near,combat,r3,auroc,,,False,0.80608,0.762005,0.70857,-1.21236,-27.4265,-0.170808,-0.0534351,-0.119319,-0.0168879,0.0195312,0.0762634,0.0771419,10,,no degradation declared
+conch_v15,very_near,combat,r1,auroc,,,False,0.711406,0.652877,0.652773,-0.00177442,-3.51896,0.963923,-0.000103855,-0.0521334,0.0406612,0.921875,0.0940269,0.0992215,10,,no degradation declared
+conch_v15,very_near,combat,r2,auroc,,,False,0.626891,0.555992,0.577709,0.306307,-1.45044,1.22174,0.021717,-0.0461615,0.111202,0.160156,0.0940269,0.0992215,10,,no degradation declared
+conch_v15,very_near,combat,r3,auroc,,,False,0.672673,0.663918,0.668339,0.504992,-4.41453,8.36659,0.00442121,-0.0345408,0.0779048,0.769531,0.0940269,0.0992215,10,,no degradation declared
+conch_v15,far,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0465709,no degradation declared
+conch_v15,far,recal30,r1,risk_std,risk_controlled,0.2,False,0.16491,0.170337,0.0934107,14.1741,0.169106,12.3189,-0.0769266,-0.195087,0.0778796,0.5,0,0,3,-0.102478,no degradation declared
+conch_v15,near,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.127888,no degradation declared
+conch_v15,near,recal30,r1,risk_std,risk_controlled,0.2,False,0.155039,0.0505051,0.159115,,-323.853,-5.57752,0.10861,0.0226115,0.29054,1,0,0,1,-0.239179,no degradation declared
+conch_v15,very_near,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0276708,no degradation declared
+conch_v15,very_near,recal30,r1,risk_std,risk_controlled,0.2,False,0.110425,0.0263158,0.0797889,,-15.1934,15,0.0534731,-0.0568703,0.209584,1,0,0,2,-0.0863027,no degradation declared
+conch_v15,far,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0465709,no degradation declared
+conch_v15,far,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.156456,0.115418,0.124304,,-8.65068,9.21768,0.0088864,-0.0770255,0.209861,1,0,0,2,-0.10062,no degradation declared
+conch_v15,near,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.127888,no degradation declared
+conch_v15,near,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.127519,0.104731,0.292691,,-84.3504,-0.808364,0.18796,0.0182749,0.263201,0.5,0,0,2,-0.17981,no degradation declared
+conch_v15,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0276708,no degradation declared
+conch_v15,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,,,,,,,,,,1,0,0,0,-0.130836,no degradation declared
+conch_v15,far,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0063657,no degradation declared
+conch_v15,far,recal50,r1,risk_std,risk_controlled,0.2,False,0.16491,0.0982611,0.173626,,-5.47086,3.13229,0.0753654,-0.148321,0.26439,0.75,0,0,3,0.0298417,no degradation declared
+conch_v15,near,recal50,r1,risk_std,risk_controlled,0.1,False,0.0697674,0.030303,0.164681,,-154.545,-0.863839,0.134378,0.0214744,0.319878,1,0,0,1,-0.110054,no degradation declared
+conch_v15,near,recal50,r1,risk_std,risk_controlled,0.2,False,0.139479,0.0929707,0.137622,,-17.5276,1.61261,0.0446511,-0.0315886,0.237762,0.5,0,0,3,-0.202842,no degradation declared
+conch_v15,very_near,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0318396,no degradation declared
+conch_v15,very_near,recal50,r1,risk_std,risk_controlled,0.2,False,0.128174,0.0757014,0.0615741,,-0.737628,18.0974,-0.0141273,-0.0807026,0.0609071,0.5,0,0,3,-0.0827171,no degradation declared
+conch_v15,far,reinhard,r1,auroc,,,False,0.786809,0.804545,0.793608,,-23.3965,0.831623,-0.0109366,-0.0284328,0.00716753,0.00585938,-0.00067902,-0.00488733,10,,no degradation declared
+conch_v15,far,reinhard,r2,auroc,,,False,0.546663,0.502628,0.503881,0.0284484,-2.65507,2.4164,0.00125273,-0.040195,0.0432812,0.845703,-0.00067902,-0.00488733,10,,no degradation declared
+conch_v15,far,reinhard,r3,auroc,,,False,0.839899,0.803902,0.789611,-0.397005,-3.26311,0.15524,-0.0142911,-0.0526187,0.00526214,0.0839844,-0.00067902,-0.00488733,10,,no degradation declared
+conch_v15,near,reinhard,r1,auroc,,,False,0.808545,0.76059,0.752359,-0.171641,-3.01594,0.50927,-0.00823105,-0.0391436,0.0150068,0.193359,-0.00264309,-0.000159291,10,,no degradation declared
+conch_v15,near,reinhard,r2,auroc,,,False,0.711208,0.670211,0.66841,-0.043916,-3.75639,1.58449,-0.00180044,-0.0297322,0.0263729,0.921875,-0.00264309,-0.000159291,10,,no degradation declared
+conch_v15,near,reinhard,r3,auroc,,,False,0.80608,0.762005,0.763104,0.0249449,-1.30271,2.78602,0.00109946,-0.0273655,0.0351084,0.769531,-0.00264309,-0.000159291,10,,no degradation declared
+conch_v15,very_near,reinhard,r1,auroc,,,False,0.711406,0.652877,0.636576,-0.278519,-3.86899,0.102019,-0.0163014,-0.0420307,0.00427639,0.0136719,0.000228379,0.000209589,10,,no degradation declared
+conch_v15,very_near,reinhard,r2,auroc,,,False,0.626891,0.555992,0.554946,-0.0147406,-1.03319,0.793852,-0.0010451,-0.0292723,0.0238584,0.921875,0.000228379,0.000209589,10,,no degradation declared
+conch_v15,very_near,reinhard,r3,auroc,,,False,0.672673,0.663918,0.652086,-1.35141,-9.8561,0.40879,-0.0118316,-0.0333932,0.0123506,0.0488281,0.000228379,0.000209589,10,,no degradation declared
+conch_v15,far,znorm,r1,risk_std,risk_controlled,0.1,False,0.0432048,0.117572,0.274458,-2.10962,-32.4599,0.0583496,0.156886,-0.023811,0.458335,0.5,0,0,3,0.00635737,no degradation declared
+conch_v15,far,znorm,r1,risk_std,risk_controlled,0.2,False,0.131994,0.177274,0.238765,-1.35805,-13.2602,0.700096,0.0614915,-0.0527112,0.200436,0.3125,0,0,6,-0.0066644,no degradation declared
+conch_v15,near,znorm,r1,risk_std,risk_controlled,0.1,False,0.0556391,0.0679038,0.0987215,-2.51272,-22.401,0.347674,0.0308177,-0.0120843,0.101714,0.078125,0,0,7,-0.031816,no degradation declared
+conch_v15,near,znorm,r1,risk_std,risk_controlled,0.2,False,0.126542,0.212088,0.20331,0.102602,-0.95679,1.18224,-0.00877719,-0.0720234,0.046282,0.625,0,0,10,-0.0217766,no degradation declared
+conch_v15,very_near,znorm,r1,risk_std,risk_controlled,0.1,False,0.0808175,0.0491473,0.0342124,,-1.77962,20.6761,-0.014935,-0.0973921,0.0910228,0.5,0,0,3,0.0022631,no degradation declared
+conch_v15,very_near,znorm,r1,risk_std,risk_controlled,0.2,False,0.104312,0.133198,0.162064,-0.999273,-29.8819,0.986656,0.0288655,-0.027757,0.114642,0.570312,0,0,9,0.00556685,no degradation declared
+resnet50,far,centring,r1,auroc,,,True,0.534931,0.394031,0.372485,-0.152919,-0.523292,0.0387048,-0.0215462,-0.0538864,0.00582992,0.130859,0.0187412,0.0204555,10,,does not work
+resnet50,far,centring,r2,auroc,,,False,0.54797,0.521792,0.508291,-0.51572,-13.3073,1.88224,-0.0135008,-0.0734574,0.0620363,0.275391,0.0187412,0.0204555,10,,no degradation declared
+resnet50,far,centring,r3,auroc,,,True,0.664185,0.598878,0.576405,-0.344099,-2.02387,0.232874,-0.0224723,-0.0730236,0.0212169,0.0488281,0.0187412,0.0204555,10,,does not work
+resnet50,near,centring,r1,auroc,,,False,0.628114,0.625649,0.628386,1.11052,-5.48372,6.75494,0.00273728,-0.0220393,0.0241699,0.625,0.0424196,0.0468956,10,,no degradation declared
+resnet50,near,centring,r2,auroc,,,False,0.639994,0.584083,0.557566,-0.474262,-4.47959,0.369455,-0.0265167,-0.088298,0.0328014,0.193359,0.0424196,0.0468956,10,,no degradation declared
+resnet50,near,centring,r3,auroc,,,True,0.654807,0.576488,0.5365,-0.510578,-2.18035,0.0485787,-0.0399882,-0.0954615,0.00620295,0.00976562,0.0424196,0.0468956,10,,does not work
+resnet50,very_near,centring,r1,auroc,,,False,0.588177,0.521243,0.498431,-0.3408,-1.82171,0.133589,-0.0228112,-0.0453786,0.0101644,0.0839844,0.0453821,0.0447791,10,,no degradation declared
+resnet50,very_near,centring,r2,auroc,,,True,0.579004,0.499137,0.499228,0.00114564,-1.63843,0.811799,9.14997e-05,-0.0539069,0.0724938,0.921875,0.0453821,0.0447791,10,,does not work
+resnet50,very_near,centring,r3,auroc,,,False,0.615483,0.573454,0.56806,-0.128337,-2.23943,0.8708,-0.0053939,-0.0398394,0.0442551,0.556641,0.0453821,0.0447791,10,,no degradation declared
+resnet50,far,combat,r1,auroc,,,True,0.534931,0.394031,0.373271,-0.147339,-0.457466,0.263726,-0.0207601,-0.0498245,0.0374606,0.375,0.0306311,0.0286233,10,,does not work
+resnet50,far,combat,r2,auroc,,,False,0.54797,0.521792,0.525814,0.153632,-10.6162,3.85582,0.00402185,-0.0649542,0.0706267,0.921875,0.0306311,0.0286233,10,,no degradation declared
+resnet50,far,combat,r3,auroc,,,True,0.664185,0.598878,0.584336,-0.222657,-1.93535,0.331,-0.0145412,-0.0691117,0.0282356,0.232422,0.0306311,0.0286233,10,,does not work
+resnet50,near,combat,r1,auroc,,,False,0.628114,0.625649,0.645229,7.94347,-3.59894,12.2461,0.0195796,-0.03241,0.0505103,0.160156,0.0574288,0.0614532,10,,no degradation declared
+resnet50,near,combat,r2,auroc,,,False,0.639994,0.584083,0.56078,-0.416781,-4.57288,0.465428,-0.0233029,-0.0931822,0.0409662,0.232422,0.0574288,0.0614532,10,,no degradation declared
+resnet50,near,combat,r3,auroc,,,True,0.654807,0.576488,0.533585,-0.547795,-2.26965,0.113187,-0.042903,-0.10263,0.0132832,0.00585938,0.0574288,0.0614532,10,,does not work
+resnet50,very_near,combat,r1,auroc,,,False,0.588177,0.521243,0.488224,-0.493296,-2.76131,0.274183,-0.0330185,-0.059812,0.019033,0.232422,0.0455972,0.0486751,10,,no degradation declared
+resnet50,very_near,combat,r2,auroc,,,True,0.579004,0.499137,0.50174,0.0325934,-2.11821,0.700991,0.00260315,-0.0622451,0.0672736,0.845703,0.0455972,0.0486751,10,,does not work
+resnet50,very_near,combat,r3,auroc,,,False,0.615483,0.573454,0.562026,-0.271899,-3.03276,0.655842,-0.0114277,-0.0506944,0.0358914,0.322266,0.0455972,0.0486751,10,,no degradation declared
+resnet50,far,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal30,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0128722,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.00859886,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,very_near,recal30,r3,risk_std,risk_controlled,0.2,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,far,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0128722,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.00859886,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.2,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,far,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,recal50,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0135678,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,recal50,r3,risk_std,risk_controlled,0.2,True,,,,,,,,,,1,0,0,0,-0.0107305,not computable (< 3 seeds with values on all sides)
+resnet50,very_near,recal50,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,very_near,recal50,r3,risk_std,risk_controlled,0.2,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,far,reinhard,r1,auroc,,,True,0.534931,0.394031,0.40166,0.054146,-0.224657,0.157734,0.00762917,-0.0185052,0.0238385,0.130859,-0.0250727,-0.0220072,10,,does not work
+resnet50,far,reinhard,r2,auroc,,,False,0.54797,0.521792,0.507901,-0.530605,-15.1527,1.29853,-0.0138905,-0.0786643,0.0406095,0.105469,-0.0250727,-0.0220072,10,,no degradation declared
+resnet50,far,reinhard,r3,auroc,,,True,0.664185,0.598878,0.596779,-0.0321386,-0.988145,0.496505,-0.00209889,-0.0439569,0.031879,0.695312,-0.0250727,-0.0220072,10,,does not work
+resnet50,near,reinhard,r1,auroc,,,False,0.628114,0.625649,0.622457,-1.29481,-8.41352,2.4359,-0.00319153,-0.0199586,0.0185721,0.492188,-0.0105496,-0.0155578,10,,no degradation declared
+resnet50,near,reinhard,r2,auroc,,,False,0.639994,0.584083,0.589873,0.103567,-1.62356,1.50334,0.00579061,-0.0481583,0.0591651,0.769531,-0.0105496,-0.0155578,10,,no degradation declared
+resnet50,near,reinhard,r3,auroc,,,True,0.654807,0.576488,0.566503,-0.127488,-1.18444,0.314954,-0.0099848,-0.0613851,0.0333002,0.0488281,-0.0105496,-0.0155578,10,,does not work
+resnet50,very_near,reinhard,r1,auroc,,,False,0.588177,0.521243,0.515844,-0.0806519,-1.43155,0.181103,-0.00539839,-0.0334537,0.0144532,0.193359,-0.0103786,-0.019075,10,,no degradation declared
+resnet50,very_near,reinhard,r2,auroc,,,True,0.579004,0.499137,0.495398,-0.0468135,-1.34092,0.507399,-0.00373887,-0.0430683,0.0444358,0.845703,-0.0103786,-0.019075,10,,does not work
+resnet50,very_near,reinhard,r3,auroc,,,False,0.615483,0.573454,0.568697,-0.113176,-1.77942,0.795637,-0.00475671,-0.0326144,0.0316153,0.845703,-0.0103786,-0.019075,10,,no degradation declared
+resnet50,far,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,far,znorm,r3,risk_std,risk_controlled,0.2,True,0.210526,0.248317,0.496601,-6.56995,-36.5748,0,0.248284,-0.014469,0.577047,1,0,0,1,-0.00148904,not computable (< 3 seeds with values on all sides)
+resnet50,near,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+resnet50,near,znorm,r3,risk_std,risk_controlled,0.2,True,0.122004,0.363397,0.443266,-0.330866,-5.60884,0.653106,0.0798687,-0.25,0.262093,0.179712,0,0,3,0.00270516,does not work
+resnet50,very_near,znorm,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+resnet50,very_near,znorm,r3,risk_std,risk_controlled,0.2,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+uni2_h,far,centring,r1,auroc,,,False,0.907083,0.89691,0.882445,-1.42185,-14.7769,0.131021,-0.0144646,-0.0340719,0.00242489,0.0644531,0.0208038,0.0166207,10,,no degradation declared
+uni2_h,far,centring,r2,auroc,,,False,0.661237,0.637067,0.634266,-0.115898,-3.55655,2.15894,-0.00280117,-0.0352359,0.0355746,0.625,0.0208038,0.0166207,10,,no degradation declared
+uni2_h,far,centring,r3,auroc,,,False,0.836067,0.800587,0.772688,-0.786309,-6.46058,-0.0279168,-0.0278986,-0.0678549,-0.00137365,0.0488281,0.0208038,0.0166207,10,,no degradation declared
+uni2_h,near,centring,r1,auroc,,,False,0.88839,0.84712,0.816728,-0.736441,-7.59642,-0.125654,-0.0303926,-0.0913352,-0.00591425,0.0273438,0.0203147,0.0213151,10,,no degradation declared
+uni2_h,near,centring,r2,auroc,,,False,0.783247,0.745565,0.734352,-0.297559,-4.57882,0.569667,-0.0112127,-0.0416555,0.0203069,0.0273438,0.0203147,0.0213151,10,,no degradation declared
+uni2_h,near,centring,r3,auroc,,,False,0.825122,0.793487,0.762496,-0.979637,-16.0968,-0.0516171,-0.030991,-0.0656811,-0.00376241,0.00390625,0.0203147,0.0213151,10,,no degradation declared
+uni2_h,very_near,centring,r1,auroc,,,False,0.80261,0.781089,0.789411,0.386708,-0.825161,6.19756,0.00832232,-0.0158358,0.0697706,0.431641,0.0216536,0.0181208,10,,no degradation declared
+uni2_h,very_near,centring,r2,auroc,,,False,0.671861,0.628745,0.638506,0.226383,-0.781043,2.81493,0.00976073,-0.0181883,0.0895367,0.431641,0.0216536,0.0181208,10,,no degradation declared
+uni2_h,very_near,centring,r3,auroc,,,False,0.721726,0.713287,0.719273,0.709369,-2.34095,6.50114,0.00598672,-0.0212257,0.0826587,0.625,0.0216536,0.0181208,10,,no degradation declared
+uni2_h,far,combat,r1,auroc,,,False,0.907083,0.89691,0.882324,-1.4338,-14.5529,0.196367,-0.0145863,-0.0363425,0.00535236,0.0839844,0.0254953,0.0219526,10,,no degradation declared
+uni2_h,far,combat,r2,auroc,,,False,0.661237,0.637067,0.645166,0.335092,-1.74525,4.72096,0.00809898,-0.0273503,0.0515481,0.130859,0.0254953,0.0219526,10,,no degradation declared
+uni2_h,far,combat,r3,auroc,,,False,0.836067,0.800587,0.77181,-0.811066,-6.51782,-0.0247832,-0.028777,-0.070754,-0.00283608,0.0195312,0.0254953,0.0219526,10,,no degradation declared
+uni2_h,near,combat,r1,auroc,,,False,0.88839,0.84712,0.813173,-0.822569,-8.6204,-0.127239,-0.0339471,-0.0987653,-0.00687443,0.0273438,0.0198416,0.0195147,10,,no degradation declared
+uni2_h,near,combat,r2,auroc,,,False,0.783247,0.745565,0.733703,-0.314766,-4.67538,0.686176,-0.0118611,-0.0424276,0.0225285,0.0644531,0.0198416,0.0195147,10,,no degradation declared
+uni2_h,near,combat,r3,auroc,,,False,0.825122,0.793487,0.759089,-1.08732,-16.4781,-0.0279546,-0.0343975,-0.0694439,-0.00286635,0.00585938,0.0198416,0.0195147,10,,no degradation declared
+uni2_h,very_near,combat,r1,auroc,,,False,0.80261,0.781089,0.788357,0.337687,-1.36887,5.6066,0.00726735,-0.0204266,0.0714743,0.431641,0.0219754,0.0169819,10,,no degradation declared
+uni2_h,very_near,combat,r2,auroc,,,False,0.671861,0.628745,0.641638,0.299037,-0.75733,3.17127,0.0128933,-0.0188254,0.097708,0.322266,0.0219754,0.0169819,10,,no degradation declared
+uni2_h,very_near,combat,r3,auroc,,,False,0.721726,0.713287,0.718108,0.571261,-2.41531,6.22622,0.00482116,-0.0215699,0.0743085,0.769531,0.0219754,0.0169819,10,,no degradation declared
+uni2_h,far,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.00478537,no degradation declared
+uni2_h,far,recal30,r1,risk_std,risk_controlled,0.2,False,0.168626,0.105708,0.106051,,-0.0364799,21.5689,0.00034363,-0.0875445,0.116687,1,0,0,3,-0.0425217,no degradation declared
+uni2_h,near,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0668842,no degradation declared
+uni2_h,near,recal30,r1,risk_std,risk_controlled,0.2,False,0.148949,0.0902521,0.192516,,-40.6068,-0.586723,0.102264,-0.00517343,0.246935,0.25,0,0,4,-0.168443,no degradation declared
+uni2_h,very_near,recal30,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+uni2_h,very_near,recal30,r1,risk_std,risk_controlled,0.2,False,0.124052,0.037037,0.17942,,-27.0264,10.8406,0.142383,-0.0761738,0.502793,0.5,0,0,2,-0.0781596,no degradation declared
+uni2_h,far,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.00478537,no degradation declared
+uni2_h,far,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.157955,0.0238095,0.0427175,,6.23539,6.23539,0.0189079,-0.0934352,0.0974483,1,0,0,2,-0.0731609,no degradation declared
+uni2_h,near,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0668842,no degradation declared
+uni2_h,near,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.140484,0.131444,0.239514,,-136.915,1.2385,0.108071,-0.0107272,0.194941,0.5,0,0,2,-0.165083,no degradation declared
+uni2_h,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+uni2_h,very_near,recal30_pooled,r1,risk_std,risk_controlled,0.2,False,0.145363,0.00980392,0.0982049,,,,0.088401,0,0.19684,0.5,0,0,2,-0.0490183,no degradation declared
+uni2_h,far,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0104067,no degradation declared
+uni2_h,far,recal50,r1,risk_std,risk_controlled,0.2,False,0.168626,0.053655,0.102402,,-91.2007,4.04297,0.0487471,-0.00699439,0.104478,0.25,0,0,3,0.0623926,no degradation declared
+uni2_h,near,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,-0.0326846,no degradation declared
+uni2_h,near,recal50,r1,risk_std,risk_controlled,0.2,False,0.156175,0.120393,0.173041,,-28.9098,6.06254,0.0526481,-0.0927493,0.236668,0.6875,0,0,6,-0.103064,no degradation declared
+uni2_h,very_near,recal50,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0.0322416,no degradation declared
+uni2_h,very_near,recal50,r1,risk_std,risk_controlled,0.2,False,0.150094,0.0360005,0.150545,,-126.449,0.222216,0.114545,0.0329141,0.222475,0.125,0,0,5,0.0257324,no degradation declared
+uni2_h,far,reinhard,r1,auroc,,,False,0.907083,0.89691,0.895114,-0.176562,-2.92112,1.49648,-0.00179619,-0.0107902,0.0109938,0.769531,-0.0109279,-0.0171403,10,,no degradation declared
+uni2_h,far,reinhard,r2,auroc,,,False,0.661237,0.637067,0.638233,0.0482457,-2.37732,1.58248,0.00116607,-0.0285633,0.0285255,0.845703,-0.0109279,-0.0171403,10,,no degradation declared
+uni2_h,far,reinhard,r3,auroc,,,False,0.836067,0.800587,0.796236,-0.122626,-1.21579,0.477666,-0.00435082,-0.0360029,0.0184216,0.322266,-0.0109279,-0.0171403,10,,no degradation declared
+uni2_h,near,reinhard,r1,auroc,,,False,0.88839,0.84712,0.850949,0.0927676,-0.257369,0.729795,0.00382848,-0.00877242,0.0145346,0.431641,-0.00398471,-0.00297266,10,,no degradation declared
+uni2_h,near,reinhard,r2,auroc,,,False,0.783247,0.745565,0.757428,0.314823,-0.424166,2.86986,0.0118632,-0.0143949,0.0322561,0.105469,-0.00398471,-0.00297266,10,,no degradation declared
+uni2_h,near,reinhard,r3,auroc,,,False,0.825122,0.793487,0.800762,0.229962,-1.06527,3.3326,0.0072749,-0.0161548,0.0332117,0.232422,-0.00398471,-0.00297266,10,,no degradation declared
+uni2_h,very_near,reinhard,r1,auroc,,,False,0.80261,0.781089,0.784056,0.137863,-2.56947,1.60736,0.00296695,-0.0192579,0.0197611,0.322266,-0.0104011,-0.012797,10,,no degradation declared
+uni2_h,very_near,reinhard,r2,auroc,,,False,0.671861,0.628745,0.618289,-0.242518,-2.91789,0.378031,-0.0104564,-0.0339548,0.0136829,0.0839844,-0.0104011,-0.012797,10,,no degradation declared
+uni2_h,very_near,reinhard,r3,auroc,,,False,0.721726,0.713287,0.713479,0.0227631,-2.23219,2.86689,0.000192109,-0.0178735,0.0188218,1,-0.0104011,-0.012797,10,,no degradation declared
+uni2_h,far,znorm,r1,risk_std,risk_controlled,0.1,False,0.0582011,0.0238095,0.153347,,-171.551,1.483,0.129538,-0.0218237,0.447288,0.5,0,0,2,0.00950037,no degradation declared
+uni2_h,far,znorm,r1,risk_std,risk_controlled,0.2,False,0.13853,0.101514,0.205085,,-44.3962,0.65081,0.103572,-0.0078641,0.193939,0.0277078,0,0,7,0.0422691,no degradation declared
+uni2_h,near,znorm,r1,risk_std,risk_controlled,0.1,False,0.0547212,0.0579874,0.104334,-14.1896,-47.4897,2.07322,0.0463461,-0.044298,0.141511,0.4375,0,0,5,-0.00711621,no degradation declared
+uni2_h,near,znorm,r1,risk_std,risk_controlled,0.2,False,0.140571,0.154628,0.175542,-1.48784,-10.0924,2.7095,0.0209138,-0.0470003,0.0603603,0.556641,0,0,10,0.0041498,no degradation declared
+uni2_h,very_near,znorm,r1,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+uni2_h,very_near,znorm,r1,risk_std,risk_controlled,0.2,False,0.14632,0.0936603,0.122066,,-18.162,1.07839,0.0284056,-0.00688497,0.0671931,0.296875,0,0,7,0.0189063,no degradation declared
+virchow2,far,centring,r1,auroc,,,False,0.856833,0.859663,0.818006,,-63.7889,-0.42598,-0.0416569,-0.0686427,-0.0254871,0.00195312,0.0244901,0.0214601,10,,no degradation declared
+virchow2,far,centring,r2,auroc,,,False,0.604094,0.559116,0.604362,1.00595,-0.168779,4.02213,0.0452455,-0.0107441,0.10189,0.00976562,0.0244901,0.0214601,10,,no degradation declared
+virchow2,far,centring,r3,auroc,,,False,0.775673,0.723427,0.718972,-0.0852591,-2.14323,0.421392,-0.00445447,-0.0405702,0.0453838,0.625,0.0244901,0.0214601,10,,no degradation declared
+virchow2,near,centring,r1,auroc,,,False,0.747206,0.680182,0.645411,-0.518769,-9.22152,-0.102193,-0.0347701,-0.105534,-0.00946387,0.00585938,0.0346224,0.0325116,10,,no degradation declared
+virchow2,near,centring,r2,auroc,,,False,0.759264,0.742911,0.718147,-1.51428,-27.6477,0.376906,-0.0247641,-0.0673493,0.0121572,0.0273438,0.0346224,0.0325116,10,,no degradation declared
+virchow2,near,centring,r3,auroc,,,False,0.801117,0.766082,0.738627,-0.783658,-12.5354,-0.0541069,-0.0274553,-0.069116,-0.00238564,0.00976562,0.0346224,0.0325116,10,,no degradation declared
+virchow2,very_near,centring,r1,auroc,,,False,0.74285,0.726062,0.71117,-0.887068,-16.7342,1.43222,-0.014892,-0.0336985,0.0319017,0.160156,0.0435151,0.045949,10,,no degradation declared
+virchow2,very_near,centring,r2,auroc,,,False,0.626842,0.589785,0.5986,0.237889,-1.59013,1.67329,0.00881566,-0.0325061,0.087607,0.322266,0.0435151,0.045949,10,,no degradation declared
+virchow2,very_near,centring,r3,auroc,,,True,0.708369,0.654219,0.655674,0.0268675,-0.725701,1.02824,0.00145489,-0.0252256,0.079491,0.695312,0.0435151,0.045949,10,,does not work
+virchow2,far,combat,r1,auroc,,,False,0.856833,0.859663,0.815729,,-59.4444,-0.4516,-0.0439344,-0.0661857,-0.0293616,0.00195312,0.0295557,0.024333,10,,no degradation declared
+virchow2,far,combat,r2,auroc,,,False,0.604094,0.559116,0.605138,1.0232,-0.0991315,4.30281,0.0460214,-0.00907092,0.0934961,0.0136719,0.0295557,0.024333,10,,no degradation declared
+virchow2,far,combat,r3,auroc,,,False,0.775673,0.723427,0.718194,-0.100165,-2.61273,0.508574,-0.00523323,-0.0455738,0.0583622,0.625,0.0295557,0.024333,10,,no degradation declared
+virchow2,near,combat,r1,auroc,,,False,0.747206,0.680182,0.640763,-0.588126,-11.2605,-0.0953345,-0.0394188,-0.123152,-0.00915863,0.00390625,0.035825,0.0382594,10,,no degradation declared
+virchow2,near,combat,r2,auroc,,,False,0.759264,0.742911,0.718887,-1.46901,-28.6047,0.393353,-0.0240239,-0.0676647,0.00999929,0.0273438,0.035825,0.0382594,10,,no degradation declared
+virchow2,near,combat,r3,auroc,,,False,0.801117,0.766082,0.736576,-0.842202,-12.7657,-0.0421475,-0.0295063,-0.0701726,-0.0033197,0.00976562,0.035825,0.0382594,10,,no degradation declared
+virchow2,very_near,combat,r1,auroc,,,False,0.74285,0.726062,0.704973,-1.25621,-26.3155,1.69054,-0.0210892,-0.0482851,0.0393255,0.160156,0.0484712,0.0512886,10,,no degradation declared
+virchow2,very_near,combat,r2,auroc,,,False,0.626842,0.589785,0.601832,0.325108,-1.41447,1.9322,0.0120478,-0.0337856,0.0870716,0.322266,0.0484712,0.0512886,10,,no degradation declared
+virchow2,very_near,combat,r3,auroc,,,True,0.708369,0.654219,0.65506,0.01554,-0.742074,0.884025,0.000841499,-0.0232977,0.0770096,0.845703,0.0484712,0.0512886,10,,does not work
+virchow2,far,recal30,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,far,recal30,r3,risk_std,risk_controlled,0.2,False,0.0966387,0.129773,0.198111,-2.06247,-28.6398,0.157967,0.0683381,-0.00633402,0.192768,0.25,0,0,4,0.00453198,no degradation declared
+virchow2,near,recal30,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,near,recal30,r3,risk_std,risk_controlled,0.2,False,0.0699848,0.0687219,0.136167,,-56.1963,1.40878,0.0674452,-0.0405512,0.2656,1,0,0,2,-0.246297,no degradation declared
+virchow2,very_near,recal30,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+virchow2,very_near,recal30,r3,risk_std,risk_controlled,0.2,True,0.1875,0.14595,0.0652174,,1.19031,187.665,-0.0807328,-0.294611,0.0773792,1,0,0,1,-0.0193589,not computable (< 3 seeds with values on all sides)
+virchow2,far,recal30_pooled,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,far,recal30_pooled,r3,risk_std,risk_controlled,0.2,False,0.0773459,0.0673146,0.103381,,-10.9648,0,0.0360661,0,0.0989501,0.317311,0,0,3,-0.0610604,no degradation declared
+virchow2,near,recal30_pooled,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,near,recal30_pooled,r3,risk_std,risk_controlled,0.2,False,0.0836936,0.110604,0.162996,-1.94688,-28.8303,0.260021,0.0523919,-0.0203601,0.119095,0.179712,0,0,3,-0.094846,no degradation declared
+virchow2,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+virchow2,very_near,recal30_pooled,r3,risk_std,risk_controlled,0.2,True,0.1875,0.14595,0.288046,,-73.382,0.127084,0.142096,0.0252743,0.28771,1,0,0,1,0.0462995,not computable (< 3 seeds with values on all sides)
+virchow2,far,recal50,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,far,recal50,r3,risk_std,risk_controlled,0.2,False,0.102765,0.134137,0.226679,-2.94976,-31.0537,-0.0162357,0.0925419,0,0.303826,0.179712,0,0,3,0.0834006,no degradation declared
+virchow2,near,recal50,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,near,recal50,r3,risk_std,risk_controlled,0.2,False,0.0937332,0.0630877,0.0668646,,-11.9344,4.748,0.0037769,-0.027789,0.0391206,1,0,0,6,-0.113367,no degradation declared
+virchow2,very_near,recal50,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+virchow2,very_near,recal50,r3,risk_std,risk_controlled,0.2,True,0.1875,0.141139,0.170411,,-33.1974,7.87124,0.0292718,-0.117019,0.204074,1,0,0,1,0.00581226,not computable (< 3 seeds with values on all sides)
+virchow2,far,reinhard,r1,auroc,,,False,0.856833,0.859663,0.857237,,-3.82701,1.39015,-0.00242588,-0.0128909,0.00695927,0.556641,-0.00316892,-0.00812676,10,,no degradation declared
+virchow2,far,reinhard,r2,auroc,,,False,0.604094,0.559116,0.559206,0.001987,-0.70053,0.874493,8.9371e-05,-0.0208555,0.0258112,0.952765,-0.00316892,-0.00812676,10,,no degradation declared
+virchow2,far,reinhard,r3,auroc,,,False,0.775673,0.723427,0.724516,0.0208483,-0.54215,0.505046,0.00108924,-0.0204551,0.0239571,0.769531,-0.00316892,-0.00812676,10,,no degradation declared
+virchow2,near,reinhard,r1,auroc,,,False,0.747206,0.680182,0.673493,-0.0997929,-1.47186,0.101619,-0.00668855,-0.0232433,0.00552745,0.0273438,-0.00558597,-0.0079865,10,,no degradation declared
+virchow2,near,reinhard,r2,auroc,,,False,0.759264,0.742911,0.738147,-0.291271,-6.53367,1.0169,-0.00476337,-0.0251287,0.0140457,0.275391,-0.00558597,-0.0079865,10,,no degradation declared
+virchow2,near,reinhard,r3,auroc,,,False,0.801117,0.766082,0.765582,-0.0142877,-2.371,0.679589,-0.000500564,-0.0193092,0.0141098,0.769531,-0.00558597,-0.0079865,10,,no degradation declared
+virchow2,very_near,reinhard,r1,auroc,,,False,0.74285,0.726062,0.72206,-0.238385,-6.07332,0.27903,-0.00400199,-0.0206893,0.00639786,0.232422,-0.00929651,-0.0105181,10,,no degradation declared
+virchow2,very_near,reinhard,r2,auroc,,,False,0.626842,0.589785,0.588613,-0.0316022,-1.91951,0.318511,-0.00117111,-0.0232347,0.0127976,0.845703,-0.00929651,-0.0105181,10,,no degradation declared
+virchow2,very_near,reinhard,r3,auroc,,,True,0.708369,0.654219,0.658397,0.0771564,-0.266253,0.630378,0.00417807,-0.010632,0.0225585,0.431641,-0.00929651,-0.0105181,10,,does not work
+virchow2,far,znorm,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,far,znorm,r3,risk_std,risk_controlled,0.2,False,0.113618,0.210381,0.450452,-2.481,-28.7772,-0.341675,0.24007,0.0577698,0.459684,0.0625,0,0,6,-0.132641,no degradation declared
+virchow2,near,znorm,r3,risk_std,risk_controlled,0.1,False,,,,,,,,,,1,0,0,0,0,no degradation declared
+virchow2,near,znorm,r3,risk_std,risk_controlled,0.2,False,0.101541,0.151342,0.271304,-2.40885,-17.6691,2.4481,0.119963,-0.0839754,0.224368,0.6875,0,0,7,-0.233307,no degradation declared
+virchow2,very_near,znorm,r3,risk_std,risk_controlled,0.1,True,,,,,,,,,,1,0,0,0,0,not computable (< 3 seeds with values on all sides)
+virchow2,very_near,znorm,r3,risk_std,risk_controlled,0.2,True,0.140841,0.381615,0.176521,0.851812,-0.152134,3.19368,-0.205094,-0.352135,0.046875,0.5,0,0,2,-0.0871328,not computable (< 3 seeds with values on all sides)

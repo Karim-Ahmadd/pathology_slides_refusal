@@ -1,4 +1,13 @@
 {
-  "flags": [],
-  "n_flags": 0
+  "flags": [
+    "uni2_h ('ho_BRCA_seed7', 'r2', 'handset', '0.2'): risk exactly 0 at coverage 0.55",
+    "uni2_h ('ho_BRCA_seed7', 'r2', 'handset_no_early_stop', '0.2'): risk exactly 0 at coverage 0.55",
+    "uni2_h ('ho_BRCA_seed7', 'r3_rank', 'sgr', '0.2'): risk exactly 0 at coverage 0.53",
+    "uni2_h ('ho_BRCA_seed8', 'r3_rank', 'risk_controlled', '0.2'): risk exactly 0 at coverage 0.53",
+    "uni2_h ('ho_BRCA_seed8', 'r3_rank', 'risk_controlled_cov30', '0.2'): risk exactly 0 at coverage 0.53",
+    "uni2_h ('ho_BRCA_seed8', 'r3_rank', 'risk_controlled_nmin', '0.2'): risk exactly 0 at coverage 0.53",
+    "uni2_h ('ho_LUSC_seed5', 'r2', 'handset', '0.2'): risk exactly 0 at coverage 0.55",
+    "uni2_h ('ho_LUSC_seed5', 'r2', 'handset_no_early_stop', '0.2'): risk exactly 0 at coverage 0.55"
+  ],
+  "n_flags": 8
 }

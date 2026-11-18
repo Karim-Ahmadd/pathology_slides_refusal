@@ -1,0 +1,10 @@
+{
+  "run_id": "m4b_stage3_oracle/oracle_centring_dx/uni2_h",
+  "git_commit": "b198e5e89a2978e4850fc31f7751975b6681a1b8",
+  "git_dirty": false,
+  "code_sha256": "d0ab749bba3042fe1a164486229970cb64d6db02ff597d4b8111da5baf23c9de",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-18T07:31:35+00:00",
+  "host": "7ed700006e56",
+  "python": "3.11.10"
+}

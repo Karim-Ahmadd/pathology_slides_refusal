@@ -407,3 +407,411 @@ resnet50,very_near,r1,Washington University,2,0.0671591
 resnet50,very_near,r2,Washington University,2,0.0792492
 resnet50,very_near,r3,Washington University,2,0.0416488
 resnet50,very_near,maha,Washington University,2,-0.0121796
+uni2_h,far,r1,Alberta Health Services,3,0.011283
+uni2_h,far,r2,Alberta Health Services,3,0.0259662
+uni2_h,far,r3,Alberta Health Services,3,0.034811
+uni2_h,far,maha,Alberta Health Services,3,0.0332199
+uni2_h,far,r1,Barretos Cancer Hospital,2,-0.00362671
+uni2_h,far,r2,Barretos Cancer Hospital,2,0.0105923
+uni2_h,far,r3,Barretos Cancer Hospital,2,0.0271585
+uni2_h,far,maha,Barretos Cancer Hospital,2,0.0225613
+uni2_h,far,r1,Christiana Healthcare,3,0.0155937
+uni2_h,far,r2,Christiana Healthcare,3,0.0343888
+uni2_h,far,r3,Christiana Healthcare,3,0.0416384
+uni2_h,far,maha,Christiana Healthcare,3,0.033852
+uni2_h,far,r1,Duke,3,0.0115641
+uni2_h,far,r2,Duke,3,0.0321451
+uni2_h,far,r3,Duke,3,0.0423799
+uni2_h,far,maha,Duke,3,0.0290133
+uni2_h,far,r1,Johns Hopkins,2,0.00945702
+uni2_h,far,r2,Johns Hopkins,2,0.0199057
+uni2_h,far,r3,Johns Hopkins,2,0.0333902
+uni2_h,far,maha,Johns Hopkins,2,0.0314262
+uni2_h,far,r1,MD Anderson,4,0.00603582
+uni2_h,far,r2,MD Anderson,4,0.0274076
+uni2_h,far,r3,MD Anderson,4,0.036886
+uni2_h,far,maha,MD Anderson,4,0.0227375
+uni2_h,far,r1,MSKCC,3,0.00354547
+uni2_h,far,r2,MSKCC,3,0.0132413
+uni2_h,far,r3,MSKCC,3,0.0499579
+uni2_h,far,maha,MSKCC,3,0.0310593
+uni2_h,far,r1,Mayo Clinic - Rochester,2,0.0116602
+uni2_h,far,r2,Mayo Clinic - Rochester,2,0.0166426
+uni2_h,far,r3,Mayo Clinic - Rochester,2,0.0372095
+uni2_h,far,maha,Mayo Clinic - Rochester,2,0.0354226
+uni2_h,far,r1,Moffitt Cancer Center,6,0.00993134
+uni2_h,far,r2,Moffitt Cancer Center,6,0.0244376
+uni2_h,far,r3,Moffitt Cancer Center,6,0.0317209
+uni2_h,far,maha,Moffitt Cancer Center,6,0.0374122
+uni2_h,far,r1,Roswell Park,3,0.0156988
+uni2_h,far,r2,Roswell Park,3,0.029113
+uni2_h,far,r3,Roswell Park,3,0.0343779
+uni2_h,far,maha,Roswell Park,3,0.0373483
+uni2_h,far,r1,UCSF,3,0.00851911
+uni2_h,far,r2,UCSF,3,0.0243333
+uni2_h,far,r3,UCSF,3,0.0325176
+uni2_h,far,maha,UCSF,3,0.0186831
+uni2_h,far,r1,UNC,3,0.0107049
+uni2_h,far,r2,UNC,3,0.0161673
+uni2_h,far,r3,UNC,3,0.0308225
+uni2_h,far,maha,UNC,3,0.0350518
+uni2_h,far,r1,University Health Network,3,0.0116228
+uni2_h,far,r2,University Health Network,3,0.0214895
+uni2_h,far,r3,University Health Network,3,0.0330577
+uni2_h,far,maha,University Health Network,3,0.0346857
+uni2_h,far,r1,University of Florida,3,0.0181286
+uni2_h,far,r2,University of Florida,3,0.0325037
+uni2_h,far,r3,University of Florida,3,0.0374284
+uni2_h,far,maha,University of Florida,3,0.0388846
+uni2_h,far,r1,University of Miami,2,0.0102925
+uni2_h,far,r2,University of Miami,2,0.0245588
+uni2_h,far,r3,University of Miami,2,0.0355522
+uni2_h,far,maha,University of Miami,2,0.0317257
+uni2_h,far,r1,University of Pittsburgh,2,0.0130762
+uni2_h,far,r2,University of Pittsburgh,2,0.0875883
+uni2_h,far,r3,University of Pittsburgh,2,0.0573307
+uni2_h,far,maha,University of Pittsburgh,2,0.0278105
+uni2_h,far,r1,Washington University,2,0.0110788
+uni2_h,far,r2,Washington University,2,0.0253152
+uni2_h,far,r3,Washington University,2,0.0358845
+uni2_h,far,maha,Washington University,2,0.0312839
+uni2_h,near,r1,Alberta Health Services,3,0.042585
+uni2_h,near,r2,Alberta Health Services,3,0.0403025
+uni2_h,near,r3,Alberta Health Services,3,0.0334097
+uni2_h,near,maha,Alberta Health Services,3,0.0852004
+uni2_h,near,r1,Barretos Cancer Hospital,2,0.0370357
+uni2_h,near,r2,Barretos Cancer Hospital,2,0.0204631
+uni2_h,near,r3,Barretos Cancer Hospital,2,0.00962222
+uni2_h,near,maha,Barretos Cancer Hospital,2,0.0990075
+uni2_h,near,r1,Christiana Healthcare,3,0.0366457
+uni2_h,near,r2,Christiana Healthcare,3,0.0446324
+uni2_h,near,r3,Christiana Healthcare,3,0.0344732
+uni2_h,near,maha,Christiana Healthcare,3,0.0975518
+uni2_h,near,r1,Duke,3,0.0346264
+uni2_h,near,r2,Duke,3,0.0361231
+uni2_h,near,r3,Duke,3,0.0315649
+uni2_h,near,maha,Duke,3,0.0728413
+uni2_h,near,r1,Johns Hopkins,2,0.0367784
+uni2_h,near,r2,Johns Hopkins,2,0.0379086
+uni2_h,near,r3,Johns Hopkins,2,0.0310092
+uni2_h,near,maha,Johns Hopkins,2,0.0810038
+uni2_h,near,r1,MD Anderson,4,0.0376994
+uni2_h,near,r2,MD Anderson,4,0.0368055
+uni2_h,near,r3,MD Anderson,4,0.0293029
+uni2_h,near,maha,MD Anderson,4,0.087883
+uni2_h,near,r1,MSKCC,3,0.0421341
+uni2_h,near,r2,MSKCC,3,0.0329019
+uni2_h,near,r3,MSKCC,3,0.0212441
+uni2_h,near,maha,MSKCC,3,0.105491
+uni2_h,near,r1,Mayo Clinic - Rochester,2,0.0432456
+uni2_h,near,r2,Mayo Clinic - Rochester,2,0.0402458
+uni2_h,near,r3,Mayo Clinic - Rochester,2,0.0323129
+uni2_h,near,maha,Mayo Clinic - Rochester,2,0.0767462
+uni2_h,near,r1,Moffitt Cancer Center,6,0.0503927
+uni2_h,near,r2,Moffitt Cancer Center,6,0.0401416
+uni2_h,near,r3,Moffitt Cancer Center,6,0.0339982
+uni2_h,near,maha,Moffitt Cancer Center,6,0.104534
+uni2_h,near,r1,Roswell Park,3,0.0440398
+uni2_h,near,r2,Roswell Park,3,0.045612
+uni2_h,near,r3,Roswell Park,3,0.0426398
+uni2_h,near,maha,Roswell Park,3,0.0799697
+uni2_h,near,r1,UCSF,3,0.046795
+uni2_h,near,r2,UCSF,3,0.0369399
+uni2_h,near,r3,UCSF,3,0.0367203
+uni2_h,near,maha,UCSF,3,0.0967692
+uni2_h,near,r1,UNC,3,0.040657
+uni2_h,near,r2,UNC,3,0.0392987
+uni2_h,near,r3,UNC,3,0.03587
+uni2_h,near,maha,UNC,3,0.0855574
+uni2_h,near,r1,University Health Network,3,0.0423077
+uni2_h,near,r2,University Health Network,3,0.0388944
+uni2_h,near,r3,University Health Network,3,0.0327565
+uni2_h,near,maha,University Health Network,3,0.0890473
+uni2_h,near,r1,University of Florida,3,0.0437394
+uni2_h,near,r2,University of Florida,3,0.037059
+uni2_h,near,r3,University of Florida,3,0.0322746
+uni2_h,near,maha,University of Florida,3,0.0847637
+uni2_h,near,r1,University of Miami,2,0.0386234
+uni2_h,near,r2,University of Miami,2,0.039659
+uni2_h,near,r3,University of Miami,2,0.0329976
+uni2_h,near,maha,University of Miami,2,0.0868814
+uni2_h,near,r1,University of Pittsburgh,2,0.0464831
+uni2_h,near,r2,University of Pittsburgh,2,0.0350444
+uni2_h,near,r3,University of Pittsburgh,2,0.0335654
+uni2_h,near,maha,University of Pittsburgh,2,0.144886
+uni2_h,near,r1,Washington University,2,0.0420682
+uni2_h,near,r2,Washington University,2,0.037176
+uni2_h,near,r3,Washington University,2,0.0327226
+uni2_h,near,maha,Washington University,2,0.0942813
+uni2_h,very_near,r1,Alberta Health Services,3,0.0213886
+uni2_h,very_near,r2,Alberta Health Services,3,0.0426859
+uni2_h,very_near,r3,Alberta Health Services,3,0.00704181
+uni2_h,very_near,maha,Alberta Health Services,3,-0.024744
+uni2_h,very_near,r1,Barretos Cancer Hospital,2,0.0135342
+uni2_h,very_near,r2,Barretos Cancer Hospital,2,0.0302295
+uni2_h,very_near,r3,Barretos Cancer Hospital,2,-0.00251695
+uni2_h,very_near,maha,Barretos Cancer Hospital,2,-0.0230915
+uni2_h,very_near,r1,Christiana Healthcare,3,0.014693
+uni2_h,very_near,r2,Christiana Healthcare,3,0.0627692
+uni2_h,very_near,r3,Christiana Healthcare,3,0.0287413
+uni2_h,very_near,maha,Christiana Healthcare,3,-0.0502704
+uni2_h,very_near,r1,Duke,3,0.0174594
+uni2_h,very_near,r2,Duke,3,0.0343545
+uni2_h,very_near,r3,Duke,3,-0.00140671
+uni2_h,very_near,maha,Duke,3,-0.0273555
+uni2_h,very_near,r1,Johns Hopkins,2,0.022905
+uni2_h,very_near,r2,Johns Hopkins,2,0.0507462
+uni2_h,very_near,r3,Johns Hopkins,2,0.0132607
+uni2_h,very_near,maha,Johns Hopkins,2,-0.0322422
+uni2_h,very_near,r1,MD Anderson,4,0.0189943
+uni2_h,very_near,r2,MD Anderson,4,0.0419252
+uni2_h,very_near,r3,MD Anderson,4,0.00670343
+uni2_h,very_near,maha,MD Anderson,4,-0.0265493
+uni2_h,very_near,r1,MSKCC,3,0.0145082
+uni2_h,very_near,r2,MSKCC,3,0.0272571
+uni2_h,very_near,r3,MSKCC,3,0.0183042
+uni2_h,very_near,maha,MSKCC,3,0.00700859
+uni2_h,very_near,r1,Mayo Clinic - Rochester,2,0.0193647
+uni2_h,very_near,r2,Mayo Clinic - Rochester,2,0.0397604
+uni2_h,very_near,r3,Mayo Clinic - Rochester,2,0.00288475
+uni2_h,very_near,maha,Mayo Clinic - Rochester,2,-0.0318073
+uni2_h,very_near,r1,Moffitt Cancer Center,6,0.0288127
+uni2_h,very_near,r2,Moffitt Cancer Center,6,0.0595987
+uni2_h,very_near,r3,Moffitt Cancer Center,6,0.0172368
+uni2_h,very_near,maha,Moffitt Cancer Center,6,-0.0152532
+uni2_h,very_near,r1,Roswell Park,3,0.0154186
+uni2_h,very_near,r2,Roswell Park,3,0.0608989
+uni2_h,very_near,r3,Roswell Park,3,0.0144605
+uni2_h,very_near,maha,Roswell Park,3,-0.0810022
+uni2_h,very_near,r1,UCSF,3,0.0324856
+uni2_h,very_near,r2,UCSF,3,0.036241
+uni2_h,very_near,r3,UCSF,3,0.00627856
+uni2_h,very_near,maha,UCSF,3,-0.000101684
+uni2_h,very_near,r1,UNC,3,0.032895
+uni2_h,very_near,r2,UNC,3,0.0466313
+uni2_h,very_near,r3,UNC,3,0.0141876
+uni2_h,very_near,maha,UNC,3,-0.015083
+uni2_h,very_near,r1,University Health Network,3,0.0252868
+uni2_h,very_near,r2,University Health Network,3,0.045143
+uni2_h,very_near,r3,University Health Network,3,0.00946816
+uni2_h,very_near,maha,University Health Network,3,-0.0253371
+uni2_h,very_near,r1,University of Florida,3,0.0174527
+uni2_h,very_near,r2,University of Florida,3,0.0335994
+uni2_h,very_near,r3,University of Florida,3,-7.00631e-05
+uni2_h,very_near,maha,University of Florida,3,-0.0219022
+uni2_h,very_near,r1,University of Miami,2,0.0219211
+uni2_h,very_near,r2,University of Miami,2,0.0426002
+uni2_h,very_near,r3,University of Miami,2,0.00871612
+uni2_h,very_near,maha,University of Miami,2,-0.0242292
+uni2_h,very_near,r1,University of Pittsburgh,2,0.0258529
+uni2_h,very_near,r2,University of Pittsburgh,2,0.0224668
+uni2_h,very_near,r3,University of Pittsburgh,2,0.00496316
+uni2_h,very_near,maha,University of Pittsburgh,2,0.00551252
+uni2_h,very_near,r1,Washington University,2,0.0229272
+uni2_h,very_near,r2,Washington University,2,0.0435839
+uni2_h,very_near,r3,Washington University,2,0.008843
+uni2_h,very_near,maha,Washington University,2,-0.0245469
+virchow2,far,r1,Alberta Health Services,3,-0.00113404
+virchow2,far,r2,Alberta Health Services,3,0.0447654
+virchow2,far,r3,Alberta Health Services,3,0.0533071
+virchow2,far,maha,Alberta Health Services,3,0.0224607
+virchow2,far,r1,Barretos Cancer Hospital,2,-0.0191263
+virchow2,far,r2,Barretos Cancer Hospital,2,0.0391652
+virchow2,far,r3,Barretos Cancer Hospital,2,0.0457008
+virchow2,far,maha,Barretos Cancer Hospital,2,0.0108616
+virchow2,far,r1,Christiana Healthcare,3,0.00261503
+virchow2,far,r2,Christiana Healthcare,3,0.0522649
+virchow2,far,r3,Christiana Healthcare,3,0.061378
+virchow2,far,maha,Christiana Healthcare,3,0.0232325
+virchow2,far,r1,Duke,3,-0.00178246
+virchow2,far,r2,Duke,3,0.0488158
+virchow2,far,r3,Duke,3,0.056715
+virchow2,far,maha,Duke,3,0.0199713
+virchow2,far,r1,Johns Hopkins,2,-0.005464
+virchow2,far,r2,Johns Hopkins,2,0.0448108
+virchow2,far,r3,Johns Hopkins,2,0.0515767
+virchow2,far,maha,Johns Hopkins,2,0.0204881
+virchow2,far,r1,MD Anderson,4,-0.00319727
+virchow2,far,r2,MD Anderson,4,0.0485688
+virchow2,far,r3,MD Anderson,4,0.0601276
+virchow2,far,maha,MD Anderson,4,0.0170274
+virchow2,far,r1,MSKCC,3,-0.0159216
+virchow2,far,r2,MSKCC,3,0.0363355
+virchow2,far,r3,MSKCC,3,0.0737708
+virchow2,far,maha,MSKCC,3,0.0182232
+virchow2,far,r1,Mayo Clinic - Rochester,2,-0.00236077
+virchow2,far,r2,Mayo Clinic - Rochester,2,0.0345552
+virchow2,far,r3,Mayo Clinic - Rochester,2,0.0470079
+virchow2,far,maha,Mayo Clinic - Rochester,2,0.0241453
+virchow2,far,r1,Moffitt Cancer Center,6,0.00746815
+virchow2,far,r2,Moffitt Cancer Center,6,0.0223057
+virchow2,far,r3,Moffitt Cancer Center,6,0.024232
+virchow2,far,maha,Moffitt Cancer Center,6,0.0285931
+virchow2,far,r1,Roswell Park,3,0.00675672
+virchow2,far,r2,Roswell Park,3,0.0579908
+virchow2,far,r3,Roswell Park,3,0.0584413
+virchow2,far,maha,Roswell Park,3,0.0302974
+virchow2,far,r1,UCSF,3,-0.016834
+virchow2,far,r2,UCSF,3,0.0568415
+virchow2,far,r3,UCSF,3,0.0552691
+virchow2,far,maha,UCSF,3,0.0031751
+virchow2,far,r1,UNC,3,-0.00341541
+virchow2,far,r2,UNC,3,0.041307
+virchow2,far,r3,UNC,3,0.0496038
+virchow2,far,maha,UNC,3,0.023432
+virchow2,far,r1,University Health Network,3,0.000898579
+virchow2,far,r2,University Health Network,3,0.0474992
+virchow2,far,r3,University Health Network,3,0.0485728
+virchow2,far,maha,University Health Network,3,0.024575
+virchow2,far,r1,University of Florida,3,0.00539481
+virchow2,far,r2,University of Florida,3,0.048219
+virchow2,far,r3,University of Florida,3,0.0581139
+virchow2,far,maha,University of Florida,3,0.0290533
+virchow2,far,r1,University of Miami,2,-0.00316695
+virchow2,far,r2,University of Miami,2,0.0439316
+virchow2,far,r3,University of Miami,2,0.0532218
+virchow2,far,maha,University of Miami,2,0.0209017
+virchow2,far,r1,University of Pittsburgh,2,-0.00762804
+virchow2,far,r2,University of Pittsburgh,2,0.102732
+virchow2,far,r3,University of Pittsburgh,2,0.114817
+virchow2,far,maha,University of Pittsburgh,2,0.0177677
+virchow2,far,r1,Washington University,2,-0.00159545
+virchow2,far,r2,Washington University,2,0.0461281
+virchow2,far,r3,Washington University,2,0.052062
+virchow2,far,maha,Washington University,2,0.0216772
+virchow2,near,r1,Alberta Health Services,3,0.0716935
+virchow2,near,r2,Alberta Health Services,3,0.0171762
+virchow2,near,r3,Alberta Health Services,3,0.0355777
+virchow2,near,maha,Alberta Health Services,3,0.078091
+virchow2,near,r1,Barretos Cancer Hospital,2,0.0568327
+virchow2,near,r2,Barretos Cancer Hospital,2,0.00146805
+virchow2,near,r3,Barretos Cancer Hospital,2,0.0149033
+virchow2,near,maha,Barretos Cancer Hospital,2,0.0784532
+virchow2,near,r1,Christiana Healthcare,3,0.0495692
+virchow2,near,r2,Christiana Healthcare,3,0.02456
+virchow2,near,r3,Christiana Healthcare,3,0.0389779
+virchow2,near,maha,Christiana Healthcare,3,0.0729262
+virchow2,near,r1,Duke,3,0.0628872
+virchow2,near,r2,Duke,3,0.0153462
+virchow2,near,r3,Duke,3,0.0345501
+virchow2,near,maha,Duke,3,0.0704217
+virchow2,near,r1,Johns Hopkins,2,0.0616334
+virchow2,near,r2,Johns Hopkins,2,0.019195
+virchow2,near,r3,Johns Hopkins,2,0.0350805
+virchow2,near,maha,Johns Hopkins,2,0.070574
+virchow2,near,r1,MD Anderson,4,0.0590135
+virchow2,near,r2,MD Anderson,4,0.0138388
+virchow2,near,r3,MD Anderson,4,0.0316096
+virchow2,near,maha,MD Anderson,4,0.0734184
+virchow2,near,r1,MSKCC,3,0.056026
+virchow2,near,r2,MSKCC,3,0.00840114
+virchow2,near,r3,MSKCC,3,0.0168951
+virchow2,near,maha,MSKCC,3,0.0614081
+virchow2,near,r1,Mayo Clinic - Rochester,2,0.0698222
+virchow2,near,r2,Mayo Clinic - Rochester,2,0.0181086
+virchow2,near,r3,Mayo Clinic - Rochester,2,0.0383512
+virchow2,near,maha,Mayo Clinic - Rochester,2,0.0696892
+virchow2,near,r1,Moffitt Cancer Center,6,0.075971
+virchow2,near,r2,Moffitt Cancer Center,6,0.015172
+virchow2,near,r3,Moffitt Cancer Center,6,0.0445602
+virchow2,near,maha,Moffitt Cancer Center,6,0.0904579
+virchow2,near,r1,Roswell Park,3,0.074468
+virchow2,near,r2,Roswell Park,3,0.0246273
+virchow2,near,r3,Roswell Park,3,0.0531911
+virchow2,near,maha,Roswell Park,3,0.0773442
+virchow2,near,r1,UCSF,3,0.07424
+virchow2,near,r2,UCSF,3,0.0144122
+virchow2,near,r3,UCSF,3,0.0372261
+virchow2,near,maha,UCSF,3,0.0884977
+virchow2,near,r1,UNC,3,0.0679539
+virchow2,near,r2,UNC,3,0.0213095
+virchow2,near,r3,UNC,3,0.0355504
+virchow2,near,maha,UNC,3,0.077695
+virchow2,near,r1,University Health Network,3,0.0678144
+virchow2,near,r2,University Health Network,3,0.0189149
+virchow2,near,r3,University Health Network,3,0.0367397
+virchow2,near,maha,University Health Network,3,0.0765672
+virchow2,near,r1,University of Florida,3,0.0727508
+virchow2,near,r2,University of Florida,3,0.0173667
+virchow2,near,r3,University of Florida,3,0.0360824
+virchow2,near,maha,University of Florida,3,0.0745323
+virchow2,near,r1,University of Miami,2,0.0693317
+virchow2,near,r2,University of Miami,2,0.0180085
+virchow2,near,r3,University of Miami,2,0.0369906
+virchow2,near,maha,University of Miami,2,0.0768775
+virchow2,near,r1,University of Pittsburgh,2,0.0804986
+virchow2,near,r2,University of Pittsburgh,2,0.0113615
+virchow2,near,r3,University of Pittsburgh,2,0.0301757
+virchow2,near,maha,University of Pittsburgh,2,0.132118
+virchow2,near,r1,Washington University,2,0.0664365
+virchow2,near,r2,Washington University,2,0.0139694
+virchow2,near,r3,Washington University,2,0.0345024
+virchow2,near,maha,Washington University,2,0.0830245
+virchow2,very_near,r1,Alberta Health Services,3,0.0153885
+virchow2,very_near,r2,Alberta Health Services,3,0.0371493
+virchow2,very_near,r3,Alberta Health Services,3,0.0523324
+virchow2,very_near,maha,Alberta Health Services,3,-0.0192157
+virchow2,very_near,r1,Barretos Cancer Hospital,2,0.0108636
+virchow2,very_near,r2,Barretos Cancer Hospital,2,0.0241083
+virchow2,very_near,r3,Barretos Cancer Hospital,2,0.0447497
+virchow2,very_near,maha,Barretos Cancer Hospital,2,-0.0176885
+virchow2,very_near,r1,Christiana Healthcare,3,-0.00341067
+virchow2,very_near,r2,Christiana Healthcare,3,0.0638298
+virchow2,very_near,r3,Christiana Healthcare,3,0.0768308
+virchow2,very_near,maha,Christiana Healthcare,3,-0.0574469
+virchow2,very_near,r1,Duke,3,0.0119283
+virchow2,very_near,r2,Duke,3,0.0309392
+virchow2,very_near,r3,Duke,3,0.0513926
+virchow2,very_near,maha,Duke,3,-0.0178337
+virchow2,very_near,r1,Johns Hopkins,2,0.0184034
+virchow2,very_near,r2,Johns Hopkins,2,0.0480745
+virchow2,very_near,r3,Johns Hopkins,2,0.0576077
+virchow2,very_near,maha,Johns Hopkins,2,-0.0262431
+virchow2,very_near,r1,MD Anderson,4,0.00954203
+virchow2,very_near,r2,MD Anderson,4,0.0348909
+virchow2,very_near,r3,MD Anderson,4,0.0511483
+virchow2,very_near,maha,MD Anderson,4,-0.0226393
+virchow2,very_near,r1,MSKCC,3,0.0277582
+virchow2,very_near,r2,MSKCC,3,0.0218241
+virchow2,very_near,r3,MSKCC,3,0.0660383
+virchow2,very_near,maha,MSKCC,3,0.0252877
+virchow2,very_near,r1,Mayo Clinic - Rochester,2,0.0168082
+virchow2,very_near,r2,Mayo Clinic - Rochester,2,0.0316129
+virchow2,very_near,r3,Mayo Clinic - Rochester,2,0.0501818
+virchow2,very_near,maha,Mayo Clinic - Rochester,2,-0.021421
+virchow2,very_near,r1,Moffitt Cancer Center,6,0.0282248
+virchow2,very_near,r2,Moffitt Cancer Center,6,0.0364854
+virchow2,very_near,r3,Moffitt Cancer Center,6,0.0445473
+virchow2,very_near,maha,Moffitt Cancer Center,6,-0.00899439
+virchow2,very_near,r1,Roswell Park,3,0.00624154
+virchow2,very_near,r2,Roswell Park,3,0.070826
+virchow2,very_near,r3,Roswell Park,3,0.0817703
+virchow2,very_near,maha,Roswell Park,3,-0.0764568
+virchow2,very_near,r1,UCSF,3,0.0286437
+virchow2,very_near,r2,UCSF,3,0.025668
+virchow2,very_near,r3,UCSF,3,0.0472654
+virchow2,very_near,maha,UCSF,3,0.00769339
+virchow2,very_near,r1,UNC,3,0.0300403
+virchow2,very_near,r2,UNC,3,0.0404584
+virchow2,very_near,r3,UNC,3,0.0569311
+virchow2,very_near,maha,UNC,3,-0.0110185
+virchow2,very_near,r1,University Health Network,3,0.0183999
+virchow2,very_near,r2,University Health Network,3,0.0399452
+virchow2,very_near,r3,University Health Network,3,0.0557854
+virchow2,very_near,maha,University Health Network,3,-0.0197137
+virchow2,very_near,r1,University of Florida,3,0.014027
+virchow2,very_near,r2,University of Florida,3,0.0276082
+virchow2,very_near,r3,University of Florida,3,0.0460864
+virchow2,very_near,maha,University of Florida,3,-0.014122
+virchow2,very_near,r1,University of Miami,2,0.0165748
+virchow2,very_near,r2,University of Miami,2,0.0361319
+virchow2,very_near,r3,University of Miami,2,0.0549216
+virchow2,very_near,maha,University of Miami,2,-0.0186557
+virchow2,very_near,r1,University of Pittsburgh,2,0.023265
+virchow2,very_near,r2,University of Pittsburgh,2,0.0159097
+virchow2,very_near,r3,University of Pittsburgh,2,0.0619516
+virchow2,very_near,maha,University of Pittsburgh,2,0.0208625
+virchow2,very_near,r1,Washington University,2,0.018933
+virchow2,very_near,r2,Washington University,2,0.0378812
+virchow2,very_near,r3,Washington University,2,0.0542418
+virchow2,very_near,maha,Washington University,2,-0.0166005
