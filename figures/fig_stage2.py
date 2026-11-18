@@ -28,7 +28,8 @@ from figlib import ENCODER_NAMES, SCORE_NAMES, TRACKS, save_figure, use_style  #
 
 from refusal.metrics import risk_coverage_weighted  # noqa: E402
 
-ENCODERS = ["conch_v15", "resnet50"]
+# M3: every encoder with Stage 2 results, in the fixed order of figlib.ENCODER_NAMES
+ENCODERS = [e for e in ENCODER_NAMES if (TRACKS["unseen"] / e / "per_query").is_dir()]
 LEVELS = ["far", "near", "very_near"]
 SCORES = ["r1", "r2", "r3"]
 SIDES = {"seen": ("patient", "-"), "unseen": ("unseen", "--")}
@@ -51,7 +52,7 @@ def curve_weighted(q: pd.DataFrame, score: str, w: np.ndarray) -> np.ndarray:
 
 def risk_coverage_figure(standardised: bool) -> None:
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(len(ENCODERS), len(LEVELS), sharex=True, sharey=True, figsize=(7.0, 4.6))
+    fig, axes = plt.subplots(len(ENCODERS), len(LEVELS), sharex=True, sharey=True, figsize=(7.0, 2.3 * len(ENCODERS)))
     colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     inputs = []
     for i, enc in enumerate(ENCODERS):

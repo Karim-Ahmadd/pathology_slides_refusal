@@ -46,6 +46,6 @@ def test_figure_scripts_hard_code_no_numbers(name):
     src = (Path(figlib.__file__).parent / f"{name}.py").read_text(encoding="utf-8")
     import re
     allowed = {"0.0", "1.0", "0.01", "0.02", "0.05", "0.1", "0.2", "0.4", "0.5", "0.75", "0.9", "1e-12",
-               "7.0", "2.8", "3.0", "3.2", "4.6", "0.7", "0.36", "0.45", "0.22", "1.1", "2.0", "7.2", "2.9", "0.8"}   # α levels and layout constants only
+               "7.0", "2.8", "3.0", "3.2", "4.6", "0.7", "0.36", "0.45", "0.22", "1.1", "2.0", "7.2", "2.9", "0.8", "2.3"}   # α levels and layout constants only
     found = set(re.findall(r"(?<![\w.])\d+\.\d+(?:e-?\d+)?", src)) - allowed
     assert not found, f"{name}: literal decimals {found}"

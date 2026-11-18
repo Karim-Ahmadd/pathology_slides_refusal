@@ -31,14 +31,15 @@ from figlib import ENCODER_NAMES, OUT, SCORE_NAMES, STAGE3_DIR, TRACKS, save_fig
 from tables_stage2 import MIN_SEEDS  # noqa: E402
 from tables_stage3 import REPAIR_NAMES  # noqa: E402
 
-ENCODERS = ["conch_v15", "resnet50"]
+# M3: every encoder with Stage 3 results, in the fixed order of figlib.ENCODER_NAMES
+ENCODERS = [e for e in ENCODER_NAMES if (STAGE3_DIR / "centring" / e / "per_query").is_dir()]
 LEVELS = ["far", "near", "very_near"]
 CLIP = 2.0
 
 
 def gap_closed_figure(d: pd.DataFrame, inputs: list[Path]) -> None:
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(len(ENCODERS), 2, figsize=(7.0, 4.6), sharey=True)
+    fig, axes = plt.subplots(len(ENCODERS), 2, figsize=(7.0, 2.3 * len(ENCODERS)), sharey=True)
     colours = dict(zip(LEVELS, plt.rcParams["axes.prop_cycle"].by_key()["color"]))
     for i, enc in enumerate(ENCODERS):
         for j, (metric, sel) in enumerate([("auroc", d.metric == "auroc"),
@@ -76,7 +77,7 @@ def gap_closed_figure(d: pd.DataFrame, inputs: list[Path]) -> None:
 
 def risk_coverage_figure(primary: dict, inputs: list[Path]) -> None:
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(len(ENCODERS), len(LEVELS), sharex=True, sharey=True, figsize=(7.0, 4.6))
+    fig, axes = plt.subplots(len(ENCODERS), len(LEVELS), sharex=True, sharey=True, figsize=(7.0, 2.3 * len(ENCODERS)))
     colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     repairs = [r for r in ("centring", "combat", "reinhard", "znorm")]
     ins = []
