@@ -1,15 +1,13 @@
 {
   "name": "stage3_closed_set",
-  "script": "figures/tables_stage3.py",
-  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
-  "code_dirty": true,
+  "script": "figures/fig_stage3.py",
+  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
+  "code_dirty": false,
   "inputs": {
-    "results/m4b_stage3/rq3/repair_metrics.csv": "0109a237e7ac95ff80d71abeca058a5cf38a684470ed0134b13cba68af523e83",
-    "results/m4b_stage3/rq3/repair_metrics_cluster.csv": "2107c24ba27d2aff712f2a2e7131477520488af36079e42610faa167cb15828f"
+    "results/m4b_stage3/rq3/repair_metrics.csv": "0109a237e7ac95ff80d71abeca058a5cf38a684470ed0134b13cba68af523e83"
   },
   "outputs": [
-    "figures/out/stage3_closed_set.csv",
-    "figures/out/stage3_closed_set.md",
-    "figures/out/stage3_closed_set.tex"
+    "figures/out/stage3_closed_set.pdf",
+    "figures/out/stage3_closed_set.png"
   ]
 }

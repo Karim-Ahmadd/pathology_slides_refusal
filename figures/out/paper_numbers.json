@@ -418,46 +418,55 @@
  "m3.h6_rank.far.r1": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.2,
+  "spearman_seen_auroc_vs_delta_foundation_only": 1.0,
   "spearman_pathorob_ri_vs_delta": -1.0
  },
  "m3.h6_rank.far.r2": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.4,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.far.r3": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.8,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.near.r1": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": 0.2,
+  "spearman_seen_auroc_vs_delta_foundation_only": -1.0,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.near.r2": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.8,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.near.r3": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.8,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 1.0
  },
  "m3.h6_rank.very_near.r1": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.8,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.very_near.r2": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.4,
+  "spearman_seen_auroc_vs_delta_foundation_only": 0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "m3.h6_rank.very_near.r3": {
   "n_encoders": 4.0,
   "spearman_seen_auroc_vs_delta": -0.4,
+  "spearman_seen_auroc_vs_delta_foundation_only": -0.5,
   "spearman_pathorob_ri_vs_delta": 0.5
  },
  "primary_score.conch_v15": "r1",

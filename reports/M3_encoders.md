@@ -20,19 +20,43 @@ Methodology v2.7. Frozen v2.5/v2.6 rules, existing scripts. Every number below c
 - **RQ1:**
   - **Signal part, UNI2-h:** r₂ and r₃ never beat r₁; they are worse on several metrics.
   - **Signal part, Virchow2:** met only at near (r₂: better FNIR@FPIR 5% and AURC; r₃: better AUROC).
-  - **Rule part (pooled, post hoc v2.5), at α = 10% and 20%:** the risk-controlled rule fails far less often than the hand-set rule. UNI2-h 2/20 and 3/64 runs vs 26/55 and 32/80 (Fisher p = 0.003 and < 0.001). Virchow2 0/9 and 2/43 vs 18/30 and 25/73.
+  - **Rule part, pre-registered per cell (`rq1_rule.md`, 9 level × score cells per α).** Per cell: "met" / "not met" (incl. ties with the hand-set rule) / "not certifiable".
+
+    | Encoder | α = 5% | α = 10% | α = 20% |
+    |---|---|---|---|
+    | UNI2-h | 1 / 2 / 6 | 2 / 3 / 4 | 5 / 4 / 0 |
+    | Virchow2 | 1 / 1 / 7 | 4 / 0 / 5 | 7 / 2 / 0 |
+
+  - **Coverage is low wherever the rule certifies.** Risk-controlled coverage, median over cells (range):
+
+    | Encoder | α = 10% | α = 20% |
+    |---|---|---|
+    | UNI2-h | 2.2% (0–15.4%) | 19.1% (5.2–35.0%) |
+    | Virchow2 | 0% (0–9.4%) | 7.3% (2.0–30.2%) |
+
+    For example, UNI2-h far r₁ at α = 10% is met with 2.2% coverage.
+  - **Rule part, pooled (post hoc v2.5):**
+    - At α = 10% and 20% the risk-controlled rule fails far less often than the hand-set rule. UNI2-h 2/20 and 3/64 runs vs 26/55 and 32/80 (Fisher p = 0.003 and < 0.001). Virchow2 0/9 and 2/43 vs 18/30 and 25/73.
+    - **At α = 5%**, UNI2-h's risk-controlled runs fail 2/5 = 0.40 [0.05, 0.85], which is *not* consistent with ≤ δ = 0.05 failures. Virchow2 fails 1/3.
+    - So at α = 5% the guarantee is not supported on these few certified runs.
 - **RQ2 (cross-site), hospital-cluster bootstrap primary for the new encoders (v2.6):**
   - **UNI2-h:** degradation declared only for the Mahalanobis gate at near (ΔAUROC +0.090, cluster CI [+0.011, +0.223]).
   - **Virchow2:** degradation declared only for r₃ at very_near (+0.054 [+0.001, +0.197]), which is borderline.
-  - **Patient bootstrap:** it would declare 7 of 12 cells (UNI2-h) and 8 of 12 (Virchow2), but with the cluster bootstrap almost all CIs include 0. This is the same pattern as CONCHv1.5 (0 of 12 under the cluster bootstrap), so the cross-site "gaps" depend on which hospitals are unseen.
-- **RQ3:** **no repair works for any of the four encoders, under either bootstrap.**
-  - Centring and ComBat lower AUROC at far and near and cost 2–9 points of top-5 accuracy, for every encoder.
-  - Reinhard (now all four encoders, v2.7) is neutral: primary-score AUROC change −0.016 to +0.004, top-5 accuracy change −0.0 to +2.5 points.
-  - Z-norm and local recalibration raise the standardised risk where they can be computed.
-- **H6: partly supported.**
-  - **Across four encoders:** better seen-site AUROC goes with a smaller drop (Spearman ρ < 0 in 8 of 9 level × score cells, −0.2 to −0.8). This is driven by ResNet-50, which is near chance and drops most.
-  - **Among the three foundation models:** the drops overlap (all cluster CIs overlap).
-  - **PathoROB's ranking:** its robustness index does not predict the order of the drops. ρ > 0 in 8 of 9 cells, but the RI values differ by only 0.017.
+  - **Patient bootstrap:** it would declare 7 of 12 cells (UNI2-h) and 8 of 12 (Virchow2).
+  - **Degradation is therefore not established under the hospital-cluster bootstrap.** Its CIs are about 0.1–0.2 wide, but the ΔAUROC point estimates are positive in 11 of 12 cells (UNI2-h) and 10 of 12 (Virchow2). The cluster bootstrap widens the CIs; it does not remove the effect.
+  - **Other encoders:** CONCHv1.5 keeps 0 of 12 cells under the cluster bootstrap, ResNet-50 5 of 12.
+- **RQ3:** **no repair met the RQ3 criterion in any cell where it could be judged**, for any encoder and either bootstrap.
+  - Under the cluster bootstrap, UNI2-h and CONCHv1.5 have no declared Stage 2 cell, so RQ3 does not apply to them.
+  - Many cells are "not computable" (< 3 paired seeds; e.g. ResNet-50 23 of 33 and Virchow2 17 of 33 primary-score cells, patient bootstrap).
+  - **Direct harms of centring and ComBat:** they lower AUROC at far and near for most encoders (e.g. UNI2-h near r₁ −0.030 [−0.040, −0.021]). They cost about 2–9 points of top-5 accuracy; ResNet-50 far centring −1.9 [−3.7, +0.1] is the mildest.
+  - **Reinhard (now all four encoders, v2.7) has small effects:** primary-score AUROC change −0.016 to +0.004 (CONCHv1.5 far and very_near −0.011 and −0.016, patient CIs excluding 0), top-5 accuracy change −0.0 to +2.5 points.
+  - **Z-norm and local recalibration mostly raise the standardised risk.** Exception: Virchow2 very_near, where Z-norm at α = 20% lowers it from 38.2% to 17.7% (gap closed 85%, coverage −8.7 points). The diff is −20.5 points, patient CI [−26.3, −14.8] but hospital-cluster CI, which is primary for Virchow2, [−35.2, +4.7]. recal30 lowers it from 14.6% to 6.5%, CIs including 0. Both cells are "not computable" (< 3 paired seeds).
+- **H6: provisional reading, pending your decision on the rule (open question 1). §13 gives no H6 decision rule; the ρ summaries are post hoc and descriptive.**
+  - **Across four encoders:** Spearman ρ(seen AUROC, ΔAUROC) < 0 in 8 of 9 level × score cells (−0.2 to −0.8).
+  - **Foundation models only (n = 3):** ρ < 0 in 7 of 9 cells. ResNet-50 has the largest drop in 6 of 9 cells, not all; at near r₁ it has the smallest.
+  - **No paired between-encoder test of ΔAUROC was made.** The cluster CIs of the foundation models overlap in every cell; overlap is not a test.
+  - **PathoROB's TCGA robustness index** (0.836–0.853) does not predict the order of the drops among the three foundation models (ρ > 0 in 8 of 9 cells).
+  - With n = 3–4 encoders, none of these ρ values carries inferential weight.
 
 ## Provenance
 - Every result was produced from clean clones (`git_dirty: false` in every `run.json`).
@@ -48,7 +72,7 @@ Methodology v2.7. Frozen v2.5/v2.6 rules, existing scripts. Every number below c
 | `b198e5e` | `6721c54` | 4-encoder summaries, RQ2, RQ2 post hoc, RQ3 (patient + cluster), oracle + norm diagnostic |
 | `97f2ead`, `200bb86` | — | primary scores (Virchow2, UNI2-h) committed before each encoder's Stage 2 |
 
-**Old encoders unchanged (asserted when each aggregate was rebuilt):** every CONCHv1.5 / ResNet-50 row is byte-identical to the committed M2b / M4a / M4b version:
+**Old encoders unchanged (checked when each aggregate was rebuilt, by comparing with the committed files in pandas, and by git diff: 0 deleted lines in every result commit):** every CONCHv1.5 / ResNet-50 row is byte-identical to the committed M2b / M4a / M4b version:
 - Stage 1 / Stage 2 / 4×4 summaries;
 - `rq2/*.csv`, `rq2_posthoc/*.csv`, `rq3/repair_metrics.csv`, `rq3/decisions.csv`;
 - oracle metrics and the norm diagnostic.
@@ -79,7 +103,7 @@ The only additions for the old encoders are ResNet-50's Reinhard rows (v2.7) and
    - the pooled RQ1 rule part;
    - the oracle centring check with its norm diagnostic.
    Skipped as instructed: the single-tile track and the v2.2-split check.
-6. **Reinhard for all four (v2.7):** ResNet-50 re-encoded (~3 min) and run through Stage 3 Reinhard only (`run_stage3_patient.py --only reinhard`), so its other Stage 3 outputs were not rewritten. Addendum in `reports/M4b_stage3_patient.md`.
+6. **Reinhard for all four (v2.7):** ResNet-50 re-encoded (8 min) and run through Stage 3 Reinhard only (`run_stage3_patient.py --only reinhard`), so its other Stage 3 outputs were not rewritten. Addendum in `reports/M4b_stage3_patient.md`.
 7. **Hospital-cluster bootstrap for RQ3 (`scripts/rq3_stage3.py`):**
    - Same hospital counts as `rq2_posthoc.py` (seed 2027) times the same patient counts.
    - Writes `repair_metrics_cluster.csv` and `decisions_cluster.csv`. The cluster decisions use the Stage 2 cells declared under the cluster bootstrap.
@@ -171,19 +195,20 @@ UNI2-h's embedding is the most stain-sensitive of the four.
 | Encoder | Verdicts, patient bootstrap | Verdicts, cluster bootstrap |
 |---|---|---|
 | UNI2-h | 5 "does not work", 4 "not computable", rest "no degradation declared" or "no gap" | all "no degradation declared" |
-| Virchow2 | 14 "does not work", 17 "not computable", rest "no degradation declared" or "no gap" | 3 "does not work", 8 "not computable", rest "no degradation declared" |
+| Virchow2 | 14 "does not work", 17 "not computable", 2 "no gap in this metric" | 3 "does not work", 8 "not computable", rest "no degradation declared" |
 | CONCHv1.5 / ResNet-50 | unchanged from M4b | CONCHv1.5: all "no degradation declared"; ResNet-50: 7 "does not work", 15 "not computable" |
 
-**No "works" anywhere.** Effects on each encoder's primary score, as AUROC change vs no repair (patient CI) and top-5 accuracy change:
+**No "works" in any judged cell.** Effects on each encoder's primary score, as AUROC change vs no repair (patient CI) and top-5 accuracy change:
 
 | Repair | UNI2-h r₁ (far / near / very_near) | Virchow2 r₃ (far / near / very_near) |
 |---|---|---|
 | Centring | −0.014 / −0.030 / +0.008; top-5 −2.1 / −2.0 / −2.2 points | −0.004 / −0.027 / +0.001; top-5 −2.4 / −3.5 / −4.4 points |
 | ComBat | similar to centring | similar to centring |
 | Reinhard | −0.002 / +0.004 / +0.003; top-5 +1.1 / +0.4 / +1.0 points | +0.001 / −0.001 / +0.004; top-5 +0.3 / +0.6 / +0.9 points |
-| Z-norm (UNI2-h near) | standardised risk at α = 10%: 0.058 → 0.104 | — |
-| Z-norm (Virchow2 far / near) | — | standardised risk at α = 20%: 0.210 → 0.450 and 0.151 → 0.271 |
-| Recalibration (Virchow2) | — | where computable, standardised risk rises (e.g. recal30 far α = 20%: 0.130 → 0.198); most cells "not computable": τ̂_B refuses everything at that hospital |
+| Z-norm (UNI2-h near) | standardised risk at α = 10%: 5.8% → 10.4%, standardised coverage −0.7 points | — |
+| Z-norm (Virchow2 far / near) | — | standardised risk at α = 20%: 21.0% → 45.0% and 15.1% → 27.1%; standardised coverage −13.3 and −23.3 points |
+| Z-norm (Virchow2 very_near) | — | α = 20%: 38.2% → 17.7% (gap closed 85%, coverage −8.7 points; cluster CI of the change includes 0), < 3 paired seeds ("not computable") |
+| Recalibration (Virchow2) | — | where judged, standardised risk rises (recal30 far α = 20%: 13.0% → 19.8%, coverage +0.5 points; recal50 far 13.4% → 22.7%, coverage +8.3 points). Most cells "not computable": τ̂_B refuses everything at that hospital |
 
 **Oracle centring (supplement; `oracle_centring.md`, `oracle_norm_diagnostic.md`):**
 - **Loss:** for both new encoders the oracle again loses as much top-5 accuracy as plain centring.
@@ -198,13 +223,15 @@ UNI2-h's embedding is the most stain-sensitive of the four.
 
 ## Plausibility
 - **Seen-site ranking (UNI2-h > Virchow2 ≈ CONCHv1.5 > ResNet-50 on r₁)** puts the ImageNet baseline last, as expected; ResNet-50 stays near chance (r₁ 0.53–0.63), as in M2b. I did not check the order of the three foundation models against a published retrieval benchmark.
-- **The cluster bootstrap removes most cross-site degradation**, for the new encoders as for CONCHv1.5, because the 10 seeds share a small pool of 17 Group B hospitals. The CIs (width about 0.1–0.2) are wide for every foundation model.
+- **Under the cluster bootstrap, cross-site degradation is mostly not established** for the foundation models, because the 10 seeds share a small pool of 17 Group B hospitals. The CIs are about 0.1–0.2 wide, but the point estimates stay mostly positive.
 - **The Reinhard identity control** gives cosine ≥ 0.99997 for every encoder. The normalisation pipeline itself is not what moves the features.
+- **UNI2-h / Virchow2 preprocessing:** checked against each repo's `config.json` at the pinned revision (`pretrained_cfg`): UNI2-h bilinear, Virchow2 bicubic, both crop 1.0 with ImageNet mean and SD. This matches the configs as run.
+- **Virchow2 TCGA 4×4, BRCA held out:** r₁ ΔAUROC 0.314 [0.164, 0.462] is very large. It comes from the supportive 4×4 check with 4 fixed unseen centres and was not examined per hospital; do not quote it without that check.
 - **Plausibility flags:** 8 new flags, all UNI2-h, in the TCGA 4×4 GPCC + JHU sensitivity subset (`results/m4a_tcga4x4/unseen_gpcc_jhu/plausibility.json`): risk exactly 0 at about 54% coverage. With so few unseen patients a run without errors is expected, and that subset is a supportive check only. No flags in the main tracks.
 - **Primary score margins:** the Virchow2 primary score margin is small (r₃ 0.331 vs r₁ 0.335 mean AURC). Its RQ3 decisions on r₃ should be read with that in mind; the embedding-repair results for r₁, r₂ and r₃ are in `stage3_*` tables and show the same pattern.
 
 ## Checks
-- **Tests:** 150 passed (`pytest -q` in the container). New: `tests/test_encoders.py` (2), plus the figure-script guard for `fig_m3_encoders.py`.
+- **Tests:** 151 passed (`pytest -q` in the container). New: `tests/test_encoders.py` (3, incl. the checkpoint token layout: pos_embed 1×261×1280 for Virchow2), plus the figure-script guard for `fig_m3_encoders.py`.
 - **Asserted at run time:**
   - frozen Stage 1 thresholds equal in every Stage 2 / 3 split;
   - the no-repair Group B table equals Stage 2;
@@ -215,6 +242,9 @@ UNI2-h's embedding is the most stain-sensitive of the four.
 - **Reviewer subagent:** see the section at the end.
 
 ## Deviations from the methodology (and why)
+0. **Not deviations but analysis choices, labelled in the tables:**
+   - the H6 Spearman summaries and the share of margin lost are post hoc descriptive summaries;
+   - the share of margin lost is unstable near chance (ResNet-50 far r₁: 4.03, because the seen AUROC is 0.535).
 1. **Virchow2 fp16 weights (`half_weights: true`), approved in the instructions:** the whole network runs in float16 to fit 4 GB VRAM; the other encoders use fp16 autocast with fp32 weights. Re-extraction reproduces the stored features (cosine 0.999998). The effect against an fp32-weight reference was not measured; that would need more than 4 GB of VRAM.
 2. **TCGA 4×4 check, patient bootstrap only:** its Group B is a fixed set of 4 centres, so a cluster bootstrap over 4 clusters is not meaningful. It stays supportive only (v2.5).
 3. **Oracle comparison, patient bootstrap only:** as decided in the v2.7 instructions.
@@ -222,12 +252,17 @@ UNI2-h's embedding is the most stain-sensitive of the four.
 5. **Compute side note:** the first UNI2-h load ran out of RAM in the 7.6 GB Docker VM, because Virchow2's Stage 2 was running in parallel. The checkpoint is now memory-mapped (`torch.load(mmap=True)`). Numerically identical; no features had been written.
 
 ## Open questions for review
-1. **H6 decision rule:** §13 says H6 is decided "comparing ΔAUROC and the drop in (AUROC − 0.5)" but gives no threshold. I report it as partly supported: the near-chance baseline degrades most, and the foundation models are indistinguishable, with PathoROB's RI not predictive. Is that the intended reading? Alternatives:
-   - a pre-set rule such as ρ < 0 in a majority of cells (met: 8 of 9);
-   - or no decision with 4 encoders.
-2. **Mostly non-degradation under the cluster bootstrap:** UNI2-h and Virchow2 each have one declared cell. Should the paper state RQ2 as "no robust cross-site degradation for foundation models on PathoROB-TCGA" and treat the patient-bootstrap results as within-hospital-pool evidence?
+1. **H6 decision rule:** §13 says H6 is decided "comparing ΔAUROC and the drop in (AUROC − 0.5)" but gives no threshold. Options:
+   - (a) pairwise paired ΔAUROC differences between encoders under the cluster bootstrap. The replicates are shared, so this is possible, but not computed yet: about 20 min CPU with a small extension of `rq2_posthoc.py`.
+   - (b) a majority-of-cells ρ rule. This would be post hoc, since the result (8 of 9) is already known.
+   - (c) no decision with 4 encoders: report descriptively.
+
+   My provisional reading is "the near-chance baseline drops most; the foundation models are not distinguishable".
+2. **RQ2 wording for the foundation models:** UNI2-h and Virchow2 each have one declared cell under the cluster bootstrap, with mostly positive point estimates. Should the paper say "degradation not established under the hospital-cluster bootstrap (point estimates mostly positive)", with the patient-bootstrap results described as evidence within this hospital pool?
 3. **Virchow2 r₁ vs r₃:** the primary score r₃ wins by 0.004 mean AURC. Should the paper add r₁ results for Virchow2 as a sensitivity in the main text?
 4. **UNI2-h and Reinhard:** Reinhard moves UNI2-h's features the most (mean cosine 0.949), yet its retrieval and refusal do not change. Worth a sentence in the paper about "the stain direction is not the direction that matters for retrieval"?
+5. **Virchow2 very_near Z-norm** (85% of the gap closed, but < 3 paired seeds): mention it in the main text as "not computable but notable"?
+6. **PathoROB RI values** were copied from arXiv v1. The Nature Communications version was not accessible; can someone check it?
 
 ## Files changed
 - **Code:**
@@ -240,3 +275,25 @@ UNI2-h's embedding is the most stain-sensitive of the four.
 - **Configs and manifest:** `configs/m4b_stage3.yaml`, `configs/encoders/{uni2_h,virchow2}.yaml`, `configs/pathorob_robustness.yaml` (new, external input with citation); `data/MANIFEST.yaml`; `Makefile` (`m3-*`, `reinhard-encode` for all encoders).
 - **Results:** `results/m3_*`, `results/m2b_stage1/{uni2_h,virchow2}`, `results/m4a_stage2/…`, `results/m4a_tcga4x4/…`, `results/m4b_stage3/…`, `results/m4b_stage3_oracle/…`; `figures/out/`.
 - **Reports:** `reports/M3_encoders.md` (this), `reports/M4b_stage3_patient.md` (norm diagnostic, ResNet-50 Reinhard addendum); `REPRODUCE.md`.
+
+## Reviewer subagent (methodology-reviewer) and fixes
+- **Blocking, both fixed:**
+  - **B1:** the four-encoder Stage 2/3 tables had only patient-bootstrap CIs. Now `stage2_main_{delta_auroc,frozen,rq2_decision}` and `stage3_{rq3_decision,closed_set}` show the cluster CI, the decision or verdict under each bootstrap, and the primary CI per encoder. `stage2_main_pooled_fnir` and `stage3_primary` state in their captions that they show point estimates / patient bootstrap only.
+  - **B2:** the per-cell RQ1 decision, coverage and the α = 5% pooled result were added to the Summary.
+- **Should-fix, applied:**
+  - S1: coverage next to risk (here and in `m3_rq3`).
+  - S2/S3: H6 labelled provisional; foundation-model-only ρ added to `m3_h6_rank`; "no paired test made" stated; share-of-margin caveat.
+  - S4/S5: RQ2 and RQ3 wording.
+  - S6: the Virchow2 very_near Z-norm counter-example.
+  - S7: REPRODUCE timings, level-1 path, gated-embeddings note.
+  - S8: `check_primary_scores` asserts the config equals `figures/out/primary_score.json`, in `rq3_stage3.py` and `run_stage3_patient.py`.
+- **Notes, applied:**
+  - N1: preprocessing checked against `config.json`.
+  - N2: layout test for both architectures.
+  - N3: unused input removed.
+  - N4, N5, N7, N8: wording.
+  - N6, N9: added as caveats and open question 6.
+- **Checks the reviewer ran:**
+  - a fresh clone reproduces every figure, table and `paper_numbers.json` byte for byte;
+  - every report number it checked matches;
+  - commit order confirms each primary score was committed before that encoder's Stage 2.

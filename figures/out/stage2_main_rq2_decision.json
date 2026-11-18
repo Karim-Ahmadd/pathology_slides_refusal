@@ -1,8 +1,8 @@
 {
   "name": "stage2_main_rq2_decision",
   "script": "figures/tables_stage2.py",
-  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
-  "code_dirty": true,
+  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
+  "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/delta_auroc.csv": "9af3c0b04ae42efc8da3301d296328f5f5ee04e69dd91ea7499801594032c709",
     "results/m4a_stage2/rq2/frozen_thresholds.csv": "d0d01678a4790b808a9544e13c58310a8a30699df6c7244e71d8228e9f123c96",

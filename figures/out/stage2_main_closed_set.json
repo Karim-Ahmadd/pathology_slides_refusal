@@ -1,8 +1,8 @@
 {
   "name": "stage2_main_closed_set",
   "script": "figures/tables_stage2.py",
-  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
-  "code_dirty": true,
+  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
+  "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e",
     "results/m4a_stage2/summary.csv": "c7fa543fa47e365596bed5819ec0a225dc2006b7e6af39cf10624e361d65ec9f"

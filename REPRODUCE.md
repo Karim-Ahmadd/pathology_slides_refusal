@@ -498,7 +498,7 @@ Tolerance: exact with the same features.
 **Hardware and time (laptop, RTX 3050 Ti 4 GB, Docker VM 7.6 GB RAM):**
 - Weights: 5.25 GB, about 2 h on a 0.5 MB/s line; resumable.
 - Extraction: about 45 min per encoder.
-- Reinhard re-encoding: about 80 min per encoder; ResNet-50 3 min.
+- Reinhard re-encoding: UNI2-h 59 min, Virchow2 79 min, ResNet-50 8 min (logs in `results/m4b_stage3/reinhard/encode_<enc>/encode_log.json`).
 - CPU stages: about 1 h per encoder for Stage 1 + 2, 1–3 h for Stage 3.
 - Aggregate analyses: about 70 min.
 - Do not run a CPU stage while UNI2-h is loading on the GPU: the 2.7 GB checkpoint needs host RAM.
@@ -514,6 +514,22 @@ make m3-stage23                                   # Stage 2 + TCGA 4x4, summarie
                                                   # cluster bootstrap), oracle centring + norm diagnostic (all four encoders)
 make figures                                      # incl. m3_extraction, m3_rq2, m3_h6, m3_h6_rank, m3_rq3, m3_h6.png
 ```
+
+**Replication levels for M3:**
+- **Level 1** (CPU, minutes; no gated access): regenerate every table and figure from the committed per-query files.
+  ```bash
+  make figures
+  ```
+  To recompute the bootstrap analyses from the committed per-query files (CPU, about 1 h, no features needed):
+  ```bash
+  $R python scripts/rq2_stage2.py --config configs/m4a_stage2.yaml
+  $R python scripts/rq2_posthoc.py --config configs/m4a_posthoc.yaml
+  $R python scripts/rq3_stage3.py --config configs/m4b_stage3.yaml
+  ```
+- **Level 2** (CPU, hours): needs the UNI2-h and Virchow2 embeddings.
+  - They derive from gated CC-BY-NC-ND weights (as for CONCHv1.5, see above), so they are not redistributed.
+  - A replicator with access re-extracts them with `make m3-weights m3-extract`.
+- **Level 3** (GPU): the 10-tile check in `make m3-extract` compares re-extracted features with the stored ones (cosine ≥ 0.999).
 
 **Releasable outputs (committed):**
 - `results/m3_extract_<enc>_tcga_full/`, `results/m3_check_<enc>_tcga/`;
@@ -535,7 +551,7 @@ make figures                                      # incl. m3_extraction, m3_rq2,
 | RQ2, degradation cells (of 12), patient / cluster bootstrap | CONCHv1.5 9 / 0, ResNet-50 8 / 5, UNI2-h 7 / 1, Virchow2 8 / 1 |
 | H6, UNI2-h r₁ far ΔAUROC [cluster CI] | 0.010 [−0.033, 0.066] |
 | RQ3 | no "works" verdict for any encoder, either bootstrap |
-| `make test` | `150 passed` |
+| `make test` | `151 passed` |
 
 **Tolerance:**
 - Analyses: exact with the same features.

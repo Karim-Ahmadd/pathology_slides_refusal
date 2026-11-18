@@ -1,7 +1,7 @@
 {
   "name": "rq1_decision",
   "script": "figures/table_rq1.py",
-  "git_commit": "8400e74f922acc8e30a5126b9f81416c225acd70",
+  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/differences.csv": "436177c5ddf6fffd0074a7df542128b6e7538467bd6b57c4be2170d29fd0dcfa",

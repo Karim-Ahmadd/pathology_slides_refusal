@@ -1,8 +1,8 @@
 {
   "name": "m3_rq3",
   "script": "figures/fig_m3_encoders.py",
-  "git_commit": "a8c239a37cced63570045b3fed196a90f52f9cff",
-  "code_dirty": true,
+  "git_commit": "dd81175b55deebbb288a387c45f7eb952fd4312d",
+  "code_dirty": false,
   "inputs": {
     "figures/out/primary_score.json": "c463501dc0c5326b39763c775d5209019727e92d6c4e26dd99f0c24ffbcd7324",
     "results/m4b_stage3/rq3/decisions.csv": "16d51f023cd30e5e89ce83baf843236d6889aa0228f0b7d1e039b327a6c44e56",

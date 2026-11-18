@@ -1,4 +1,4 @@
-Encoder,Level,Score,ΔAUROC [95% CI],Wilcoxon p,AUROC drop,"Unseen risk, risk-controlled","Degradation declared (§13), patient",ΔAUROC cluster CI,"Degradation declared (§13), cluster",Primary CI
+Encoder,Level,Score,ΔAUROC [95% CI],Wilcoxon p,AUROC drop,"Unseen risk, risk-controlled",Degradation declared (§13),ΔAUROC cluster CI,"Degradation declared (§13), cluster",Primary CI
 CONCHv1.5,far,r₁,"-0.018 [-0.042, 0.006]",0.6250,no,"α=0.05: not above α [1/1 seeds > α] (few seeds, not counted); α=0.1: not above α [1/3 seeds > α]; α=0.2: not above α [1/6 seeds > α]",no,"[-0.109, 0.057]",no,patient
 CONCHv1.5,far,r₂,"0.044 [0.015, 0.076]",0.1934,yes,"α=0.05: not certifiable; α=0.1: not certifiable; α=0.2: not above α [1/1 seeds > α] (few seeds, not counted)",yes,"[-0.040, 0.117]",no,patient
 CONCHv1.5,far,r₃,"0.036 [0.015, 0.060]",0.2754,yes,"α=0.05: not certifiable; α=0.1: above α [1/2 seeds > α] (few seeds, not counted); α=0.2: not above α [2/10 seeds > α]",yes,"[-0.003, 0.110]",no,patient
