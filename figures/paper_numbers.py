@@ -14,6 +14,12 @@ Writes figures/out/paper_numbers.json:
   stage3.<encoder>.<level>.<repair>.<metric>.<score>[.<rule>.<alpha>]      from results/m4b_stage3/rq3/repair_metrics.csv
                                                  (main metrics; risk-controlled rule; seen / none / repaired / diff /
                                                  gap closed with CIs)
+  stage3_cluster.decision.… / stage3_cluster.<encoder>.…   the same from rq3/{decisions,repair_metrics}_cluster.csv
+                                                 (v2.6 hospital-cluster bootstrap; primary for UNI2-h / Virchow2)
+  m3.extraction.<encoder>.<field>                from results/m{1,3}_extract_<enc>_tcga_full + m{1,3}_check_<enc>_tcga
+  m3.h6.<encoder>.<level>.<score>.<field>        ΔAUROC with patient and cluster CIs, share of margin lost, PathoROB RI
+  m3.h6_rank.<level>.<score>.<field>             Spearman ρ (seen AUROC, ΔAUROC) over the encoders (descriptive)
+                                                 (M3; computed with the functions of figures/fig_m3_encoders.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
 
 v2.5: paper_numbers.json keeps only the numbers the text quotes (QUOTED filter below: main tracks, main scores and
@@ -80,7 +86,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -129,10 +135,12 @@ def main() -> int:
                                                      if k in {"value", "ci_low", "ci_high", "wilcoxon_p",
                                                               "seeds_certified", "unseen_support_share"}}
     s3 = STAGE3_DIR / "rq3"
-    if (s3 / "decisions.csv").is_file() and (s3 / "repair_metrics.csv").is_file():
-        inputs += [s3 / "decisions.csv", s3 / "repair_metrics.csv"]
-        for r in pd.read_csv(s3 / "decisions.csv").to_dict("records"):
-            parts = ["stage3", "decision", r["encoder"], r["level"], r["repair"], r["score"], r["metric"], _part(r["alpha"])]
+    for sfx, top in (("", "stage3"), ("_cluster", "stage3_cluster")):
+        if not ((s3 / f"decisions{sfx}.csv").is_file() and (s3 / f"repair_metrics{sfx}.csv").is_file()):
+            continue
+        inputs += [s3 / f"decisions{sfx}.csv", s3 / f"repair_metrics{sfx}.csv"]
+        for r in pd.read_csv(s3 / f"decisions{sfx}.csv").to_dict("records"):
+            parts = [top, "decision", r["encoder"], r["level"], r["repair"], r["score"], r["metric"], _part(r["alpha"])]
             out[".".join(x for x in parts if x)] = {k: (_num(v) if isinstance(v, (int, float)) and not isinstance(v, bool)
                                                         else v) for k, v in r.items()
                                                     if k not in {"encoder", "level", "repair", "score", "metric", "rule",
@@ -140,11 +148,32 @@ def main() -> int:
         keep = {"auroc", "risk_std", "coverage_std", "risk", "coverage", "fpir", "wrong_vote_rate", "top5_accuracy",
                 "top5_macro_f1_true_labels"}
         fields = [f"{s}{c}" for s in ("seen", "none", "repaired", "diff", "gap_closed") for c in ("", "_ci_low", "_ci_high")]
-        m = pd.read_csv(s3 / "repair_metrics.csv", dtype={"score": str, "rule": str})
+        m = pd.read_csv(s3 / f"repair_metrics{sfx}.csv", dtype={"score": str, "rule": str})
         m[["score", "rule"]] = m[["score", "rule"]].fillna("")
         for r in m[m.metric.isin(keep) & m.rule.isin(["", "risk_controlled"])].to_dict("records"):
-            parts = ["stage3", r["encoder"], r["level"], r["repair"], r["metric"], r["score"], r["rule"], _part(r["alpha"])]
+            parts = [top, r["encoder"], r["level"], r["repair"], r["metric"], r["score"], r["rule"], _part(r["alpha"])]
             out[".".join(x for x in parts if x)] = {**{k: _num(r[k]) for k in fields}, "wilcoxon_p": _num(r["wilcoxon_p"])}
+    # M3: extraction, H6 (four encoders)
+    import fig_m3_encoders as m3
+    ext, ext_in = m3.extraction_table()
+    inputs += ext_in
+    for r in ext.to_dict("records"):
+        enc = next(k for k, v in m3.ENCODER_NAMES.items() if v == r["Encoder"])
+        for k, f in (("Tiles", "tiles"), ("Tiles/s", "tiles_per_s"), ("Peak VRAM allocated (MiB)", "peak_vram_mib"),
+                     ("10-tile check, min cosine", "check_min_cosine"), ("Wall time (min)", "wall_min")):
+            out[f"m3.extraction.{enc}.{f}"] = _num(float(r[k])) if r[k] != "" else None
+    if m3.POSTHOC.is_file():
+        inputs += [m3.POSTHOC, m3.PATHOROB]
+        h = m3.h6_frame(m3.rq2_frame())
+        for r in h.to_dict("records"):
+            out[f"m3.h6.{r['encoder']}.{r['level']}.{r['score']}"] = {
+                k: _num(r[c]) for k, c in (("auroc_seen", "auroc_seen"), ("auroc_unseen", "auroc_unseen"),
+                                           ("delta_auroc", "delta_auroc"), ("ci_low_patient", "ci_low"),
+                                           ("ci_high_patient", "ci_high"), ("ci_low_cluster", "cl_low"),
+                                           ("ci_high_cluster", "cl_high"), ("share_of_margin_lost", "share_lost"),
+                                           ("pathorob_ri_tcga_2x2", "pathorob_ri"))}
+        for r in m3.h6_rank_values(h):
+            out[f"m3.h6_rank.{r['level']}.{r['score']}"] = {k: _num(v) for k, v in r.items() if k not in ("level", "score")}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

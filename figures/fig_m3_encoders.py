@@ -162,6 +162,22 @@ def h6_table(h: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def h6_rank_values(h: pd.DataFrame) -> list[dict]:
+    """Per level x score with >= 3 encoders: Spearman ρ (seen AUROC, ΔAUROC) and (PathoROB RI, ΔAUROC)."""
+    rows = []
+    for lv in LEVELS:
+        for sc in MAIN:
+            g = h[(h.level == lv) & (h.score == sc)].set_index("encoder")
+            if len(g) < 3:
+                continue
+            ri = g.pathorob_ri.dropna()
+            rows.append({"level": lv, "score": sc, "n_encoders": len(g),
+                         "spearman_seen_auroc_vs_delta": spearmanr(g.auroc_seen, g.delta_auroc).statistic,
+                         "spearman_pathorob_ri_vs_delta": spearmanr(ri, g.delta_auroc.reindex(ri.index)).statistic
+                         if len(ri) >= 3 else np.nan})
+    return rows
+
+
 def h6_rank(h: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for lv in LEVELS:
@@ -171,9 +187,8 @@ def h6_rank(h: pd.DataFrame) -> pd.DataFrame:
                 continue
             by_seen = g.auroc_seen.sort_values(ascending=False)
             by_drop = g.delta_auroc.sort_values()
-            rho = spearmanr(g.auroc_seen, g.delta_auroc).statistic
-            ri = g.pathorob_ri.dropna()
-            rho_ri = spearmanr(ri, g.delta_auroc.reindex(ri.index)).statistic if len(ri) >= 3 else np.nan
+            v = next(x for x in h6_rank_values(h) if x["level"] == lv and x["score"] == sc)
+            rho, rho_ri = v["spearman_seen_auroc_vs_delta"], v["spearman_pathorob_ri_vs_delta"]
             rows.append({"Level": lv, "Score": SCORE_NAMES[sc], "Encoders": len(g),
                          "Best seen AUROC → worst": " > ".join(ENCODER_NAMES[e] for e in by_seen.index),
                          "Smallest ΔAUROC → largest": " < ".join(ENCODER_NAMES[e] for e in by_drop.index),
