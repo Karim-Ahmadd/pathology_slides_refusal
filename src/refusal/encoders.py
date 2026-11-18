@@ -126,7 +126,8 @@ def uni2_h_architecture() -> torch.nn.Module:
 def _build_uni2_h(cfg: dict) -> tuple[torch.nn.Module, int]:
     path = _download_weights(cfg, "pytorch_model.bin")
     model = uni2_h_architecture()
-    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
+    # mmap: the 2.7 GB checkpoint is paged in, not copied, so loading fits next to CPU jobs in an 8 GB Docker VM
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True, mmap=True), strict=True)
     return model, 1536                       # timm forward with num_classes=0, global_pool="token": the CLS token
 
 
