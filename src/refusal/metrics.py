@@ -128,6 +128,28 @@ def auroc_weighted_many(match_scores: ArrayLike, nomatch_scores: ArrayLike, matc
     num = np.sum(w * (below + 0.5 * tied), axis=1)
     return np.divide(num, den, out=np.full(den.shape, np.nan), where=den > 0)
 
+
+def aurc_weighted_many(scores: ArrayLike, errors: ArrayLike, weights: np.ndarray) -> np.ndarray:
+    """AURC (§12, as ``risk_coverage``) for many non-negative weight vectors at once (one row per bootstrap replicate;
+    M7 v2.10 decision rule). Each query's weight is spread over its coverage positions, and every position takes the
+    risk of its tie group:  AURC_w = Σ_i w_i · risk(group of i) / Σ_i w_i, risk(group) = weighted errors / weight
+    answered at that group's threshold. All weights 1 give ``risk_coverage(...).aurc``; integer weights give the AURC
+    of the data with each query repeated. ``weights``: (B, n). NaN where the total weight is 0."""
+    s = _finite(scores, "scores")
+    err = np.asarray(errors, dtype=bool)
+    w = np.atleast_2d(np.asarray(weights, dtype=float))
+    if s.shape != err.shape or s.size == 0 or w.shape[1] != s.size or (w < 0).any():
+        raise ValueError("scores, errors must be non-empty and the same shape; weights (B, n), non-negative")
+    order = np.argsort(-s, kind="mergesort")
+    ss, ws, es = s[order], w[:, order], err[order]
+    group_end = np.searchsorted(-ss, -ss, side="right") - 1        # last position of each query's tie group
+    cw, ce = np.cumsum(ws, axis=1), np.cumsum(ws * es, axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        risk = np.nan_to_num(ce[:, group_end] / cw[:, group_end])  # 0/0 only where every weight so far is 0
+    tot = ws.sum(axis=1)
+    return np.divide((ws * risk).sum(axis=1), tot, out=np.full(tot.shape, np.nan), where=tot > 0)
+
+
 def risk_coverage_weighted(scores: ArrayLike, errors: ArrayLike, weights: ArrayLike) -> tuple[np.ndarray, np.ndarray]:
     """(coverage, risk) at every unique score used as tau (strict -> loose), with query weights.
 

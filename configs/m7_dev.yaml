@@ -1,0 +1,30 @@
+# M7 development run (methodology v2.10 §15b step 2), scripts/run_m7.py. CPU, cached features.
+# Seen-site (Group A test) and unseen-site (Group B) queries on the development splits (seeds 100-109), for the three
+# candidates (tc, r4, cn; refusal.m7_scores) and r1 / r2 / r3 (each encoder's primary score is among them).
+# Development only checks that each candidate works (distributions, runtime, no degenerate values); it never changes
+# a definition (§15b step 2). Everything below `scores` is the Stage 1 / 2 setup of configs/m4a_stage2.yaml.
+title: M7 development run (candidates tc / r4 / cn vs r1-r3, seeds 100-109)
+phase: dev
+unit: patient
+dataset: tcga
+splits_dir: results/m7/splits_dev        # from scripts/make_splits.py --config configs/m7_dev_splits.yaml
+reference_splits_dirs: [results/splits_v23]   # every split must differ from these (M2b/M4 seeds 0-9)
+levels: [far, near, very_near]
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+features_root: features
+similarity_block_patients: 32            # query patients per matrix block (memory only; result is exact)
+k: 5                                     # top-5 archive patients, majority vote d̂
+scores: [r1, r2, r3, tc, r4, cn]
+thresholds:
+  grid_points: 100                       # each score: quantiles of its archive leave-one-patient-out values, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10               # v2.3 §6 step 4
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: []
+maha:                                    # computed by the shared Stage 1 code; not an M7 score
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+out_dir: results/m7/dev

@@ -27,6 +27,9 @@ DIR = ROOT / "results" / "cluster_pooled"
 FILES = {k: DIR / f"{k}.csv" for k in ("rq2", "h6_pairs", "rq3")}
 METRIC_NAMES = {"delta_auroc": "ΔAUROC", "share_lost": "Share of margin lost"}
 YN = {True: "yes", False: "no"}
+# v2.10 (B2): the pooled variant is kept for all scores; the Mahalanobis gate's scale is specific to each archive, so its
+# pooled AUROC ranks queries of different seeds on different scales
+NOT_COMPARABLE = "not comparable across archives"
 
 
 def _sig(p: float) -> str:
@@ -40,7 +43,8 @@ def rq2_table(d: pd.DataFrame) -> pd.DataFrame:
         "ΔAUROC, pooled [cluster CI]": fmt_ci(r.delta_pooled, r.ci_low_pooled, r.ci_high_pooled, digits=4),
         "Pooled − committed point": f"{r.delta_pooled - r.delta_committed:+.4f}",
         "Risk part (committed)": YN[bool(r.risk_part_committed)],
-        "Declared, committed": YN[bool(r.declared_committed)], "Declared, pooled": YN[bool(r.declared_pooled)]}
+        "Declared, committed": YN[bool(r.declared_committed)], "Declared, pooled": YN[bool(r.declared_pooled)],
+        "Pooled variant": NOT_COMPARABLE if r.score == "maha" else ""}
         for r in d.itertuples()])
 
 
@@ -124,7 +128,9 @@ def main() -> int:
                "(listed in cluster_variants_differences).")
     save_table(rq2_table(rq2), "cluster_variants_rq2", __file__, inputs,
                note + "RQ2 (v2.5 rule): declared = ΔAUROC CI above 0, or the risk part (risk-controlled unseen risk CI "
-               "above α with ≥ 3 certified seeds; thresholds and risk unchanged, committed cluster values).")
+               "above α with ≥ 3 certified seeds; thresholds and risk unchanged, committed cluster values). Mahalanobis-gate "
+               "rows: the pooled variant is marked 'not comparable across archives' (v2.10, B2): the gate's scale "
+               "differs between seeds' archives, so pooling ranks queries on different scales.")
     save_table(h6_table(h6), "cluster_variants_h6", __file__, inputs,
                note + "H6 test (v2.8): paired encoder differences, each encoder on its primary score; Holm over the 6 "
                "pairs per level × metric; * = Holm p < 0.05. With 1000 replicates the smallest raw p is 2/1001, so a "

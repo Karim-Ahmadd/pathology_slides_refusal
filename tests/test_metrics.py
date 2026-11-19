@@ -461,3 +461,20 @@ def test_auroc_weighted_many_equals_rowwise():
     assert np.isnan(got[3])
     # unit weights: the plain AUROC of the methodology example (8/9)
     assert auroc_weighted_many([0.9, 0.8, 0.6], [0.7, 0.5, 0.4], np.ones((1, 3)), np.ones((1, 3)))[0] == pytest.approx(8 / 9)
+
+
+def test_aurc_weighted_many_equals_unweighted_and_repeated_rows():
+    # M7 (v2.10): weighted AURC for the bootstrap replicates
+    from refusal.metrics import aurc_weighted_many
+    rng = np.random.default_rng(5)
+    s = np.round(rng.random(40), 1)                     # many ties
+    e = rng.random(40) < 0.3
+    assert aurc_weighted_many(s, e, np.ones((1, 40)))[0] == pytest.approx(risk_coverage(s, e).aurc)
+    W = rng.poisson(1.0, size=(6, 40))
+    got = aurc_weighted_many(s, e, W)
+    for b in range(6):
+        idx = np.repeat(np.arange(40), W[b])
+        assert got[b] == pytest.approx(risk_coverage(s[idx], e[idx]).aurc)
+    assert np.isnan(aurc_weighted_many(s, e, np.zeros((1, 40)))[0])
+    # hand example: scores 0.9 0.8 0.8 0.1, errors F T F T -> risks per position 0, 1/3, 1/3, 1/2 -> AURC 7/24
+    assert aurc_weighted_many([0.9, 0.8, 0.8, 0.1], [False, True, False, True], np.ones((1, 4)))[0] == pytest.approx(7 / 24)

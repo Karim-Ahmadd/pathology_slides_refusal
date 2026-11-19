@@ -28,7 +28,8 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
-        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled
+        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
+        m7-dev m7-eval
 
 dirs:
 	@mkdir -p data weights features results
@@ -212,6 +213,26 @@ h6-pairs: dirs
 # v2.9 (post hoc): hospital-cluster bootstrap with pooled-over-seeds AUROC, RQ2 / H6 / RQ3 (CPU, < 1 min)
 cluster-pooled: dirs
 	$(RUN) $(IMAGE) python scripts/cluster_pooled.py --config configs/cluster_pooled.yaml
+
+# M7 (v2.10 §15b, exploratory) development: splits with seeds 100-109 (same v2.3 generator), the candidates tc / r4 /
+# cn and r1-r3 at seen and unseen sites for all four encoders (CPU, cached features, ~25 min), the development tables
+M7_ENCODERS ?= conch_v15 resnet50 uni2_h virchow2
+m7-dev: dirs
+	$(RUN) $(IMAGE) python scripts/make_splits.py --config configs/m7_dev_splits.yaml
+	for e in $(M7_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/run_m7.py --config configs/m7_dev.yaml --encoder $$e || exit 1; \
+	done
+	$(RUN) $(IMAGE) python figures/table_m7_dev.py
+
+# M7 evaluation, run once after the pre-registration commit (configs/m7_scores.yaml): splits with seeds 200-209, the
+# same run, the decision rule (bootstrap, CPU, ~10 min) and the evaluation tables / figures (CPU, ~40 min in total)
+m7-eval: dirs
+	$(RUN) $(IMAGE) python scripts/make_splits.py --config configs/m7_eval_splits.yaml
+	for e in $(M7_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/run_m7.py --config configs/m7_scores.yaml --encoder $$e || exit 1; \
+	done
+	$(RUN) $(IMAGE) python scripts/m7_decide.py --config configs/m7_scores.yaml
+	$(RUN) $(IMAGE) python figures/table_m7.py
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

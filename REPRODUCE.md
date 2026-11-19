@@ -594,3 +594,24 @@ make paper-numbers   # keys cluster_pooled.*
 | `make test` | `156 passed` |
 
 Tolerance: exact (fixed seeds 2026 / 2027, 1000 replicates).
+
+## M7: new refusal scores (methodology v2.10 §15b, exploratory; CPU, cached features)
+Candidates TC (tile consensus), r₄ (site-diverse agreement) and CN (class-normalised closeness), `src/refusal/m7_scores.py`,
+compared with each encoder's primary score. Needs the four encoders' PathoROB-TCGA features (`features/<encoder>/`, M1/M3).
+
+### Development (seeds 100–109; supplement)
+```bash
+make m7-dev   # splits -> results/m7/splits_dev/ (~10 s); scripts/run_m7.py per encoder -> results/m7/dev/{seen,unseen}/<encoder>/
+              # (~2-17 min per encoder; run in a 7.6 GB Docker VM); figures/table_m7_dev.py -> figures/out/m7_dev_*
+```
+`run_m7.py` asserts that the development splits differ from `results/splits_v23/` (seeds 0–9; 300 split pairs compared) and
+that the tile × patient matrix reproduces the patient similarity.
+
+| Check | Expected |
+|---|---|
+| `m7_dev_checks` verdict | TC, r₄, CN: works (0 non-finite, 0 out of range, 0 constant splits; smallest grid 27 / 6 / 96 points) |
+| `m7_dev_runtime` per split | TC 0.10 s, r₄ 0.14–0.15 s, CN 0.01 s (whole split 3–31 s, Virchow2 slowest) |
+| `m7_dev_signal`, CONCHv1.5 near seen | AURC r₁ 0.289, TC 0.262 |
+| `make test` | `169 passed` |
+
+Tolerance: exact (deterministic CPU computation, fixed seeds); runtimes depend on the machine.

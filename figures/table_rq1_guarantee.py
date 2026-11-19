@@ -44,11 +44,13 @@ SCORES = ["r1", "r2", "r3"]
 RULES = {"risk_controlled": "RC", "handset": "HS"}
 
 
-def run_counts(track_dir: Path, enc: str) -> tuple[pd.DataFrame, list[Path]]:
-    """One row per (split, score, rule, α) with a certified threshold: answered test queries and errors among them."""
+def run_counts(track_dir: Path, enc: str, scores: list[str] = SCORES,
+               levels: list[str] = LEVELS) -> tuple[pd.DataFrame, list[Path]]:
+    """One row per (split, score, rule, α) with a certified threshold: answered test queries and errors among them.
+    ``scores`` / ``levels``: the runs pooled (r₁/r₂/r₃ on far/near/very_near; M7 passes its candidates)."""
     ed = track_dir / enc
     thr = pd.read_csv(ed / "thresholds.csv")
-    thr = thr[thr.level.isin(LEVELS) & thr.score.isin(SCORES) & thr.rule.isin(list(RULES)) & thr.certified.astype(bool)]
+    thr = thr[thr.level.isin(levels) & thr.score.isin(scores) & thr.rule.isin(list(RULES)) & thr.certified.astype(bool)]
     sm = pd.read_csv(ed / "split_metrics.csv", dtype={"score": str, "rule": str, "alpha": str})
     inputs = [ed / "thresholds.csv", ed / "split_metrics.csv"]
     rows, per_patient = [], []

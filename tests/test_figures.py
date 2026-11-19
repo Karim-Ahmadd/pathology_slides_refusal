@@ -41,7 +41,7 @@ def test_save_table_writes_sidecar_with_input_hashes(tmp_path, monkeypatch):
                                   "table_heldout_units", "tables_stage2", "table_stage2_hospitals", "fig_stage2",
                                   "table_rq2_sensitivity", "tables_stage3", "fig_stage3", "fig_oracle_centring",
                                   "fig_m3_encoders", "table_rq1_guarantee",
-                                  "table_cluster_variants"])
+                                  "table_cluster_variants", "table_m7_dev", "table_m7"])
 def test_figure_scripts_hard_code_no_numbers(name):
     # every result number must come from results/; a crude guard against typed-in values with decimals
     src = (Path(figlib.__file__).parent / f"{name}.py").read_text(encoding="utf-8")

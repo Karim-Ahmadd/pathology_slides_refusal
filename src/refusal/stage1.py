@@ -34,6 +34,7 @@ from refusal.metrics import (
 )
 from refusal.retrieval import refusal_scores, search
 from refusal.retrieval_patient import search_patients
+from refusal.m7_scores import M7Inputs, candidate_scores
 
 
 def rules_from_config(t: dict) -> dict:
@@ -112,6 +113,7 @@ class SplitResult:
     # rescore_unseen(sim_ua, xmean_u) -> per-query table of the Group B queries from a (repaired) Group B x archive
     # patient similarity and mean embeddings, with the same archive, frozen thresholds and columns as Stage 2
     rescore_unseen: Callable[[np.ndarray, np.ndarray], pd.DataFrame] | None = None
+    m7_seconds: dict | None = None                 # M7 (v2.10 §15b): seconds per candidate score in this split
 
 
 def _scores_for(res, arch_labels):
@@ -234,7 +236,8 @@ def run_split(x: np.ndarray, tiles: pd.DataFrame, split: pd.DataFrame, cfg: dict
 
 
 def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame, split: pd.DataFrame,
-                      cfg: dict, label_names: list[str], unseen: bool = False) -> SplitResult:
+                      cfg: dict, label_names: list[str], unseen: bool = False,
+                      m7: M7Inputs | None = None) -> SplitResult:
     """Patient track (v2.3 §3a): one query = one patient's tile mosaic.
 
     ``sim``: (P, P) patient similarity from ``refusal.retrieval_patient.patient_similarity``, rows / columns
@@ -242,6 +245,8 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
     Mahalanobis gate). Calibration = the calibration patients (one query per patient, §6).
     ``unseen`` (Stage 2, §8 / §10): also score every Group B patient (role test_unseen) against the same
     archive with the same frozen thresholds; nothing is refitted (CLAUDE.md rule 2).
+    ``m7`` (M7, v2.10 §15b): also compute the candidate scores tc / r4 / cn (``refusal.m7_scores``) for the archive
+    (leave-one-patient-out, threshold grid), calibration, seen-site and Group B queries; r1-r3 are unchanged.
     """
     roles = split.set_index("patient_id")
     role = patients.patient_id.map(roles.role).to_numpy()
@@ -274,12 +279,26 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
     m_a, (m_c, m_t, m_u) = maha_scores(xmean[arch], np.arange(len(arch)), [xmean[cal], xmean[test], xmean[uns]],
                                        cfg["maha"]["archive_folds"])
     sc_a["maha"], sc_c["maha"], sc_t["maha"] = m_a, m_c, m_t
+    hosp = patients.patient_id.map(roles.hospital).to_numpy()
+    m7_sec: dict[str, float] = {}
+
+    def add_m7(sc: dict, q: np.ndarray, lopo: bool = False) -> None:   # M7 candidates (v2.10 §15b), label-free
+        new, sec = candidate_scores(m7, sim, q, arch, la, hosp[arch], sc["vote"], sc["r1"], sc_a["r1"],
+                                    k=cfg["k"], lopo=lopo)
+        sc.update(new)
+        for s, v in sec.items():
+            m7_sec[s] = m7_sec.get(s, 0.0) + v
+
+    if m7 is not None:
+        assert m7.tile_best.shape[1] == len(patients) == len(m7.starts), "M7 inputs not aligned with the patients"
+        add_m7(sc_a, arch, lopo=True)
+        add_m7(sc_c, cal)
+        add_m7(sc_t, test)
 
     err_c = nomatch[cal] | (sc_c["vote"] != lab[cal])               # §4: wrong vote or no-match
     t = cfg["thresholds"]
     thr_rows, taus = select_thresholds(sc_a, sc_c, err_c, cfg)
 
-    hosp = patients.patient_id.map(roles.hospital).to_numpy()
     arch_share = pd.Series(hosp[arch]).value_counts(normalize=True)   # hospital-only predictor (plausibility)
     arch_ids = patients.patient_id.to_numpy()[arch]
     names = np.array(label_names)
@@ -311,6 +330,8 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
         res_u = search_patients(sim[np.ix_(uns, arch)], la, L, k=cfg["k"])
         sc_u, top_u = _scores_for(res_u, la)
         sc_u["maha"] = m_u
+        if m7 is not None:
+            add_m7(sc_u, uns)
         out.per_query_unseen = table(uns, res_u, sc_u, top_u)
         out.point_unseen = query_metrics(out.per_query_unseen, taus, cfg)
         out.scores_archive, out.scores_cal, out.taus = sc_a, sc_c, taus
@@ -322,7 +343,8 @@ def run_split_patient(sim: np.ndarray, xmean: np.ndarray, patients: pd.DataFrame
             sc, top = _scores_for(r, la)
             sc["maha"] = _maha_score(xmean_u, mu, prec)
             return table(uns, r, sc, top)
-        out.rescore_unseen = rescore
+        out.rescore_unseen = rescore if m7 is None else None        # Stage 3 repairs are not part of M7
+    out.m7_seconds = m7_sec if m7 is not None else None
     return out
 
 
