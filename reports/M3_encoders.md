@@ -386,3 +386,80 @@ Both analyses are **post hoc** (v2.8): the H6 ρ summaries and the per-cell RQ1 
   - `h6_pairs.py` asserts that no replicate's ΔAUROC or share of margin lost is undefined (`n_nonfinite_replicates`, all 0). It also records how often a seed is left out of a replicate (see A5).
   - It also asserts each Holm family has exactly 6 finite p-values.
 - **Notes:** the Holm-family wording and the CP level are open questions A2–A4. A REPRODUCE line now says `primary_score.py` must run before `make h6-pairs` on a fully clean rebuild.
+
+## M3 addendum 2 (methodology v2.9; 2026-11-19): cluster-bootstrap sensitivity (A5)
+**Decisions applied:**
+- A1: one cautious sentence in the paper about ResNet-50's share of margin; but see the H6 bullet below.
+- A2: two-sided CP lower bound kept; the one-off one-sided script is not committed.
+- A3: CP reported as nominal; the patient-cluster CI decides.
+- A4: Holm over 6 pairs per level × metric.
+- A5: this sensitivity; the committed CIs stay primary.
+
+**Method** (`scripts/cluster_pooled.py`, `configs/cluster_pooled.yaml` → `results/cluster_pooled/`; tables `figures/out/cluster_bootstrap_variants.md` and `cluster_variants_{rq2,h6,rq3,differences}.md`; post hoc):
+- The replicates are exactly the committed shared ones: patient Poisson counts (seed 2026), times Group B hospital Poisson counts (seed 2027) on the unseen sides, 1000 replicates.
+- Each AUROC is computed on the **pooled queries of all 10 seeds of a level** (seen queries pooled likewise), so no replicate loses a seed. No replicate is non-finite.
+- Point estimate = the pooled difference on the original data, so it differs slightly from the committed mean over seeds.
+- Analyses:
+  - RQ2 ΔAUROC for all four encoders (r₁, r₂, r₃, Mahalanobis gate). The risk part of the rule is unchanged.
+  - H6 pairs, with Holm as before.
+  - RQ3 AUROC gap closed for Reinhard, centring and ComBat, with the frozen rule and the variant's own Stage 2 declaration.
+- **Caveat (reviewer): pooling also changes what is estimated, not only the seed drop-out.**
+  - Seeds are weighted by their number of match × no-match pairs, not equally.
+  - Match queries of one seed are ranked against no-match queries of another seed, whose archive and missing diagnosis differ. This matters most for the Mahalanobis gate, whose scale is specific to each archive (ResNet-50 far: no-match median about −775 to −1222 across seeds).
+  - The pooled ΔAUROC point estimates differ from the committed ones by −0.043 to +0.019 (−0.027 to +0.019 for r₁/r₂/r₃; column "Pooled − committed point" in `cluster_variants_rq2`). That is the same order as the effects.
+  - So part of every changed conclusion below comes from this different estimate, not only from fixing the seed drop-out.
+- The RQ2 risk part (unseen risk at frozen thresholds) stays the committed per-seed mean, which has the same seed drop-out; v2.9 covers the AUROC only.
+
+**What differs** (`cluster_variants_differences.md`; every cell where a conclusion changes):
+
+| Analysis | Committed (primary) | Pooled variant | Cells that differ |
+|---|---|---|---|
+| RQ2 cells declared (of 12): CONCHv1.5 / ResNet-50 / UNI2-h / Virchow2 | 0 / 5 / 1 / 1 | 1 / 7 / 1 / 0 | 4 |
+| H6 pairs significant after Holm (of 36) | 0 | 2 | 2 |
+| RQ3 "works" (of 108 embedding / image repair cells) | 0 | 0 | 0 |
+| RQ3 "does not work" | 15 | 21 | 12 |
+
+- **RQ2: borderline cells move in both directions.**
+  - Newly declared:
+    - CONCHv1.5 near r₁: +0.056 [+0.005, +0.125].
+    - ResNet-50 very_near r₁: +0.062 [+0.002, +0.129].
+    - ResNet-50 very_near r₃: +0.041 [+0.000, +0.090].
+  - No longer declared: Virchow2 very_near r₃, +0.066 [−0.002, +0.186] (committed +0.054 [+0.001, +0.197]).
+  - Every changed cell has a CI end within 0.005 of 0. The CI widths are about the same overall: the median ratio of pooled to committed width is 0.93 (far), 1.02 (near) and 1.00 (very_near), with a range of 0.74–1.29.
+  - **RQ2 statement unchanged:** for the foundation models, degradation is not established under the hospital-cluster bootstrap (0–1 cells of 12 under either variant; point estimates mostly positive). For the record, under the pooled variant the one declared foundation-model cell is CONCHv1.5 near r₁ instead of Virchow2 very_near r₃.
+- **H6: the conclusion differs, so both are stated (v2.9).**
+  - ΔAUROC: no pair differs under either variant (pooled: smallest Holm p 0.18).
+  - Share of margin lost at **far**: under the pooled variant ResNet-50 loses more than CONCHv1.5 (−0.50 [−0.88, −0.14] for CONCHv1.5 − ResNet-50, Holm p 0.048) and more than UNI2-h (+0.41 [+0.16, +0.68], Holm p 0.048). Under the committed variant the Holm p values are 0.12 and 0.072.
+  - **This result is fragile.** Both pooled raw p values are 8/1001, i.e. only 3 of 1000 replicates fall on the other side of 0, and Holm multiplies by 6. One more crossing replicate would make it non-significant. I did not increase the number of replicates: choosing it after seeing the result would be choosing the analysis. No other level or metric differs.
+  - **Suggested wording (main text):** "No encoder pair differs in ΔAUROC. ResNet-50 tends to lose a larger share of its above-chance margin than the foundation models; this is not significant after Holm correction in the primary analysis." The pooled-variant result goes in the supplement as "borderline in a post hoc sensitivity (Holm p = 0.048, far level only)".
+  - H6 as stated (better seen-site encoders degrade less) remains **not supported** among the foundation models.
+- **RQ3: unchanged; no repair works under either variant.**
+  - The 12 changed verdicts all follow from the changed Stage 2 declarations.
+  - The newly declared CONCHv1.5 near and ResNet-50 very_near cells get "does not work": every repair moves AUROC away from the seen value (gap closed −7% to −68%).
+  - The Virchow2 very_near r₃ repairs move from "does not work" (gap closed 2–8%) to "no degradation declared".
+
+**Checks:**
+- `pytest`: 156 passed. New: `auroc_weighted_many` equals the row-wise `auroc_weighted`, ties included, and gives 8/9 on the methodology example.
+- `make figures` from scratch: every earlier table and figure is byte-identical; only the sidecars changed.
+- Results were regenerated from the committed code (`git_dirty: false`).
+
+**Open question (addendum 2):**
+- **B1.** H6 share of margin at far: is the suggested wording acceptable (main text gives the primary result; the borderline pooled result, Holm p 0.048 resting on 3/1000 replicates, goes to the supplement)?
+- **B2.** Pooling across seeds measures something slightly different (seeds weighted by query pairs; pairs across archives). Is it acceptable as the v2.9 sensitivity as is? Or should it be limited to r₁/r₂/r₃ and leave out the Mahalanobis gate, whose scale is archive-specific? None of the 4 changed RQ2 cells is a Mahalanobis cell, so this choice would change no listed difference.
+
+### Reviewer subagent (methodology-reviewer) on addendum 2, and fixes
+- **No blocking issues.**
+- **Checks it ran:**
+  - Rebuilt the replicates and reproduced the committed per-seed-mean CIs to 5 decimals; RQ3 uses the same replicates.
+  - Rerun is byte-identical.
+  - RQ2 rule and RQ3 verdict order match `rq3_stage3.py`.
+  - All 4 RQ2 and 12 RQ3 changes are listed in the differences table.
+  - No leakage; figure rules met.
+- **Should-fix, applied:**
+  - The pooling caveat now has numbers, and a "Pooled − committed point" column was added.
+  - The H6 fragility is stated (3/1000 replicates), with supplement-only wording.
+  - The run now records every config it reads and the effective n_boot.
+  - The closed-set loss check is NaN-safe, as in `decisions()`; no NaN occurs, so no result changes.
+- **Notes, applied:**
+  - RQ2 CIs are shown with 4 decimals (ResNet-50 very_near r₃ pooled CI low = +0.0002).
+  - One line now says the risk part keeps the per-seed mean.

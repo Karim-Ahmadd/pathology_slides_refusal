@@ -576,3 +576,21 @@ on a rebuild without it, run `figures/primary_score.py` (part of `make figures`)
 | Guarantee, risk-controlled, any encoder / α | 0 runs with CP lower bound > α; pooled risk never above α |
 
 Tolerance: exact (fixed seeds 2026 / 2027, 1000 replicates).
+
+### M3 addendum 2 (v2.9, post hoc): cluster bootstrap with pooled-over-seeds AUROC (CPU, < 1 min)
+Same shared replicates as the committed hospital-cluster bootstrap, but each AUROC on the pooled queries of all seeds
+of a level (no replicate loses a seed). Compared with the committed cluster results for RQ2, H6 and RQ3.
+```bash
+make cluster-pooled  # scripts/cluster_pooled.py -> results/cluster_pooled/{rq2,h6_drops,h6_pairs,rq3}.csv (~20 s)
+make figures         # incl. cluster_bootstrap_variants, cluster_variants_{rq2,h6,rq3,differences}
+make paper-numbers   # keys cluster_pooled.*
+```
+
+| Check | Expected |
+|---|---|
+| RQ2 cells declared (of 12), committed / pooled | CONCHv1.5 0 / 1, ResNet-50 5 / 7, UNI2-h 1 / 1, Virchow2 1 / 0 |
+| H6 pairs significant after Holm, committed / pooled | 0 / 2 (far, share of margin lost, Holm p 0.048) |
+| RQ3 "works", committed / pooled | 0 / 0 |
+| `make test` | `156 passed` |
+
+Tolerance: exact (fixed seeds 2026 / 2027, 1000 replicates).

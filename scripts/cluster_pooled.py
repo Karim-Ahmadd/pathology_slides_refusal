@@ -121,7 +121,9 @@ def main(argv: list[str] | None = None) -> int:
     n_boot = args.n_boot or b["n_boot"]
     lvl = cfg["ci_level"]
     out = Path(cfg["out_dir"])
-    start_run(out.relative_to("results").as_posix(), {"cluster_pooled": cfg, "rq2_posthoc": ph}, results_root="results")
+    start_run(out.relative_to("results").as_posix(),     # every config read, plus the effective n_boot
+              {"cluster_pooled": {**cfg, "n_boot_effective": n_boot}, "rq2_posthoc": ph, "stage3": s3, "h6_pairs": h6},
+              results_root="results")
 
     # the shared replicates of scripts/rq2_posthoc.py (same encoder, patient and hospital sets, same seeds)
     seen, unseen = Path(ph["seen"]), Path(ph["unseen"])
@@ -215,7 +217,8 @@ def main(argv: list[str] | None = None) -> int:
             glo, ghi = _ci(gc_boot, lvl)
             dlo, dhi = _ci(br - bn, lvl)
             c = dec.loc[(e, lv, rep, s)]
-            loss_ok = max(c.closed_set_loss_top5_accuracy, c.closed_set_loss_top5_macro_f1) <= rq["closed_set_max_loss"] + 1e-12
+            loss_ok = all(v <= rq["closed_set_max_loss"] + 1e-12            # as rq3_stage3.decisions(): NaN fails
+                          for v in (c.closed_set_loss_top5_accuracy, c.closed_set_loss_top5_macro_f1))
             declared = bool(decl_pooled.get((e, lv, s), False))
             if not declared:
                 verdict = "no degradation declared"

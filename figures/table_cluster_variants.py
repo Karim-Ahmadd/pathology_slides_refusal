@@ -36,8 +36,9 @@ def _sig(p: float) -> str:
 def rq2_table(d: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame([{
         "Encoder": ENCODER_NAMES[r.encoder], "Level": r.level, "Score": SCORE_NAMES[r.score],
-        "ΔAUROC, committed [cluster CI]": fmt_ci(r.delta_committed, r.ci_low_committed, r.ci_high_committed),
-        "ΔAUROC, pooled [cluster CI]": fmt_ci(r.delta_pooled, r.ci_low_pooled, r.ci_high_pooled),
+        "ΔAUROC, committed [cluster CI]": fmt_ci(r.delta_committed, r.ci_low_committed, r.ci_high_committed, digits=4),
+        "ΔAUROC, pooled [cluster CI]": fmt_ci(r.delta_pooled, r.ci_low_pooled, r.ci_high_pooled, digits=4),
+        "Pooled − committed point": f"{r.delta_pooled - r.delta_committed:+.4f}",
         "Risk part (committed)": YN[bool(r.risk_part_committed)],
         "Declared, committed": YN[bool(r.declared_committed)], "Declared, pooled": YN[bool(r.declared_pooled)]}
         for r in d.itertuples()])
@@ -68,9 +69,9 @@ def differences(rq2: pd.DataFrame, h6: pd.DataFrame, rq3: pd.DataFrame) -> pd.Da
     for r in rq2[rq2.declared_committed != rq2.declared_pooled].itertuples():
         rows.append({"Analysis": "RQ2 degradation", "Cell": f"{ENCODER_NAMES[r.encoder]} {r.level} {SCORE_NAMES[r.score]}",
                      "Committed": f"{'declared' if r.declared_committed else 'not declared'}; ΔAUROC "
-                                  + fmt_ci(r.delta_committed, r.ci_low_committed, r.ci_high_committed),
+                                  + fmt_ci(r.delta_committed, r.ci_low_committed, r.ci_high_committed, digits=4),
                      "Pooled": f"{'declared' if r.declared_pooled else 'not declared'}; ΔAUROC "
-                               + fmt_ci(r.delta_pooled, r.ci_low_pooled, r.ci_high_pooled)})
+                               + fmt_ci(r.delta_pooled, r.ci_low_pooled, r.ci_high_pooled, digits=4)})
     for r in h6[h6.significant_committed != h6.significant_pooled].itertuples():
         rows.append({"Analysis": "H6 pair (Holm)", "Cell": f"{r.level} {METRIC_NAMES[r.metric]}: "
                      f"{ENCODER_NAMES[r.encoder_a]} − {ENCODER_NAMES[r.encoder_b]}",
@@ -114,7 +115,10 @@ def main() -> int:
     note = ("POST HOC (v2.9). 'Committed' = the hospital-cluster bootstrap as reported (AUROC per seed, mean over "
             "seeds; a seed drops out of a replicate when all its Group B hospitals draw 0); it stays primary. 'Pooled' "
             "= the same shared replicates, each AUROC computed on the pooled queries of all seeds of a level, so no "
-            "replicate loses a seed; point estimate = pooled difference on the original data. ")
+            "replicate loses a seed; point estimate = pooled difference on the original data. Pooling also changes the "
+            "estimate (seeds weighted by their match × no-match pairs; pairs across seeds with different archives), so "
+            "point estimates differ from the committed per-seed means. The RQ2 risk part stays the committed per-seed "
+            "mean (v2.9 covers the AUROC only). ")
     save_table(summary(rq2, h6, rq3), "cluster_bootstrap_variants", __file__, inputs,
                note + "Per analysis: number of cells, decisions under each variant, and cells where the decision differs "
                "(listed in cluster_variants_differences).")
@@ -123,7 +127,8 @@ def main() -> int:
                "above α with ≥ 3 certified seeds; thresholds and risk unchanged, committed cluster values).")
     save_table(h6_table(h6), "cluster_variants_h6", __file__, inputs,
                note + "H6 test (v2.8): paired encoder differences, each encoder on its primary score; Holm over the 6 "
-               "pairs per level × metric; * = Holm p < 0.05.")
+               "pairs per level × metric; * = Holm p < 0.05. With 1000 replicates the smallest raw p is 2/1001, so a "
+               "Holm p just under 0.05 rests on very few replicates crossing 0.")
     save_table(rq3_table(rq3), "cluster_variants_rq3", __file__, inputs,
                note + "RQ3, embedding / image repairs on AUROC (§12/§13 rule unchanged; Stage 2 declaration taken from "
                "the same variant; closed-set loss = committed cluster value).")
