@@ -1,12 +1,15 @@
 {
   "name": "paper_numbers_meta",
   "script": "figures/paper_numbers.py",
-  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
   "code_dirty": false,
   "inputs": {
     "configs/m4a_posthoc.yaml": "2407aac800451a7a99e0136c38e7daeda7db13c5a7f56952815780b4b59dea2f",
     "configs/pathorob_robustness.yaml": "ca763c97dfd1671ff4a38d4f7a2e9fc93d682914441139fdb1f1884e74abeada",
     "figures/out/primary_score.json": "c463501dc0c5326b39763c775d5209019727e92d6c4e26dd99f0c24ffbcd7324",
+    "results/cluster_pooled/h6_pairs.csv": "cf3a4693e641773259878fb4f60a362e6545626dfa7d7b56c1d17ae2dcfc2f0c",
+    "results/cluster_pooled/rq2.csv": "435f666cd42566ce4baa271ab897f7c0a980fb11e46d4abc1e0b327f88b5b389",
+    "results/cluster_pooled/rq3.csv": "f5d0a1f99b5fbebb69e98f34e1f3f5ed86de40fb5a2a299b04b0ff0dc71ff97a",
     "results/m1_check_conch_v15_tcga/check.json": "f80b9a15b7e08aa69cee533dc72382191f1c92d493a8661dcb579f4e503f3f29",
     "results/m1_check_resnet50_tcga/check.json": "0927045a0ad8c5777ec428b1c4b65c0b80aaf1b773f2efeadfa42a68119a8632",
     "results/m1_extract_conch_v15_tcga_full/extract_stats.json": "3cdcf97f09b39aa1fea93ad57e298dd2e370b3e69ab155fe898fc21a08e0805e",

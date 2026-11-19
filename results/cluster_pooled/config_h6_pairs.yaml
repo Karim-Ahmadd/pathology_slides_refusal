@@ -1,0 +1,19 @@
+title: M3 addendum, H6 paired encoder differences (v2.8, post hoc)
+posthoc_config: configs/m4a_posthoc.yaml
+posthoc_sensitivity: results/m4a_stage2/rq2_posthoc/sensitivity.csv
+primary_score_config: configs/m4b_stage3.yaml
+encoders:
+- conch_v15
+- resnet50
+- uni2_h
+- virchow2
+levels:
+- far
+- near
+- very_near
+metrics:
+- delta_auroc
+- share_lost
+holm_family: pairs
+ci_level: 0.95
+out_dir: results/m3_h6_pairs

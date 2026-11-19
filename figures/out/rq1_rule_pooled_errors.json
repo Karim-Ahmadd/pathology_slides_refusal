@@ -1,7 +1,7 @@
 {
   "name": "rq1_rule_pooled_errors",
   "script": "figures/table_rq1_guarantee.py",
-  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
   "code_dirty": false,
   "inputs": {
     "configs/m4a_posthoc.yaml": "2407aac800451a7a99e0136c38e7daeda7db13c5a7f56952815780b4b59dea2f",

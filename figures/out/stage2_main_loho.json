@@ -1,7 +1,7 @@
 {
   "name": "stage2_main_loho",
   "script": "figures/table_rq2_sensitivity.py",
-  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/delta_auroc.csv": "9af3c0b04ae42efc8da3301d296328f5f5ee04e69dd91ea7499801594032c709",

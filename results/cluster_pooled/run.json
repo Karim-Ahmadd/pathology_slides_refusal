@@ -1,0 +1,10 @@
+{
+  "run_id": "cluster_pooled",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
+  "git_dirty": false,
+  "code_sha256": "314ee83a446e7bf62fcd70a591063a0bf7e13e1b380ff7513cab861f13e9f101",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-19T00:11:41+00:00",
+  "host": "14348853bf5a",
+  "python": "3.11.10"
+}

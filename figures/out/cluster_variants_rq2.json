@@ -1,0 +1,16 @@
+{
+  "name": "cluster_variants_rq2",
+  "script": "figures/table_cluster_variants.py",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
+  "code_dirty": false,
+  "inputs": {
+    "results/cluster_pooled/h6_pairs.csv": "cf3a4693e641773259878fb4f60a362e6545626dfa7d7b56c1d17ae2dcfc2f0c",
+    "results/cluster_pooled/rq2.csv": "435f666cd42566ce4baa271ab897f7c0a980fb11e46d4abc1e0b327f88b5b389",
+    "results/cluster_pooled/rq3.csv": "f5d0a1f99b5fbebb69e98f34e1f3f5ed86de40fb5a2a299b04b0ff0dc71ff97a"
+  },
+  "outputs": [
+    "figures/out/cluster_variants_rq2.csv",
+    "figures/out/cluster_variants_rq2.md",
+    "figures/out/cluster_variants_rq2.tex"
+  ]
+}

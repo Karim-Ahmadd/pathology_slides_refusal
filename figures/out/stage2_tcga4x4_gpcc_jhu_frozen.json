@@ -1,7 +1,7 @@
 {
   "name": "stage2_tcga4x4_gpcc_jhu_frozen",
   "script": "figures/tables_stage2.py",
-  "git_commit": "6c1c520a5767d5c633b859b1eade529007c90543",
+  "git_commit": "4019c293413703710754026564871dcae983be34",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/frozen_thresholds.csv": "d0d01678a4790b808a9544e13c58310a8a30699df6c7244e71d8228e9f123c96"

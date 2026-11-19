@@ -1,0 +1,8 @@
+Analysis,Cells,Committed,Pooled,Cells that differ
+"RQ2 degradation declared, CONCHv1.5",12,0,1,1
+"RQ2 degradation declared, ResNet-50",12,5,7,2
+"RQ2 degradation declared, UNI2-h",12,1,1,0
+"RQ2 degradation declared, Virchow2",12,1,0,1
+H6 pairs significant after Holm,36,0,2,2
+RQ3 embedding / image repairs (AUROC): 'works',108,0,0,0
+RQ3 embedding / image repairs (AUROC): 'does not work',108,15,21,12

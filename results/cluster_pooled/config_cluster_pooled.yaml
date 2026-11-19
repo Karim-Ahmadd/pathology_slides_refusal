@@ -1,0 +1,24 @@
+title: Cluster bootstrap with pooled-over-seeds AUROC (v2.9 sensitivity)
+posthoc_config: configs/m4a_posthoc.yaml
+stage3_config: configs/m4b_stage3.yaml
+h6_config: configs/m3_h6_pairs.yaml
+rq2_scores:
+- r1
+- r2
+- r3
+- maha
+rq3_repairs:
+- reinhard
+- centring
+- combat
+rq3_scores:
+- r1
+- r2
+- r3
+committed:
+  rq2: results/m4a_stage2/rq2_posthoc/sensitivity.csv
+  h6_pairs: results/m3_h6_pairs/pairs.csv
+  rq3: results/m4b_stage3/rq3/decisions_cluster.csv
+ci_level: 0.95
+out_dir: results/cluster_pooled
+n_boot_effective: 1000
