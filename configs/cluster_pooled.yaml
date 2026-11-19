@@ -1,0 +1,17 @@
+# v2.9 (POST HOC) cluster-bootstrap sensitivity, scripts/cluster_pooled.py. CPU only, committed per-query files.
+# Same shared replicates as the committed hospital-cluster bootstrap (scripts/rq2_posthoc.py: patient Poisson counts
+# seed 2026 x Group B hospital Poisson counts seed 2027, 1000 replicates), but each AUROC is computed on the POOLED
+# queries of all seeds of a level, so no replicate loses a seed. The committed cluster CIs stay primary (v2.9).
+title: Cluster bootstrap with pooled-over-seeds AUROC (v2.9 sensitivity)
+posthoc_config: configs/m4a_posthoc.yaml        # seen / unseen folders, bootstrap n_boot / seeds, min_seeds
+stage3_config: configs/m4b_stage3.yaml          # Stage 3 folder, rq3 rule (gap_closed_min, min_seeds), primary scores
+h6_config: configs/m3_h6_pairs.yaml             # encoders, levels, H6 metrics
+rq2_scores: [r1, r2, r3, maha]                  # RQ2 ΔAUROC: main scores + Mahalanobis gate
+rq3_repairs: [reinhard, centring, combat]       # embedding / image repairs (AUROC gap closed)
+rq3_scores: [r1, r2, r3]
+committed:                                      # the committed cluster results this is compared with
+  rq2: results/m4a_stage2/rq2_posthoc/sensitivity.csv
+  h6_pairs: results/m3_h6_pairs/pairs.csv
+  rq3: results/m4b_stage3/rq3/decisions_cluster.csv
+ci_level: 0.95
+out_dir: results/cluster_pooled

@@ -28,7 +28,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 .PHONY: build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
-        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs
+        reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled
 
 dirs:
 	@mkdir -p data weights features results
@@ -208,6 +208,10 @@ m3-stage23: dirs
 # M3 addendum (v2.8, post hoc): H6 paired encoder differences, hospital-cluster bootstrap (CPU, ~10 min)
 h6-pairs: dirs
 	$(RUN) $(IMAGE) python scripts/h6_pairs.py --config configs/m3_h6_pairs.yaml
+
+# v2.9 (post hoc): hospital-cluster bootstrap with pooled-over-seeds AUROC, RQ2 / H6 / RQ3 (CPU, < 1 min)
+cluster-pooled: dirs
+	$(RUN) $(IMAGE) python scripts/cluster_pooled.py --config configs/cluster_pooled.yaml
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

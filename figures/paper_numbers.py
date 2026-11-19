@@ -22,6 +22,9 @@ Writes figures/out/paper_numbers.json:
                                                  (M3; computed with the functions of figures/fig_m3_encoders.py)
   m3.h6_pairs.<level>.<metric>.<encoder A>_vs_<encoder B>   v2.8 H6 test (post hoc): A − B with the cluster CI, raw and
                                                  Holm p, from results/m3_h6_pairs/pairs.csv
+  cluster_pooled.{rq2.<encoder>.<level>.<score> | h6_pairs.<level>.<metric>.<A>_vs_<B> |
+      rq3.<encoder>.<level>.<repair>.<score>}    v2.9 sensitivity (post hoc): pooled-over-seeds cluster bootstrap
+                                                 next to the committed values, from results/cluster_pooled/*.csv
   rq1_guarantee.<track>.<encoder>.<alpha>.<rule> v2.8 guarantee check (post hoc): pooled errors / answered with CP CI,
                                                  per-run CP failures, answered per run (figures/table_rq1_guarantee.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
@@ -90,7 +93,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -191,6 +194,21 @@ def main() -> int:
             k: (_num(r[k]) if k in r else None) for k in ("runs", "errors", "answered", "pooled_risk", "pooled_lo",
                                                           "pooled_hi", "boot_lo", "boot_hi", "unique_patients", "raw_fail", "cp_fail", "cp_fail_lo", "cp_fail_hi",
                                                           "median_answered", "min_answered", "max_answered")}
+    import table_cluster_variants as cv                          # v2.9 cluster-bootstrap sensitivity (post hoc)
+    c_rq2, c_h6, c_rq3 = cv.load()
+    inputs += list(cv.FILES.values())
+
+    def _vals(r: dict, skip: set) -> dict:
+        return {k: (_num(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
+                for k, v in r.items() if k not in skip}
+    for r in c_rq2.to_dict("records"):
+        out[f"cluster_pooled.rq2.{r['encoder']}.{r['level']}.{r['score']}"] = _vals(r, {"encoder", "level", "score"})
+    for r in c_h6.to_dict("records"):
+        out[f"cluster_pooled.h6_pairs.{r['level']}.{r['metric']}.{r['encoder_a']}_vs_{r['encoder_b']}"] = _vals(
+            r, {"level", "metric", "encoder_a", "encoder_b", "score_a", "score_b"})
+    for r in c_rq3.to_dict("records"):
+        out[f"cluster_pooled.rq3.{r['encoder']}.{r['level']}.{r['repair']}.{r['score']}"] = _vals(
+            r, {"encoder", "level", "repair", "score"})
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

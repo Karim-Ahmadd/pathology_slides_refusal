@@ -109,6 +109,25 @@ def auroc_weighted(match_scores: ArrayLike, nomatch_scores: ArrayLike, match_wei
     return float(np.sum(w * (below + 0.5 * tied)) / (sw * sv))
 
 
+def auroc_weighted_many(match_scores: ArrayLike, nomatch_scores: ArrayLike, match_weights: np.ndarray,
+                        nomatch_weights: np.ndarray) -> np.ndarray:
+    """``auroc_weighted`` for many weight vectors at once (one row per bootstrap replicate; v2.9 pooled cluster
+    bootstrap). ``match_weights``: (B, n_match), ``nomatch_weights``: (B, n_nomatch). NaN where a side has zero weight."""
+    m = _finite(match_scores, "match_scores")
+    u = _finite(nomatch_scores, "nomatch_scores")
+    w = np.atleast_2d(np.asarray(match_weights, dtype=float))
+    v = np.atleast_2d(np.asarray(nomatch_weights, dtype=float))
+    if w.shape[1] != m.size or v.shape[1] != u.size or w.shape[0] != v.shape[0] or (w < 0).any() or (v < 0).any():
+        raise ValueError("weights must be non-negative, (B, n) and match the scores")
+    order = np.argsort(u, kind="mergesort")
+    us = u[order]
+    cv = np.concatenate([np.zeros((v.shape[0], 1)), np.cumsum(v[:, order], axis=1)], axis=1)
+    lo, hi = np.searchsorted(us, m, side="left"), np.searchsorted(us, m, side="right")
+    below, tied = cv[:, lo], cv[:, hi] - cv[:, lo]
+    den = w.sum(axis=1) * v.sum(axis=1)
+    num = np.sum(w * (below + 0.5 * tied), axis=1)
+    return np.divide(num, den, out=np.full(den.shape, np.nan), where=den > 0)
+
 def risk_coverage_weighted(scores: ArrayLike, errors: ArrayLike, weights: ArrayLike) -> tuple[np.ndarray, np.ndarray]:
     """(coverage, risk) at every unique score used as tau (strict -> loose), with query weights.
 

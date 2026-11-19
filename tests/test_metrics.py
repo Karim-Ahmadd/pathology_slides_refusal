@@ -447,3 +447,17 @@ def test_bootstrap_p_two_sided_hand_computed():
     assert bootstrap_p_two_sided(np.ones(99)) == pytest.approx(2 / 100)    # all positive: smallest possible p
     assert bootstrap_p_two_sided([-1, 1]) == 1.0
     assert np.isnan(bootstrap_p_two_sided([np.nan]))
+
+
+def test_auroc_weighted_many_equals_rowwise():
+    from refusal.metrics import auroc_weighted, auroc_weighted_many
+    rng = np.random.default_rng(0)
+    m, u = np.round(rng.normal(1, 1, 40), 1), np.round(rng.normal(0, 1, 30), 1)      # rounding makes ties
+    W, V = rng.poisson(1.0, (25, 40)).astype(float), rng.poisson(1.0, (25, 30)).astype(float)
+    V[3] = 0                                                                          # zero weight -> NaN
+    got = auroc_weighted_many(m, u, W, V)
+    exp = np.array([auroc_weighted(m, u, W[b], V[b]) for b in range(25)])
+    np.testing.assert_allclose(got, exp, equal_nan=True)
+    assert np.isnan(got[3])
+    # unit weights: the plain AUROC of the methodology example (8/9)
+    assert auroc_weighted_many([0.9, 0.8, 0.6], [0.7, 0.5, 0.4], np.ones((1, 3)), np.ones((1, 3)))[0] == pytest.approx(8 / 9)
