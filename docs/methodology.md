@@ -6,6 +6,7 @@
 > This file is the single source of truth for the experiments. Code must follow it. If something here is unclear or seems wrong, stop and ask instead of improvising.
 
 **Version history**
+- v2.10 (Nov 2026): after M3 addendum 2 and the M7 literature check (`docs/m7_literature_check.md`), **before any M7 code**. B1: H6 wording accepted (primary result in the main text; the pooled-variant Holm p = 0.048 in the supplement as borderline). B2: the pooled variant is kept for all scores, with Mahalanobis-gate rows marked as not comparable across archives. **M7 candidates fixed (§15b):** tile consensus, r₄ site-diverse agreement, and class-normalised closeness (as a known Trust-Score/LocalScore-style baseline); the two-gate rule is dropped (known; aimed at no-match errors, not wrong votes).
 - v2.9 (Nov 2026): after the M3 addendum. Choices confirmed: per-run failure = lower end of the two-sided CP 95% interval above α; the pooled guarantee check is decided with the patient-cluster bootstrap CI (CP reported as nominal); Holm families = 6 encoder pairs per level × metric. **Cluster-bootstrap sensitivity (post hoc):** because a seed drops out of a replicate when all its Group B hospitals draw 0, a second version computes, per replicate, the AUROC on the pooled unseen (and seen) queries of all seeds with the shared hospital weights, so no replicate loses a seed. Reported next to the committed cluster CIs for RQ2, RQ3 and H6; if any conclusion differs between the two, both are stated.
 - v2.8 (Nov 2026): after M3 review, before M7. **H6 analysis** fixed as paired between-encoder ΔAUROC differences under the hospital-cluster bootstrap (shared replicates), Holm-corrected over the six encoder pairs per level × primary score; reported as post hoc because the descriptive ρ summaries were already seen. **Guarantee check at small answered sets:** "test risk > α" on a handful of answered test patients is mostly test-sample noise, so the RQ1 rule part adds (post hoc) a pooled check — total errors / total answered over all certified runs per encoder and α, with a Clopper–Pearson CI — and a per-run version that counts a failure only when the test risk's CP lower bound exceeds α. **Wording:** cross-site degradation for the foundation models is reported as "not established under the hospital-cluster bootstrap (point estimates mostly positive)"; patient-bootstrap results are evidence within this hospital pool only. Virchow2 r₁ (primary-score margin 0.004 AURC) is a supplement sensitivity; single "not computable" cells (e.g. Virchow2 very-near Z-norm) are not highlighted.
 - v2.7 (Nov 2026): before any Reinhard result for ResNet-50, Virchow2 or UNI2-h. **Reinhard is applied to all four encoders** (was CONCHv1.5 only). The one-encoder limit was a compute precaution from when extraction was expected to need a rented GPU; on the laptop the re-encoding costs about 3 min (ResNet-50) and about 50 min each (Virchow2, UNI2-h). Scientific reason: CONCHv1.5 is the most scanner-stable encoder (Thiringer 2026), so a neutral Reinhard effect there does not imply the same for less stable encoders such as UNI2-h. UNI2-h access is approved and it stays the UNI version (§3).
@@ -260,21 +261,23 @@ Closed-set sanity check: our no-refusal numbers should be close to Lei 2026 (TIT
 
 **When.** After the pre-registered study is complete at the tile-encoder level (M4a Stage 2, M3 extraction, M4b Stage 3) and **before** the TCGA slide track (M5), so M5 serves as an untouched confirmation dataset. The main results (r₁/r₂/r₃, Stages 1–3) are never changed by M7.
 
-**Candidates (at most 3 go to evaluation, chosen after the literature check and development):**
+**Candidates (fixed in v2.10 after the literature check; definitions are final, no tunable parameters):**
 
-| Candidate | Definition | Rationale |
+| Candidate | Exact definition (patient-level query Q, top-5 archive patients, voted diagnosis d̂) | Novelty (`docs/m7_literature_check.md`) |
 |---|---|---|
-| **Tile consensus** | Share of the query patient's tiles whose nearest archive tile carries the voted diagnosis | Wrong votes usually have split tile evidence; uses the patient mosaic directly |
-| **Class-normalised closeness** | Percentile of S₁ among the archive's leave-one-patient-out S₁ values of the voted diagnosis | Removes the density effect seen with r₂-plain *(cf. LocalScore, Su 2026)* |
-| **r₄ site-diverse agreement** | Top-k agreement counted over distinct archive hospitals | Should be more robust to site shift (Stage 2) |
-| **Two-gate rule** | First refuse queries the Mahalanobis gate flags as unusual (fixed label-free cut: beyond the archive's leave-one-out 95th percentile); then choose the r₁ threshold with the §6 rule on the calibration queries that pass the gate, so the guarantee still holds | Gate is strong on far, r₁ on near/very-near; no fitted weights |
+| **Tile consensus (TC)** | Share of Q's tiles whose single nearest archive tile (cosine, over the whole archive) carries diagnosis d̂ | Partly new; closest: Roesel 2026 (Chamfer similarity, no refusal or guarantee) |
+| **r₄ site-diverse agreement** | Rank archive patients by patient similarity; keep only the best-ranked patient of each archive hospital; take the top 5 such patients (5 distinct hospitals); r₄ = share of them with diagnosis d̂ (d̂ itself is unchanged, from the ordinary top-5) | Not found as a per-query score; closest: de Jong 2025 (encoder-level index) |
+| **Class-normalised closeness (CN)** | Percentile of Q's S₁ among the archive leave-one-patient-out S₁ values of archive patients whose diagnosis is d̂ | Known (Trust Score, Jiang 2018; LocalScore, Su 2026); included as the established baseline |
+
+Dropped: the two-gate rule (known from selective classification with OOD detection; targets no-match queries, while the remaining errors are confident wrong votes).
+Each candidate gets its own label-free grid (archive LOPO quantiles of that score + −∞) and the §6 rules, exactly like r₁–r₃.
 
 **Protocol.**
 1. **Literature check** of the candidates before any code is written (novelty claim depends on it).
-2. **Development** only on new splits from the same v2.3 generator with **seeds 100–109** (never the M2b/M4 seeds). No candidate may have tuned parameters; any fixed constant (e.g. k) is set on the development seeds.
+2. **Development** only on new splits from the same v2.3 generator with **seeds 100–109** (never the M2b/M4 seeds). The v2.10 definitions have no tunable parameters; development only checks the implementation (unit tests, score distributions, runtime) and may drop a candidate that is broken, never change its definition.
 3. **Freeze:** the chosen candidates and every constant go into `configs/m7_scores.yaml` in a dedicated "pre-registration" commit before evaluation.
 4. **Evaluation, once:** on **fresh seeds 200–209** (seen- and unseen-site queries, all encoders), with the same §6 rules, α ∈ {5%, 10%, 20%} and metrics; compared with each encoder's primary score (§5 v2.4). Then on the M5 TCGA slide track as independent confirmation.
-5. **Decision rule:** a new score is better if it has lower AURC **and** more certified seeds at α = 10% than the primary score (Wilcoxon p < 0.05 and bootstrap CI excluding 0), at seen-site **and** unseen-site queries.
+5. **Decision rule:** a new score is better if it has lower AURC **and** more certified seeds at α = 10% than the primary score (Wilcoxon p < 0.05 and bootstrap CI excluding 0; patient bootstrap at seen sites, hospital-cluster bootstrap at unseen sites, v2.6), at seen-site **and** unseen-site queries, per encoder and level. Holm correction over the 3 candidates within each encoder × level × site.
 6. **Reporting:** a clearly labelled exploratory section, whatever the outcome; development results go to the supplement.
 
 ## 16. Future work / limitations
