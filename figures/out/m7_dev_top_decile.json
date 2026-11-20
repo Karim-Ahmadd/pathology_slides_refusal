@@ -1,7 +1,7 @@
 {
   "name": "m7_dev_top_decile",
   "script": "figures/table_m7_dev.py",
-  "git_commit": "e57fe1a6b9108ae41b7443be776f9649abee7126",
+  "git_commit": "ee25ef993387452d189bba647c4a27531caa7d6e",
   "code_dirty": false,
   "inputs": {
     "configs/m4b_stage3.yaml": "1315c0ce7f00e024143a702334c6185685540d3df5f4c2f86378f0e9899091f6",

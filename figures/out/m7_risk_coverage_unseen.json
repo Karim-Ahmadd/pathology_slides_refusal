@@ -1,8 +1,8 @@
 {
   "name": "m7_risk_coverage_unseen",
   "script": "figures/table_m7.py",
-  "git_commit": "6b1a0d26f4d5029c3e4c2afb5c66d0c9849c1a5c",
-  "code_dirty": true,
+  "git_commit": "ee25ef993387452d189bba647c4a27531caa7d6e",
+  "code_dirty": false,
   "inputs": {
     "results/m7/eval/unseen/conch_v15/per_query/far_seed200.csv.gz": "004ba15ed2e766618a9f98697732c17a4aee97d6b69b48729efba66cfd7595cb",
     "results/m7/eval/unseen/conch_v15/per_query/far_seed201.csv.gz": "6ff547660b398b737a55f36380ed20444784399e7d5b12ac8d5afe66bc378937",

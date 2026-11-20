@@ -1,8 +1,8 @@
 {
   "name": "m7_decisions",
   "script": "figures/table_m7.py",
-  "git_commit": "6b1a0d26f4d5029c3e4c2afb5c66d0c9849c1a5c",
-  "code_dirty": true,
+  "git_commit": "ee25ef993387452d189bba647c4a27531caa7d6e",
+  "code_dirty": false,
   "inputs": {
     "configs/m7_scores.yaml": "fd77a83d515fad61bf877d954e4bca751865480eacc9f0871027dfe1b97619e6",
     "results/m7/eval/decision/comparisons.csv": "e61e3cdf9b0e259bb0617e2ddd34b0b6ecffc8c7830793da432f1b3a00dd7a0d",
