@@ -1,0 +1,52 @@
+title: M7 development run (candidates tc / r4 / cn vs r1-r3, seeds 100-109)
+phase: dev
+unit: patient
+dataset: tcga
+splits_dir: results/m7/splits_dev
+reference_splits_dirs:
+- results/splits_v23
+levels:
+- far
+- near
+- very_near
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+features_root: features
+similarity_block_patients: 32
+k: 5
+scores:
+- r1
+- r2
+- r3
+- tc
+- r4
+- cn
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules: []
+maha:
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+out_dir: results/m7/dev

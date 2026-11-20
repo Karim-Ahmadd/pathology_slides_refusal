@@ -1,0 +1,10 @@
+{
+  "run_id": "dev/seen/conch_v15",
+  "git_commit": "e57fe1a6b9108ae41b7443be776f9649abee7126",
+  "git_dirty": false,
+  "code_sha256": "a4875b6a76be7ffc89f05a6b58b1413b76945f8fc7d499aedb3586d8bf9b0d07",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-19T23:43:21+00:00",
+  "host": "482877853dc6",
+  "python": "3.11.10"
+}

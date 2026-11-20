@@ -1,0 +1,99 @@
+diagnoses:
+  Bladder_Urothelial_Carcinoma:
+    organ: bladder
+    abbr: BLCA
+    histotype: urothelial
+  Brain_Lower_Grade_Glioma:
+    organ: brain
+    abbr: LGG
+    histotype: glioma
+  Glioblastoma_multiforme:
+    organ: brain
+    abbr: GBM
+    histotype: glioma
+  Breast_invasive_carcinoma:
+    organ: breast
+    abbr: BRCA
+    histotype: null
+  Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma:
+    organ: cervix
+    abbr: CESC
+    histotype: squamous
+  Colon_adenocarcinoma:
+    organ: colorectum
+    abbr: COAD
+    histotype: adenocarcinoma
+  Rectum_adenocarcinoma:
+    organ: colorectum
+    abbr: READ
+    histotype: adenocarcinoma
+  Esophageal_carcinoma:
+    organ: oesophagus
+    abbr: ESCA
+    histotype: null
+  Head_and_Neck_squamous_cell_carcinoma:
+    organ: head_and_neck
+    abbr: HNSC
+    histotype: squamous
+  Kidney_Chromophobe:
+    organ: kidney
+    abbr: KICH
+    histotype: renal_cell
+  Kidney_renal_clear_cell_carcinoma:
+    organ: kidney
+    abbr: KIRC
+    histotype: renal_cell
+  Kidney_renal_papillary_cell_carcinoma:
+    organ: kidney
+    abbr: KIRP
+    histotype: renal_cell
+  Liver_hepatocellular_carcinoma:
+    organ: liver
+    abbr: LIHC
+    histotype: hepatocellular
+  Lung_adenocarcinoma:
+    organ: lung
+    abbr: LUAD
+    histotype: adenocarcinoma
+  Lung_squamous_cell_carcinoma:
+    organ: lung
+    abbr: LUSC
+    histotype: squamous
+  Pancreatic_adenocarcinoma:
+    organ: pancreas
+    abbr: PAAD
+    histotype: adenocarcinoma
+  Prostate_adenocarcinoma:
+    organ: prostate
+    abbr: PRAD
+    histotype: adenocarcinoma
+  Skin_Cutaneous_Melanoma:
+    organ: skin
+    abbr: SKCM
+    histotype: melanoma
+  Stomach_adenocarcinoma:
+    organ: stomach
+    abbr: STAD
+    histotype: adenocarcinoma
+  Thyroid_carcinoma:
+    organ: thyroid
+    abbr: THCA
+    histotype: thyroid_carcinoma
+  Uterine_Corpus_Endometrial_Carcinoma:
+    organ: uterus
+    abbr: UCEC
+    histotype: null
+sibling_groups:
+  lung:
+  - Lung_adenocarcinoma
+  - Lung_squamous_cell_carcinoma
+  kidney:
+  - Kidney_Chromophobe
+  - Kidney_renal_clear_cell_carcinoma
+  - Kidney_renal_papillary_cell_carcinoma
+  brain:
+  - Brain_Lower_Grade_Glioma
+  - Glioblastoma_multiforme
+  colorectum:
+  - Colon_adenocarcinoma
+  - Rectum_adenocarcinoma

@@ -1,0 +1,33 @@
+Encoder,Site,Score,Queries in top 10% (ties incl.),"Error rate, top 10%","Error rate, rest"
+CONCHv1.5,seen,r₁ (primary),1314,0.040,0.598
+CONCHv1.5,seen,TC (tile consensus),1679,0.119,0.604
+CONCHv1.5,seen,r₄ (site-diverse agreement),2202,0.082,0.635
+CONCHv1.5,seen,CN (class-normalised closeness),1353,0.329,0.566
+CONCHv1.5,unseen,r₁ (primary),1146,0.060,0.472
+CONCHv1.5,unseen,TC (tile consensus),1645,0.120,0.483
+CONCHv1.5,unseen,r₄ (site-diverse agreement),1867,0.079,0.500
+CONCHv1.5,unseen,CN (class-normalised closeness),1161,0.328,0.442
+ResNet-50,seen,r₃ (primary),2133,0.240,0.765
+ResNet-50,seen,TC (tile consensus),1443,0.168,0.743
+ResNet-50,seen,r₄ (site-diverse agreement),2867,0.406,0.756
+ResNet-50,seen,CN (class-normalised closeness),1332,0.650,0.682
+ResNet-50,unseen,r₃ (primary),1883,0.344,0.756
+ResNet-50,unseen,TC (tile consensus),1248,0.260,0.741
+ResNet-50,unseen,r₄ (site-diverse agreement),2392,0.411,0.762
+ResNet-50,unseen,CN (class-normalised closeness),1152,0.724,0.683
+UNI2-h,seen,r₁ (primary),1314,0.057,0.577
+UNI2-h,seen,TC (tile consensus),3330,0.160,0.650
+UNI2-h,seen,r₄ (site-diverse agreement),2168,0.083,0.613
+UNI2-h,seen,CN (class-normalised closeness),1342,0.173,0.565
+UNI2-h,unseen,r₁ (primary),1146,0.061,0.452
+UNI2-h,unseen,TC (tile consensus),2885,0.133,0.508
+UNI2-h,unseen,r₄ (site-diverse agreement),2056,0.107,0.481
+UNI2-h,unseen,CN (class-normalised closeness),1159,0.134,0.444
+Virchow2,seen,r₃ (primary),4392,0.164,0.733
+Virchow2,seen,TC (tile consensus),2534,0.131,0.640
+Virchow2,seen,r₄ (site-diverse agreement),2142,0.126,0.623
+Virchow2,seen,CN (class-normalised closeness),1328,0.368,0.561
+Virchow2,unseen,r₃ (primary),4093,0.123,0.609
+Virchow2,unseen,TC (tile consensus),2464,0.123,0.520
+Virchow2,unseen,r₄ (site-diverse agreement),2128,0.143,0.501
+Virchow2,unseen,CN (class-normalised closeness),1170,0.323,0.446

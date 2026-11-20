@@ -10,10 +10,11 @@ the M7 run under <out_dir>/{seen,unseen}/<encoder>/ (scripts/run_m7.py). For eve
     scipy defaults; p = 1 when every difference is 0) over the seeds; two-sided bootstrap p of the mean ΔAURC
     (refusal.metrics.bootstrap_p_two_sided; this p decides) and its 95% percentile CI (descriptive);
     Holm over the candidates within encoder × level × site, separately for the Wilcoxon and the bootstrap p;
-    certified seeds at α_cert (risk-controlled) for candidate and primary (a calibration-set property: the same at both
-    sites), with an exact sign test p reported descriptively;
+    counted certified seeds at α_cert (risk-controlled) for candidate and primary: at seen sites, seeds certified on the
+    Group A calibration set; at unseen sites, certified seeds whose frozen threshold answers >= 1 Group B query with
+    test risk <= α_cert (decision C1); an exact sign test p is reported descriptively;
   site verdict = AURC part (mean ΔAURC < 0, Holm Wilcoxon p < level, Holm bootstrap p < level) AND certified part
-  (candidate certified in strictly more seeds); overall "better" = better at seen AND unseen sites.
+  (candidate counted in strictly more seeds); overall "better" = better at seen AND unseen sites.
 Bootstrap (v2.6): seen sites, patient Poisson(1) counts (one per patient, shared by all splits, scores and encoders);
 unseen sites, hospital-cluster: patient count × Group B hospital Poisson(1) count, per-seed AURC averaged over the
 seeds that keep weight (the committed v2.6 convention; replicates where a seed drops out are counted).
@@ -121,10 +122,27 @@ def _worker(job):
         rows.append(r)
     seeds_aurc = {s: np.array(point[s]["aurc"]) for s in scores}
     boot_aurc = {s: np.stack(boot[s]["aurc"]) for s in scores}                          # (n_seeds, B)
-    cert = {s: thr[(thr.level == level) & (thr.score == s) & (thr.rule == "risk_controlled")
-                   & np.isclose(thr.alpha, dcfg["certified_alpha"])].sort_values("seed").certified.astype(bool).to_numpy()
-            for s in scores}
+    ca, rule = dcfg["certified_alpha"], dcfg["certified_rule"]
+    cert = {}
+    for s in scores:
+        t = thr[(thr.level == level) & (thr.score == s) & (thr.rule == rule) & np.isclose(thr.alpha, ca)].sort_values("seed")
+        test = {m: sm[(sm.level == level) & (sm.metric == m) & (sm.score == s) & (sm.rule == rule)
+                      & (sm.alpha == f"{ca:g}")].set_index("seed").value.reindex(t.seed).to_numpy(float)
+                for m in ("n_answered", "risk")}
+        cert[s] = counted_certified(t.certified.astype(bool).to_numpy(), test["n_answered"], test["risk"], ca, site)
     return rows, seeds_aurc, boot_aurc, cert, [int(n.rsplit("_seed", 1)[1]) for n in splits]
+
+
+def counted_certified(certified: np.ndarray, n_answered: np.ndarray, risk: np.ndarray, alpha: float,
+                      site: str) -> np.ndarray:
+    """Seeds counted in the certified part (decision C1, configs/m7_scores.yaml): at seen sites every seed whose
+    threshold is certified on the Group A calibration set; at unseen sites only certified seeds whose frozen threshold
+    answers >= 1 Group B query with test risk <= alpha (certified AND the guarantee level holds at Group B)."""
+    certified = np.asarray(certified, bool)
+    if site == "seen":
+        return certified
+    n, r = np.asarray(n_answered, float), np.asarray(risk, float)
+    return certified & (n > 0) & np.isfinite(r) & (r <= alpha)
 
 
 def compare(enc, site, level, primary, cands, seeds_aurc, boot_aurc, cert, dcfg) -> list[dict]:

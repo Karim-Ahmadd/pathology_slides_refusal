@@ -219,3 +219,13 @@ def test_new_split_check_rejects_reused_seeds_and_identical_roles(tmp_path):
     a.to_csv(new / "far_seed0.csv", index=False)
     with pytest.raises(AssertionError):                                     # seed already used
         mod.check_new_splits(new, ["far_seed0"], [str(ref)])
+
+
+def test_certified_part_counts_holding_seeds_at_unseen_sites():
+    # decision C1: seen = certified on calibration; unseen = certified AND answers >= 1 Group B query with risk <= alpha
+    mod = _decide_module()
+    cert = np.array([True, True, True, True, False])
+    n_ans = np.array([20, 0, 15, 30, 25])
+    risk = np.array([0.05, np.nan, 0.10, 0.25, 0.0])
+    assert mod.counted_certified(cert, n_ans, risk, 0.10, "seen").tolist() == [True, True, True, True, False]
+    assert mod.counted_certified(cert, n_ans, risk, 0.10, "unseen").tolist() == [True, False, True, False, False]

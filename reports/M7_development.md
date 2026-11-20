@@ -48,7 +48,7 @@ make test       # 169 passed
   - r₄ has the coarsest grid (6–8 points), the same granularity as r₃. That is inherent to a share of 5 patients, not a defect.
 - **Runtime** (`m7_dev_runtime`), per split on the CPU (about 1,256 queries plus about 766 archive leave-one-out queries):
   - TC 0.10 s, r₄ 0.14–0.15 s, CN 0.01 s.
-  - The tile × patient matrix is computed once per encoder: 27–46 s, about as long as the patient similarity. Its per-patient median reproduces the patient similarity on the checked patients (every 97th, 21 of 2022 per encoder; max |difference| = 0).
+  - The tile × patient matrix is computed once per encoder: 25–46 s, about as long as the patient similarity. Its per-patient median reproduces the patient similarity on the checked patients (every 97th, 21 of 2022 per encoder; max |difference| = 0).
 - **Descriptive signal** (`m7_dev_signal`, point means over 10 development seeds; not a comparison):
   - TC is close to or better than the primary score at the near level for CONCHv1.5 and Virchow2 (CONCHv1.5 near seen: AURC 0.262 vs r₁ 0.289; certified at α = 10% in 8/10 vs 5/10 seeds).
   - TC has lower AURC than r₃ for ResNet-50 at every level and site, is worse at far for CONCHv1.5 and UNI2-h, and about equal to r₃ for Virchow2 at far.
@@ -73,8 +73,14 @@ make test       # 169 passed
   - **Certified part:** a strict count comparison (candidate certified at α = 10% in more seeds than the primary score), without a test. Certification is decided on the Group A calibration set, so it is identical at seen and unseen sites. With 10 seeds a test on certified counts could pass only with ≥ 6 discordant seeds, all in one direction. An exact sign test is reported as descriptive.
   - Listed as open question C1.
 
-## Open questions for review (to settle before the pre-registration commit)
-The pre-registration (`configs/m7_scores.yaml`, `configs/m7_eval_splits.yaml`) is drafted but **not committed**, and no evaluation split is drawn. Following CLAUDE.md ("if the methodology is unclear, stop and ask"), I stopped here because C1, C3 and C4 change the pre-registered analysis.
+## Open questions (C1, C3, C4 decided by the PI before the pre-registration commit)
+Following CLAUDE.md ("if the methodology is unclear, stop and ask"), I stopped before the pre-registration commit because C1, C3 and C4 change the pre-registered analysis. **Decisions (2026-11-20, before any evaluation split was drawn):**
+- **C1 → (c) "certified and holds" at unseen sites.** Seen sites: seeds certified on the Group A calibration set. Unseen sites: certified seeds whose frozen threshold answers ≥ 1 Group B patient with test risk ≤ α.
+  - My addition, stated in the pre-registration: a threshold that refuses every Group B patient does not count, because it gives no evidence that the guarantee holds.
+- **C3 → (a)** each tissue broker counts as one archive site in r₄ (as implemented; no rerun).
+- **C4 → both:** per candidate, plus pooled over the three candidates.
+
+The original questions:
 - **C1. "More certified seeds" part of the decision rule.** Draft: a strict count from Group A certification (risk-controlled, α = 10%), with an exact sign test reported as descriptive.
   - Certification depends only on the calibration set, so this part is identical at seen and unseen sites. At unseen sites it says nothing about whether the certified threshold still holds at Group B.
   - Where the primary score certifies 0/10 (ResNet-50 in development, for every score), every candidate is "not better" unless it certifies at least once.

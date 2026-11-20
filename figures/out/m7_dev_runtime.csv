@@ -1,0 +1,5 @@
+Encoder,Splits,Queries scored per split (median),Archive patients per split (median),TC (tile consensus) s/split median [max],r₄ (site-diverse agreement) s/split median [max],CN (class-normalised closeness) s/split median [max],Whole split s (median)
+CONCHv1.5,30,1256,766,0.10 [0.11],0.15 [0.16],0.01 [0.02],3.0
+ResNet-50,30,1256,766,0.10 [0.12],0.15 [0.15],0.01 [0.01],4.3
+UNI2-h,30,1256,766,0.10 [0.11],0.14 [0.16],0.01 [0.01],9.0
+Virchow2,30,1256,766,0.10 [0.11],0.14 [0.16],0.01 [0.01],32.2

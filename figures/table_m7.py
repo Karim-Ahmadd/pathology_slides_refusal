@@ -40,7 +40,8 @@ M7_NAMES = {"tc": "TC", "r4": "r₄", "cn": "CN"}
 NAMES = {**SCORE_NAMES, **M7_NAMES}
 SITE_NAMES = {"seen": "seen sites (patient bootstrap)", "unseen": "unseen sites (hospital-cluster bootstrap)"}
 YN = {True: "yes", False: "no"}
-GUARANTEE_GROUPS = {"per_candidate": lambda c: [[x] for x in c], "pooled": lambda c: [list(c)]}
+GUARANTEE_GROUPS = {"per_candidate": lambda c: [[x] for x in c], "pooled": lambda c: [list(c)],
+                    "both": lambda c: [[x] for x in c] + [list(c)]}          # decision C4: both
 
 
 def _p(p: float, holm: float) -> str:
@@ -79,7 +80,7 @@ def comparisons_table(c: pd.DataFrame) -> pd.DataFrame:
         "Seeds lower": f"{r.seeds_candidate_lower}/{r.n_seeds}",
         "Wilcoxon p raw / Holm": _p(r.p_wilcoxon, r.p_wilcoxon_holm),
         "Bootstrap p raw / Holm": _p(r.p_bootstrap, r.p_bootstrap_holm),
-        "Certified α=0.1 cand. / primary": f"{r.certified_candidate} / {r.certified_primary}",
+        "Counted certified seeds α=0.1 cand. / primary": f"{r.certified_candidate} / {r.certified_primary}",
         "Sign test p (descr.)": f"{r.p_sign_certified:.3f}",
         "AURC part": YN[bool(r.aurc_part)], "Certified part": YN[bool(r.certified_part)],
         "Better at site": YN[bool(r.better_at_site)]} for r in c.itertuples()])
@@ -161,8 +162,10 @@ def main() -> int:
                note + "ΔAURC = candidate − primary (negative = candidate better), mean over seeds with a bootstrap 95% "
                "percentile CI (shown for reading only); Holm over the candidates within encoder × level × site; * = Holm "
                "p < 0.05. AURC part: ΔAURC < 0 with Holm-adjusted Wilcoxon p < 0.05 and Holm-adjusted bootstrap p "
-               "(refusal.metrics.bootstrap_p_two_sided) < 0.05; the bootstrap p, not the CI, decides. Certified part: candidate certified (risk-controlled, α = 10%) in strictly more "
-               "seeds; the sign test p is descriptive. Better at site = both parts.")
+               "(refusal.metrics.bootstrap_p_two_sided) < 0.05; the bootstrap p, not the CI, decides. Certified part: candidate in strictly more "
+               "counted seeds (risk-controlled, α = 10%); counted = certified on the Group A calibration set (seen sites), or certified AND the frozen "
+               "threshold answers ≥ 1 Group B patient with test risk ≤ α (unseen sites; decision C1). The sign test p is "
+               "descriptive. Better at site = both parts.")
     save_table(decisions_table(d, cfg), "m7_decisions", __file__, inputs,
                note + "Pre-registered decision rule (§15b step 5): better = better at seen AND at unseen sites.")
     gt, g_in = guarantee(cfg)

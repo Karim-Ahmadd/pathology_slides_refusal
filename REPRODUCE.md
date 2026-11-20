@@ -610,7 +610,7 @@ that the tile × patient matrix reproduces the patient similarity.
 | Check | Expected |
 |---|---|
 | `m7_dev_checks` verdict | TC, r₄, CN: works (0 non-finite, 0 out of range, 0 constant splits; smallest grid 27 / 6 / 96 points) |
-| `m7_dev_runtime` per split | TC 0.10 s, r₄ 0.14–0.15 s, CN 0.01 s (whole split 3–31 s, Virchow2 slowest) |
+| `m7_dev_runtime` per split | TC 0.10 s, r₄ 0.14–0.15 s, CN 0.01 s (whole split about 3–32 s, Virchow2 slowest) |
 | `m7_dev_signal`, CONCHv1.5 near seen | AURC r₁ 0.289, TC 0.262 |
 | `make test` | `169 passed` |
 
