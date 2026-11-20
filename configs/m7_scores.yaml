@@ -1,0 +1,82 @@
+# M7 PRE-REGISTRATION (methodology v2.10 §15b step 3). Committed on its own, BEFORE any evaluation split is drawn.
+# Evaluation is run once (§15b step 4): scripts/make_splits.py --config configs/m7_eval_splits.yaml (seeds 200-209,
+# same v2.3 generator), scripts/run_m7.py --config configs/m7_scores.yaml per encoder, scripts/m7_decide.py.
+# Candidate definitions: methodology v2.10 §15b, implemented in src/refusal/m7_scores.py (no tunable parameters);
+# development (seeds 100-109, reports/M7_development.md) only checked the implementation.
+# Decisions taken by the PI before this commit (reports/M7_development.md, open questions C1, C3, C4): C1 certified part
+# = "certified and holds" at unseen sites; C3 each tissue broker counts as one archive site in r4; C4 guarantee check
+# per candidate and pooled.
+title: M7 evaluation (candidates vs each encoder's primary score, seeds 200-209)
+phase: eval
+candidates: [tc, r4, cn]                 # all three survived development (none broken; reports/M7_development.md)
+r4_hospitals: canonical_sites_incl_brokers   # decision C3: each canonical archive site, incl. each of the 4 tissue
+                                         # brokers (Group A only), counts as one "archive hospital" (as implemented)
+encoders: [conch_v15, resnet50, uni2_h, virchow2]
+primary_scores: {conch_v15: r1, resnet50: r3, uni2_h: r1, virchow2: r3}   # §5 v2.4 rule (= configs/m4b_stage3.yaml)
+
+# --- evaluation run (scripts/run_m7.py): Stage 1 (seen sites) and Stage 2 (unseen sites) on the same splits -------
+unit: patient
+dataset: tcga
+splits_config: configs/m7_eval_splits.yaml
+splits_dir: results/m7/splits_eval
+reference_splits_dirs: [results/splits_v23, results/m7/splits_dev]   # evaluation splits must differ from both
+levels: [far, near, very_near]
+seeds: [200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+features_root: features
+similarity_block_patients: 32
+k: 5                                     # top-5 archive patients; d̂ = ordinary top-5 majority vote
+scores: [r1, r2, r3, tc, r4, cn]         # r1-r3 carried so every encoder's primary score is on the same splits
+thresholds:                              # §6, unchanged: each score its own label-free grid
+  grid_points: 100                       # quantiles of the score's archive leave-one-patient-out values, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10               # v2.3 §6 step 4
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: []
+maha:                                    # computed by the shared Stage 1 code; not an M7 score
+  shrinkage: ledoit_wolf
+  archive_folds: 5
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+out_dir: results/m7/eval
+
+# --- decision rule (§15b step 5; scripts/m7_decide.py) ----------------------------------------------------------
+decision:
+  # Per encoder × level × site (seen = Group A test, unseen = Group B), each candidate vs the encoder's primary score
+  # on the same queries and the same splits.
+  # AURC part: per-seed ΔAURC = AURC(candidate) − AURC(primary), raw AURC at both sites (not prevalence-standardised).
+  #   Passes if the mean over seeds is < 0 AND the Holm-adjusted Wilcoxon p < test_level AND the Holm-adjusted
+  #   bootstrap p < test_level.
+  #   Wilcoxon: scipy.stats.wilcoxon on the 10 per-seed differences, defaults (two-sided, zero_method "wilcox",
+  #   method "auto"); p = 1 if every difference is 0.
+  #   Bootstrap p: refusal.metrics.bootstrap_p_two_sided on the replicates of the mean ΔAURC,
+  #   p = min(1, 2 min((1 + #{D <= 0}) / (B + 1), (1 + #{D >= 0}) / (B + 1))). THIS p decides; the 95% percentile CI
+  #   is reported for reading only (the two can differ at the boundary).
+  #   Holm: over the evaluated candidates within each encoder × level × site, separately for the two p-values. No
+  #   correction across the 36 encoder × level × candidate cells (exploratory section).
+  # Certified part (decision C1): number of COUNTED seeds for the risk-controlled rule at certified_alpha; passes if
+  #   the candidate's count is strictly larger than the primary score's (a count, not tested; an exact sign test on
+  #   the seeds counted for only one of the two is reported, descriptive).
+  #   Seen sites: a seed counts if its threshold is certified on the Group A calibration set.
+  #   Unseen sites: a seed counts if its threshold is certified AND, frozen, answers >= 1 Group B query with test
+  #   risk <= certified_alpha ("certified and holds"; a threshold that refuses every Group B query does not count).
+  #   Consequence: where neither score has a counted seed (e.g. ResNet-50 in development), "not better".
+  # Better at a site = AURC part AND certified part. A candidate is BETTER for an encoder × level only if it is better
+  #   at seen AND at unseen sites.
+  metric: aurc
+  certified_rule: risk_controlled
+  certified_alpha: 0.10
+  test_level: 0.05
+  ci_level: 0.95
+  holm_family: candidates within encoder × level × site
+bootstrap:                               # v2.6: patient bootstrap at seen sites, hospital-cluster at unseen sites
+  n_boot: 1000
+  patient_seed: 2026                     # Poisson(1) per patient, shared by every split, score and encoder
+  hospital_seed: 2027                    # Poisson(1) per Group B hospital (sorted names) x the patient count;
+                                         # per-seed AURC, mean over the seeds that keep weight (committed convention)
+guarantee:                               # RQ1 guarantee check for the candidates (v2.8 pooled, v2.9: the patient-cluster
+  sites: [seen]                          # CI decides; per-run failure = lower end of the two-sided CP 95% CI > alpha)
+  pooling: both                          # decision C4: per candidate (runs = seeds × levels) AND pooled over the
+                                         # candidates (the v2.8 analogue, which pooled r1/r2/r3)
+  rules: [risk_controlled, handset]
+  alphas: [0.05, 0.10, 0.20]
