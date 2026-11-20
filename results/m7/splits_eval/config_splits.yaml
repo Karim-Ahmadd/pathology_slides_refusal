@@ -1,0 +1,35 @@
+dataset: tcga
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+difficulty: v2.3
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+levels:
+- far
+- near
+- very_near
+b_patient_share: 0.15
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60
+nomatch_patient_share:
+- 0.2
+- 0.32
+match_shares:
+  archive: 0.6
+  calibration: 0.2
+  test_seen: 0.2
+nomatch_shares:
+  calibration: 0.5
+  test_seen: 0.5
+max_attempts: 200
+max_group_b_attempts: 20
+out_dir: results/m7/splits_eval

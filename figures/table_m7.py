@@ -94,7 +94,7 @@ def decisions_table(d: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         "Better (both)": YN[bool(r.better)]} for r in d.itertuples()])
 
 
-def guarantee(cfg: dict) -> tuple[pd.DataFrame, list[Path]]:
+def guarantee(cfg: dict) -> tuple[pd.DataFrame, list[Path], pd.DataFrame]:
     """v2.8 pooled check for the candidates (seen sites), with the v2.9 patient-cluster CI deciding."""
     bcfg, gcfg = cfg["bootstrap"], cfg["guarantee"]
     assert set(gcfg["rules"]) <= set(g1.RULES)
@@ -115,7 +115,7 @@ def guarantee(cfg: dict) -> tuple[pd.DataFrame, list[Path]]:
     t = g1.guarantee_table(g).drop(columns="Track")
     t.insert(0, "Site", g.site.to_numpy())
     t.insert(2, "Candidate(s)", g.scores.to_numpy())
-    return t, list(dict.fromkeys(inputs))
+    return t, list(dict.fromkeys(inputs)), g
 
 
 def plot_curves(cfg: dict, site: str) -> None:
@@ -168,7 +168,7 @@ def main() -> int:
                "descriptive. Better at site = both parts.")
     save_table(decisions_table(d, cfg), "m7_decisions", __file__, inputs,
                note + "Pre-registered decision rule (§15b step 5): better = better at seen AND at unseen sites.")
-    gt, g_in = guarantee(cfg)
+    gt, g_in, _ = guarantee(cfg)
     save_table(gt, "m7_guarantee", __file__, inputs + g_in,
                note + "RQ1 guarantee check (v2.8 pooled, POST HOC rule applied as pre-registered) for the candidates at "
                "seen sites: certified runs (seed × level × candidate) answering ≥ 1 test patient; pooled errors / "

@@ -1,0 +1,94 @@
+{
+  "seed": 201,
+  "level": "far",
+  "group_b_eligible": [
+    "Alberta Health Services",
+    "Barretos Cancer Hospital",
+    "Christiana Healthcare",
+    "Duke",
+    "Greater Poland Cancer Center",
+    "Harvard",
+    "Johns Hopkins",
+    "MD Anderson",
+    "MSKCC",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "University of Pittsburgh",
+    "Washington University"
+  ],
+  "group_b": [
+    "Alberta Health Services",
+    "MD Anderson",
+    "Moffitt Cancer Center",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "Washington University"
+  ],
+  "held_out": [
+    "Bladder_Urothelial_Carcinoma",
+    "Brain_Lower_Grade_Glioma",
+    "Glioblastoma_multiforme",
+    "Kidney_Chromophobe",
+    "Kidney_renal_clear_cell_carcinoma",
+    "Kidney_renal_papillary_cell_carcinoma",
+    "Liver_hepatocellular_carcinoma",
+    "Skin_Cutaneous_Melanoma",
+    "Thyroid_carcinoma"
+  ],
+  "archive_diagnoses": [
+    "Breast_invasive_carcinoma",
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma",
+    "Colon_adenocarcinoma",
+    "Esophageal_carcinoma",
+    "Head_and_Neck_squamous_cell_carcinoma",
+    "Lung_adenocarcinoma",
+    "Lung_squamous_cell_carcinoma",
+    "Pancreatic_adenocarcinoma",
+    "Prostate_adenocarcinoma",
+    "Rectum_adenocarcinoma",
+    "Stomach_adenocarcinoma",
+    "Uterine_Corpus_Endometrial_Carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 700,
+      "nomatch_patients": 0,
+      "tiles": 21030,
+      "nomatch_tiles": 0
+    },
+    "calibration": {
+      "patients": 511,
+      "nomatch_patients": 272,
+      "tiles": 511,
+      "nomatch_tiles": 272
+    },
+    "test_seen": {
+      "patients": 485,
+      "nomatch_patients": 260,
+      "tiles": 14550,
+      "nomatch_tiles": 7800
+    },
+    "test_unseen": {
+      "patients": 326,
+      "nomatch_patients": 168,
+      "tiles": 9780,
+      "nomatch_tiles": 5040
+    }
+  },
+  "nomatch_query_share": {
+    "calibration": 0.5322896281800391,
+    "test_seen": 0.5360824742268041,
+    "test_unseen": 0.5153374233128835
+  },
+  "held_out_attempt": 0,
+  "group_b_attempt": 0
+}

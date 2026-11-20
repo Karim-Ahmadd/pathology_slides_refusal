@@ -1,0 +1,17 @@
+{
+  "name": "m7_comparisons",
+  "script": "figures/table_m7.py",
+  "git_commit": "6b1a0d26f4d5029c3e4c2afb5c66d0c9849c1a5c",
+  "code_dirty": true,
+  "inputs": {
+    "configs/m7_scores.yaml": "fd77a83d515fad61bf877d954e4bca751865480eacc9f0871027dfe1b97619e6",
+    "results/m7/eval/decision/comparisons.csv": "e61e3cdf9b0e259bb0617e2ddd34b0b6ecffc8c7830793da432f1b3a00dd7a0d",
+    "results/m7/eval/decision/decisions.csv": "0fc4917a99e39f62d5bd5c2f741c7396ddc27b8467de9daa78c95b6b4b61e861",
+    "results/m7/eval/decision/scores.csv": "3680f38f737ac47d0055a4e54555a20802dcbcfea29bc9c874a61f67afa6bb5a"
+  },
+  "outputs": [
+    "figures/out/m7_comparisons.csv",
+    "figures/out/m7_comparisons.md",
+    "figures/out/m7_comparisons.tex"
+  ]
+}

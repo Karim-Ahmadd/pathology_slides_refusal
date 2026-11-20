@@ -612,6 +612,32 @@ that the tile × patient matrix reproduces the patient similarity.
 | `m7_dev_checks` verdict | TC, r₄, CN: works (0 non-finite, 0 out of range, 0 constant splits; smallest grid 27 / 6 / 96 points) |
 | `m7_dev_runtime` per split | TC 0.10 s, r₄ 0.14–0.15 s, CN 0.01 s (whole split about 3–32 s, Virchow2 slowest) |
 | `m7_dev_signal`, CONCHv1.5 near seen | AURC r₁ 0.289, TC 0.262 |
-| `make test` | `169 passed` |
+| `make test` | `169 passed` (at the development commit) |
 
 Tolerance: exact (deterministic CPU computation, fixed seeds); runtimes depend on the machine.
+
+### Evaluation (seeds 200–209, pre-registered in `configs/m7_scores.yaml`, commit `6b1a0d2`; run once)
+```bash
+make m7-eval        # splits -> results/m7/splits_eval/; scripts/run_m7.py x 4 encoders -> results/m7/eval/{seen,unseen}/;
+                    # scripts/m7_decide.py -> results/m7/eval/decision/; figures/table_m7.py -> figures/out/m7_* (~25 min CPU)
+make paper-numbers  # keys m7.{scores,comparison,decision,guarantee}.*
+```
+`run_m7.py` and `m7_decide.py` refuse `phase: eval` unless the tree is clean and committed. To check the decision from the
+committed per-query files without overwriting `results/m7/eval/decision/` (whose `run.json` records the pre-registration
+commit), write to a scratch copy and compare (level 1/2 replication, < 1 min):
+```bash
+cp -r results/m7/eval /tmp/m7check && docker run --rm -v "$PWD:/workspace" -v /tmp/m7check:/m7check -w /workspace \
+    pathorefusal:0.3.0 python scripts/m7_decide.py --config configs/m7_scores.yaml --out-dir /m7check
+diff /tmp/m7check/decision/comparisons.csv results/m7/eval/decision/comparisons.csv   # expected: no difference
+make figures        # incl. figures/table_m7.py from the committed decision files
+```
+
+| Check | Expected |
+|---|---|
+| `m7_decisions` | 1 of 36 cells "better": Virchow2, near, TC vs r₃ (better at seen and unseen sites) |
+| Virchow2 near, ΔAURC TC − r₃ | seen −0.047 [−0.055, −0.038], unseen −0.027 [−0.054, −0.002]; counted certified seeds at α = 10%: 4 vs 1 |
+| `m7_comparisons`, AURC part passes / significantly worse | TC 9 / 3, r₄ 0 / 16, CN 0 / 21 (of 24 each) |
+| `m7_guarantee`, risk-controlled | pooled risk below α wherever certified runs exist; 0 runs with CP lower bound > α |
+| `make test` | `170 passed` |
+
+Tolerance: exact (deterministic CPU computation; bootstrap seeds 2026 / 2027, 1000 replicates).

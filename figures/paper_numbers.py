@@ -25,6 +25,10 @@ Writes figures/out/paper_numbers.json:
   cluster_pooled.{rq2.<encoder>.<level>.<score> | h6_pairs.<level>.<metric>.<A>_vs_<B> |
       rq3.<encoder>.<level>.<repair>.<score>}    v2.9 sensitivity (post hoc): pooled-over-seeds cluster bootstrap
                                                  next to the committed values, from results/cluster_pooled/*.csv
+  m7.{scores.<encoder>.<site>.<level>.<score> | comparison.<encoder>.<site>.<level>.<candidate> |
+      decision.<encoder>.<level>.<candidate> | guarantee.<site>.<encoder>.<candidates>.<alpha>.<rule>}
+                                                 M7 evaluation (v2.10 §15b, exploratory), from results/m7/eval/decision/
+                                                 and figures/table_m7.py (only when the evaluation exists)
   rq1_guarantee.<track>.<encoder>.<alpha>.<rule> v2.8 guarantee check (post hoc): pooled errors / answered with CP CI,
                                                  per-run CP failures, answered per run (figures/table_rq1_guarantee.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
@@ -93,7 +97,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled", "m7"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -209,6 +213,25 @@ def main() -> int:
     for r in c_rq3.to_dict("records"):
         out[f"cluster_pooled.rq3.{r['encoder']}.{r['level']}.{r['repair']}.{r['score']}"] = _vals(
             r, {"encoder", "level", "repair", "score"})
+    import table_m7 as m7t                                        # M7 evaluation (v2.10 §15b, exploratory)
+    if (m7t.RUN / "decision" / "decisions.csv").is_file():
+        m7cfg, m7s, m7c, m7d, m7_in = m7t.load()
+        inputs += m7_in
+        for r in m7s.to_dict("records"):
+            out[f"m7.scores.{r['encoder']}.{r['site']}.{r['level']}.{r['score']}"] = _vals(
+                r, {"encoder", "site", "level", "score"})
+        for r in m7c.to_dict("records"):
+            out[f"m7.comparison.{r['encoder']}.{r['site']}.{r['level']}.{r['candidate']}"] = _vals(
+                r, {"encoder", "site", "level", "candidate"})
+        for r in m7d.to_dict("records"):
+            out[f"m7.decision.{r['encoder']}.{r['level']}.{r['candidate']}"] = _vals(r, {"encoder", "level", "candidate"})
+        _, g_in, g = m7t.guarantee(m7cfg)
+        inputs += g_in
+        for r in g.to_dict("records"):
+            grp = r["scores"].replace(" + ", "+")
+            out[f"m7.guarantee.{r['site']}.{r['encoder']}.{grp}.{r['alpha']:g}.{r['rule']}"] = {
+                k: (r[k] if isinstance(r.get(k), str) else _num(r.get(k))) for k in ("runs", "errors", "answered", "pooled_risk", "pooled_lo",
+                                                              "pooled_hi", "boot_lo", "boot_hi", "boot_verdict", "cp_fail")}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

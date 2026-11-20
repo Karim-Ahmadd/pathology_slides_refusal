@@ -1,0 +1,25 @@
+{
+  "n_patients": 2022,
+  "patient_similarity_seconds": 29.2,
+  "tile_patient_seconds": 27.1,
+  "max_abs_check_vs_patient_similarity": 0.0,
+  "new_split_check": {
+    "seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ],
+    "reference_dirs": [
+      "results/splits_v23",
+      "results/m7/splits_dev"
+    ],
+    "pairs_compared": 600
+  }
+}
