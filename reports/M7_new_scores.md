@@ -121,3 +121,11 @@ make test                               # 170 passed
 - `figures/out/m7_{scores,comparisons,decisions,guarantee}.*`, `figures/out/m7_risk_coverage_{seen,unseen}.*`, `figures/out/paper_numbers*`
 - `figures/paper_numbers.py` (`m7.*` keys), `figures/table_m7.py` (`guarantee()` also returns the raw frame), `figures/make_all.py` (M7 tables)
 - `REPRODUCE.md` (M7 evaluation), this report
+
+## Decisions (after this report)
+The open questions D1–D3 are answered in the v2.11 entry of `docs/methodology.md` (version history):
+- **D1:** the paper states the M7 outcome as 1 of 36 cells, with no correction across cells.
+- **D2:** the ResNet-50 α = 20% contrast goes to the supplement only.
+- **D3:** M5 tests tile consensus vs each encoder's primary score as its pre-specified confirmatory M7 hypothesis; r₄ and CN are reported descriptively.
+
+No M7 result changes.
