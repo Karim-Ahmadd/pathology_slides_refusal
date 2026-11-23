@@ -1,26 +1,34 @@
-# Next instructions: exploration round X2 (sandbox only), then STOP for the promotion decision
+# Next instructions: V1 — vault pre-registration and one vault evaluation (§15c v2.14)
 
-First commit `docs/methodology.md` (v2.12 + v2.13: §15c, single-encoder methods first) and this file on their own: "Docs: methodology v2.12–v2.13 (§15c), X2 instructions".
+First commit `docs/methodology.md` (v2.14) and this file on their own: "Docs: methodology v2.14 (final promoted set), V1 instructions".
 
-## Decisions on the X1 questions
-- **D1:** CMC is promoted, but as a **secondary, multi-model** analysis (§15c v2.13). LRJ is not promoted.
-- **D2:** ctrl_r1r3 is promoted as the **primary single-encoder** candidate (it may be joined or replaced by a single-encoder winner of X2).
-- **D3:** yes, use `MahmoodLab/CONCH` (CONCH v1; access already granted; pin the revision and SHA-256; never redistribute) to test ITC fairly.
-- **Why the change:** a method that needs four encoders per query can't be used by a study or hospital that runs one model, so single-encoder methods come first.
+## Decisions on the X2 questions
+- **E1:** the single-encoder candidates are **ctrl_r1r3** and **c_r1r3_lcs** (frozen as in `explore/PROMOTION_LCS.md`), with Holm over these two. `c_r1r3_tsc` is not promoted: it sits between the two and would add a Holm penalty. It stays in the exploration log.
+- **E2:** agreed, ITC is not promoted.
+- **E3:** agreed, CMC stays secondary (multi-model).
+- **The exploration track is closed for this study.** No more sandbox rounds before the vault.
 
-## X2 — exploration track, sandbox seeds 300–309 only, same rules as X1 (`docs/exploration.md`)
-Continue numbering in `explore/LOG.md`. Same yardstick as X1. Compare every idea with the primary score, ctrl_r1r3 and CMC, and mark each as **single-encoder** or **multi-model**.
+## V1 tasks (study side; this is a pre-registered evaluation)
+1. **Pre-registration commit, on its own, before any vault split is drawn.** Contents: `configs/vault_scores.yaml` and `configs/vault_splits.yaml`, recording:
+   - the candidates and their frozen definitions: ctrl_r1r3, c_r1r3_lcs with its exact layers per encoder, and CMC;
+   - seeds 400–409, all three levels;
+   - α ∈ {5, 10, 20%}, the §6 rules, and the decision rule of §15c (C1 at unseen sites);
+   - the primary comparisons (both single-encoder candidates vs the primary score, Holm over 2) and the three secondary comparisons (a)–(c);
+   - the bootstraps (patient at seen sites, hospital-cluster at unseen sites) and the guarantee check per candidate.
 
-1. **ITC with CONCH v1:** image tower for tiles, text tower for the diagnosis prompts.
-   - It needs CONCH v1 next to the base encoder, so it is multi-model, except when CONCH v1 itself is the base encoder. In that case, also report CONCH v1 as a fifth retrieval encoder (primary score by the §5 rule on the sandbox).
-2. **Single-encoder consensus ideas** (the point of X2):
-   - **Layer consensus:** extract features from 2–3 intermediate layers of the same encoder (one GPU pass per encoder, storing several layers). Score = agreement of each layer's top-5 vote with the final-layer vote, alone and rank-averaged with the primary score. GPU time for X2 up to about 4 h in total is approved; start with CONCHv1.5 and UNI2-h.
-   - **Tile-split consensus:** split the query patient's tiles into random halves (fixed seed, several splits), retrieve with each half, and measure how often the vote stays d̂. CPU only.
-   - **Aggregation consensus:** agreement of the vote across patient-similarity aggregations (median of best matches, mean, upper quartile, tile voting). CPU only.
-   - **Single-encoder combinations:** rank averages of r₁, r₃, tile consensus and the best of the above (e.g. r₁+r₃+TC), and a single-encoder learned judge using only these signals.
-3. **Write `explore/X2_summary.md`:**
-   - a table of every X1 + X2 idea with: single-encoder or multi-model; ΔAURC vs primary and vs ctrl_r1r3; certified seeds and coverage at α = 10%; cost.
-   - For the best **single-encoder** idea (if it beats ctrl_r1r3), draft `explore/PROMOTION_<idea>.md` with a frozen definition.
-   - Same for ITC if it is clearly promising.
+   Commit message: "Vault pre-registration".
+2. **Code:** move the code the candidates need from `explore/` into `src/refusal/` (study code, with unit tests), unchanged in behaviour. Assert that the study implementation reproduces the sandbox values of all three candidates on 2 sandbox splits (bit-identical or ≤ 1e-9). Reuse the existing layer embeddings only if their fingerprint matches the pinned encoders and tile set; otherwise re-extract.
+3. **Evaluation, once:**
+   - draw seeds 400–409 and assert they differ from every earlier seed (0–9, 100–109, 200–209, 300–309); refuse to run on a dirty tree;
+   - run seen and unseen sites for all four encoders: the candidates, each encoder's primary score, and tile consensus for reference;
+   - apply the primary and secondary decisions and the guarantee check.
+4. **Outputs:** `results/vault/`; tables and figures from `figures/`, labelled "post-study addition (§15c)"; `paper_numbers.json` keys `vault.*`.
+5. **Report** `reports/V1_vault.md`. It must include:
+   - the pre-registration hash;
+   - the primary decision per encoder × level × site;
+   - the secondary comparisons (a)–(c);
+   - the guarantee check and coverage at α = 10% and 20%;
+   - the caveats of §15c;
+   - the exploration counts (45 attempts / 50 scores, from `explore/LOG.md`).
 
-**Stop after X2.** Do not create the vault pre-registration or draw seeds 400–409. I decide the final promoted set first. Commit ("X2: …"), push, stop.
+Reviewer subagent; REPRODUCE.md section; commit, push, stop. Do not start M5.
