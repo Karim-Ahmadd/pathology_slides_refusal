@@ -1,0 +1,29 @@
+{
+  "encoder": "virchow2",
+  "encoder_config": {
+    "name": "virchow2",
+    "arch": "virchow2",
+    "hf_repo": "paige-ai/Virchow2",
+    "revision": "3158645804b69e3f3bc4439d4116edddf0840a72",
+    "weights_sha256": "8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b",
+    "input_size": 224,
+    "interpolation": "bicubic",
+    "dtype": "float16",
+    "half_weights": true,
+    "batch_size": 16
+  },
+  "layers": {
+    "block11": 2560,
+    "block16": 2560,
+    "block24": 2560
+  },
+  "n_tiles": 60690,
+  "seconds": 1768.3,
+  "tiles_per_s": 34.3,
+  "study_embedding_vs_cached_cosine_min": 0.9999996423721313,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "peak_vram_mib": 2606,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

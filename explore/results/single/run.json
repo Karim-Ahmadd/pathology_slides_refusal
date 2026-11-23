@@ -1,0 +1,51 @@
+{
+  "idea": "single",
+  "scores": [
+    "agc_soft",
+    "agc_soft_x_primary",
+    "agc_vote",
+    "c_r1r3_agc",
+    "c_r1r3_lcs",
+    "c_r1r3_tsc",
+    "c_r1r3tc",
+    "cmc",
+    "ctrl_r1r3",
+    "lcs_soft",
+    "lcs_soft_x_primary",
+    "lcs_vote",
+    "lrj_gb_single",
+    "lrj_gb_single_lcs",
+    "primary",
+    "tc",
+    "tsc_soft",
+    "tsc_soft_x_primary",
+    "tsc_vote"
+  ],
+  "variants": [
+    "tsc_vote",
+    "tsc_soft",
+    "tsc_soft_x_primary",
+    "agc_vote",
+    "agc_soft",
+    "agc_soft_x_primary",
+    "lcs_vote",
+    "lcs_soft",
+    "lcs_soft_x_primary",
+    "c_r1r3tc",
+    "c_r1r3_tsc",
+    "c_r1r3_agc",
+    "c_r1r3_lcs",
+    "lrj_gb_single",
+    "lrj_gb_single_lcs"
+  ],
+  "single_encoder": true,
+  "references": [
+    "primary",
+    "tc",
+    "ctrl_r1r3",
+    "cmc"
+  ],
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

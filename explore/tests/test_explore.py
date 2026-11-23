@@ -82,3 +82,44 @@ def test_yardstick_matches_study_threshold_rule():
         seen = t[t.role == "test_seen"]
         assert rows[0][f"certified_{round(a * 100)}"] == np.isfinite(tau)
         assert rows[0][f"coverage_{round(a * 100)}"] == pytest.approx(float(np.mean(seen.r1 >= tau)))
+
+
+# --- X2 -------------------------------------------------------------------------------------------
+def test_tile_split_halves_fixed_and_disjoint():
+    from consensus import N_SPLITS, halves
+    h1, h2 = halves(7, 31), halves(7, 31)
+    assert np.array_equal(h1, h2)                                        # fixed per patient
+    assert h1.shape == (2 * N_SPLITS, 15)
+    for k in range(0, 2 * N_SPLITS, 2):
+        assert not set(h1[k]) & set(h1[k + 1])                           # the two halves of one split are disjoint
+    assert not np.array_equal(halves(8, 31), h1)
+
+
+def test_consensus_signals_hand_example():
+    """4 tiles x 6 archive patients; diagnoses 0 0 0 1 1 2. Median vote is 0 (top-5 = p0, p1, p2, p3, p4)."""
+    from consensus import row_signals, tile_vote
+    la = np.array([0, 0, 0, 1, 1, 2])
+    b = np.array([[0.9, 0.8, 0.7, 0.6, 0.5, 0.1],
+                  [0.9, 0.8, 0.7, 0.6, 0.5, 0.1],
+                  [0.1, 0.2, 0.3, 0.6, 0.5, 0.95],
+                  [0.1, 0.2, 0.3, 0.6, 0.5, 0.95]])
+    hv = np.array([[0, 1], [2, 3]])                                      # halves: tiles {0, 1} and {2, 3}
+    med, tsc_vote, tsc_soft, vm, vq, vt, sm, sq = row_signals(b, la, 0, hv)
+    assert med == 0
+    # half {0,1}: top-5 p0..p4 -> vote 0, share 3/5; half {2,3}: top-5 p5, p3, p4, p2, p1 -> 1 tie 0 (2 v 2): p3 first
+    # among tied -> vote 1, share 2/5
+    assert tsc_vote == 0.5 and np.isclose(tsc_soft, 0.5)
+    # tile voting: nearest patients p0, p0, p5, p5 -> diagnoses 0, 0, 2, 2: tie, highest single best 0.95 -> 2
+    assert tile_vote(b, la) == 2 and not vt
+
+
+def test_lcs_layer_columns_reproduce_study_vote():
+    """The layer retrieval code, fed the study similarity, gives the study vote and r3 (rows of a base table)."""
+    if not HAVE_BASE:
+        pytest.skip("base tables not built")
+    from lcs import layer_columns
+    meta = sandbox.load_meta()
+    e = sandbox.encoder_inputs("resnet50", meta)
+    t = sandbox.load_base("resnet50", "near_seed300")
+    c = layer_columns(e.sim, e.patients, e.label_names, "near_seed300", t, "final")
+    assert (c.lcs_vote_final == 1).all() and np.allclose(c.lcs_share_final, t.r3)

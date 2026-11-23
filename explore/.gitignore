@@ -2,3 +2,9 @@ results/base/
 results/sst/features/
 results/itc/features/
 *.npy
+# X2: intermediate columns (regenerated from the git-ignored base tables), features and progress logs
+results/*/features/
+results/consensus/cols/*/*.csv.gz
+results/lcs/cols/*/*.csv.gz
+results/**/*.log
+results/*.log

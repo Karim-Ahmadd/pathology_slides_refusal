@@ -1,0 +1,113 @@
+group,score,type,cost,seed_cells,d_aurc_vs_primary,lower_vs_primary,d_aurc_vs_ctrl_r1r3,lower_vs_ctrl_r1r3,d_aurc_vs_cmc,lower_vs_cmc,cert10_primary,cert10_ctrl_r1r3,cert10_cmc,cert10,cov10
+FM3,cmc,multi-model,4 encoders per query,180,-0.0595,179/180,-0.0103,144/180,,,30,99,124,124,0.1967
+FM3,cmc_rank4,multi-model,4 encoders per query,180,-0.0614,171/180,-0.0121,131/180,-0.0019,110/180,30,99,124,90,0.1417
+FM3,cmc_soft,multi-model,4 encoders per query,180,-0.0469,158/180,0.0024,83/180,0.0126,42/180,30,99,124,104,0.1450
+FM3,cmc_soft4,multi-model,4 encoders per query,180,-0.0567,167/180,-0.0075,114/180,0.0028,78/180,30,99,124,114,0.1881
+FM3,cmc_soft_fm,multi-model,4 encoders per query,180,-0.0429,154/180,0.0063,68/180,0.0166,37/180,30,99,124,89,0.1549
+FM3,cmc_soft_fm_x_primary,multi-model,4 encoders per query,180,-0.0597,180/180,-0.0105,146/180,-0.0002,90/180,30,99,124,120,0.2118
+FM3,cmc_soft_fm_x_tc,multi-model,4 encoders per query,180,-0.0511,165/180,-0.0019,100/180,0.0084,65/180,30,99,124,106,0.1761
+FM3,cmc_vote,multi-model,4 encoders per query,180,0.0416,26/180,0.0908,0/180,0.1011,0/180,30,99,124,0,0.0000
+FM3,cmc_vote_fm,multi-model,4 encoders per query,180,0.0652,12/180,0.1144,0/180,0.1247,0/180,30,99,124,0,0.0000
+FM3,cmc_vote_lex,multi-model,4 encoders per query,180,-0.0376,176/180,0.0117,39/180,0.0219,12/180,30,99,124,50,0.0601
+FM3,itcC_c_r1r3_itc,multi-model,CONCH v1 image + text pass,180,-0.0558,176/180,-0.0065,125/180,0.0037,69/180,30,99,124,118,0.1912
+FM3,itcC_margin,multi-model,CONCH v1 image + text pass,180,-0.0062,101/180,0.0430,36/180,0.0533,26/180,30,99,124,28,0.0228
+FM3,itcC_prob,multi-model,CONCH v1 image + text pass,180,-0.0005,100/180,0.0488,31/180,0.0590,22/180,30,99,124,30,0.0252
+FM3,itcC_prob_x_primary,multi-model,CONCH v1 image + text pass,180,-0.0375,167/180,0.0117,59/180,0.0220,43/180,30,99,124,89,0.1154
+FM3,itcC_tile,multi-model,CONCH v1 image + text pass,180,0.0213,71/180,0.0705,15/180,0.0808,5/180,30,99,124,16,0.0141
+FM3,itc_margin,multi-model,QuiltNet image + text pass,180,0.1317,8/180,0.1810,0/180,0.1912,0/180,30,99,124,0,0.0000
+FM3,itc_prob,multi-model,QuiltNet image + text pass,180,0.1231,8/180,0.1724,0/180,0.1826,0/180,30,99,124,0,0.0000
+FM3,itc_prob_x_primary,multi-model,QuiltNet image + text pass,180,0.0107,72/180,0.0599,9/180,0.0702,1/180,30,99,124,22,0.0216
+FM3,itc_rank,multi-model,QuiltNet image + text pass,180,0.1456,2/180,0.1948,0/180,0.2051,0/180,30,99,124,0,0.0000
+FM3,itc_tile,multi-model,QuiltNet image + text pass,180,0.1488,1/180,0.1980,0/180,0.2083,0/180,30,99,124,0,0.0000
+FM3,lrj_gb_cross,multi-model,fitted judge per split,180,-0.0732,179/180,-0.0240,166/180,-0.0137,154/180,30,99,124,116,0.2199
+FM3,lrj_lr_cross,multi-model,fitted judge per split,180,-0.0680,179/180,-0.0188,153/180,-0.0085,130/180,30,99,124,100,0.1797
+FM3,agc_soft,single-encoder,CPU: 3 extra aggregations,180,-0.0424,160/180,0.0068,72/180,0.0171,45/180,30,99,124,63,0.1103
+FM3,agc_soft_x_primary,single-encoder,CPU: 3 extra aggregations,180,-0.0475,180/180,0.0017,80/180,0.0120,36/180,30,99,124,94,0.1457
+FM3,agc_vote,single-encoder,CPU: 3 extra aggregations,180,0.1155,0/180,0.1648,0/180,0.1750,0/180,30,99,124,0,0.0000
+FM3,c_r1r3_agc,single-encoder,free (rank average),180,-0.0556,179/180,-0.0064,149/180,0.0039,80/180,30,99,124,112,0.1773
+FM3,c_r1r3_lcs,single-encoder,free (rank average),180,-0.0621,179/180,-0.0129,153/180,-0.0026,109/180,30,99,124,126,0.2114
+FM3,c_r1r3_tsc,single-encoder,free (rank average),180,-0.0560,179/180,-0.0068,159/180,0.0035,81/180,30,99,124,119,0.1848
+FM3,c_r1r3tc,single-encoder,free (rank average),180,-0.0493,177/180,-0.0000,91/180,0.0102,47/180,30,99,124,112,0.1720
+FM3,ctrl_r1r3,single-encoder,free (rank average),180,-0.0492,180/180,,,0.0103,36/180,30,99,124,99,0.1467
+FM3,ctrl_r3_x_primary,single-encoder,free (rank average),60,-0.0545,60/60,0.0000,0/60,0.0115,4/60,21,39,40,39,0.1831
+FM3,ctrl_share0_x_primary,single-encoder,free (rank average),60,-0.0498,60/60,0.0046,14/60,0.0162,3/60,21,39,40,38,0.1580
+FM3,lcs_soft,single-encoder,"1 extra pass, 3 layers stored",180,-0.0215,124/180,0.0277,40/180,0.0380,14/180,30,99,124,105,0.0938
+FM3,lcs_soft_x_primary,single-encoder,"1 extra pass, 3 layers stored",180,-0.0494,174/180,-0.0001,99/180,0.0101,37/180,30,99,124,116,0.1635
+FM3,lcs_vote,single-encoder,"1 extra pass, 3 layers stored",180,0.0737,13/180,0.1230,1/180,0.1332,0/180,30,99,124,0,0.0000
+FM3,lrj_gb_basic,single-encoder,fitted judge per split,180,-0.0503,179/180,-0.0011,95/180,0.0092,54/180,30,99,124,86,0.1271
+FM3,lrj_gb_own,single-encoder,fitted judge per split,180,-0.0539,180/180,-0.0046,120/180,0.0056,69/180,30,99,124,111,0.1549
+FM3,lrj_gb_single,single-encoder,fitted judge per split,180,-0.0565,178/180,-0.0073,136/180,0.0030,84/180,30,99,124,102,0.1522
+FM3,lrj_gb_single_lcs,single-encoder,fitted judge per split,180,-0.0619,176/180,-0.0126,143/180,-0.0024,104/180,30,99,124,118,0.1912
+FM3,lrj_lr_basic,single-encoder,fitted judge per split,180,-0.0519,179/180,-0.0027,115/180,0.0076,64/180,30,99,124,79,0.1256
+FM3,lrj_lr_own,single-encoder,fitted judge per split,180,-0.0537,179/180,-0.0045,115/180,0.0058,73/180,30,99,124,96,0.1330
+FM3,primary,single-encoder,,180,,,0.0492,0/180,0.0595,1/180,30,99,124,30,0.0307
+FM3,sst_r1drop,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.1281,1/60,0.1825,0/60,0.1940,0/60,21,39,40,0,0.0000
+FM3,sst_r1min,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0233,7/60,0.0777,0/60,0.0892,0/60,21,39,40,12,0.0345
+FM3,sst_share,single-encoder,5 extra encoder passes (8 tiles/patient),60,-0.0329,47/60,0.0215,9/60,0.0331,5/60,21,39,40,30,0.1199
+FM3,sst_share0,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0040,34/60,0.0584,1/60,0.0699,0/60,21,39,40,4,0.0268
+FM3,sst_share_x_primary,single-encoder,5 extra encoder passes (8 tiles/patient),60,-0.0477,60/60,0.0067,12/60,0.0182,4/60,21,39,40,39,0.1861
+FM3,sst_vote,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0717,3/60,0.1262,0/60,0.1377,0/60,21,39,40,0,0.0000
+FM3,tc,single-encoder,CPU (tile matrix),180,0.0055,92/180,0.0547,17/180,0.0650,4/180,30,99,124,22,0.0344
+FM3,tsc_soft,single-encoder,CPU: 20 half-retrievals,180,-0.0417,159/180,0.0075,71/180,0.0178,43/180,30,99,124,68,0.1253
+FM3,tsc_soft_x_primary,single-encoder,CPU: 20 half-retrievals,180,-0.0482,180/180,0.0010,101/180,0.0113,38/180,30,99,124,94,0.1556
+FM3,tsc_vote,single-encoder,CPU: 20 half-retrievals,180,0.0838,6/180,0.1331,0/180,0.1433,0/180,30,99,124,0,0.0000
+conch_v1,ctrl_r1r3,single-encoder,free (rank average),60,-0.0539,60/60,,,,,8,42,,42,0.1530
+conch_v1,itcC_c_r1r3_itc,single-encoder,CONCH v1 image + text pass,60,-0.0614,60/60,-0.0075,41/60,,,8,42,,32,0.1379
+conch_v1,itcC_margin,single-encoder,CONCH v1 image + text pass,60,-0.0162,38/60,0.0376,12/60,,,8,42,,6,0.0147
+conch_v1,itcC_prob,single-encoder,CONCH v1 image + text pass,60,-0.0088,32/60,0.0451,12/60,,,8,42,,10,0.0243
+conch_v1,itcC_prob_x_primary,single-encoder,CONCH v1 image + text pass,60,-0.0378,58/60,0.0161,16/60,,,8,42,,26,0.0912
+conch_v1,itcC_tile,single-encoder,CONCH v1 image + text pass,60,0.0135,26/60,0.0673,5/60,,,8,42,,4,0.0118
+conch_v1,primary,single-encoder,,60,,,0.0539,0/60,,,8,42,,8,0.0206
+conch_v1,tc,single-encoder,CPU (tile matrix),60,-0.0131,40/60,0.0407,10/60,,,8,42,,14,0.0530
+study4,cmc,multi-model,4 encoders per query,240,-0.0815,239/240,-0.0482,204/240,,,30,99,157,157,0.1724
+study4,cmc_rank4,multi-model,4 encoders per query,240,-0.0945,231/240,-0.0612,191/240,-0.0130,170/240,30,99,157,121,0.1365
+study4,cmc_soft,multi-model,4 encoders per query,240,-0.0769,218/240,-0.0436,143/240,0.0047,97/240,30,99,157,133,0.1389
+study4,cmc_soft4,multi-model,4 encoders per query,240,-0.0874,227/240,-0.0542,174/240,-0.0059,138/240,30,99,157,151,0.1766
+study4,cmc_soft_fm,multi-model,4 encoders per query,240,-0.0739,214/240,-0.0406,128/240,0.0076,92/240,30,99,157,118,0.1463
+study4,cmc_soft_fm_x_primary,multi-model,4 encoders per query,240,-0.0855,240/240,-0.0522,206/240,-0.0039,150/240,30,99,157,154,0.1912
+study4,cmc_soft_fm_x_tc,multi-model,4 encoders per query,240,-0.0819,225/240,-0.0486,160/240,-0.0004,125/240,30,99,157,141,0.1656
+study4,cmc_vote,multi-model,4 encoders per query,240,0.0094,86/240,0.0427,59/240,0.0910,0/240,30,99,157,0,0.0000
+study4,cmc_vote_fm,multi-model,4 encoders per query,240,0.0272,72/240,0.0605,59/240,0.1087,0/240,30,99,157,0,0.0000
+study4,cmc_vote_lex,multi-model,4 encoders per query,240,-0.0644,236/240,-0.0311,99/240,0.0171,35/240,30,99,157,60,0.0501
+study4,itcC_c_r1r3_itc,multi-model,CONCH v1 image + text pass,240,-0.0733,236/240,-0.0400,185/240,0.0082,84/240,30,99,157,120,0.1444
+study4,itcC_margin,multi-model,CONCH v1 image + text pass,240,-0.0460,161/240,-0.0127,96/240,0.0355,70/240,30,99,157,42,0.0248
+study4,itcC_prob,multi-model,CONCH v1 image + text pass,240,-0.0411,160/240,-0.0078,91/240,0.0405,64/240,30,99,157,44,0.0266
+study4,itcC_prob_x_primary,multi-model,CONCH v1 image + text pass,240,-0.0685,227/240,-0.0352,119/240,0.0130,93/240,30,99,157,111,0.1012
+study4,itcC_tile,multi-model,CONCH v1 image + text pass,240,-0.0143,131/240,0.0190,75/240,0.0672,13/240,30,99,157,24,0.0157
+study4,itc_margin,multi-model,QuiltNet image + text pass,240,0.0973,44/240,0.1306,35/240,0.1789,0/240,30,99,157,0,0.0000
+study4,itc_prob,multi-model,QuiltNet image + text pass,240,0.0877,48/240,0.1210,38/240,0.1692,0/240,30,99,157,0,0.0000
+study4,itc_prob_x_primary,multi-model,QuiltNet image + text pass,240,-0.0095,132/240,0.0238,65/240,0.0720,1/240,30,99,157,22,0.0162
+study4,itc_rank,multi-model,QuiltNet image + text pass,240,0.1148,20/240,0.1481,33/240,0.1964,0/240,30,99,157,0,0.0000
+study4,itc_tile,multi-model,QuiltNet image + text pass,240,0.1168,18/240,0.1501,31/240,0.1983,0/240,30,99,157,0,0.0000
+study4,lrj_gb_cross,multi-model,fitted judge per split,240,-0.1043,239/240,-0.0710,226/240,-0.0228,214/240,30,99,157,154,0.1993
+study4,lrj_lr_cross,multi-model,fitted judge per split,240,-0.1003,239/240,-0.0670,213/240,-0.0188,190/240,30,99,157,134,0.1686
+study4,agc_soft,single-encoder,CPU: 3 extra aggregations,240,-0.0539,220/240,-0.0206,132/240,0.0276,45/240,30,99,157,66,0.0841
+study4,agc_soft_x_primary,single-encoder,CPU: 3 extra aggregations,240,-0.0564,240/240,-0.0231,140/240,0.0252,36/240,30,99,157,96,0.1100
+study4,agc_vote,single-encoder,CPU: 3 extra aggregations,240,0.0944,3/240,0.1277,22/240,0.1760,0/240,30,99,157,0,0.0000
+study4,c_r1r3_agc,single-encoder,free (rank average),240,-0.0550,235/240,-0.0217,209/240,0.0266,80/240,30,99,157,112,0.1330
+study4,c_r1r3_lcs,single-encoder,free (rank average),240,-0.0592,236/240,-0.0259,213/240,0.0224,109/240,30,99,157,126,0.1585
+study4,c_r1r3_tsc,single-encoder,free (rank average),240,-0.0544,235/240,-0.0211,219/240,0.0271,81/240,30,99,157,119,0.1386
+study4,c_r1r3tc,single-encoder,free (rank average),240,-0.0513,234/240,-0.0180,151/240,0.0302,47/240,30,99,157,112,0.1290
+study4,ctrl_r1r3,single-encoder,free (rank average),240,-0.0333,202/240,,,0.0482,36/240,30,99,157,99,0.1101
+study4,ctrl_r3_x_primary,single-encoder,free (rank average),60,-0.0545,60/60,0.0000,0/60,0.0115,4/60,21,39,40,39,0.1831
+study4,ctrl_share0_x_primary,single-encoder,free (rank average),60,-0.0498,60/60,0.0046,14/60,0.0162,3/60,21,39,40,38,0.1580
+study4,lcs_soft,single-encoder,"1 extra pass, 3 layers stored",240,-0.0326,184/240,0.0007,99/240,0.0489,14/240,30,99,157,105,0.0704
+study4,lcs_soft_x_primary,single-encoder,"1 extra pass, 3 layers stored",240,-0.0559,234/240,-0.0226,159/240,0.0257,37/240,30,99,157,118,0.1233
+study4,lcs_vote,single-encoder,"1 extra pass, 3 layers stored",240,0.0597,30/240,0.0930,29/240,0.1413,0/240,30,99,157,0,0.0000
+study4,lrj_gb_basic,single-encoder,fitted judge per split,240,-0.0497,235/240,-0.0164,154/240,0.0318,54/240,30,99,157,87,0.0960
+study4,lrj_gb_own,single-encoder,fitted judge per split,240,-0.0627,240/240,-0.0294,180/240,0.0188,69/240,30,99,157,112,0.1169
+study4,lrj_gb_single,single-encoder,fitted judge per split,240,-0.0652,238/240,-0.0319,196/240,0.0163,84/240,30,99,157,104,0.1147
+study4,lrj_gb_single_lcs,single-encoder,fitted judge per split,240,-0.0705,236/240,-0.0373,203/240,0.0110,104/240,30,99,157,123,0.1453
+study4,lrj_lr_basic,single-encoder,fitted judge per split,240,-0.0547,239/240,-0.0214,175/240,0.0269,64/240,30,99,157,80,0.0950
+study4,lrj_lr_own,single-encoder,fitted judge per split,240,-0.0648,239/240,-0.0315,175/240,0.0167,73/240,30,99,157,97,0.1005
+study4,primary,single-encoder,,240,,,0.0333,38/240,0.0815,1/240,30,99,157,30,0.0230
+study4,sst_r1drop,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.1281,1/60,0.1825,0/60,0.1940,0/60,21,39,40,0,0.0000
+study4,sst_r1min,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0233,7/60,0.0777,0/60,0.0892,0/60,21,39,40,12,0.0345
+study4,sst_share,single-encoder,5 extra encoder passes (8 tiles/patient),60,-0.0329,47/60,0.0215,9/60,0.0331,5/60,21,39,40,30,0.1199
+study4,sst_share0,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0040,34/60,0.0584,1/60,0.0699,0/60,21,39,40,4,0.0268
+study4,sst_share_x_primary,single-encoder,5 extra encoder passes (8 tiles/patient),60,-0.0477,60/60,0.0067,12/60,0.0182,4/60,21,39,40,39,0.1861
+study4,sst_vote,single-encoder,5 extra encoder passes (8 tiles/patient),60,0.0717,3/60,0.1262,0/60,0.1377,0/60,21,39,40,0,0.0000
+study4,tc,single-encoder,CPU (tile matrix),240,-0.0145,152/240,0.0188,77/240,0.0670,4/240,30,99,157,23,0.0264
+study4,tsc_soft,single-encoder,CPU: 20 half-retrievals,240,-0.0515,219/240,-0.0182,131/240,0.0300,43/240,30,99,157,71,0.0955
+study4,tsc_soft_x_primary,single-encoder,CPU: 20 half-retrievals,240,-0.0556,240/240,-0.0223,161/240,0.0260,38/240,30,99,157,96,0.1174
+study4,tsc_vote,single-encoder,CPU: 20 half-retrievals,240,0.0592,52/240,0.0925,38/240,0.1408,0/240,30,99,157,0,0.0000

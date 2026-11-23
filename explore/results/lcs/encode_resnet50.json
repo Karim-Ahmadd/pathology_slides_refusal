@@ -1,0 +1,31 @@
+{
+  "encoder": "resnet50",
+  "encoder_config": {
+    "name": "resnet50",
+    "arch": "resnet50_trunc",
+    "hf_repo": "timm/resnet50.tv_in1k",
+    "revision": "78f3ecfdb38e06d9b8397f662e7ab8fee96026fa",
+    "weights_sha256": "5d061a3c593d795bfe682d9b152bafbcf550579873492def3515b46db1189888",
+    "out_indices": [
+      3
+    ],
+    "input_size": 224,
+    "interpolation": "bilinear",
+    "dtype": "float16",
+    "batch_size": 32
+  },
+  "layers": {
+    "layer1": 256,
+    "layer2": 512,
+    "layer4": 2048
+  },
+  "n_tiles": 60690,
+  "seconds": 119.3,
+  "tiles_per_s": 508.5,
+  "study_embedding_vs_cached_cosine_min": 0.9999997615814209,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "peak_vram_mib": 474,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

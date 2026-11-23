@@ -1,0 +1,28 @@
+{
+  "encoder": "uni2_h",
+  "encoder_config": {
+    "name": "uni2_h",
+    "arch": "uni2_h",
+    "hf_repo": "MahmoodLab/UNI2-h",
+    "revision": "d517a8dd47902dd7c308b3c36f63bce47e7b9a43",
+    "weights_sha256": "6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e",
+    "input_size": 224,
+    "interpolation": "bilinear",
+    "dtype": "float16",
+    "batch_size": 16
+  },
+  "layers": {
+    "block8": 3072,
+    "block12": 3072,
+    "block18": 3072
+  },
+  "n_tiles": 60690,
+  "seconds": 2125.8,
+  "tiles_per_s": 28.5,
+  "study_embedding_vs_cached_cosine_min": 0.9999997615814209,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "peak_vram_mib": 3130,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

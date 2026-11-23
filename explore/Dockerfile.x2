@@ -1,0 +1,9 @@
+# EXPLORATION image for round X2 (docs/exploration.md): the X1 exploration image plus MahmoodLab's CONCH v1 model code
+# (github.com/mahmoodlab/CONCH, pinned commit) and the tokenizer stack it imports (transformers 4.46.3, tokenizers
+# 0.20.3), all installed without dependency changes (torch / timm / huggingface_hub come from the study image).
+# The weights (gated MahmoodLab/CONCH, CC-BY-NC-ND-4.0) are downloaded at run time with HF_TOKEN and never
+# redistributed. The study image and requirements are unchanged.
+#   docker build -f explore/Dockerfile.x2 -t pathorefusal-explore:x2 .
+FROM pathorefusal-explore:x1
+RUN pip install --no-cache-dir --no-deps transformers==4.46.3 tokenizers==0.20.3 \
+    https://github.com/mahmoodlab/CONCH/archive/141cc09c7d4ff33d8eda562bd75169b457f71a62.tar.gz

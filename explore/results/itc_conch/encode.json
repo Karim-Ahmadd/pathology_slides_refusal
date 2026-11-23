@@ -1,0 +1,17 @@
+{
+  "repo": "MahmoodLab/CONCH",
+  "revision": "f9ca9f877171a28ade80228fb195ac5d79003357",
+  "weights_sha256": "40a9644b9ba0e83a74576e0a5e5f7313599fa9c9cdaf3c20f8a3e271b0e9ae7c",
+  "code": "github.com/mahmoodlab/CONCH@141cc09c7d4ff33d8eda562bd75169b457f71a62",
+  "licence": "CC-BY-NC-ND-4.0",
+  "gated": true,
+  "approval": "PI, X2 instructions D3",
+  "n_tiles": 60690,
+  "seconds": 956.2,
+  "dtype": "float16 autocast",
+  "image": "CONCH image_transform (448, OpenAI mean/std)",
+  "peak_vram_mib": 2616,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

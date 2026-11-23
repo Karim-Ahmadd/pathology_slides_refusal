@@ -57,7 +57,8 @@ ResNet-50 gains little certification from own-feature LRJ (cert10 1 vs 0); the c
   PI asked (see X1_summary.md).
 - Used instead: **QuiltNet-B-32** (`wisdomik/QuiltNet-B-32`, MIT, not gated, revision 8ce7728…, 605 MB, sha256
   e88815d0…). Exploration image `pathorefusal-explore:x1` (= study image + open_clip_torch 2.29.0). GPU 78 s for all
-  60,690 tiles. Zero-shot sanity (evaluation only): patient accuracy 0.217 over 32 diagnoses (tile 0.197) — weak.
+  60,690 tiles. Zero-shot sanity (evaluation only): patient accuracy 0.217 over the 21 diagnoses (tile 0.197) — weak. *(Corrected in X2: first logged as "32
+  diagnoses"; the run.json key `_32` is a misnomer.)*
 | # | variant | mean ΔAURC vs primary | seed-cells lower | cert 10% (cand vs primary) | kept? |
 |---|---|---|---|---|---|
 | 17 | itc_prob (softmax over archive diagnoses, p(d̂)) | +0.088 | 48/240 | 0 vs 30 | dropped |
@@ -99,3 +100,89 @@ in the SST control, so it counts as attempt **#25**. Effect on the verdicts (`ex
 ### Count
 25 numbered attempts (30 scores: 22a–f count as six) over 4 ideas, plus the yardstick. All on seeds
 300–309; vault seeds 400–409 never drawn.
+
+## Round X2 (2026-11-23)
+PI decisions on X1 (prompts/next.md, methodology v2.12–v2.13 §15c): CMC promoted as a secondary multi-model analysis,
+ctrl_r1r3 as the primary single-encoder candidate, LRJ not promoted, CONCH v1 allowed for ITC. X2 looks for a
+single-encoder method that beats ctrl_r1r3. Same sandbox (seeds 300–309), same yardstick; every score is now also
+compared with ctrl_r1r3 and CMC (`cmc` = X1 `cmc_soft4_x_primary`). Numbers: `explore/results/x2_table.csv`
+(group "study4" = 240 seed-cells, "FM3" = the three foundation models, 180), written by `explore/overview_x2.py`.
+Columns: mean ΔAURC and seed-cells with lower AURC vs the primary score / vs ctrl_r1r3; certified seed-cells at
+α = 10% (primary 30, ctrl_r1r3 99, CMC 157 of 240; FM3: 30 / 99 / 124 of 180).
+
+### Setup
+- **Consensus columns** (`explore/ideas/consensus.py`, CPU, 9–21 min per encoder): for every base-table row, the
+  median-aggregation vote recomputed from the tile × patient matrix equals the study vote (asserted on all rows).
+- **Layer passes** (`explore/ideas/lcs_encode.py`, GPU, one pass per encoder storing 3 layers at about 1/3, 1/2 and
+  3/4 depth: CLS + mean patch token after the final LayerNorm; ResNet-50: pooled layer1 / layer2 / layer4). The study
+  embedding recomputed in the same pass matches the cached features (cosine min 0.9999998; Virchow2 0.9999996).
+  Layer choice fixed before any result; not tuned. `explore/ideas/lcs.py` repeats the study retrieval per layer; with
+  the study features it reproduces the study vote and r3 exactly (`--check`, and a test).
+- **CONCH v1** (`MahmoodLab/CONCH`, rev f9ca9f8, sha256 40a9644b…, code `mahmoodlab/CONCH@141cc09`, image
+  `pathorefusal-explore:x2`): one pass stores the retrieval embedding (pre-projection, 512-d) and the contrastive one.
+  As a **fifth retrieval encoder** (`conch_v1`, sandbox base tables): §5 rule on the sandbox gives **r1** (mean
+  seen AURC r1 0.332, r3 0.344, r2 0.373); certified 8 of 60 seed-cells (ctrl_r1r3 42). Zero-shot patient accuracy
+  over the 21 diagnoses **0.652** (tile 0.531; QuiltNet X1: 0.217).
+
+### Idea 5 — tile-split consensus (TSC), single-encoder, CPU (`consensus.py`)
+10 random half-splits of the query's tiles per patient (fixed seed 2027, 20 halves); each half retrieves with the study rule.
+| # | variant | ΔAURC vs primary | lower | vs ctrl_r1r3 | lower | cert 10% | kept? |
+|---|---|---|---|---|---|---|---|
+| 26 | tsc_vote (share of halves voting d̂) | +0.059 | 52/240 | +0.092 | 38/240 | 0 | dropped: coarse, ties |
+| 27 | tsc_soft (mean top-5 share of d̂ over halves) | −0.051 | 219/240 | −0.018 | 131/240 | 71 | building block |
+| 28 | tsc_soft_x_primary | −0.056 | 240/240 | −0.022 | 161/240 | 96 | ≈ ctrl_r1r3 (FM3: +0.001) |
+
+### Idea 6 — aggregation consensus (AGC), single-encoder, CPU (`consensus.py`)
+Votes under mean, upper-quartile and tile-voting patient similarity, against the study (median) vote.
+| # | variant | ΔAURC vs primary | lower | vs ctrl_r1r3 | lower | cert 10% | kept? |
+|---|---|---|---|---|---|---|---|
+| 29 | agc_vote (share of 3 alternative votes = d̂) | +0.094 | 3/240 | +0.128 | 22/240 | 0 | dropped: the votes almost always agree |
+| 30 | agc_soft (mean of top-5 shares under median / mean / q75 and TC) | −0.054 | 220/240 | −0.021 | 132/240 | 66 | building block |
+| 31 | agc_soft_x_primary | −0.056 | 240/240 | −0.023 | 140/240 | 96 | ≈ ctrl_r1r3 (FM3: +0.002) |
+
+### Idea 7 — layer consensus (LCS), single-encoder, GPU (`lcs_encode.py`, `lcs.py`)
+| # | variant | ΔAURC vs primary | lower | vs ctrl_r1r3 | lower | cert 10% | kept? |
+|---|---|---|---|---|---|---|---|
+| 32 | lcs_vote (share of the 3 layers voting d̂) | +0.060 | 30/240 | +0.093 | 29/240 | 0 | dropped: 4 values |
+| 33 | lcs_soft (mean top-5 share of d̂ over the 3 layers + final) | −0.033 | 184/240 | +0.001 | 99/240 | 105 | building block |
+| 34 | lcs_soft_x_primary | −0.056 | 234/240 | −0.023 | 159/240 | 118 | superseded by #38 |
+
+### Single-encoder combinations (`single.py`): ⅓[F(r1) + F(r3) + F(x)]
+| # | variant | ΔAURC vs primary | lower | vs ctrl_r1r3 | lower | cert 10% | kept? |
+|---|---|---|---|---|---|---|---|
+| 35 | c_r1r3tc (x = TC) | −0.051 | 234/240 | −0.018 | 151/240 | 112 | FM3 vs ctrl −0.000 (91/180): TC adds nothing for FMs |
+| 36 | c_r1r3_tsc (x = tsc_soft) | −0.054 | 235/240 | −0.021 | 219/240 | 119 | **kept: best no-GPU single-encoder score** |
+| 37 | c_r1r3_agc (x = agc_soft) | −0.055 | 235/240 | −0.022 | 209/240 | 112 | ≈ #36, fewer certified |
+| 38 | c_r1r3_lcs (x = lcs_soft) | −0.059 | 236/240 | −0.026 | 213/240 | 126 | **kept: best single-encoder score** |
+
+### Single-encoder judge (`single.py`, X1 `lrj.py` judge, archive-internal simulations only)
+| # | variant | ΔAURC vs primary | lower | vs ctrl_r1r3 | lower | cert 10% | kept? |
+|---|---|---|---|---|---|---|---|
+| 39 | lrj_gb_single (X1 own features + tsc / agc) | −0.065 | 238/240 | −0.032 | 196/240 | 104 | not kept: AURC gain, fewer certified than #36 |
+| 40 | lrj_gb_single_lcs (+ lcs features) | −0.070 | 236/240 | −0.037 | 203/240 | 123 | not kept: ≈ #38 with a fitted model |
+Foundation models only (FM3, 180 seed-cells; ctrl_r1r3 99, CMC 124 certified): #36 −0.007 vs ctrl (159/180),
+119 certified; #38 −0.013 (153/180), **126 certified, ΔAURC vs CMC −0.003 (109/180)**; #40 −0.013, 118.
+Most of the gain vs ctrl_r1r3 is at seen sites (#38 per encoder: seen −0.013…−0.023, unseen −0.006…−0.007, unseen
+seeds lower 21–22/30). ResNet-50: no single-encoder score certifies any seed (CMC 33).
+
+### Idea 2b — ITC with CONCH v1 (`itc_conch_encode.py`, `itc_conch.py`)
+Multi-model for the four study encoders; single-encoder when CONCH v1 is also the retrieval encoder.
+| # | variant | study4 ΔAURC vs primary | vs ctrl_r1r3 | cert 10% | conch_v1 base: vs ctrl, cert (ctrl 42 / 60) | kept? |
+|---|---|---|---|---|---|---|
+| 41 | itcC_prob | −0.041 (160/240) | −0.008 | 44 | +0.045, 10 | dropped |
+| 42 | itcC_margin | −0.046 (161/240) | −0.013 | 42 | +0.038, 6 | dropped |
+| 43 | itcC_tile | −0.014 (131/240) | +0.019 | 24 | +0.067, 4 | dropped |
+| 44 | itcC_prob_x_primary | −0.069 (227/240) | −0.035 | 111 | +0.016, 26 | dropped |
+| 45 | itcC_c_r1r3_itc | −0.073 (236/240) | −0.040 | 120 | −0.007 (41/60), 32 | not promising |
+Verdict: a much better text model (zero-shot 0.65 vs 0.22) still does not beat the free ctrl_r1r3 for the
+foundation models (FM3 #45: −0.006, 118 certified vs CMC 124 and #38 126); the gain is ResNet-50 (multi-model). As
+a single-encoder method on CONCH v1 itself it certifies fewer seeds than ctrl_r1r3 (32 vs 42).
+
+### Guarantee check (descriptive, `explore/results/x2_guarantee.csv`, α = 10%)
+Pooled test risk over certified runs: #38 0.056 (seen) / 0.052 (unseen), #36 0.048 / 0.043, CMC 0.053 / 0.049,
+ctrl_r1r3 0.049 / 0.049. Single unseen-site runs above α: #38 8 of 67, #36 5 of 62, ctrl_r1r3 7 of 53.
+
+### Count after X2
+45 numbered attempts (50 scores) over 7 ideas, plus the yardstick and CONCH v1 as a fifth encoder. All on seeds
+300–309; vault seeds 400–409 never drawn. GPU in X2: 154 min (layers: ResNet-50 2, CONCHv1.5 71, UNI2-h 35,
+Virchow2 30; CONCH v1 16) of the approved ~4 h; download 0.80 GB (CONCH v1).

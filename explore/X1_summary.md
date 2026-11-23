@@ -60,7 +60,8 @@ Every attempt is in `explore/LOG.md`: **25 numbered attempts, 30 scores**. Every
     use them.
 - **What I used:** the ungated QuiltNet-B-32 (MIT licence, pinned revision and SHA-256, exploration image
   `pathorefusal-explore:x1`).
-- **Why it fails:** its zero-shot patient accuracy is 0.22 over 32 diagnoses, too weak to check a retrieval vote.
+- **Why it fails:** its zero-shot patient accuracy is 0.22 over the 21 diagnoses (chance 0.05; corrected in X2: the run.json key says
+  "_32" by mistake), too weak to check a retrieval vote.
   Every text-only score is worse than the primary score; the combination helps only ResNet-50.
 - **Status:** a fair test needs CONCH v1. No new access request is needed, only your OK (D3 below).
 

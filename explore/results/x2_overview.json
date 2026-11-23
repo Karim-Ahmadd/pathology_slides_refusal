@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "cmc/per_split.csv",
+    "lrj/per_split.csv",
+    "itc/per_split.csv",
+    "sst/per_split.csv",
+    "single/per_split.csv",
+    "itc_conch/per_split.csv"
+  ],
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": false,
+  "title": "EXPLORATION \u2014 not a study result"
+}

@@ -1,0 +1,42 @@
+{
+  "idea": "itc_conch",
+  "scores": [
+    "c_r1r3_itc",
+    "cmc",
+    "ctrl_r1r3",
+    "itc_margin",
+    "itc_prob",
+    "itc_prob_x_primary",
+    "itc_tile",
+    "primary",
+    "tc"
+  ],
+  "variants": [
+    "itc_prob",
+    "itc_margin",
+    "itc_tile",
+    "itc_prob_x_primary",
+    "c_r1r3_itc"
+  ],
+  "seconds_base_tables": 74.8,
+  "conch_v1_primary": "r1",
+  "conch_v1_seen_aurc_by_score": {
+    "r1": 0.3324,
+    "r2": 0.3728,
+    "r3": 0.3435
+  },
+  "n_diagnoses": 21,
+  "zero_shot_patient_accuracy": 0.6518298714144412,
+  "zero_shot_tile_accuracy": 0.5312572087658592,
+  "text_encoder": "MahmoodLab/CONCH (CONCH v1)",
+  "single_encoder_base": "conch_v1",
+  "multi_model_bases": [
+    "conch_v15",
+    "resnet50",
+    "uni2_h",
+    "virchow2"
+  ],
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

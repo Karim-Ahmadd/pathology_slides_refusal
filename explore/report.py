@@ -15,6 +15,9 @@ import pandas as pd  # noqa: E402
 
 import sandbox  # noqa: E402
 
+# references every idea is compared with (besides the primary score); CMC is a reference from X2 on (v2.12)
+REFS = ("tc", "ctrl_r1r3", "cmc")
+
 
 def write_idea(idea: str, per_split: pd.DataFrame, info: dict | None = None) -> dict[str, pd.DataFrame]:
     out = sandbox.RESULTS / idea
@@ -23,14 +26,15 @@ def write_idea(idea: str, per_split: pd.DataFrame, info: dict | None = None) -> 
     per_split.to_csv(out / "per_split.csv", index=False, lineterminator="\n", float_format="%.6g")
     ys = sandbox.yardstick(per_split)
     ys.to_csv(out / "yardstick.csv", index=False, lineterminator="\n", float_format="%.4f")
-    refs = [r for r in ("tc", "ctrl_r1r3") if r in set(per_split.score)]
-    cands = [s for s in per_split.score.unique() if s not in ("primary", "tc", "ctrl_r1r3")]
-    vp = pd.concat([sandbox.compare(per_split, c, {e: "primary" for e in sandbox.ENCODERS}) for c in cands + refs],
+    refs = [r for r in REFS if r in set(per_split.score)]
+    cands = [s for s in per_split.score.unique() if s not in ("primary", *REFS)]
+    encs = list(per_split.encoder.unique())                              # X2: may include conch_v1 (fifth encoder)
+    vp = pd.concat([sandbox.compare(per_split, c, {e: "primary" for e in encs}) for c in cands + refs],
                    ignore_index=True)
     vp.to_csv(out / "vs_primary.csv", index=False, lineterminator="\n", float_format="%.4f")
     vs = {}
     for ref in refs:
-        vs[ref] = v = pd.concat([sandbox.compare(per_split, c, {e: ref for e in sandbox.ENCODERS}) for c in cands],
+        vs[ref] = v = pd.concat([sandbox.compare(per_split, c, {e: ref for e in encs}) for c in cands],
                       ignore_index=True) if cands else pd.DataFrame()
         v.to_csv(out / f"vs_{ref}.csv", index=False, lineterminator="\n", float_format="%.4f")
     sandbox.write_run(out / "run.json", {"idea": idea, "scores": sorted(per_split.score.unique()), **(info or {})})
@@ -41,9 +45,10 @@ def write_idea(idea: str, per_split: pd.DataFrame, info: dict | None = None) -> 
 def figure(idea: str, vp: pd.DataFrame) -> None:
     sandbox.FIGURES.mkdir(parents=True, exist_ok=True)
     scores = list(dict.fromkeys(vp.candidate))
-    fig, axes = plt.subplots(2, 4, figsize=(14, 6), sharey=True)
+    encs = [e for e in (*sandbox.ENCODERS, "conch_v1") if e in set(vp.encoder)]
+    fig, axes = plt.subplots(2, len(encs), figsize=(3.5 * len(encs), 6), sharey=True, squeeze=False)
     for i, site in enumerate(("seen", "unseen")):
-        for j, enc in enumerate(sandbox.ENCODERS):
+        for j, enc in enumerate(encs):
             ax = axes[i, j]
             d = vp[(vp.site == site) & (vp.encoder == enc)]
             w = 0.8 / max(len(scores), 1)

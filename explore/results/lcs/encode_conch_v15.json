@@ -1,0 +1,29 @@
+{
+  "encoder": "conch_v15",
+  "encoder_config": {
+    "name": "conch_v15",
+    "arch": "conch_v15",
+    "hf_repo": "MahmoodLab/conchv1_5",
+    "revision": "3e5766a5d1500d53c73c03005e24c30c1f27be13",
+    "weights_sha256": "0c2588cef394daab46cbd5b64a556bf1d5d032262492d81d0e0d19c3118a5520",
+    "model_code": "trident@bdeeb74b7eaad8d48bda232bde7de66cae980918",
+    "input_size": 448,
+    "interpolation": "bilinear",
+    "dtype": "float16",
+    "batch_size": 8
+  },
+  "layers": {
+    "block8": 2048,
+    "block12": 2048,
+    "block18": 2048
+  },
+  "n_tiles": 60690,
+  "seconds": 4248.8,
+  "tiles_per_s": 14.3,
+  "study_embedding_vs_cached_cosine_min": 0.9999997615814209,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "peak_vram_mib": 1534,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

@@ -1,0 +1,12 @@
+{
+  "encoder": "virchow2",
+  "layers": [
+    "block11",
+    "block16",
+    "block24"
+  ],
+  "seconds": 189.1,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

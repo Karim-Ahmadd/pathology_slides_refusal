@@ -1,0 +1,9 @@
+{
+  "encoder": "virchow2",
+  "n_splits": 10,
+  "split_seed": 2027,
+  "seconds": 543.3,
+  "commit": "126e5e239122578e609cb8d0b3aeba73098900fe",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

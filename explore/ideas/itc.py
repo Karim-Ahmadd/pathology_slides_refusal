@@ -11,7 +11,8 @@ Variants:
 - itc_rank     -(rank of d̂ among the archive's diagnoses), 0 = best
 - itc_tile     share of Q's tiles whose zero-shot argmax over the archive's diagnoses is d̂
 - itc_prob_x_primary  mean of the archive CDFs of itc_prob and the primary score
-Also reported (evaluation only): QuiltNet zero-shot patient accuracy over all 32 diagnoses.
+Also reported (evaluation only): QuiltNet zero-shot patient accuracy over all 21 diagnoses (the output key ends in
+"_32" by mistake; kept so the committed X1 output stays reproducible).
 
     python explore/ideas/itc.py      # -> explore/results/itc/, explore/figures/itc_yardstick.png
 """
