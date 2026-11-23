@@ -1,20 +1,25 @@
-# Next instructions: M7 — new refusal scores (exploratory, methodology §15b v2.10)
+# Next instructions: Exploration round X1 (sandbox — NOT part of the study)
 
-First commit, on their own: `docs/methodology.md` (v2.10), `docs/m7_literature_check.md` (untracked, written by me) and this file: "Docs: methodology v2.10, M7 literature check, M7 instructions".
+First commit `docs/methodology.md` (my v2.11 entry, already in the working tree), `docs/exploration.md` (new) and this file: "Docs: v2.11 entry; exploration track protocol; X1 instructions".
 
-Read `docs/methodology.md` **v2.10**: version history, §15b (candidates and protocol), and `docs/m7_literature_check.md`.
+Read `docs/exploration.md` fully. It defines a separate exploration track with its own rules; the study (`docs/methodology.md`) is closed for now and must not change. Also add to CLAUDE.md a short section "Exploration track" that points to `docs/exploration.md` and repeats its rules 1, 2 and 4 (separation, vault seeds 400–409 never drawn, log everything).
 
-## Decisions on the M3 addendum 2 questions
-- **B1:** wording accepted. Main text: the primary result ("no encoder pair differs in ΔAUROC; ResNet-50 tends to lose a larger share of its above-chance margin; not significant after Holm correction"). Supplement: the pooled variant (Holm p = 0.048 at far, resting on 3/1000 replicates) as borderline.
-- **B2:** keep the pooled variant for all scores; mark the Mahalanobis-gate rows "not comparable across archives".
+## X1 tasks
+1. Create `explore/` (README pointing to `docs/exploration.md`, `LOG.md`, `results/`, `figures/`), and sandbox splits for seeds 300–309 (all levels, same v2.3 generator) with an assertion that no seed 400–409 is ever drawn.
+2. Build a small sandbox harness that, for any candidate score, computes the shared yardstick:
+   - AUROC and AURC;
+   - certified seeds and coverage at α = 10% and 20%;
+   - seen and unseen sites, for all four encoders;
+   - compared with each encoder's primary score and tile consensus.
+   Output tables and quick figures, all titled "EXPLORATION — not a study result".
+3. Run all four ideas of `docs/exploration.md` (CMC, ITC, LRJ, SST), iterating freely within the rules:
+   - **ITC:** feasibility check first. Report which text encoder is usable. If it needs a new gated access or more than 5 GB, stop that idea and tell me which access is needed; continue with the others.
+   - **SST:** CONCHv1.5 first (GPU time up to about 3 h in total is approved).
+   - **LRJ:** may use the other ideas' scores as inputs, but is trained only on archive-internal simulations within each split.
+4. Log every attempt in `explore/LOG.md`.
+5. Write `explore/X1_summary.md`:
+   - per idea: best variant, sandbox numbers vs yardstick, cost, verdict (promising / not / blocked);
+   - for any promising idea, a draft `explore/PROMOTION_<idea>.md` with a frozen definition.
+   Do not touch the vault seeds and do not run anything on the study's seeds.
 
-## M7 tasks, in this order (§15b protocol; do not reorder)
-1. **Implement the three candidates exactly as defined in §15b v2.10** (tile consensus TC, r₄ site-diverse agreement, class-normalised closeness CN) in `src/refusal/`, for the patient-level track and all four encoders. Unit tests on hand-computed examples, including: TC with tiles split between two diagnoses; r₄ when the top patients share one hospital; CN at the percentile edges. The query's own label is never used (permutation test, as before).
-2. **Development splits:** seeds 100–109, all three levels, from the same v2.3 generator with the same rules (Group B rule, ≥ 60 Group B no-match patients). Assert they differ from seeds 0–9.
-3. **Development run** (seen and unseen sites, all encoders): only to check that each candidate works (distributions, runtime, no degenerate values). Do **not** change any definition. A candidate may be dropped only if it is broken; report why. Write `reports/M7_development.md` (supplement), with tables from `figures/`.
-4. **Pre-registration commit:** `configs/m7_scores.yaml` with the surviving candidates, the evaluation seeds (200–209), α, rules, the decision rule (§15b step 5, including Holm over the candidates) and the comparison (each encoder's primary score). Commit it on its own: "M7 pre-registration" — **before** any evaluation split is drawn.
-5. **Evaluation, once:** draw seeds 200–209 (all levels), run Stage 1 and Stage 2 for the candidates **and** each encoder's primary score on the same splits, apply the decision rule, and the RQ1 guarantee check (pooled, as in v2.8) for the candidates.
-6. **Outputs:** `results/m7/`, `make m7-dev`, `make m7-eval`; tables and figures from `figures/` (candidates vs primary score: AUROC, AURC, certified seeds and coverage at α = 10% / 20%, seen and unseen; risk–coverage curves). `paper_numbers.json` updated.
-7. **Report** `reports/M7_new_scores.md`: the pre-registration commit hash, the decision per encoder × level × site, the guarantee check, plausibility, deviations, open questions. Exploratory section, whatever the outcome.
-
-Reviewer subagent at the end of step 3 and again at the end; REPRODUCE.md; commit, push, stop. Do not start M5.
+Commit the exploration work separately from study files ("X1: …"), push, stop.
