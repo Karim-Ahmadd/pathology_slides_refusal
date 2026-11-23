@@ -1,0 +1,10 @@
+{
+  "run_id": "splits",
+  "git_commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "git_dirty": false,
+  "code_sha256": "c94ec920191a99a58a8108ec73dda6669a47591bb755b399cb95817a6253e07f",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-23T00:36:25+00:00",
+  "host": "1b4e91f71a79",
+  "python": "3.11.10"
+}

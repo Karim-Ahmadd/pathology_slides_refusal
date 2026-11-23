@@ -1,0 +1,26 @@
+{
+  "idea": "itc",
+  "scores": [
+    "ctrl_r1r3",
+    "itc_margin",
+    "itc_prob",
+    "itc_prob_x_primary",
+    "itc_rank",
+    "itc_tile",
+    "primary",
+    "tc"
+  ],
+  "variants": [
+    "itc_prob",
+    "itc_margin",
+    "itc_rank",
+    "itc_tile",
+    "itc_prob_x_primary"
+  ],
+  "zero_shot_patient_accuracy_32": 0.2166172106824926,
+  "zero_shot_tile_accuracy_32": 0.1970011534025375,
+  "text_encoder": "wisdomik/QuiltNet-B-32",
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

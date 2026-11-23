@@ -1,0 +1,19 @@
+# EXPLORATION sandbox splits (docs/exploration.md rule 2): the same v2.3 generator and parameters as
+# configs/m2b_splits.yaml / configs/m7_dev_splits.yaml, only the sandbox seeds 300-309. Vault seeds 400-409 are never
+# drawn (explore/make_splits.py asserts it). Not part of the study.
+dataset: tcga
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+difficulty: v2.3
+seeds: [300, 301, 302, 303, 304, 305, 306, 307, 308, 309]
+levels: [far, near, very_near]
+b_patient_share: 0.15                  # accepted as pre-registered (M2b decision 3)
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60       # v2.3 §8 (M2b decision 4)
+nomatch_patient_share: [0.20, 0.32]    # accepted as pre-registered (M2b decision 3)
+match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+max_attempts: 200                      # held-out redraws per Group B draw
+max_group_b_attempts: 20               # if some level of a seed has no valid held-out set, Group B of the whole seed
+                                       # (all levels) is redrawn, so levels of a seed stay paired (v2.3 §8 minimum)
+out_dir: explore/results/splits

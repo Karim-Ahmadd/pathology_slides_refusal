@@ -1,0 +1,91 @@
+{
+  "seed": 309,
+  "level": "far",
+  "group_b_eligible": [
+    "Alberta Health Services",
+    "Barretos Cancer Hospital",
+    "Christiana Healthcare",
+    "Duke",
+    "Greater Poland Cancer Center",
+    "Harvard",
+    "Johns Hopkins",
+    "MD Anderson",
+    "MSKCC",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "University of Pittsburgh",
+    "Washington University"
+  ],
+  "group_b": [
+    "Alberta Health Services",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UNC",
+    "University of Florida"
+  ],
+  "held_out": [
+    "Brain_Lower_Grade_Glioma",
+    "Glioblastoma_multiforme",
+    "Kidney_Chromophobe",
+    "Kidney_renal_clear_cell_carcinoma",
+    "Kidney_renal_papillary_cell_carcinoma",
+    "Skin_Cutaneous_Melanoma",
+    "Thyroid_carcinoma"
+  ],
+  "archive_diagnoses": [
+    "Bladder_Urothelial_Carcinoma",
+    "Breast_invasive_carcinoma",
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma",
+    "Colon_adenocarcinoma",
+    "Esophageal_carcinoma",
+    "Head_and_Neck_squamous_cell_carcinoma",
+    "Liver_hepatocellular_carcinoma",
+    "Lung_adenocarcinoma",
+    "Lung_squamous_cell_carcinoma",
+    "Pancreatic_adenocarcinoma",
+    "Prostate_adenocarcinoma",
+    "Rectum_adenocarcinoma",
+    "Stomach_adenocarcinoma",
+    "Uterine_Corpus_Endometrial_Carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 754,
+      "nomatch_patients": 0,
+      "tiles": 22650,
+      "nomatch_tiles": 0
+    },
+    "calibration": {
+      "patients": 477,
+      "nomatch_patients": 221,
+      "tiles": 477,
+      "nomatch_tiles": 221
+    },
+    "test_seen": {
+      "patients": 455,
+      "nomatch_patients": 213,
+      "tiles": 13650,
+      "nomatch_tiles": 6390
+    },
+    "test_unseen": {
+      "patients": 336,
+      "nomatch_patients": 100,
+      "tiles": 10080,
+      "nomatch_tiles": 3000
+    }
+  },
+  "nomatch_query_share": {
+    "calibration": 0.46331236897274636,
+    "test_seen": 0.46813186813186813,
+    "test_unseen": 0.2976190476190476
+  },
+  "held_out_attempt": 0,
+  "group_b_attempt": 0
+}

@@ -1,0 +1,29 @@
+{
+  "encoder_config": {
+    "name": "conch_v15",
+    "arch": "conch_v15",
+    "hf_repo": "MahmoodLab/conchv1_5",
+    "revision": "3e5766a5d1500d53c73c03005e24c30c1f27be13",
+    "weights_sha256": "0c2588cef394daab46cbd5b64a556bf1d5d032262492d81d0e0d19c3118a5520",
+    "model_code": "trident@bdeeb74b7eaad8d48bda232bde7de66cae980918",
+    "input_size": 448,
+    "interpolation": "bilinear",
+    "dtype": "float16",
+    "batch_size": 8
+  },
+  "n_tiles": 16176,
+  "n_tiles_per_patient": 8,
+  "perturbations": 5,
+  "seconds": 4030.6,
+  "identity_vs_cached_cosine_min": 0.9999998211860657,
+  "identity_vs_cached_cosine_median": 1.0,
+  "median_cosine_identity_vs_perturbation": [
+    0.9056352376937866,
+    0.9082269668579102,
+    0.9469436407089233,
+    0.950178861618042
+  ],
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

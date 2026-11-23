@@ -1,0 +1,25 @@
+{
+  "new_split_check": {
+    "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+    ],
+    "reference_dirs": [
+      "results/splits_v23",
+      "results/m7/splits_dev",
+      "results/m7/splits_eval"
+    ],
+    "pairs_compared": 900
+  },
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

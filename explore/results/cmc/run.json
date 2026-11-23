@@ -1,0 +1,33 @@
+{
+  "idea": "cmc",
+  "scores": [
+    "cmc_rank4",
+    "cmc_soft",
+    "cmc_soft4",
+    "cmc_soft4_x_primary",
+    "cmc_soft_fm",
+    "cmc_soft_fm_x_primary",
+    "cmc_soft_fm_x_tc",
+    "cmc_vote",
+    "cmc_vote_fm",
+    "cmc_vote_lex",
+    "ctrl_r1r3",
+    "primary",
+    "tc"
+  ],
+  "variants": [
+    "cmc_vote",
+    "cmc_vote_fm",
+    "cmc_soft",
+    "cmc_soft_fm",
+    "cmc_soft4",
+    "cmc_soft_fm_x_primary",
+    "cmc_vote_lex",
+    "cmc_soft_fm_x_tc",
+    "cmc_soft4_x_primary",
+    "cmc_rank4"
+  ],
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

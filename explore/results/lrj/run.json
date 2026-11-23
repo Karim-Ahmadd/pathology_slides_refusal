@@ -1,0 +1,49 @@
+{
+  "idea": "lrj",
+  "scores": [
+    "cmc_soft4_x_primary",
+    "ctrl_r1r3",
+    "lrj_gb_basic",
+    "lrj_gb_cross",
+    "lrj_gb_own",
+    "lrj_lr_basic",
+    "lrj_lr_cross",
+    "lrj_lr_own",
+    "primary",
+    "tc"
+  ],
+  "variants": [
+    "lrj_lr_basic",
+    "lrj_gb_basic",
+    "lrj_lr_own",
+    "lrj_gb_own",
+    "lrj_lr_cross",
+    "lrj_gb_cross"
+  ],
+  "train_roles": [
+    "archive",
+    "sim_hidden"
+  ],
+  "features_own": [
+    "top1_sim",
+    "top2_sim",
+    "top3_sim",
+    "top4_sim",
+    "top5_sim",
+    "r1",
+    "r2",
+    "r3",
+    "tc",
+    "r4",
+    "cn"
+  ],
+  "features_cmc": [
+    "cmc_vote",
+    "cmc_soft",
+    "cmc_soft_fm",
+    "cmc_soft4"
+  ],
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

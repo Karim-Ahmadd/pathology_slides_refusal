@@ -1,0 +1,86 @@
+{
+  "seed": 303,
+  "level": "very_near",
+  "group_b_eligible": [
+    "Alberta Health Services",
+    "Barretos Cancer Hospital",
+    "Christiana Healthcare",
+    "Duke",
+    "Greater Poland Cancer Center",
+    "Harvard",
+    "Johns Hopkins",
+    "MD Anderson",
+    "MSKCC",
+    "Mayo Clinic - Rochester",
+    "Moffitt Cancer Center",
+    "Roswell Park",
+    "UCSF",
+    "UNC",
+    "University Health Network",
+    "University of Florida",
+    "University of Miami",
+    "University of Pittsburgh",
+    "Washington University"
+  ],
+  "group_b": [
+    "University of Pittsburgh"
+  ],
+  "held_out": [
+    "Colon_adenocarcinoma",
+    "Kidney_renal_clear_cell_carcinoma",
+    "Kidney_renal_papillary_cell_carcinoma",
+    "Lung_adenocarcinoma"
+  ],
+  "archive_diagnoses": [
+    "Bladder_Urothelial_Carcinoma",
+    "Brain_Lower_Grade_Glioma",
+    "Breast_invasive_carcinoma",
+    "Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma",
+    "Esophageal_carcinoma",
+    "Glioblastoma_multiforme",
+    "Head_and_Neck_squamous_cell_carcinoma",
+    "Kidney_Chromophobe",
+    "Liver_hepatocellular_carcinoma",
+    "Lung_squamous_cell_carcinoma",
+    "Pancreatic_adenocarcinoma",
+    "Prostate_adenocarcinoma",
+    "Rectum_adenocarcinoma",
+    "Skin_Cutaneous_Melanoma",
+    "Stomach_adenocarcinoma",
+    "Thyroid_carcinoma",
+    "Uterine_Corpus_Endometrial_Carcinoma"
+  ],
+  "counts": {
+    "archive": {
+      "patients": 780,
+      "nomatch_patients": 0,
+      "tiles": 23400,
+      "nomatch_tiles": 0
+    },
+    "calibration": {
+      "patients": 480,
+      "nomatch_patients": 211,
+      "tiles": 480,
+      "nomatch_tiles": 211
+    },
+    "test_seen": {
+      "patients": 455,
+      "nomatch_patients": 205,
+      "tiles": 13650,
+      "nomatch_tiles": 6150
+    },
+    "test_unseen": {
+      "patients": 307,
+      "nomatch_patients": 79,
+      "tiles": 9240,
+      "nomatch_tiles": 2400
+    }
+  },
+  "nomatch_query_share": {
+    "calibration": 0.4395833333333333,
+    "test_seen": 0.45054945054945056,
+    "test_unseen": 0.2597402597402597
+  },
+  "held_out_attempt": 1,
+  "group_b_attempt": 0
+}

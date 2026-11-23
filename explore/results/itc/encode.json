@@ -1,0 +1,14 @@
+{
+  "repo": "wisdomik/QuiltNet-B-32",
+  "revision": "8ce77289ce35a90b2f1db1137dfa4bc2df175e33",
+  "weights_sha256": "e88815d05f50493a54fc2bab7ccf54075d24339d7b217e6f173c0c158ace92e7",
+  "licence": "MIT",
+  "gated": false,
+  "n_tiles": 60690,
+  "seconds": 78.0,
+  "dtype": "float16 autocast",
+  "image": "open_clip image_transform (224, its CLIP mean/std)",
+  "commit": "da5783d89111b4169df27ff6ece5dfabd74feb54",
+  "dirty_explore_or_src": true,
+  "title": "EXPLORATION \u2014 not a study result"
+}

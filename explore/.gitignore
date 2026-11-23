@@ -1,0 +1,4 @@
+results/base/
+results/sst/features/
+results/itc/features/
+*.npy
