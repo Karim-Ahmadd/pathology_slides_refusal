@@ -54,6 +54,12 @@ Every figure, table and number in the paper, the thesis and the slides that show
 7. Commit with a clear message (`M1: PathoROB feature extraction for ResNet-50 and CONCH`) and push.
 8. Stop and wait for the next instructions. Do not start the next milestone on your own.
 
+## Exploration track (sandbox, NOT part of the study)
+Defined in `docs/exploration.md` (read it before any exploration work). Every hard rule above still applies. In addition:
+1. **Separation.** Exploration code lives in `explore/` (it may import `src/refusal/` read-only, never change it); outputs go only to `explore/results/` and `explore/figures/`. Nothing is written to `results/`, `figures/out/`, `paper_numbers*.json`, `reports/M*`, `docs/methodology.md` or the main configs. Exploration commits are separate from study commits (`X<k>: ...`).
+2. **Vault seeds 400–409 are never drawn during exploration** (asserted in code). Sandbox splits use seeds 300–309; the study's seeds (0–9, 100–109, 200–209) and their results are not used to choose or tune anything.
+4. **Log everything.** Every attempt (idea, variant, date, key numbers, kept or dropped and why), failures included, goes in `explore/LOG.md`.
+
 ## Hardware
 - Laptop: NVIDIA RTX 3050 Ti, 4 GB VRAM. Use fp16 and small batches (8–32). Good for development, ResNet-50, CONCH, UNI on small samples.
 - Bulk feature extraction: rented GPU (vast.ai) using the repo's Docker image; copy embeddings out after every batch.
