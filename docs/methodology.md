@@ -6,6 +6,8 @@
 > This file is the single source of truth for the experiments. Code must follow it. If something here is unclear or seems wrong, stop and ask instead of improvising.
 
 **Version history**
+- v2.13 (Nov 2026): before any vault split exists. **Single-encoder methods come first:** a method that needs four encoders per query cannot be used by a study or hospital running one model. §15c therefore makes the **single-encoder** candidate primary (ctrl_r1r3, or a single-encoder winner of round X2) and CMC a **secondary, multi-model** analysis. Round X2 adds single-encoder consensus ideas before the vault is opened; after X2 the PI decides the final promoted set (the vault is still opened once).
+- v2.12 (Nov 2026): after exploration round X1 (`explore/X1_summary.md`; 25 attempts / 30 scores on sandbox seeds 300–309), **before any vault split exists**. **Promoted to a post-study evaluation (§15c):** cross-model consensus **CMC** (frozen as in `explore/PROMOTION_CMC.md`) and the free control **r₁+r₃ rank average** (`ctrl_r1r3`), which also serves as CMC's baseline. Not promoted: LRJ (same evidence through a fitted model; at most one cross-model score), SST (no gain over its no-perturbation control). ITC gets one more sandbox test with CONCH v1 (round X2) before the vault is opened; the vault is opened **once** for everything promoted.
 - v2.11 (Nov 2026): records the M7 decisions **taken before the pre-registration commit `6b1a0d2`** (they are in `configs/m7_scores.yaml`): **C1** at unseen sites a seed counts for the certified part only if its threshold is certified *and* answers ≥ 1 Group B patient with risk ≤ α (seen sites: certified); **C3** in r₄ each archive site, including each tissue broker, contributes at most one patient; **C4** the guarantee check is reported per candidate and pooled over candidates. After the M7 evaluation (no change to any M7 result): **D1** the paper states the M7 outcome as 1 of 36 cells, with no correction across cells; **D2** the ResNet-50 α = 20% contrast goes to the supplement only; **D3** M5 tests **tile consensus vs each encoder's primary score** as its pre-specified confirmatory M7 hypothesis, with r₄ and CN reported descriptively.
 - v2.10 (Nov 2026): after M3 addendum 2 and the M7 literature check (`docs/m7_literature_check.md`), **before any M7 code**. B1: H6 wording accepted (primary result in the main text; the pooled-variant Holm p = 0.048 in the supplement as borderline). B2: the pooled variant is kept for all scores, with Mahalanobis-gate rows marked as not comparable across archives. **M7 candidates fixed (§15b):** tile consensus, r₄ site-diverse agreement, and class-normalised closeness (as a known Trust-Score/LocalScore-style baseline); the two-gate rule is dropped (known; aimed at no-match errors, not wrong votes).
 - v2.9 (Nov 2026): after the M3 addendum. Choices confirmed: per-run failure = lower end of the two-sided CP 95% interval above α; the pooled guarantee check is decided with the patient-cluster bootstrap CI (CP reported as nominal); Holm families = 6 encoder pairs per level × metric. **Cluster-bootstrap sensitivity (post hoc):** because a seed drops out of a replicate when all its Group B hospitals draw 0, a second version computes, per replicate, the AUROC on the pooled unseen (and seen) queries of all seeds with the shared hospital weights, so no replicate loses a seed. Reported next to the committed cluster CIs for RQ2, RQ3 and H6; if any conclusion differs between the two, both are stated.
@@ -280,6 +282,28 @@ Each candidate gets its own label-free grid (archive LOPO quantiles of that scor
 4. **Evaluation, once:** on **fresh seeds 200–209** (seen- and unseen-site queries, all encoders), with the same §6 rules, α ∈ {5%, 10%, 20%} and metrics; compared with each encoder's primary score (§5 v2.4). Then on the M5 TCGA slide track as independent confirmation.
 5. **Decision rule:** a new score is better if it has lower AURC **and** more certified seeds at α = 10% than the primary score (Wilcoxon p < 0.05 and bootstrap CI excluding 0; patient bootstrap at seen sites, hospital-cluster bootstrap at unseen sites, v2.6), at seen-site **and** unseen-site queries, per encoder and level. Holm correction over the 3 candidates within each encoder × level × site.
 6. **Reporting:** a clearly labelled exploratory section, whatever the outcome; development results go to the supplement.
+
+### 15c. Post-study additions promoted from the exploration track (v2.12)
+
+These are **not** part of the pre-registered study. They were chosen after 30 tries on sandbox data (`docs/exploration.md`, `explore/LOG.md`), so they are reported as a clearly labelled post-study addition, with the number of tries disclosed.
+
+**Candidates (definitions frozen; no free parameters). Primary = single-encoder (usable with any one encoder); secondary = multi-model (v2.13):**
+- **CMC, cross-model consensus** (secondary, multi-model). Exactly as in `explore/PROMOTION_CMC.md`:
+  - the vote d̂ is the base encoder's study vote;
+  - A(Q) = mean over the four encoders of the share of each encoder's own top-5 archive patients with diagnosis d̂;
+  - CMC = ½[F_A(A) + F_P(primary score)], with F = the empirical CDF over the split's archive leave-one-patient-out values.
+- **ctrl_r1r3** (primary, single encoder). ½[F(r₁) + F(r₃)] with the same archive-LOPO empirical CDFs; no extra cost. It may be replaced or joined by a single-encoder winner of round X2 if the PI promotes one before the vault.
+- Both use the §6 rules: grid from archive LOPO values + −∞, 10% start, δ = 0.05; thresholds frozen from Group A calibration for seen and unseen sites.
+- ITC is added here only if round X2 promotes it, before the vault is opened.
+
+**Vault evaluation, once:** fresh seeds **400–409**, all three levels, seen and unseen sites, all four encoders. The decision rule is the same as §15b step 5 with C1:
+- lower AURC (Wilcoxon and bootstrap, both Holm-adjusted p < 0.05; patient bootstrap at seen sites, hospital-cluster bootstrap at unseen sites);
+- and strictly more counted certified seeds at α = 10%;
+- at seen and unseen sites.
+
+Primary comparison: the single-encoder candidate(s) vs the encoder's primary score, with Holm over the single-encoder candidates per encoder × level × site. Secondary, pre-specified: CMC vs the encoder's primary score, and CMC vs the best single-encoder candidate (does consensus across encoders add value beyond what one encoder can do?). The pooled guarantee check (v2.8, C4) is applied per candidate.
+
+**Limits stated in the paper:** the vault reuses PathoROB-TCGA patients in new splits; CMC needs all four encoders per query (≈ 4× extraction); M5 is the independent test.
 
 ## 16. Future work / limitations
 
