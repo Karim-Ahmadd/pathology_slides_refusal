@@ -10,7 +10,7 @@
 # unchanged in behaviour; scripts/vault_sandbox_check.py reproduces the sandbox values on 2 sandbox splits).
 title: Vault evaluation (post-study addition, §15c v2.14; seeds 400-409)
 phase: eval
-code_commit: edbbf1d5821a6653e53460e091db6b131de64e4e   # the implementation (run_vault.py asserts no change to it since)
+code_commit: d9e754795ea874c7335d9bbce9f2eef8b5553c1f   # the implementation (run_vault.py asserts no change to it since); was edbbf1d in a89d857, moved to the guard fix before any split was drawn
 
 encoders: [conch_v15, resnet50, uni2_h, virchow2]
 primary_scores: {conch_v15: r1, resnet50: r3, uni2_h: r1, virchow2: r3}   # §5 v2.4 rule (= configs/m4b_stage3.yaml)
