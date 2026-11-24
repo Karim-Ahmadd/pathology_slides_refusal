@@ -29,6 +29,10 @@ Writes figures/out/paper_numbers.json:
       decision.<encoder>.<level>.<candidate> | guarantee.<site>.<encoder>.<candidates>.<alpha>.<rule>}
                                                  M7 evaluation (v2.10 §15b, exploratory), from results/m7/eval/decision/
                                                  and figures/table_m7.py (only when the evaluation exists)
+  vault.{scores.<encoder>.<site>.<level>.<score> | comparison.<family>.<encoder>.<site>.<level>.<candidate> |
+      decision.<family>.<encoder>.<level>.<candidate> | guarantee.<site>.<encoder>.<candidates>.<alpha>.<rule>}
+                                                 vault evaluation (v2.14 §15c, POST-STUDY ADDITION), from
+                                                 results/vault/eval/decision/ and figures/table_vault.py (when it exists)
   rq1_guarantee.<track>.<encoder>.<alpha>.<rule> v2.8 guarantee check (post hoc): pooled errors / answered with CP CI,
                                                  per-run CP failures, answered per run (figures/table_rq1_guarantee.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
@@ -97,7 +101,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled", "m7"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled", "m7", "vault"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -232,6 +236,26 @@ def main() -> int:
             out[f"m7.guarantee.{r['site']}.{r['encoder']}.{grp}.{r['alpha']:g}.{r['rule']}"] = {
                 k: (r[k] if isinstance(r.get(k), str) else _num(r.get(k))) for k in ("runs", "errors", "answered", "pooled_risk", "pooled_lo",
                                                               "pooled_hi", "boot_lo", "boot_hi", "boot_verdict", "cp_fail")}
+    import table_vault as vt                                      # vault evaluation (v2.14 §15c, post-study addition)
+    if (vt.RUN / "decision" / "decisions.csv").is_file():
+        vcfg, vs, vc, vd, v_in = vt.load()
+        inputs += v_in
+        for r in vs.to_dict("records"):
+            out[f"vault.scores.{r['encoder']}.{r['site']}.{r['level']}.{r['score']}"] = _vals(
+                r, {"encoder", "site", "level", "score"})
+        for r in vc.to_dict("records"):
+            out[f"vault.comparison.{r['family']}.{r['encoder']}.{r['site']}.{r['level']}.{r['candidate']}"] = _vals(
+                r, {"family", "encoder", "site", "level", "candidate"})
+        for r in vd.to_dict("records"):
+            out[f"vault.decision.{r['family']}.{r['encoder']}.{r['level']}.{r['candidate']}"] = _vals(
+                r, {"family", "encoder", "level", "candidate"})
+        _, g_in, g = vt.guarantee(vcfg)
+        inputs += g_in
+        for r in g.to_dict("records"):
+            out[f"vault.guarantee.{r['site']}.{r['encoder']}.{r['scores']}.{r['alpha']:g}.{r['rule']}"] = {
+                k: (r[k] if isinstance(r.get(k), str) else _num(r.get(k))) for k in (
+                    "runs", "errors", "answered", "pooled_risk", "pooled_lo", "pooled_hi", "boot_lo", "boot_hi",
+                    "boot_verdict", "cp_fail")}
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

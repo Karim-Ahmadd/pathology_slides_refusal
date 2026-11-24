@@ -1,0 +1,25 @@
+{
+  "encoder": "conch_v15",
+  "encoder_config_hash": "18cc7081dde7c29a",
+  "layers": {
+    "block8": 7,
+    "block12": 11,
+    "block18": 17
+  },
+  "dims": {
+    "block8": 2048,
+    "block12": 2048,
+    "block18": 2048
+  },
+  "n_tiles": 60690,
+  "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+  "dtype": "float16",
+  "study_embedding_vs_cached_cosine_min": 0.9999997615814209,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "files_sha256": {
+    "block8": "f866550637325c2fa924fa635815f73438ad824bc690bfc9856d3e97660813e8",
+    "block12": "b7af649ded37c9d7f6233ce7cbbef1a82590cd62e810c08cb9c0ac291232f3ac",
+    "block18": "9e0db13da788e65b0a4b7a90b43a16fc24734e920d81ace473dc8e0231c2ad9d"
+  },
+  "source": "adopted from explore/results/lcs (exploration X2, commit 126e5e239122578e609cb8d0b3aeba73098900fe)"
+}

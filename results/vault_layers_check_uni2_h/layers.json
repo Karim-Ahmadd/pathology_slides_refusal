@@ -1,0 +1,20 @@
+{
+  "n_tiles_checked": 200,
+  "seed": 0,
+  "required": 0.999,
+  "layers": {
+    "block8": {
+      "min_cosine": 0.9999997403393447,
+      "median_cosine": 0.9999999832842562
+    },
+    "block12": {
+      "min_cosine": 0.9999998840876814,
+      "median_cosine": 0.9999999804549313
+    },
+    "block18": {
+      "min_cosine": 0.9999998936689489,
+      "median_cosine": 0.9999999791295577
+    }
+  },
+  "passed": true
+}

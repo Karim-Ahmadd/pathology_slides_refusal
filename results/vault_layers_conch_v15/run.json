@@ -1,0 +1,10 @@
+{
+  "run_id": "vault_layers_conch_v15",
+  "git_commit": "7e6ba4b367162a6358eed858f3562536b2f380a7",
+  "git_dirty": true,
+  "code_sha256": "ae0747d13d5d17f3e81f43f09d2205e0fa472ac07013c2a74b6daa329fed281d",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-23T23:07:29+00:00",
+  "host": "ae1b9d6e91b5",
+  "python": "3.11.10"
+}

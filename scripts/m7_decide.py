@@ -45,6 +45,14 @@ from refusal.stage1 import poisson_patient_counts
 
 SITES = ("seen", "unseen")
 STAGE3_CONFIG = Path("configs/m4b_stage3.yaml")      # primary score per encoder (§5 v2.4 rule, fixed in M3)
+# keyword arguments of the per-query read; {} = the M7 setting (unchanged). The vault (scripts/vault_decide.py) sets
+# float_precision="round_trip" in every worker, so rank-averaged scores keep their exact values (and ties).
+PER_QUERY_READ: dict = {}
+
+
+def set_per_query_read(kw: dict) -> None:
+    PER_QUERY_READ.clear()
+    PER_QUERY_READ.update(kw)
 
 
 def _ci(x: np.ndarray, level: float) -> tuple[float, float]:
@@ -91,7 +99,7 @@ def _worker(job):
     boot = {s: {"aurc": [], "auroc": []} for s in scores}
     dropped = np.zeros(len(pcounts), int)
     for name in splits:
-        q = pd.read_csv(d / "per_query" / f"{name}.csv.gz")
+        q = pd.read_csv(d / "per_query" / f"{name}.csv.gz", **PER_QUERY_READ)
         w = pcounts.reindex(columns=q.patient_id.to_numpy()).to_numpy(float)
         if site == "unseen":                                                            # hospital-cluster (v2.6)
             w = w * hcounts.reindex(columns=q.hospital.to_numpy()).to_numpy(float)

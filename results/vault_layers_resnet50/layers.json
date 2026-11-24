@@ -1,0 +1,25 @@
+{
+  "encoder": "resnet50",
+  "encoder_config_hash": "8b5161686d0da84b",
+  "layers": {
+    "layer1": 1,
+    "layer2": 2,
+    "layer4": 4
+  },
+  "dims": {
+    "layer1": 256,
+    "layer2": 512,
+    "layer4": 2048
+  },
+  "n_tiles": 60690,
+  "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+  "dtype": "float16",
+  "study_embedding_vs_cached_cosine_min": 0.9999997615814209,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "files_sha256": {
+    "layer1": "74beb6a924b3958bad735943ee25c27e6dec861b2523136e7313b56b256c6399",
+    "layer2": "3c7cf83b36c5f901b53437ced92bff3d5d642b86e7d36126f8141663dd9e8906",
+    "layer4": "791ef72478c2feb503262c01e1aef508bb14a0f222630c2e292ec259d4bdecf3"
+  },
+  "source": "adopted from explore/results/lcs (exploration X2, commit 126e5e239122578e609cb8d0b3aeba73098900fe)"
+}

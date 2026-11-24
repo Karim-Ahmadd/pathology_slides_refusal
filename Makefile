@@ -29,7 +29,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
-        m7-dev m7-eval
+        m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval
 
 dirs:
 	@mkdir -p data weights features results
@@ -233,6 +233,35 @@ m7-eval: dirs
 	done
 	$(RUN) $(IMAGE) python scripts/m7_decide.py --config configs/m7_scores.yaml
 	$(RUN) $(IMAGE) python figures/table_m7.py
+
+# Vault (v2.14 §15c, post-study addition). Layer embeddings of c_r1r3_lcs (GPU, ~2 h 20 min on an RTX 3050 Ti in
+# total, 3.0 GB under features/layers/; or vault-layers-adopt: reuse the exploration X2 files if their fingerprint
+# matches, CPU) and their replication check (200 random tiles re-extracted per encoder, cosine >= 0.999, GPU, minutes)
+vault-layers: dirs
+	for e in $(M7_ENCODERS); do \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/extract_layers.py --encoder $$e --run-id vault_layers_$$e || exit 1; \
+	done
+vault-layers-adopt: dirs
+	for e in $(M7_ENCODERS); do \
+	    $(RUN) $(IMAGE) python scripts/extract_layers.py --encoder $$e --adopt explore/results/lcs --run-id vault_layers_$$e || exit 1; \
+	done
+vault-layers-check: dirs
+	for e in $(M7_ENCODERS); do \
+	    $(RUN_GPU) -e HF_HUB_OFFLINE=1 $(IMAGE) python scripts/extract_layers.py --encoder $$e --check 200 --run-id vault_layers_check_$$e || exit 1; \
+	done
+
+# Implementation check: the study code reproduces the exploration values of the three candidates on 2 sandbox splits
+# (needs the git-ignored sandbox base tables / columns of explore/; CPU, ~15 min) -> results/vault/sandbox_check/
+vault-check: dirs
+	$(RUN) $(IMAGE) python scripts/vault_sandbox_check.py --config configs/vault_scores.yaml
+
+# Vault evaluation, ONCE, after the pre-registration commit (configs/vault_scores.yaml, configs/vault_splits.yaml), from a
+# clean tree: draw seeds 400-409, run all four encoders (CPU, ~40 min), the decision rule (CPU, ~10 min), the tables
+vault-eval: dirs
+	$(RUN) $(IMAGE) python scripts/vault_splits.py --config configs/vault_splits.yaml
+	$(RUN) $(IMAGE) python scripts/run_vault.py --config configs/vault_scores.yaml
+	$(RUN) $(IMAGE) python scripts/vault_decide.py --config configs/vault_scores.yaml
+	$(RUN) $(IMAGE) python figures/table_vault.py
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

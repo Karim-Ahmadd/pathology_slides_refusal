@@ -1,0 +1,25 @@
+{
+  "encoder": "virchow2",
+  "encoder_config_hash": "8bee3d2f554e1a9b",
+  "layers": {
+    "block11": 10,
+    "block16": 15,
+    "block24": 23
+  },
+  "dims": {
+    "block11": 2560,
+    "block16": 2560,
+    "block24": 2560
+  },
+  "n_tiles": 60690,
+  "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+  "dtype": "float16",
+  "study_embedding_vs_cached_cosine_min": 0.9999996423721313,
+  "study_embedding_vs_cached_cosine_median": 1.0,
+  "files_sha256": {
+    "block11": "48fdb2af38b590f1e53a2f7ba411c4bbdcfe31a6818815705be9dfdb46fda184",
+    "block16": "c72bf5c73d0a5db38e379e87ac00885497a98aacbd569bd7e4bee716b2e3dacc",
+    "block24": "46ea2915491149144ef9c12e11e624e32e402385c634df1d536388b6e616579d"
+  },
+  "source": "adopted from explore/results/lcs (exploration X2, commit 126e5e239122578e609cb8d0b3aeba73098900fe)"
+}
