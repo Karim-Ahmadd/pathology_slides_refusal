@@ -1,7 +1,7 @@
 {
   "name": "stage3_recalibration",
   "script": "figures/tables_stage3.py",
-  "git_commit": "4019c293413703710754026564871dcae983be34",
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/recalibration/conch_v15.csv": "1cfcc8cdd94b516be23d9ef1901bd6a0d23c520bf2d9c3fb24fea71141a18770",

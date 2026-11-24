@@ -1,0 +1,10 @@
+{
+  "run_id": "eval/seen/virchow2",
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
+  "git_dirty": false,
+  "code_sha256": "fce1ae54f86e4367d26e9ac25ef4e5d730186500a2600e33ba78f4b4568282d3",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-24T00:46:40+00:00",
+  "host": "bb3d8a0fb609",
+  "python": "3.11.10"
+}

@@ -641,3 +641,54 @@ make figures        # incl. figures/table_m7.py from the committed decision file
 | `make test` | `170 passed` |
 
 Tolerance: exact (deterministic CPU computation; bootstrap seeds 2026 / 2027, 1000 replicates).
+
+## V1: vault evaluation (methodology v2.14 §15c, POST-STUDY ADDITION; CPU after the layer embeddings)
+Candidates promoted from the exploration track (45 attempts / 50 scores on sandbox seeds 300–309): `ctrl_r1r3` and
+`c_r1r3_lcs` (primary, single encoder) and CMC (secondary, multi-model), `src/refusal/vault_scores.py`. Pre-registered in
+`configs/vault_scores.yaml` + `configs/vault_splits.yaml` (commit `a89d857`; `code_commit` moved to the guard fix
+`d9e7547` in `a7d2881`, before any split existed). Splits drawn once (`6bd0883`).
+
+### Layer embeddings (needed by `c_r1r3_lcs`; git-ignored, 3.0 GB under `features/layers/`)
+```bash
+make vault-layers         # GPU: one pass per encoder over every PathoROB-TCGA tile (~2 h 20 min on an RTX 3050 Ti in total)
+# or, in a checkout that still has the exploration files (explore/results/lcs/): fingerprint-checked copy, CPU, ~2 min
+make vault-layers-adopt
+make vault-layers-check   # GPU: 200 random tiles per encoder re-extracted and compared with the stored layers (~10 min)
+```
+The pre-registration pins every layer file by SHA-256 (`layer_files_sha256`); `run_vault.py` refuses other files. fp16
+GPU kernels are not bit-exact, so a fresh `make vault-layers` may give other SHA-256s: then compare at the level of the
+re-extraction check (cosine >= 0.999) instead, and expect the vault numbers to agree to the tolerance below.
+
+### Implementation check (needs the git-ignored sandbox base tables of `explore/`, so original machine only)
+```bash
+make vault-check   # 2 sandbox splits, ~12 min -> results/vault/sandbox_check/check.json
+```
+
+### Evaluation (run once) and its replication
+```bash
+make vault-eval       # draws seeds 400-409 (refuses: dirty tree, earlier seeds, existing splits), run (~15 min),
+                      # decision (~1 min), tables -> results/vault/{splits,eval}/, figures/out/vault_*
+make paper-numbers    # keys vault.{scores,comparison,decision,guarantee}.*
+```
+Level 1/2 replication from the committed per-query files, without touching the committed decision folder:
+```bash
+cp -r results/vault/eval /tmp/vcheck && docker run --rm -v "$PWD:/workspace" -v /tmp/vcheck:/vcheck -w /workspace \
+    pathorefusal:0.3.0 python scripts/vault_decide.py --config configs/vault_scores.yaml --out-dir /vcheck
+diff /tmp/vcheck/decision/comparisons.csv results/vault/eval/decision/comparisons.csv   # expected: no difference
+make figures
+```
+
+| Check | Expected |
+|---|---|
+| `results/vault/sandbox_check/check.json` | `passed: true`; candidates bit-identical to the sandbox (max abs difference 0), r₁ / TC ≤ 1.2e-16 |
+| `results/vault_layers_check_<encoder>/layers.json` | `passed: true`, min cosine 1.000000 for every layer |
+| `results/vault/splits/vault_check.json` | 1200 split pairs compared, none equal |
+| `vault_decisions`, primary family | c_r1r3_lcs better in 9 of 12 encoder × level cells (all CONCHv1.5, UNI2-h, Virchow2 cells; no ResNet-50 cell); ctrl_r1r3 in 7 of 12 |
+| `vault_decisions`, secondary | (a) LCS vs ctrl 0 of 12 (better at seen sites in 8, at unseen sites in 0); (b) CMC vs primary 12 of 12; (c) CMC vs LCS 3 of 12 (the 3 ResNet-50 cells) |
+| counted certified seed-cells at α = 10% (of 240) | primary 32, ctrl_r1r3 94, c_r1r3_lcs 126, CMC 149 |
+| `vault_guarantee`, risk-controlled, seen sites | pooled risk below α wherever ≥ 1 certified run answers (one exception: ResNet-50 c_r1r3_lcs α = 20%, 4 runs, 0.206, CI includes α); 0 runs with CP lower bound > α |
+| `make test` | `181 passed` |
+
+Tolerance: exact on the committed per-query files (deterministic CPU computation; bootstrap seeds 2026 / 2027, 1000
+replicates). Per-query scores must be read with `float_precision="round_trip"` (pandas' default parser can merge
+floats that differ in the last bit and so create ties in the rank-averaged scores).

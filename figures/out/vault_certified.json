@@ -1,0 +1,16 @@
+{
+  "name": "vault_certified",
+  "script": "figures/table_vault.py",
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
+  "code_dirty": false,
+  "inputs": {
+    "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
+    "results/vault/eval/decision/comparisons.csv": "5a704b1a2001d10f4ef143edbc67c91c6f809b73b04b8584d0f2f5ff62110daf",
+    "results/vault/eval/decision/decisions.csv": "e232da70a302b1e1e98e0a8c7f66e62ccada9d05fce28da02bba22b977cbe93f",
+    "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
+  },
+  "outputs": [
+    "figures/out/vault_certified.pdf",
+    "figures/out/vault_certified.png"
+  ]
+}

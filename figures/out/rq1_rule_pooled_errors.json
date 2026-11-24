@@ -1,8 +1,8 @@
 {
   "name": "rq1_rule_pooled_errors",
   "script": "figures/table_rq1_guarantee.py",
-  "git_commit": "de1c06267576c662d14998e166167e699fa37196",
-  "code_dirty": true,
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
+  "code_dirty": false,
   "inputs": {
     "configs/m4a_posthoc.yaml": "2407aac800451a7a99e0136c38e7daeda7db13c5a7f56952815780b4b59dea2f",
     "results/m2_stage1/conch_v15/per_query/far_seed2.csv.gz": "2adff491f8b8c3fac8f1cb44d038740b1d57e935604d01853ab543c34cccdd8e",

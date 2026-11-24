@@ -1,7 +1,7 @@
 {
   "name": "stage3_rq3_decision",
   "script": "figures/tables_stage3.py",
-  "git_commit": "4019c293413703710754026564871dcae983be34",
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/rq3/decisions.csv": "16d51f023cd30e5e89ce83baf843236d6889aa0228f0b7d1e039b327a6c44e56",

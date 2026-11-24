@@ -1,0 +1,44 @@
+{
+  "splits": [
+    "far_seed300",
+    "very_near_seed309"
+  ],
+  "encoders": [
+    "conch_v15",
+    "resnet50",
+    "uni2_h",
+    "virchow2"
+  ],
+  "tolerance": 1e-09,
+  "vote_identical": true,
+  "max_abs_difference": {
+    "r1": 1.1102230246251565e-16,
+    "r3": 0.0,
+    "tc": 1.1102230246251565e-16,
+    "lcs_soft": 0.0,
+    "ctrl_r1r3": 0.0,
+    "c_r1r3_lcs": 0.0,
+    "cmc": 0.0
+  },
+  "max_abs_d_aurc_vs_6g_file": 4.98827432471316e-07,
+  "flags_failing": {
+    "aurc_same_6g": 0,
+    "certified_10_same": 0,
+    "counted_10_same": 0,
+    "coverage_10_same": 0,
+    "certified_20_same": 0,
+    "counted_20_same": 0,
+    "coverage_20_same": 0
+  },
+  "bit_identical_rows": {
+    "r1": false,
+    "r3": true,
+    "tc": false,
+    "lcs_soft": true,
+    "ctrl_r1r3": true,
+    "c_r1r3_lcs": true,
+    "cmc": true
+  },
+  "threshold_flags_identical": true,
+  "passed": true
+}

@@ -1,0 +1,153 @@
+{
+  "encoders": {
+    "conch_v15": {
+      "encoder": "conch_v15",
+      "seconds_study_embedding": 53.6,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "layer_fingerprint": {
+        "encoder_config_hash": "18cc7081dde7c29a",
+        "layers": {
+          "block8": 7,
+          "block12": 11,
+          "block18": 17
+        },
+        "dims": {
+          "block8": 2048,
+          "block12": 2048,
+          "block18": 2048
+        },
+        "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+        "files_sha256": {
+          "block8": "f866550637325c2fa924fa635815f73438ad824bc690bfc9856d3e97660813e8",
+          "block12": "b7af649ded37c9d7f6233ce7cbbef1a82590cd62e810c08cb9c0ac291232f3ac",
+          "block18": "9e0db13da788e65b0a4b7a90b43a16fc24734e920d81ace473dc8e0231c2ad9d"
+        },
+        "study_embedding_vs_cached_cosine_min": 0.9999997615814209
+      },
+      "seconds_block8": 42.6,
+      "seconds_block12": 42.9,
+      "seconds_block18": 42.9,
+      "seconds_scoring_all_splits": 10.2
+    },
+    "resnet50": {
+      "encoder": "resnet50",
+      "seconds_study_embedding": 60.5,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "layer_fingerprint": {
+        "encoder_config_hash": "8b5161686d0da84b",
+        "layers": {
+          "layer1": 1,
+          "layer2": 2,
+          "layer4": 4
+        },
+        "dims": {
+          "layer1": 256,
+          "layer2": 512,
+          "layer4": 2048
+        },
+        "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+        "files_sha256": {
+          "layer1": "74beb6a924b3958bad735943ee25c27e6dec861b2523136e7313b56b256c6399",
+          "layer2": "3c7cf83b36c5f901b53437ced92bff3d5d642b86e7d36126f8141663dd9e8906",
+          "layer4": "791ef72478c2feb503262c01e1aef508bb14a0f222630c2e292ec259d4bdecf3"
+        },
+        "study_embedding_vs_cached_cosine_min": 0.9999997615814209
+      },
+      "seconds_layer1": 20.2,
+      "seconds_layer2": 23.4,
+      "seconds_layer4": 42.6,
+      "seconds_scoring_all_splits": 10.3
+    },
+    "uni2_h": {
+      "encoder": "uni2_h",
+      "seconds_study_embedding": 74.5,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "layer_fingerprint": {
+        "encoder_config_hash": "b646c608779050c6",
+        "layers": {
+          "block8": 7,
+          "block12": 11,
+          "block18": 17
+        },
+        "dims": {
+          "block8": 3072,
+          "block12": 3072,
+          "block18": 3072
+        },
+        "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+        "files_sha256": {
+          "block8": "d65f4707bfaf1b021624a4f7f8ad9dee633ff3528a33904ad5dc6a2f45db02ee",
+          "block12": "cfbd37aff7ebbcd36fc9ae47168cd9692ae494d7192cc7b294989a77da470921",
+          "block18": "cc1c538ee248836bb14eb51a22dc02032d8adb75a397f32145908848a3061a9d"
+        },
+        "study_embedding_vs_cached_cosine_min": 0.9999997615814209
+      },
+      "seconds_block8": 54.2,
+      "seconds_block12": 55.8,
+      "seconds_block18": 54.9,
+      "seconds_scoring_all_splits": 10.2
+    },
+    "virchow2": {
+      "encoder": "virchow2",
+      "seconds_study_embedding": 103.8,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "layer_fingerprint": {
+        "encoder_config_hash": "8bee3d2f554e1a9b",
+        "layers": {
+          "block11": 10,
+          "block16": 15,
+          "block24": 23
+        },
+        "dims": {
+          "block11": 2560,
+          "block16": 2560,
+          "block24": 2560
+        },
+        "tile_ids_sha256": "b5bc260ec397b5d47b16d0a906384e99e17fedc1d2c88f842a0489b3ec9f57d5",
+        "files_sha256": {
+          "block11": "48fdb2af38b590f1e53a2f7ba411c4bbdcfe31a6818815705be9dfdb46fda184",
+          "block16": "c72bf5c73d0a5db38e379e87ac00885497a98aacbd569bd7e4bee716b2e3dacc",
+          "block24": "46ea2915491149144ef9c12e11e624e32e402385c634df1d536388b6e616579d"
+        },
+        "study_embedding_vs_cached_cosine_min": 0.9999996423721313
+      },
+      "seconds_block11": 47.8,
+      "seconds_block16": 48.0,
+      "seconds_block24": 48.3,
+      "seconds_scoring_all_splits": 10.3
+    }
+  },
+  "new_split_check": {
+    "seeds": [
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409
+    ],
+    "reference_dirs": [
+      "results/splits_v23",
+      "results/m7/splits_dev",
+      "results/m7/splits_eval",
+      "explore/results/splits"
+    ],
+    "pairs_compared": 1200
+  },
+  "n_patients": 2022,
+  "commit": "6bd08838288031548d625b015cfd36768877f473",
+  "preregistration": {
+    "code_commit": "d9e754795ea874c7335d9bbce9f2eef8b5553c1f",
+    "frozen_paths": [
+      "src",
+      "scripts/run_vault.py",
+      "scripts/vault_splits.py",
+      "scripts/make_splits.py",
+      "scripts/run_m7.py"
+    ]
+  }
+}

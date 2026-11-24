@@ -1,7 +1,7 @@
 {
   "name": "stage2_tcga4x4_pooled_fnir",
   "script": "figures/tables_stage2.py",
-  "git_commit": "4019c293413703710754026564871dcae983be34",
+  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
   "code_dirty": false,
   "inputs": {
     "results/m4a_stage2/rq2/pooled_fnir.csv": "c13ada84d9c2151887f1f9b4c6415008ba0ca4b64c4f14e6262365ff40ba1393"

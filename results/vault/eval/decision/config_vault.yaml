@@ -1,0 +1,226 @@
+title: "Vault evaluation (post-study addition, \xA715c v2.14; seeds 400-409)"
+phase: eval
+code_commit: d9e754795ea874c7335d9bbce9f2eef8b5553c1f
+encoders:
+- conch_v15
+- resnet50
+- uni2_h
+- virchow2
+primary_scores:
+  conch_v15: r1
+  resnet50: r3
+  uni2_h: r1
+  virchow2: r3
+candidates:
+  ctrl_r1r3:
+    type: single-encoder
+    definition: "\xBD [F(r1) + F(r3)]"
+  c_r1r3_lcs:
+    type: single-encoder
+    definition: "\u2153 [F(r1) + F(r3) + F(lcs_soft)], lcs_soft = [share_1 + share_2\
+      \ + share_3 + r3] / 4"
+  cmc:
+    type: multi-model
+    definition: "\xBD [F(cmc_soft4) + F(primary score)], cmc_soft4 = mean over the\
+      \ 4 encoders of the share of each encoder's own top-5 archive patients (same\
+      \ query, same archive) with diagnosis d\u0302 (d\u0302 = the base encoder's\
+      \ vote)"
+reference_scores:
+- tc
+layers:
+  conch_v15:
+  - 7
+  - 11
+  - 17
+  resnet50:
+  - 1
+  - 2
+  - 4
+  uni2_h:
+  - 7
+  - 11
+  - 17
+  virchow2:
+  - 10
+  - 15
+  - 23
+layer_root: features/layers
+layer_files_sha256:
+  conch_v15:
+    block8: f866550637325c2fa924fa635815f73438ad824bc690bfc9856d3e97660813e8
+    block12: b7af649ded37c9d7f6233ce7cbbef1a82590cd62e810c08cb9c0ac291232f3ac
+    block18: 9e0db13da788e65b0a4b7a90b43a16fc24734e920d81ace473dc8e0231c2ad9d
+  resnet50:
+    layer1: 74beb6a924b3958bad735943ee25c27e6dec861b2523136e7313b56b256c6399
+    layer2: 3c7cf83b36c5f901b53437ced92bff3d5d642b86e7d36126f8141663dd9e8906
+    layer4: 791ef72478c2feb503262c01e1aef508bb14a0f222630c2e292ec259d4bdecf3
+  uni2_h:
+    block8: d65f4707bfaf1b021624a4f7f8ad9dee633ff3528a33904ad5dc6a2f45db02ee
+    block12: cfbd37aff7ebbcd36fc9ae47168cd9692ae494d7192cc7b294989a77da470921
+    block18: cc1c538ee248836bb14eb51a22dc02032d8adb75a397f32145908848a3061a9d
+  virchow2:
+    block11: 48fdb2af38b590f1e53a2f7ba411c4bbdcfe31a6818815705be9dfdb46fda184
+    block16: c72bf5c73d0a5db38e379e87ac00885497a98aacbd569bd7e4bee716b2e3dacc
+    block24: 46ea2915491149144ef9c12e11e624e32e402385c634df1d536388b6e616579d
+unit: patient
+dataset: tcga
+splits_config: configs/vault_splits.yaml
+splits_dir: results/vault/splits
+levels:
+- far
+- near
+- very_near
+seeds:
+- 400
+- 401
+- 402
+- 403
+- 404
+- 405
+- 406
+- 407
+- 408
+- 409
+earlier_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 300
+- 301
+- 302
+- 303
+- 304
+- 305
+- 306
+- 307
+- 308
+- 309
+reference_splits_dirs:
+- results/splits_v23
+- results/m7/splits_dev
+- results/m7/splits_eval
+- explore/results/splits
+features_root: features
+similarity_block_patients: 32
+k: 5
+scores:
+- r1
+- r2
+- r3
+- tc
+- ctrl_r1r3
+- c_r1r3_lcs
+- cmc
+report_scores:
+- tc
+- ctrl_r1r3
+- c_r1r3_lcs
+- cmc
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules: []
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+out_dir: results/vault/eval
+decision:
+  primary:
+    name: primary
+    role: primary
+    candidates:
+    - ctrl_r1r3
+    - c_r1r3_lcs
+    reference: primary
+  secondary:
+  - name: a_lcs_vs_ctrl
+    role: secondary
+    candidates:
+    - c_r1r3_lcs
+    reference: ctrl_r1r3
+  - name: b_cmc_vs_primary
+    role: secondary
+    candidates:
+    - cmc
+    reference: primary
+  - name: c_cmc_vs_lcs
+    role: secondary
+    candidates:
+    - cmc
+    reference: c_r1r3_lcs
+  metric: aurc
+  certified_rule: risk_controlled
+  certified_alpha: 0.1
+  test_level: 0.05
+  ci_level: 0.95
+bootstrap:
+  n_boot: 1000
+  patient_seed: 2026
+  hospital_seed: 2027
+guarantee:
+  sites:
+  - seen
+  - unseen
+  pooling: both
+  candidates:
+  - ctrl_r1r3
+  - c_r1r3_lcs
+  - cmc
+  rules:
+  - risk_controlled
+  - handset
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+coverage_alphas:
+- 0.1
+- 0.2
+exploration_counts:
+  numbered_attempts: 45
+  scores: 50
+  sandbox_seeds: 300-309
+caveats:
+- post-study addition, chosen after 45 attempts / 50 scores on sandbox seeds 300-309
+  (selection effect)
+- the vault reuses PathoROB-TCGA patients in new splits (not an independent dataset);
+  M5 is the independent test
+- CMC needs all four encoders per query (about 4x extraction); c_r1r3_lcs needs three
+  stored layer embeddings
+- the sandbox gain of c_r1r3_lcs over ctrl_r1r3 was small at unseen sites

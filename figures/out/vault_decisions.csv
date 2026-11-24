@@ -1,0 +1,61 @@
+Family,Encoder,Level,Candidate vs reference,Better at seen sites,Better at unseen sites,Better (both)
+(a) LCS vs ctrl,CONCHv1.5,far,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,CONCHv1.5,near,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,CONCHv1.5,very_near,r₁+r₃+LCS vs ctrl r₁+r₃,no,no,no
+(a) LCS vs ctrl,ResNet-50,far,r₁+r₃+LCS vs ctrl r₁+r₃,no,no,no
+(a) LCS vs ctrl,ResNet-50,near,r₁+r₃+LCS vs ctrl r₁+r₃,no,no,no
+(a) LCS vs ctrl,ResNet-50,very_near,r₁+r₃+LCS vs ctrl r₁+r₃,no,no,no
+(a) LCS vs ctrl,UNI2-h,far,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,UNI2-h,near,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,UNI2-h,very_near,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,Virchow2,far,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,Virchow2,near,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(a) LCS vs ctrl,Virchow2,very_near,r₁+r₃+LCS vs ctrl r₁+r₃,yes,no,no
+(b) CMC vs primary,CONCHv1.5,far,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,CONCHv1.5,near,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,CONCHv1.5,very_near,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,ResNet-50,far,CMC (multi-model) vs r₃,yes,yes,yes
+(b) CMC vs primary,ResNet-50,near,CMC (multi-model) vs r₃,yes,yes,yes
+(b) CMC vs primary,ResNet-50,very_near,CMC (multi-model) vs r₃,yes,yes,yes
+(b) CMC vs primary,UNI2-h,far,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,UNI2-h,near,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,UNI2-h,very_near,CMC (multi-model) vs r₁,yes,yes,yes
+(b) CMC vs primary,Virchow2,far,CMC (multi-model) vs r₃,yes,yes,yes
+(b) CMC vs primary,Virchow2,near,CMC (multi-model) vs r₃,yes,yes,yes
+(b) CMC vs primary,Virchow2,very_near,CMC (multi-model) vs r₃,yes,yes,yes
+(c) CMC vs LCS,CONCHv1.5,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,CONCHv1.5,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,CONCHv1.5,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,ResNet-50,far,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
+(c) CMC vs LCS,ResNet-50,near,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
+(c) CMC vs LCS,ResNet-50,very_near,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
+(c) CMC vs LCS,UNI2-h,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,UNI2-h,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,UNI2-h,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,Virchow2,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+(c) CMC vs LCS,Virchow2,near,CMC (multi-model) vs r₁+r₃+LCS,no,yes,no
+(c) CMC vs LCS,Virchow2,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+primary,CONCHv1.5,far,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,CONCHv1.5,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
+primary,CONCHv1.5,near,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,CONCHv1.5,near,ctrl r₁+r₃ vs r₁,yes,yes,yes
+primary,CONCHv1.5,very_near,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,CONCHv1.5,very_near,ctrl r₁+r₃ vs r₁,yes,yes,yes
+primary,ResNet-50,far,r₁+r₃+LCS vs r₃,no,no,no
+primary,ResNet-50,far,ctrl r₁+r₃ vs r₃,no,no,no
+primary,ResNet-50,near,r₁+r₃+LCS vs r₃,no,no,no
+primary,ResNet-50,near,ctrl r₁+r₃ vs r₃,no,no,no
+primary,ResNet-50,very_near,r₁+r₃+LCS vs r₃,no,no,no
+primary,ResNet-50,very_near,ctrl r₁+r₃ vs r₃,no,no,no
+primary,UNI2-h,far,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,UNI2-h,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
+primary,UNI2-h,near,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,UNI2-h,near,ctrl r₁+r₃ vs r₁,no,no,no
+primary,UNI2-h,very_near,r₁+r₃+LCS vs r₁,yes,yes,yes
+primary,UNI2-h,very_near,ctrl r₁+r₃ vs r₁,no,no,no
+primary,Virchow2,far,r₁+r₃+LCS vs r₃,yes,yes,yes
+primary,Virchow2,far,ctrl r₁+r₃ vs r₃,yes,yes,yes
+primary,Virchow2,near,r₁+r₃+LCS vs r₃,yes,yes,yes
+primary,Virchow2,near,ctrl r₁+r₃ vs r₃,yes,yes,yes
+primary,Virchow2,very_near,r₁+r₃+LCS vs r₃,yes,yes,yes
+primary,Virchow2,very_near,ctrl r₁+r₃ vs r₃,yes,yes,yes

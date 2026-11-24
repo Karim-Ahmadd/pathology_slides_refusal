@@ -1,0 +1,10 @@
+{
+  "run_id": "sandbox_check",
+  "git_commit": "a89d8575be722818c22d7d8d2be2ae6ffae5d08e",
+  "git_dirty": false,
+  "code_sha256": "e9cb3d609ed4742633a7588938c7b818b3009ebfe3bb2189a31ea5224e51f6d8",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-11-24T00:15:53+00:00",
+  "host": "00b9e478ec05",
+  "python": "3.11.10"
+}
