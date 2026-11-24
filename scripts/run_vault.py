@@ -47,8 +47,8 @@ def prepare(cfg: dict) -> dict:
     return cfg
 
 
-FROZEN_CODE = ["src", "scripts/run_vault.py", "scripts/vault_splits.py", "scripts/make_splits.py", "scripts/run_m7.py",
-               "configs/vault_splits.yaml"]
+# the implementation pinned by code_commit (the vault configs are the pre-registration itself, committed after it)
+FROZEN_CODE = ["src", "scripts/run_vault.py", "scripts/vault_splits.py", "scripts/make_splits.py", "scripts/run_m7.py"]
 
 
 def check_preregistration(cfg: dict) -> dict:
