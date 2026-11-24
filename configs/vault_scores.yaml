@@ -1,0 +1,139 @@
+# VAULT PRE-REGISTRATION (methodology v2.14 §15c; post-study addition promoted from the exploration track).
+# Committed on its own, BEFORE any vault split is drawn. The vault is evaluated ONCE (make vault-eval):
+#   scripts/vault_splits.py      draws seeds 400-409 with configs/vault_splits.yaml (clean tree; seeds asserted new)
+#   scripts/run_vault.py         all four encoders, seen and unseen sites (clean tree; layer fingerprints verified)
+#   scripts/vault_decide.py      primary and secondary decisions (below)
+#   figures/table_vault.py       tables, figures and the guarantee check, labelled "post-study addition (§15c)"
+# The candidates were chosen on sandbox seeds 300-309 after 45 numbered attempts / 50 scores (explore/LOG.md; X1 and X2
+# summaries); the PI fixed the final set in v2.14 (prompts/next.md V1, decisions E1-E3). Exploration is closed.
+# Study implementation: src/refusal/vault_scores.py, vault_pipeline.py, layer_features.py (moved from explore/,
+# unchanged in behaviour; scripts/vault_sandbox_check.py reproduces the sandbox values on 2 sandbox splits).
+title: Vault evaluation (post-study addition, §15c v2.14; seeds 400-409)
+phase: eval
+code_commit: edbbf1d5821a6653e53460e091db6b131de64e4e   # the implementation (run_vault.py asserts no change to it since)
+
+encoders: [conch_v15, resnet50, uni2_h, virchow2]
+primary_scores: {conch_v15: r1, resnet50: r3, uni2_h: r1, virchow2: r3}   # §5 v2.4 rule (= configs/m4b_stage3.yaml)
+
+# --- candidates (definitions frozen; no free parameters) -------------------------------------------------------------
+# Query patient Q of base encoder e; d̂ = e's study vote (top-5 patient majority vote, §3a / §5), unchanged, so a
+# candidate never changes which answers are errors; r1, r3 = e's study scores (§5). F_x = weak empirical CDF
+# #{v <= x} / #{v} over the split's archive leave-one-patient-out values of the same quantity (same encoder, same split).
+candidates:
+  ctrl_r1r3:                             # primary candidate, single encoder (§15c v2.12; X1 LOG #25)
+    type: single-encoder
+    definition: "½ [F(r1) + F(r3)]"
+  c_r1r3_lcs:                            # primary candidate, single encoder (§15c v2.14; X2 LOG #38;
+    type: single-encoder                 # explore/PROMOTION_LCS.md)
+    definition: "⅓ [F(r1) + F(r3) + F(lcs_soft)], lcs_soft = [share_1 + share_2 + share_3 + r3] / 4"
+    # share_L = share of the top-5 archive patients retrieved with layer L's embeddings that have diagnosis d̂;
+    # retrieval exactly as the study's (§3b patient similarity = median over Q's tiles of the best cosine to any tile
+    # of the archive patient, L2-normalised tile embeddings; top-5, ties to the lowest archive column; archive patients
+    # leave-one-patient-out). Layer embeddings come from the same frozen encoder and forward pass as the study embedding.
+  cmc:                                   # secondary candidate, MULTI-MODEL (§15c v2.12-v2.13; X1; explore/PROMOTION_CMC.md)
+    type: multi-model
+    definition: "½ [F(cmc_soft4) + F(primary score)], cmc_soft4 = mean over the 4 encoders of the share of each
+      encoder's own top-5 archive patients (same query, same archive) with diagnosis d̂ (d̂ = the base encoder's vote)"
+reference_scores: [tc]                   # tile consensus (M7), reported for reference; not compared
+# layers of c_r1r3_lcs: 0-based transformer block indices (ViTs: block output -> the ViT's final LayerNorm ->
+# concat(CLS, mean of patch tokens), register tokens skipped); ResNet-50: timm features_only indices (global-average-
+# pooled layer1, layer2, layer4; the study embedding is pooled layer3). Depths ~1/3, 1/2, 3/4, fixed before any result.
+layers:
+  conch_v15: [7, 11, 17]                 # of 24 blocks (CONCHv1.5 trunk), 2048-d
+  resnet50: [1, 2, 4]                    # 256 / 512 / 2048-d
+  uni2_h: [7, 11, 17]                    # of 24 blocks, 3072-d
+  virchow2: [10, 15, 23]                 # of 32 blocks, 2560-d
+layer_root: features/layers              # features/layers/<encoder>/tcga/<layer>.npy + fingerprint.json (git-ignored)
+layer_files_sha256:                      # the exact layer files used (asserted by run_vault.py)
+  conch_v15:
+    block8: f866550637325c2fa924fa635815f73438ad824bc690bfc9856d3e97660813e8
+    block12: b7af649ded37c9d7f6233ce7cbbef1a82590cd62e810c08cb9c0ac291232f3ac
+    block18: 9e0db13da788e65b0a4b7a90b43a16fc24734e920d81ace473dc8e0231c2ad9d
+  resnet50:
+    layer1: 74beb6a924b3958bad735943ee25c27e6dec861b2523136e7313b56b256c6399
+    layer2: 3c7cf83b36c5f901b53437ced92bff3d5d642b86e7d36126f8141663dd9e8906
+    layer4: 791ef72478c2feb503262c01e1aef508bb14a0f222630c2e292ec259d4bdecf3
+  uni2_h:
+    block8: d65f4707bfaf1b021624a4f7f8ad9dee633ff3528a33904ad5dc6a2f45db02ee
+    block12: cfbd37aff7ebbcd36fc9ae47168cd9692ae494d7192cc7b294989a77da470921
+    block18: cc1c538ee248836bb14eb51a22dc02032d8adb75a397f32145908848a3061a9d
+  virchow2:
+    block11: 48fdb2af38b590f1e53a2f7ba411c4bbdcfe31a6818815705be9dfdb46fda184
+    block16: c72bf5c73d0a5db38e379e87ac00885497a98aacbd569bd7e4bee716b2e3dacc
+    block24: 46ea2915491149144ef9c12e11e624e32e402385c634df1d536388b6e616579d
+
+# --- run (scripts/run_vault.py) -------------------------------------------------------------------------------------
+unit: patient
+dataset: tcga
+splits_config: configs/vault_splits.yaml
+splits_dir: results/vault/splits
+levels: [far, near, very_near]
+seeds: [400, 401, 402, 403, 404, 405, 406, 407, 408, 409]
+earlier_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9,              # M2b / M4 study splits
+                100, 101, 102, 103, 104, 105, 106, 107, 108, 109,   # M7 development
+                200, 201, 202, 203, 204, 205, 206, 207, 208, 209,   # M7 evaluation
+                300, 301, 302, 303, 304, 305, 306, 307, 308, 309]   # exploration sandbox
+reference_splits_dirs: [results/splits_v23, results/m7/splits_dev, results/m7/splits_eval, explore/results/splits]
+features_root: features
+similarity_block_patients: 32
+k: 5                                     # top-5 archive patients; d̂ = ordinary top-5 majority vote
+scores: [r1, r2, r3, tc, ctrl_r1r3, c_r1r3_lcs, cmc]   # each with its own label-free grid and thresholds
+report_scores: [tc, ctrl_r1r3, c_r1r3_lcs, cmc]        # + the primary score, in the decision's score table
+thresholds:                              # §6, unchanged
+  grid_points: 100                       # quantiles of the score's archive leave-one-patient-out values, plus -inf
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10               # v2.3 §6 step 4
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: []
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95
+out_dir: results/vault/eval
+
+# --- decision rule (§15c = §15b step 5 with C1; scripts/vault_decide.py, statistics of scripts/m7_decide.py) -------
+decision:
+  # Per encoder × level × site (seen = Group A test, unseen = Group B), candidate vs reference on the same queries.
+  # AURC part: per-seed ΔAURC = AURC(candidate) − AURC(reference), raw AURC. Passes if the mean over the 10 seeds is
+  #   < 0 AND the Holm-adjusted Wilcoxon p < test_level AND the Holm-adjusted bootstrap p < test_level.
+  #   Wilcoxon: scipy.stats.wilcoxon on the per-seed differences, defaults (two-sided); p = 1 if all differences are 0.
+  #   Bootstrap p: refusal.metrics.bootstrap_p_two_sided on the replicates of the mean ΔAURC (THIS p decides; the 95%
+  #   percentile CI is descriptive). Holm: over the candidates of the family within encoder × level × site.
+  # Certified part (C1): counted seeds of the risk-controlled rule at certified_alpha; candidate strictly more than the
+  #   reference. Seen: certified on the Group A calibration set. Unseen: certified AND the frozen threshold answers >= 1
+  #   Group B patient with test risk <= certified_alpha. An exact sign test on the discordant seeds is descriptive.
+  # Better at a site = AURC part AND certified part; BETTER = better at seen AND at unseen sites.
+  # No correction across the 4 encoders × 3 levels (post-study addition, reported per cell).
+  primary:
+    name: primary
+    role: primary
+    candidates: [ctrl_r1r3, c_r1r3_lcs]
+    reference: primary                   # the encoder's primary score
+  secondary:                             # pre-specified, same rule, reported separately; each a family of one
+    - {name: a_lcs_vs_ctrl, role: secondary, candidates: [c_r1r3_lcs], reference: ctrl_r1r3}  # layer consensus beyond r1+r3?
+    - {name: b_cmc_vs_primary, role: secondary, candidates: [cmc], reference: primary}
+    - {name: c_cmc_vs_lcs, role: secondary, candidates: [cmc], reference: c_r1r3_lcs}         # 4 encoders beyond one?
+  metric: aurc
+  certified_rule: risk_controlled
+  certified_alpha: 0.10
+  test_level: 0.05
+  ci_level: 0.95
+bootstrap:                               # v2.6: patient bootstrap at seen sites, hospital-cluster at unseen sites
+  n_boot: 1000
+  patient_seed: 2026                     # Poisson(1) per patient, shared by every split, score and encoder
+  hospital_seed: 2027                    # Poisson(1) per Group B hospital (sorted names) x the patient count
+guarantee:                               # RQ1 guarantee check (v2.8 pooled; v2.9 patient-cluster CI decides; C4)
+  sites: [seen, unseen]                  # seen: the check (exchangeable calibration); unseen: descriptive (C1 context)
+  pooling: both                          # per candidate (runs = seeds × levels) AND pooled over the three candidates
+  candidates: [ctrl_r1r3, c_r1r3_lcs, cmc]
+  rules: [risk_controlled, handset]
+  alphas: [0.05, 0.10, 0.20]
+coverage_alphas: [0.10, 0.20]            # reported: mean test coverage of the risk-controlled threshold
+
+exploration_counts: {numbered_attempts: 45, scores: 50, sandbox_seeds: "300-309"}   # explore/LOG.md "Count after X2"
+
+# --- caveats stated with every vault result (§15c)------------------------------------------------------------------
+caveats:
+  - post-study addition, chosen after 45 attempts / 50 scores on sandbox seeds 300-309 (selection effect)
+  - the vault reuses PathoROB-TCGA patients in new splits (not an independent dataset); M5 is the independent test
+  - CMC needs all four encoders per query (about 4x extraction); c_r1r3_lcs needs three stored layer embeddings
+  - the sandbox gain of c_r1r3_lcs over ctrl_r1r3 was small at unseen sites

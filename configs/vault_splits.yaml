@@ -1,0 +1,19 @@
+# VAULT splits (methodology v2.14 §15c; part of the vault pre-registration with configs/vault_scores.yaml): the SAME v2.3
+# generator and parameters as configs/m2b_splits.yaml and configs/m7_eval_splits.yaml, fresh seeds 400-409. Drawn ONCE, after
+# the pre-registration commit, by scripts/vault_splits.py (clean tree; seeds asserted new; no split equal to an earlier one).
+dataset: tcga
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+difficulty: v2.3
+seeds: [400, 401, 402, 403, 404, 405, 406, 407, 408, 409]
+levels: [far, near, very_near]
+b_patient_share: 0.15                  # accepted as pre-registered (M2b decision 3)
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60       # v2.3 §8 (M2b decision 4)
+nomatch_patient_share: [0.20, 0.32]    # accepted as pre-registered (M2b decision 3)
+match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+max_attempts: 200                      # held-out redraws per Group B draw
+max_group_b_attempts: 20               # if some level of a seed has no valid held-out set, Group B of the whole seed
+                                       # (all levels) is redrawn, so levels of a seed stay paired (v2.3 §8 minimum)
+out_dir: results/vault/splits
