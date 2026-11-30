@@ -1,0 +1,296 @@
+"""vast.ai control for M5 (methodology §17 "Compute"). Runs INSIDE the pathorefusal-vast container (cloud/vast.sh,
+cloud/ssh.sh, cloud/guard.sh start it). Keys come from /secrets (read-only mount of the git-ignored .secrets/) and are
+copied by cloud/in_container.sh into the container's own home with mode 600; nothing here prints a key, a token or a
+host key.
+
+Rental rule: cloud/rule.yaml. ``create`` refuses unless the rule is approved (approved: true, set only after the PI's
+OK in the chat) and the offer satisfies it. ``search`` is read-only (no rental).
+
+    python cloud/vastctl.py search [--limit 15] [--json out.json]
+    python cloud/vastctl.py create OFFER_ID --job NAME
+    python cloud/vastctl.py show | credit | sshinfo | destroy --yes
+    python cloud/vastctl.py ssh CMD... | push | pull | token | run JOB | status
+    python cloud/vastctl.py guard-tick
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO = Path("/repo")
+STATE = REPO / "cloud" / "state"                      # git-ignored: instance.json, known_hosts, guard.json, guard.log
+RULE = REPO / "cloud" / "rule.yaml"
+KEY = Path.home() / ".ssh" / "id_vast"
+REMOTE = "/workspace/m5"                              # code + jobs; results in REMOTE/out, status in REMOTE/status
+LOCAL_OUT = REPO / "results" / "m5" / "remote"        # results copied home (small files only)
+PUSH = ["src", "scripts", "configs", "cloud/jobs", "requirements.txt", "requirements-nodeps.txt"]
+
+
+def now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def log(msg: str) -> None:
+    line = f"{now().isoformat(timespec='seconds')} {msg}"
+    print(line, flush=True)
+    STATE.mkdir(parents=True, exist_ok=True)
+    with open(STATE / "guard.log", "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def vast(*args: str, raw: bool = True):
+    out = subprocess.run(["vastai", *args, *(["--raw"] if raw else [])], capture_output=True, text=True)
+    if out.returncode != 0:
+        raise SystemExit(f"vastai {args[0]} {args[1] if len(args) > 1 else ''} failed (exit {out.returncode})")
+    return json.loads(out.stdout) if raw else out.stdout
+
+
+def rule() -> dict:
+    return yaml.safe_load(RULE.read_text(encoding="utf-8"))
+
+
+def query(r: dict) -> str:
+    m = r["machine"]
+    return (f"gpu_ram>={m['min_gpu_ram_gb']} disk_space>={m['min_disk_gb']} dph_total<={m['max_dph']} "
+            f"reliability>={m['min_reliability']} direct_port_count>=1 inet_down>={m['min_inet_down_mbps']} "
+            f"cuda_vers>={m['min_cuda']} inet_down_cost<={m['max_inet_down_cost_per_gb']} "
+            f"cpu_cores_effective>={m['min_cpu_cores']} cpu_ram>={m['min_cpu_ram_gb']} "
+            f"num_gpus=1 rentable=true verified=true")
+
+
+FIELDS = ["id", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_space", "dph_total", "storage_cost",
+          "inet_down", "inet_up", "inet_down_cost", "inet_up_cost", "reliability", "cuda_max_good", "geolocation"]
+
+
+def cmd_search(a) -> None:
+    offers = vast("search", "offers", query(rule()), "-o", "dph_total")
+    rows = [{k: o.get(k) for k in FIELDS} for o in offers[: a.limit]]
+    for o in rows:                                     # GB from MB where the API reports MB
+        o["gpu_ram"] = round((o["gpu_ram"] or 0) / 1024, 1)
+        o["cpu_ram"] = round((o["cpu_ram"] or 0) / 1024, 1)
+    print(f"{len(offers)} offers match the rule query: {query(rule())}")
+    for o in rows:
+        print(" | ".join(f"{k}={o[k]:.3f}" if isinstance(o[k], float) else f"{k}={o[k]}" for k in FIELDS))
+    if a.json:
+        Path(a.json).write_text(json.dumps({"retrieved_utc": now().isoformat(), "query": query(rule()),
+                                            "n_offers": len(offers), "offers": rows}, indent=1), encoding="utf-8")
+
+
+def state() -> dict:
+    p = STATE / "instance.json"
+    if not p.is_file():
+        raise SystemExit("no instance in cloud/state/instance.json")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def cmd_create(a) -> None:
+    r = rule()
+    assert r.get("approved") is True, "the rental rule in cloud/rule.yaml is not approved by the PI"
+    assert not (STATE / "instance.json").is_file(), "an instance is already recorded; destroy it first"
+    offers = vast("search", "offers", f"id={a.offer_id} " + query(r))
+    assert len(offers) == 1, "the offer does not satisfy the approved rule (or is gone)"
+    m = r["machine"]
+    res = vast("create", "instance", str(a.offer_id), "--image", m["image"], "--disk", str(m["min_disk_gb"]),
+               "--ssh", "--direct", "--label", f"pathorefusal-{a.job}")
+    iid = res.get("new_contract")
+    assert iid, "no instance id returned"
+    STATE.mkdir(parents=True, exist_ok=True)
+    st = {"instance_id": int(iid), "offer_id": int(a.offer_id), "job": a.job, "created_utc": now().isoformat(),
+          "dph_at_create": offers[0]["dph_total"], "time_limit_h": r["limits"][a.job]["time_limit_h"],
+          "cost_cap_usd": r["limits"][a.job]["cost_cap_usd"], "credit_floor_usd": r["limits"]["credit_floor_usd"]}
+    (STATE / "instance.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
+    log(f"created instance {iid} (offer {a.offer_id}, ${offers[0]['dph_total']:.3f}/h, job {a.job})")
+
+
+def info(iid: int) -> dict:
+    return vast("show", "instance", str(iid))
+
+
+def cmd_show(a) -> None:
+    i = info(state()["instance_id"])
+    keep = ["id", "actual_status", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_space",
+            "dph_total", "cuda_max_good", "driver_version", "public_ipaddr", "geolocation", "image_uuid"]
+    print(json.dumps({k: i.get(k) for k in keep}, indent=1))
+
+
+def credit() -> float:
+    return float(vast("show", "user").get("credit", 0.0))
+
+
+def cmd_credit(a) -> None:
+    print(f"credit ${credit():.2f}")
+
+
+def sshinfo(iid: int) -> tuple[str, int]:
+    """Direct IP and port (not the vast relay): ports['22/tcp'][0]['HostPort'] on public_ipaddr."""
+    i = info(iid)
+    port = int(i["ports"]["22/tcp"][0]["HostPort"])
+    return i["public_ipaddr"].strip(), port
+
+
+def ssh_base(iid: int) -> list[str]:
+    ip, port = sshinfo(iid)
+    return ["ssh", "-i", str(KEY), "-p", str(port), "-o", "BatchMode=yes", "-o", "LogLevel=ERROR",
+            "-o", "StrictHostKeyChecking=accept-new", "-o", f"UserKnownHostsFile={STATE / 'known_hosts'}",
+            "-o", "ConnectTimeout=20", f"root@{ip}"]
+
+
+def ssh(iid: int, cmd: str, check: bool = True, **kw) -> subprocess.CompletedProcess:
+    return subprocess.run(ssh_base(iid) + [cmd], text=True, check=check, **kw)
+
+
+def rsync(iid: int, src: str, dst: str, extra: list[str] | None = None) -> None:
+    b = ssh_base(iid)
+    e = " ".join(shlex.quote(x) for x in b[:-1])
+    subprocess.run(["rsync", "-az", "--partial", "-e", e, *(extra or []), src.replace("REMOTE:", b[-1] + ":"),
+                    dst.replace("REMOTE:", b[-1] + ":")], check=True)
+
+
+def cmd_push(a) -> None:
+    iid = state()["instance_id"]
+    ssh(iid, f"mkdir -p {REMOTE}/out {REMOTE}/cloud")
+    for p in PUSH:
+        rsync(iid, str(REPO / p) + ("/" if (REPO / p).is_dir() else ""), f"REMOTE:{REMOTE}/{p}" if
+              (REPO / p).is_dir() else f"REMOTE:{REMOTE}/", ["--delete"] if (REPO / p).is_dir() else [])
+    log(f"pushed code to instance {iid}")
+
+
+def cmd_token(a) -> None:
+    """Stream the read-only, fine-grained HF token to the machine (mode 600, tmpfs-like path); never echoed."""
+    iid = state()["instance_id"]
+    tok = Path("/secrets/hf_token_m5")
+    assert tok.is_file(), "missing .secrets/hf_token_m5"
+    with open(tok, "rb") as f:
+        subprocess.run(ssh_base(iid) + ["umask 077; mkdir -p /root/.m5 && cat > /root/.m5/hf_token"], stdin=f,
+                       check=True)
+    log(f"token placed on instance {iid}")
+
+
+def cmd_run(a) -> None:
+    iid = state()["instance_id"]
+    ssh(iid, f"mkdir -p {REMOTE}/logs && echo RUNNING > {REMOTE}/status && cd {REMOTE} && "
+             f"nohup bash cloud/jobs/run_job.sh {shlex.quote(a.job)} > {REMOTE}/logs/{a.job}.log 2>&1 < /dev/null &")
+    log(f"started job {a.job} on instance {iid}")
+
+
+def remote_counts(iid: int) -> tuple[int, int]:
+    out = ssh(iid, f"cd {REMOTE}/out && find . -type f | wc -l && find . -type f -printf '%s\\n' | "
+                   "awk '{s+=$1} END {print s+0}'", capture_output=True).stdout.split()
+    return int(out[0]), int(out[1])
+
+
+def local_counts() -> tuple[int, int]:
+    files = [p for p in LOCAL_OUT.rglob("*") if p.is_file()] if LOCAL_OUT.is_dir() else []
+    return len(files), sum(p.stat().st_size for p in files)
+
+
+def pull(iid: int) -> None:
+    LOCAL_OUT.mkdir(parents=True, exist_ok=True)
+    rsync(iid, f"REMOTE:{REMOTE}/out/", str(LOCAL_OUT) + "/")
+
+
+def cmd_pull(a) -> None:
+    iid = state()["instance_id"]
+    pull(iid)
+    log(f"pulled results: remote {remote_counts(iid)}, local {local_counts()} (files, bytes)")
+
+
+def remote_status(iid: int) -> str:
+    r = ssh(iid, f"cat {REMOTE}/status 2>/dev/null || echo NONE", capture_output=True, check=False)
+    return (r.stdout or "UNREACHABLE").strip().split()[0] if r.returncode == 0 else "UNREACHABLE"
+
+
+def cmd_status(a) -> None:
+    iid = state()["instance_id"]
+    print(remote_status(iid), remote_counts(iid))
+
+
+def cmd_ssh(a) -> None:
+    ssh(state()["instance_id"], " ".join(a.cmd))
+
+
+def destroy(iid: int, why: str) -> None:
+    vast("destroy", "instance", str(iid), raw=False)
+    log(f"DESTROYED instance {iid}: {why}")
+    (STATE / "instance.json").rename(STATE / f"instance_{iid}_destroyed.json")
+
+
+def cmd_destroy(a) -> None:
+    assert a.yes, "pass --yes"
+    destroy(state()["instance_id"], "manual")
+
+
+def cmd_guard_tick(a) -> None:
+    """One guard tick (every 5 min on the PI's PC): hourly copy home; destroy when the job is DONE/FAILED and the
+    copied counts match, or at the time limit / cost cap / credit floor (after a last copy attempt)."""
+    if not (STATE / "instance.json").is_file():
+        return
+    st = state()
+    iid = st["instance_id"]
+    g_path = STATE / "guard.json"
+    g = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
+    hours = (now() - dt.datetime.fromisoformat(st["created_utc"])).total_seconds() / 3600
+    spent = hours * float(st["dph_at_create"])
+    try:
+        cr = credit()
+    except SystemExit:
+        cr = float("nan")
+    status = remote_status(iid)
+    log(f"tick: instance {iid} status {status}, {hours:.2f} h, ~${spent:.2f} spent, credit ${cr:.2f}")
+    limit = []
+    if hours >= st["time_limit_h"]:
+        limit.append(f"time limit {st['time_limit_h']} h")
+    if spent >= st["cost_cap_usd"]:
+        limit.append(f"cost cap ${st['cost_cap_usd']}")
+    if cr == cr and cr <= st["credit_floor_usd"]:
+        limit.append(f"credit floor ${st['credit_floor_usd']}")
+    last = g.get("last_pull_utc")
+    due = last is None or (now() - dt.datetime.fromisoformat(last)).total_seconds() >= 3600
+    if status != "UNREACHABLE" and (due or status in ("DONE", "FAILED") or limit):
+        try:
+            pull(iid)
+            g["last_pull_utc"] = now().isoformat()
+            g_path.write_text(json.dumps(g), encoding="utf-8")
+            log(f"copied home: local {local_counts()} (files, bytes)")
+        except subprocess.CalledProcessError:
+            log("copy failed")
+    if limit:
+        destroy(iid, "limit reached: " + ", ".join(limit))
+        return
+    if status in ("DONE", "FAILED"):
+        rc, lc = remote_counts(iid), local_counts()
+        if rc == lc:
+            destroy(iid, f"job {status}; copied counts match {lc}")
+        else:
+            log(f"job {status} but counts differ (remote {rc}, local {lc}); not destroyed, retry next tick")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    s = sp.add_parser("search"); s.add_argument("--limit", type=int, default=15); s.add_argument("--json")
+    s.set_defaults(f=cmd_search)
+    s = sp.add_parser("create"); s.add_argument("offer_id", type=int); s.add_argument("--job", required=True)
+    s.set_defaults(f=cmd_create)
+    for name, f in (("show", cmd_show), ("credit", cmd_credit), ("push", cmd_push), ("pull", cmd_pull),
+                    ("token", cmd_token), ("status", cmd_status), ("guard-tick", cmd_guard_tick)):
+        sp.add_parser(name).set_defaults(f=f)
+    s = sp.add_parser("sshinfo"); s.set_defaults(f=lambda a: print(*sshinfo(state()["instance_id"])))
+    s = sp.add_parser("run"); s.add_argument("job"); s.set_defaults(f=cmd_run)
+    s = sp.add_parser("ssh"); s.add_argument("cmd", nargs="+"); s.set_defaults(f=cmd_ssh)
+    s = sp.add_parser("destroy"); s.add_argument("--yes", action="store_true"); s.set_defaults(f=cmd_destroy)
+    a = ap.parse_args()
+    a.f(a)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

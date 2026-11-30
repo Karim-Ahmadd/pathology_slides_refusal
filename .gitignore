@@ -30,3 +30,8 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# cloud keys (M5): API key, SSH key, read-only HF token; never committed
+.secrets/
+# cloud run state and logs (instance ids, known_hosts, guard logs)
+cloud/state/

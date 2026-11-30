@@ -1,0 +1,19 @@
+# M5 rental rule (methodology §17 "Compute"). PROPOSAL until the PI approves it in the chat; cloud/vastctl.py create
+# refuses while approved is false and checks every offer against `machine` before renting.
+approved: false
+approved_note: null                      # e.g. "PI OK in chat 2026-12-xx: rule as below"
+machine:
+  min_gpu_ram_gb: 24
+  min_disk_gb: 300                       # streaming batches: slides are deleted after encoding
+  max_dph: 0.60                          # $/h, GPU + storage, as vast reports dph_total
+  min_reliability: 0.98
+  min_inet_down_mbps: 500                # GDC download speed
+  max_inet_down_cost_per_gb: 0.006      # ~1.3 TB of slides come IN: $/GB inbound, as vast reports inet_down_cost
+  min_cpu_cores: 12                      # tissue mask, tiling and colour histograms are CPU work
+  min_cpu_ram_gb: 32
+  min_cuda: 12.4                         # the study image: CUDA 12.4 runtime
+  image: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755
+limits:                                  # from cloud/estimate.py (results/m5/cost/estimate_phase1.csv)
+  credit_floor_usd: 3                    # the guard destroys the machine at or below this credit
+  smoke: {time_limit_h: 4, cost_cap_usd: 3}     # estimate: 0.8 h / $0.35 expected, 1.7 h / $1.00 high
+  full: {time_limit_h: 40, cost_cap_usd: 30}    # estimate: 10.9 h / $7.86 expected, 33.6 h / $26.71 high

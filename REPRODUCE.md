@@ -692,3 +692,32 @@ make figures
 Tolerance: exact on the committed per-query files (deterministic CPU computation; bootstrap seeds 2026 / 2027, 1000
 replicates). Per-query scores must be read with `float_precision="round_trip"` (pandas' default parser can merge
 floats that differ in the last bit and so create ties in the rank-averaged scores).
+
+## M5: TCGA whole-slide track (methodology v2.16 §17) — Phases 0-1 (local, metadata only)
+Pre-registered in `configs/m5.yaml` with the selection list (`results/m5/selection/`), before any slide or feature was
+downloaded. Phases 2-4 (rented GPU) follow after the PI's approval of the rental rule.
+
+### Phase 0: cloud tooling (`cloud/`, see `cloud/README.md`)
+A replicator uses their own vast.ai account: put `.secrets/vast_api_key`, `.secrets/vast_ssh` (public half in the
+vast.ai account) and a read-only fine-grained `.secrets/hf_token_m5` in the repo (git-ignored), then
+```bash
+cloud/vast.sh search --limit 25 --json results/m5/cost/offers_<date>.json    # read-only price check
+docker run --rm -v "$PWD:/workspace" -w /workspace pathorefusal:0.3.0     python cloud/estimate.py --offers results/m5/cost/offers_<date>.json --out results/m5/cost/estimate_phase1.csv
+```
+Set `approved: true` in `cloud/rule.yaml` only for a rule you accept; `cloud/vast.sh create` refuses otherwise.
+
+### Phase 1: selection (CPU, ~1 min; GDC metadata only)
+```bash
+docker run --rm -v "$PWD:/workspace" -w /workspace pathorefusal:0.3.0 python scripts/m5_select.py --offline
+# live GDC query instead of the committed snapshot: drop --offline (GDC Data Release 46.0 was used)
+```
+
+| Check | Expected |
+|---|---|
+| `results/m5/selection/selection.json` | 9,859 open DX files, 8,483 patients, 2,022 in PathoROB-TCGA (removed), 6,461 new, **1,260 selected** (60 x 21), 94 hospitals, 1,289 GB |
+| `selected_csv_sha256` | `f6528ac24d78f3de36d07509bbfc0f83506652f1994060678f5d1f76456bff96` (identical offline and at the pre-registration commit) |
+| TSS table | `configs/tcga_tss_codes.csv`, 830 codes, SHA-256 pinned in `configs/m5.yaml` |
+| `make test` | includes `tests/test_m5_select.py` (4 tests) |
+
+Tolerance: exact (fixed seed 5000; the GDC response is committed).
+
