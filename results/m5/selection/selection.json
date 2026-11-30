@@ -6,7 +6,6 @@
   "new_patients": 6461,
   "selected": 1260,
   "trident_revision": "3e42c35a170e01820943b36c06701eeec925c147",
-  "trident_tcga_files": 9882,
   "selected_in_trident": 1177,
   "selected_missing_by_label": {
     "Brain_Lower_Grade_Glioma": 4,
@@ -23,8 +22,8 @@
     "Uterine_Corpus_Endometrial_Carcinoma": 3
   },
   "gdc_release": {
-    "data_release": "Data Release 46.0 - August 10, 2026",
-    "api_tag": "8.5.0"
+    "api_tag": "8.5.0",
+    "data_release": "Data Release 46.0 - August 10, 2026"
   },
   "selected_bytes": 1289355849843,
   "diagnoses": 21,
