@@ -6,6 +6,8 @@
 > This file is the single source of truth for the experiments. Code must follow it. If something here is unclear or seems wrong, stop and ask instead of improvising.
 
 **Version history**
+- v2.16 (Nov 2026): **M5 design fixed (§17) before any M5 slide, feature or result is downloaded or seen**: independent TCGA patients (not in PathoROB-TCGA), a Yottixel mosaic track with all four tile encoders and their layers (from raw slides, on a rented GPU), and a TITAN track (TITAN run on pre-extracted CONCHv1.5 features, checked against the official TITAN embeddings). Confirmatory family as in v2.15; TITAN layer consensus is a pre-specified extension.
+- v2.15 (Nov 2026): after the vault (V1, `reports/V1_vault.md`); no result changed. Reporting decisions: **(1)** the paper recommends **ctrl_r1r3 as the free default** single-encoder score (passes the primary rule in 7/12 cells, certified seed-cells 32 → 94) and **c_r1r3_lcs as the stronger option** at extra storage cost (9/12 cells, 126), stating that its extra gain over ctrl_r1r3 is significant at seen sites but not at unseen sites (secondary (a), 0/12); **(2)** CMC is presented as a remedy for weak encoders only (secondary (c): better than c_r1r3_lcs only for ResNet-50); **(3)** M5's confirmatory family becomes TC (M7 D3), ctrl_r1r3 and c_r1r3_lcs, each vs the encoder's primary score, Holm over the three, wherever the slide track allows them. The one amendment of the vault pre-registration before the draw (`a7d2881`, code_commit pointer only) is disclosed.
 - v2.14 (Nov 2026): after exploration round X2 (`explore/X2_summary.md`; 45 attempts / 50 scores in total), **before any vault split exists. Final promoted set, exploration closed for this study:** single-encoder candidates **ctrl_r1r3** and **c_r1r3_lcs** (layer consensus with r₁ and r₃, frozen as in `explore/PROMOTION_LCS.md`), compared with the primary score with Holm over these two; secondary, pre-specified: c_r1r3_lcs vs ctrl_r1r3, and CMC (multi-model) vs the primary score and vs the better single-encoder candidate. Not promoted: c_r1r3_tsc (between the two, adds a Holm penalty), single-encoder judges, ITC (CONCH v1 not better than ctrl_r1r3 for the foundation models).
 - v2.13 (Nov 2026): before any vault split exists. **Single-encoder methods come first:** a method that needs four encoders per query cannot be used by a study or hospital running one model. §15c therefore makes the **single-encoder** candidate primary (ctrl_r1r3, or a single-encoder winner of round X2) and CMC a **secondary, multi-model** analysis. Round X2 adds single-encoder consensus ideas before the vault is opened; after X2 the PI decides the final promoted set (the vault is still opened once).
 - v2.12 (Nov 2026): after exploration round X1 (`explore/X1_summary.md`; 25 attempts / 30 scores on sandbox seeds 300–309), **before any vault split exists**. **Promoted to a post-study evaluation (§15c):** cross-model consensus **CMC** (frozen as in `explore/PROMOTION_CMC.md`) and the free control **r₁+r₃ rank average** (`ctrl_r1r3`), which also serves as CMC's baseline. Not promoted: LRJ (same evidence through a fitted model; at most one cross-model score), SST (no gain over its no-perturbation control). ITC gets one more sandbox test with CONCH v1 (round X2) before the vault is opened; the vault is opened **once** for everything promoted.
@@ -314,6 +316,61 @@ Primary comparison: ctrl_r1r3 and c_r1r3_lcs each vs the encoder's primary score
 - **Generative stain normalisation** (GAN/diffusion): risk of hallucinated tissue features → false matches; verify on same-slide multi-scanner data.
 
 ---
+
+## 17. M5: TCGA whole-slide track (pre-registered in v2.16, before any M5 data are downloaded)
+
+**Purpose.** An independent test on new patients and whole slides of the main findings (RQ1, RQ2) and of the confirmatory scores (v2.15).
+
+**Patients and slides.**
+- TCGA FFPE diagnostic slides ("DX") from the 21 PathoROB-TCGA diagnoses.
+- **Only patients not in PathoROB-TCGA** (asserted on the TCGA barcode).
+- One DX slide per patient (the first by file name).
+- Up to 60 patients per diagnosis, drawn by `scripts/m5_select.py` (seed 5000), stratified by tissue-source site; target about 1,000 patients.
+- The selection uses only GDC metadata (project, barcode, file IDs), never features or results. The selected list and its GDC file IDs are committed **before** any slide or feature is downloaded.
+
+**Hospitals.**
+- Canonical sites from the TCGA tissue-source-site (TSS) code, through a pinned public TSS table.
+- The same alias merge and broker rule as §2/§8.
+- Group B rule as §8 (≥ 10 Group A patients per Group B diagnosis; ≥ 60 Group B no-match patients per split, whole-seed redraw).
+- Difficulty levels as §7 v2.3.
+- Seeds **500–509**; roles and shares as M2b (archive / calibration / seen-site test 60 / 20 / 20; calibration one query per patient).
+
+**Track M (Yottixel mosaics, four tile encoders).**
+- **Tiling:** raw slides from the GDC (`gdc-client`, file IDs pinned); tissue mask (Otsu on a low-magnification thumbnail); 256 × 256 px tiles at 20× (≈ 0.5 µm/px, matching PathoROB).
+- **Mosaic (Yottixel-style, Kalra 2020):**
+  - nine colour clusters (k-means on tile colour histograms);
+  - within each cluster, spatial k-means selecting 5% of its tiles (at least 1);
+  - capped at 50 tiles per slide;
+  - fixed seed.
+- **Features:** each mosaic tile is encoded by CONCHv1.5, UNI2-h, Virchow2 and ResNet-50 with the study configs, plus the three intermediate layers fixed in the vault (`configs/vault_scores.yaml`).
+- Raw slides are deleted after encoding (only features are kept).
+- **Search:** patient similarity, scores and rules exactly as §3a/§5/§6 (median of best tile matches).
+
+**Track T (TITAN).**
+- **Features:** CONCHv1.5 tile features for the selected slides from the public TRIDENT extraction (`sofieneb/conch_v15_features`, revision pinned; 512 px at 20×).
+- **TITAN:** run from `MahmoodLab/TITAN` (revision pinned), recording the final slide embedding and the outputs of the transformer blocks at about ⅓, ½ and ¾ of its depth (block indices round(L/3) − 1, round(L/2) − 1, round(3L/4) − 1 for L blocks), each passed through the final norm, fixed here.
+- **Validity check:** final embeddings must match the official `TCGA_TITAN_features.pkl` (cosine ≥ 0.99 on every slide present in both; otherwise stop and report).
+- **Search:** slide-vector cosine, top-5 patients, the same scores and rules.
+- Tile consensus and CMC do not apply to Track T.
+
+**Analyses.**
+- **Stage 1 and Stage 2** for every encoder: all §12 metrics, the RQ1 rule part (incl. the pooled check), and RQ2 ΔAUROC with the **hospital-cluster bootstrap as primary** (v2.6).
+- **No repairs** (Stage 3 is not repeated).
+- **Primary score per encoder:** the study's (§5) for the four tile encoders. For TITAN it is set by the §5 rule on its own Stage 1, committed before its Stage 2.
+- **Closed-set sanity:** compared with Lei 2026 (TITAN ≈ 0.689, mosaic + CONCH ≈ 0.656 top-1 macro-F1 on 60 diagnoses) and Alfasly 2025, rough only.
+
+**Confirmatory family (v2.15), Track M.**
+- Each of TC, ctrl_r1r3 and c_r1r3_lcs vs the encoder's primary score, with the §15c decision rule (C1 at unseen sites) and Holm over the three, per encoder × level × site.
+- Secondary: CMC vs the primary score and vs c_r1r3_lcs.
+
+**Track T.**
+- Confirmatory: ctrl_r1r3 vs TITAN's primary score.
+- **Pre-specified extension (not a confirmation):** TITAN layer consensus with r₁ and r₃ (same formula as c_r1r3_lcs, using TITAN's three layers).
+
+**Compute.**
+- Rented GPU (vast.ai) through the repo's `cloud/` tooling (§17 compute rules in CLAUDE.md): an approved rule (GPU ≥ 24 GB, price cap per hour, total cap), a guard that copies results home and destroys the machine at completion, failure or the cap.
+- Only public TCGA data and pinned gated weights (read-only token, deleted afterwards) go to the machine.
+- Only small result files return; slides and weights are never copied home or committed.
 
 # References (short citation → paper)
 
