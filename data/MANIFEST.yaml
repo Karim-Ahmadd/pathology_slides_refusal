@@ -166,3 +166,24 @@ sources:
   local_path: weights/hf/hub/models--MahmoodLab--UNI2-h (Hugging Face cache)
   access: 'gated (automatic approval): accept the terms at https://huggingface.co/MahmoodLab/UNI2-h, then set HF_TOKEN in .env'
   notes: access approved and confirmed 2026-11-18 (scripts/check_hf_access.py); downloaded by scripts/download_weights.py (make m3-weights), sha256 verified on download and by refusal.encoders on load; M3 extraction on the laptop GPU; never redistribute the weights or their embeddings
+- name: tcga-tss-codes
+  dataset: TCGA tissue-source-site code table (GDC), parsed to CSV (M5 hospitals, methodology §17)
+  url: https://gdc.cancer.gov/resources-tcga-users/tcga-code-tables/tissue-source-site-codes
+  version_or_revision: retrieved 2026-12-01 (830 codes); the committed CSV is the pin
+  licence: public domain (NCI GDC web content)
+  size_bytes: 46727
+  sha256: eed34f206b8e7f9649711447bef97de08aeec825ce8bb7f0a551845edf6ff02a
+  local_path: configs/tcga_tss_codes.csv
+  access: open
+  notes: refresh with `python scripts/m5_select.py --fetch-tss`; configs/m5.yaml pins this SHA-256
+- name: gdc-tcga-dx-slide-metadata
+  dataset: GDC /files metadata of the open TCGA diagnostic slides of the 21 PathoROB-TCGA projects (M5 selection)
+  url: https://api.gdc.cancer.gov/files (query in scripts/m5_select.py)
+  version_or_revision: GDC Data Release 46.0 (2026-08-10), API 8.5.0
+  licence: NIH GDC open-access data
+  size_bytes: 890976
+  sha256: 039a17149eb3eb3f82f7309f191a04bd35060921e160873177d0ddefcd2bb7d5
+  local_path: results/m5/selection/gdc_files.json.gz
+  access: open
+  notes: committed snapshot; the 1,260 selected slides (GDC file ids, md5) are in results/m5/selection/selected.csv
+    and are downloaded on the rented machine only (never copied home or committed)

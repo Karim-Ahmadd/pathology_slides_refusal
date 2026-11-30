@@ -1,0 +1,36 @@
+{
+  "gdc_files": 9859,
+  "dx_files": 9859,
+  "dx_patients": 8483,
+  "dx_patients_in_pathorob": 2022,
+  "new_patients": 6461,
+  "selected": 1260,
+  "trident_revision": "3e42c35a170e01820943b36c06701eeec925c147",
+  "trident_tcga_files": 9882,
+  "selected_in_trident": 1177,
+  "selected_missing_by_label": {
+    "Brain_Lower_Grade_Glioma": 4,
+    "Glioblastoma_multiforme": 34,
+    "Head_and_Neck_squamous_cell_carcinoma": 3,
+    "Kidney_Chromophobe": 20,
+    "Kidney_renal_papillary_cell_carcinoma": 1,
+    "Liver_hepatocellular_carcinoma": 5,
+    "Pancreatic_adenocarcinoma": 9,
+    "Rectum_adenocarcinoma": 1,
+    "Skin_Cutaneous_Melanoma": 1,
+    "Stomach_adenocarcinoma": 1,
+    "Thyroid_carcinoma": 1,
+    "Uterine_Corpus_Endometrial_Carcinoma": 3
+  },
+  "gdc_release": {
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "api_tag": "8.5.0"
+  },
+  "selected_bytes": 1289355849843,
+  "diagnoses": 21,
+  "hospitals": 94,
+  "brokers_patients": 302,
+  "selected_csv_sha256": "207b9185723b38660158c38f6f450d131a71c10f890221567760f83cc13769d7",
+  "gdc_files_sha256": "039a17149eb3eb3f82f7309f191a04bd35060921e160873177d0ddefcd2bb7d5",
+  "tss_table_sha256": "eed34f206b8e7f9649711447bef97de08aeec825ce8bb7f0a551845edf6ff02a"
+}

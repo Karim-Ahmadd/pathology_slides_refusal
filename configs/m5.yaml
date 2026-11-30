@@ -1,0 +1,97 @@
+# M5 PRE-REGISTRATION (methodology v2.16 §17): TCGA whole-slide track on patients NOT in PathoROB-TCGA.
+# Committed on its own with the selection list (results/m5/selection/), BEFORE any slide or feature is downloaded.
+# Everything here is fixed; a change before any M5 data exist is an amendment commit stating why.
+title: M5 TCGA whole-slide track (independent patients; Track M mosaics, Track T TITAN)
+diagnoses: configs/diagnoses_tcga.yaml   # the 21 PathoROB-TCGA diagnoses; project = TCGA-<abbr>
+
+# --- selection (scripts/m5_select.py; GDC metadata only) -----------------------------------------------------------
+selection:
+  gdc_api: https://api.gdc.cancer.gov
+  filters: {data_format: SVS, experimental_strategy: Diagnostic Slide, access: open}
+  dx_marker: "-DX"                       # FFPE diagnostic slides (frozen sections are "-TS"/"-BS")
+  one_slide_per_patient: first by file name
+  exclude: PathoROB-TCGA patients (TCGA barcode; asserted)
+  max_per_diagnosis: 60
+  stratify: tss                          # TSS = barcode characters 6-7; proportional allocation, largest remainders
+                                         # (ties to the lower TSS code), simple random sample within each stratum
+  seed: 5000
+  out_dir: results/m5/selection
+
+# --- hospitals (§17 "Hospitals": canonical sites from the TSS code, the §2/§8 alias and broker rules) -------------
+hospitals:
+  tss_table: configs/tcga_tss_codes.csv  # parsed from the public GDC TSS code table (data/MANIFEST.yaml: tcga-tss-codes)
+  tss_table_sha256: eed34f206b8e7f9649711447bef97de08aeec825ce8bb7f0a551845edf6ff02a
+  map: configs/hospitals_tcga.yaml       # TSS "Source Site" -> canonical hospital, broker flag (extended for M5)
+
+# --- splits (Phase 4; the study's v2.3 generator, scripts/make_splits.py rules) -----------------------------------
+splits:
+  seeds: [500, 501, 502, 503, 504, 505, 506, 507, 508, 509]
+  levels: [far, near, very_near]
+  difficulty: v2.3
+  b_patient_share: 0.15
+  min_a_patients_per_diagnosis: 10       # §8 Group B rule
+  min_group_b_nomatch_patients: 60       # §8, whole-seed redraw
+  nomatch_patient_share: [0.20, 0.32]
+  match_shares: {archive: 0.6, calibration: 0.2, test_seen: 0.2}
+  nomatch_shares: {calibration: 0.5, test_seen: 0.5}
+  max_attempts: 200
+  max_group_b_attempts: 20
+  assert_no_pathorob_patient: true
+
+# --- Track M: Yottixel mosaics, four tile encoders (+ the vault layers) -------------------------------------------
+track_m:
+  download: {tool: gdc-client, version: 2.3.0, by: file_id, verify: md5sum}
+  tissue_mask: {method: otsu, channel: hsv_saturation, thumbnail_um_per_px: 8.0}     # ~1.25x
+  tiles: {size_px: 256, um_per_px: 0.5, min_tissue_fraction: 0.5, grid: non-overlapping,
+          resampling: "read the region at the pyramid level with the largest µm/px <= 0.5 (from openslide.mpp-x; if
+            missing, objective power: 40x -> 0.25, 20x -> 0.5), resize to 256 x 256 px with Lanczos (PIL)"}
+  mosaic:                                # Yottixel-style (Kalra 2020)
+    colour_clusters: 9                   # k-means on per-tile RGB histograms
+    colour_histogram: {bins_per_channel: 8, read_um_per_px: 2.0}   # histograms from a 5x read of each tile footprint
+    spatial_fraction: 0.05               # spatial k-means within each colour cluster, k = max(1, round(0.05 · n tiles))
+    min_per_cluster: 1
+    max_tiles: 50                        # k_c = max(1, round(0.05 n_c)) per colour cluster c; if sum k_c > 50 (the
+                                         # usual case for 256 px tiles), k_c is scaled to sum 50 by largest remainders,
+                                         # at least 1 per cluster. The spatial k-means then runs with the CAPPED k_c,
+                                         # and the tile nearest each spatial centroid is kept
+    kmeans: {n_init: 10, random_state: 5000}
+  encoders: [conch_v15, resnet50, uni2_h, virchow2]  # study configs (configs/encoders/), frozen
+  layers: configs/vault_scores.yaml      # the vault's three intermediate layers per encoder
+  delete_raw_slides: true
+  search: §3a / §5 / §6 (median of best tile matches)
+
+# --- Track T: TITAN on the public TRIDENT CONCHv1.5 features ------------------------------------------------------
+track_t:
+  features: {repo: sofieneb/conch_v15_features, repo_type: dataset, revision: 3e42c35a170e01820943b36c06701eeec925c147,
+             path: "TCGA/TCGA-<abbr>/<file name>.h5"}
+  titan: {repo: MahmoodLab/TITAN, revision: dac6773d9961cfc75503440676ff157a2c6e8d2e}
+  layers: "block indices round(L/3) - 1, round(L/2) - 1, round(3L/4) - 1 for L blocks, each through the final norm"
+  validity_check: {reference: TCGA_TITAN_features.pkl, min_cosine: 0.99, on: every slide present in both}
+  search: slide-vector cosine, top-5 patients
+  not_applicable: [tc, cmc]
+  coverage: "1,177 of the 1,260 selected slides are in the pinned TRIDENT release (file list checked 2026-12-01,
+    no feature downloaded); the other 83 (GBM 34, KICH 20, PAAD 9, LIHC 5, LGG 4, HNSC 3, UCEC 3, 5 others 1 each)
+    need a PI decision before Phase 2: Track T on the covered subset, or TRIDENT CONCHv1.5 run on those raw slides"
+
+# --- analyses (Phase 4) ---------------------------------------------------------------------------------------------
+analyses:
+  stages: [stage1, stage2]               # no repairs
+  primary_scores: {conch_v15: r1, resnet50: r3, uni2_h: r1, virchow2: r3}   # §5 (study); TITAN: §5 rule on its
+                                                                             # own Stage 1, committed before Stage 2
+  rq2_bootstrap_primary: hospital_cluster
+  confirmatory_track_m: {candidates: [tc, ctrl_r1r3, c_r1r3_lcs], reference: primary, holm: over the three,
+                         rule: "§15c (C1 at unseen sites)"}
+  secondary_track_m: [cmc vs primary, cmc vs c_r1r3_lcs]
+  confirmatory_track_t: {candidates: [ctrl_r1r3], reference: primary}
+  extension_track_t: c_r1r3_lcs with TITAN's three layers (pre-specified, not a confirmation)
+  closed_set_sanity: {lei_2026: {titan: 0.689, mosaic_conch: 0.656, metric: top-1 macro-F1, n_diagnoses: 60},
+                      alfasly_2025: reported values, rough comparison only}
+  thresholds: {grid_points: 100, alphas: [0.05, 0.10, 0.20], delta: 0.05, min_coverage_start: 0.10,
+               rules: [handset, risk_controlled]}
+  bootstrap: {n_boot: 1000, patient_seed: 2026, hospital_seed: 2027}
+
+# --- compute (methodology §17 "Compute"; cloud/rule.yaml after the PI's approval) ----------------------------------
+compute:
+  provider: vast.ai
+  tooling: cloud/
+  rule: cloud/rule.yaml

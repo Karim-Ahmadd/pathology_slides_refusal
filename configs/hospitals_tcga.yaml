@@ -29,3 +29,120 @@ centres:
   University of Miami:                     {hospital: University of Miami, broker: false}
   University of Pittsburgh:                {hospital: University of Pittsburgh, broker: false}
   Washington University:                   {hospital: Washington University, broker: false}
+
+  # --- M5 additions (methodology v2.16 §17): TSS "Source Site" names of the selected M5 patients ----------------------
+  # Names come from the pinned GDC TSS table (configs/tcga_tss_codes.csv); PathoROB's centre names are the same table's
+  # names (checked on all 2,022 PathoROB-TCGA patients). Rules:
+  #   A1 spelling / suffix variant of a listed institution -> that institution (alias merge, §2)
+  #   A2 "<network> - <institution>" (Washington University -, BLN -): the tissue source is <institution>;
+  #      mapped to it (TCGA slides were scanned centrally by the BCR, so the stain comes from the source hospital)
+  #   A3 units / affiliates of one institution or campus -> one hospital (when unsure: merge, so that an "unseen"
+  #      hospital is never a seen one under another name)
+  #   B1 brokers: commercial tissue suppliers, biobanks and cooperative groups pooling several hospitals (§8: Group A only)
+  ABS - IUPUI:                                {hospital: ABS - IUPUI, broker: true}                    # B1 (ABS = commercial supplier)
+  ABS - Lahey Clinic:                         {hospital: ABS - Lahey Clinic, broker: true}             # B1 (ABS = commercial supplier)
+  Albert Einstein Medical Center:             {hospital: Albert Einstein Medical Center, broker: false}
+  BLN - Baylor:                               {hospital: Baylor, broker: false}                        # A2
+  BLN - Cleveland Clinic:                     {hospital: Cleveland Clinic, broker: false}              # A2
+  BLN - UT Southwestern Medical Center at Dallas: {hospital: UT Southwestern, broker: false}           # A2
+  BLN - University Of Chicago:                {hospital: University of Chicago, broker: false}         # A2
+  CHI-Penrose Colorado:                       {hospital: CHI-Penrose Colorado, broker: false}
+  Candler:                                    {hospital: Candler, broker: false}
+  Capital Biosciences:                        {hospital: Capital Biosciences, broker: true}            # B1 supplier
+  Case Western:                               {hospital: Case Western, broker: false}
+  Case Western - St Joes:                     {hospital: Case Western, broker: false}                  # A3
+  Cedars Sinai:                               {hospital: Cedars Sinai, broker: false}
+  Christiana Care:                            {hospital: Christiana Healthcare, broker: false}         # A1
+  Cleveland Clinic:                           {hospital: Cleveland Clinic, broker: false}
+  Columbia University:                        {hospital: Columbia University, broker: false}
+  Dept of Neurosurgery at University of Heidelberg: {hospital: Heidelberg University Hospital, broker: false}  # A3
+  Duke University:                            {hospital: Duke, broker: false}                          # A1
+  Emory University:                           {hospital: Emory University, broker: false}
+  Emory University - Winship Cancer Inst.:    {hospital: Emory University, broker: false}              # A3
+  Erasmus MC:                                 {hospital: Erasmus MC, broker: false}
+  Essen:                                      {hospital: Essen, broker: false}
+  Fondazione-Besta:                           {hospital: Fondazione Besta, broker: false}
+  Fox Chase:                                  {hospital: Fox Chase Cancer Center, broker: false}       # A1
+  Fox Chase Cancer Center:                    {hospital: Fox Chase Cancer Center, broker: false}
+  Fred Hutchinson:                            {hospital: Fred Hutchinson, broker: false}
+  Garvan Institute of Medical Research:       {hospital: Garvan Institute of Medical Research, broker: true}   # B1 biobank
+  Greenville Health System:                   {hospital: Greenville Health System, broker: false}
+  Gundersen Lutheran:                         {hospital: Gundersen Lutheran, broker: false}
+  Gynecologic Oncology Group:                 {hospital: Gynecologic Oncology Group, broker: true}     # B1 cooperative group
+  Hartford:                                   {hospital: Hartford Hospital, broker: false}             # A1
+  Hartford Hospital:                          {hospital: Hartford Hospital, broker: false}
+  Harvard Beth Israel:                        {hospital: Harvard, broker: false}                       # A3
+  Henry Ford Hospital:                        {hospital: Henry Ford Hospital, broker: false}
+  Huntsman Cancer Institute:                  {hospital: University of Utah, broker: false}            # A3 (Univ. of Utah)
+  ILSBIO:                                     {hospital: ILSBio, broker: true}                         # A1
+  Indivumed:                                  {hospital: Indivumed, broker: true}                      # B1 supplier
+  International Genomics Conosrtium:          {hospital: International Genomics Consortium, broker: true}   # A1 (typo in table)
+  John Wayne Cancer Center:                   {hospital: John Wayne Cancer Center, broker: false}
+  MD Anderson Cancer Center:                  {hospital: MD Anderson, broker: false}                   # A1
+  Maine Medical Center:                       {hospital: Maine Medical Center, broker: false}
+  Mary Bird Perkins Cancer Center - Our Lady of the Lake: {hospital: Mary Bird Perkins Cancer Center, broker: false}
+  Mayo:                                       {hospital: Mayo Clinic - Rochester, broker: false}       # A1
+  Mayo Clinic:                                {hospital: Mayo Clinic - Rochester, broker: false}       # A1
+  Mayo Clinic Arizona:                        {hospital: Mayo Clinic - Rochester, broker: false}       # A3 (one institution)
+  Medical College of Georgia:                 {hospital: Medical College of Georgia, broker: false}
+  Medical College of Wisconsin:               {hospital: Medical College of Wisconsin, broker: false}
+  Memorial Sloan Kettering Cancer Center:     {hospital: MSKCC, broker: false}                         # A1
+  Milan - Italy, Fondazione IRCCS Instituto Neuroligico C. Besta: {hospital: Fondazione Besta, broker: false}  # A1
+  Montefiore Medical Center:                  {hospital: Montefiore Medical Center, broker: false}
+  NCI HRE Branch:                             {hospital: NIH, broker: false}                           # A3 (NIH campus)
+  NCI Urologic Oncology Branch:               {hospital: NIH, broker: false}                           # A3
+  National Cancer Center Korea:               {hospital: National Cancer Center Korea, broker: false}
+  National Institutes of Health:              {hospital: NIH, broker: false}                           # A3
+  Norfolk and Norwich Hospital:               {hospital: Norfolk and Norwich Hospital, broker: false}
+  Ohio State University:                      {hospital: Ohio State University, broker: false}
+  Ontario Institute for Cancer Research:      {hospital: OICR, broker: true}                           # B1 tumour bank network
+  Ontario Institute for Cancer Research (OICR): {hospital: OICR, broker: true}                         # A1, B1
+  Ontario Institute for Cancer Research (OICR)/Ottawa: {hospital: OICR, broker: true}                  # A1, B1
+  PROCURE Biobank:                            {hospital: PROCURE Biobank, broker: true}                # B1 multi-hospital biobank
+  Peter MacCallum Cancer Center:              {hospital: Peter MacCallum Cancer Center, broker: false}
+  Prince Charles Hospital:                    {hospital: Prince Charles Hospital, broker: false}
+  Princess Margaret Hospital (Canada):        {hospital: University Health Network, broker: false}     # A3 (part of UHN)
+  Proteogenex, Inc:                           {hospital: Proteogenex, broker: true}                    # B1 supplier
+  Providence Portland Medical Center:         {hospital: Providence Portland Medical Center, broker: false}
+  Roswell:                                    {hospital: Roswell Park, broker: false}                  # A1
+  Spectrum Health:                            {hospital: Spectrum Health, broker: false}
+  "St Joseph's Medical Center (MD)":          {hospital: "St. Joseph's Medical Center (MD)", broker: false}   # A1
+  "St. Joseph's Hospital AZ":                 {hospital: "St. Joseph's Hospital Arizona", broker: false}      # A1
+  "St. Joseph's Hospital Arizona":            {hospital: "St. Joseph's Hospital Arizona", broker: false}
+  "St. Joseph's Medical Center (MD)":         {hospital: "St. Joseph's Medical Center (MD)", broker: false}
+  "St. Joseph's Medical Center-(MD)":         {hospital: "St. Joseph's Medical Center (MD)", broker: false}   # A1
+  St. University of Colorado Denver:          {hospital: University of Colorado Denver, broker: false}
+  Tayside Tissue Bank:                        {hospital: Tayside Tissue Bank, broker: true}            # B1 biobank
+  Technical University of Munich:             {hospital: Technical University of Munich, broker: false}
+  The University of New South Wales:          {hospital: University of New South Wales, broker: false}
+  Thomas Jefferson University:                {hospital: Thomas Jefferson University, broker: false}
+  Thoraxklinik at University Hospital Heidelberg: {hospital: Heidelberg University Hospital, broker: false}  # A3
+  University Health Network, Toronto:         {hospital: University Health Network, broker: false}     # A1
+  University Hospital Erlangen:               {hospital: University Hospital Erlangen, broker: false}
+  University Of Michigan:                     {hospital: University of Michigan, broker: false}        # A1
+  University of Chicago:                      {hospital: University of Chicago, broker: false}
+  University of Hawaii:                       {hospital: University of Hawaii, broker: false}
+  University of Kansas:                       {hospital: University of Kansas, broker: false}
+  University of Kansas Medical Center:        {hospital: University of Kansas, broker: false}          # A1
+  University of Michigan:                     {hospital: University of Michigan, broker: false}
+  University of Minnesota:                    {hospital: University of Minnesota, broker: false}
+  University of Oklahoma HSC:                 {hospital: University of Oklahoma HSC, broker: false}
+  University of Puerto Rico:                  {hospital: University of Puerto Rico, broker: false}
+  University of Sao Paulo:                    {hospital: University of Sao Paulo, broker: false}
+  University of Sheffield:                    {hospital: University of Sheffield, broker: false}
+  University of Southern California:          {hospital: University of Southern California, broker: false}
+  University of Sydney:                       {hospital: University of Sydney, broker: false}
+  University of Utah:                         {hospital: University of Utah, broker: false}
+  University of Washington:                   {hospital: University of Washington, broker: false}
+  Walter Reed:                                {hospital: Walter Reed, broker: false}
+  Washington University - Alabama:            {hospital: University of Alabama, broker: false}         # A2
+  Washington University - CALGB:              {hospital: CALGB, broker: true}                          # A2, B1 cooperative group
+  Washington University - CHUV:               {hospital: CHUV, broker: false}                          # A2
+  Washington University - Cleveland Clinic:   {hospital: Cleveland Clinic, broker: false}              # A2
+  Washington University - Emory:              {hospital: Emory University, broker: false}              # A2
+  Washington University - Mayo Clinic:        {hospital: Mayo Clinic - Rochester, broker: false}       # A2
+  Washington University - NYU:                {hospital: NYU, broker: false}                           # A2
+  Washington University - Rush University:    {hospital: Rush University, broker: false}               # A2
+  Washington University - St. Louis:          {hospital: Washington University, broker: false}         # A2
+  Yale:                                       {hospital: Yale University, broker: false}               # A1
+  Yale University:                            {hospital: Yale University, broker: false}
