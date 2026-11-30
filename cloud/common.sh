@@ -19,5 +19,6 @@ vrun() {   # vrun ARGS... -> python /repo/cloud/vastctl.py ARGS... inside the co
   docker run --rm -i \
     -v "$REPO_HOST:/repo" \
     -v "$REPO_HOST/.secrets:/secrets:ro" \
+    --mount type=tmpfs,destination=/repo/.secrets \
     -w /repo "$VAST_IMAGE" /repo/cloud/in_container.sh python /repo/cloud/vastctl.py "$@"
 }

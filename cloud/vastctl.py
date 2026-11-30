@@ -93,19 +93,28 @@ def state() -> dict:
 
 def cmd_create(a) -> None:
     r = rule()
-    assert r.get("approved") is True, "the rental rule in cloud/rule.yaml is not approved by the PI"
-    assert not (STATE / "instance.json").is_file(), "an instance is already recorded; destroy it first"
+    # every check BEFORE renting, as explicit raises (asserts vanish under python -O)
+    if r.get("approved") is not True:
+        raise SystemExit("the rental rule in cloud/rule.yaml is not approved by the PI")
+    jobs = [k for k in r["limits"] if k != "credit_floor_usd"]
+    if a.job not in jobs:
+        raise SystemExit(f"unknown job {a.job!r}; limits exist for {jobs}")
+    lim = r["limits"][a.job]
+    if (STATE / "instance.json").is_file():
+        raise SystemExit("an instance is already recorded; destroy it first")
     offers = vast("search", "offers", f"id={a.offer_id} " + query(r))
-    assert len(offers) == 1, "the offer does not satisfy the approved rule (or is gone)"
+    if len(offers) != 1:
+        raise SystemExit("the offer does not satisfy the approved rule (or is gone)")
     m = r["machine"]
     res = vast("create", "instance", str(a.offer_id), "--image", m["image"], "--disk", str(m["min_disk_gb"]),
                "--ssh", "--direct", "--label", f"pathorefusal-{a.job}")
     iid = res.get("new_contract")
-    assert iid, "no instance id returned"
+    if not iid:
+        raise SystemExit("no instance id returned: check `cloud/vast.sh show` and the vast.ai console NOW")
     STATE.mkdir(parents=True, exist_ok=True)
     st = {"instance_id": int(iid), "offer_id": int(a.offer_id), "job": a.job, "created_utc": now().isoformat(),
-          "dph_at_create": offers[0]["dph_total"], "time_limit_h": r["limits"][a.job]["time_limit_h"],
-          "cost_cap_usd": r["limits"][a.job]["cost_cap_usd"], "credit_floor_usd": r["limits"]["credit_floor_usd"]}
+          "dph_at_create": offers[0]["dph_total"], "time_limit_h": lim["time_limit_h"],
+          "cost_cap_usd": lim["cost_cap_usd"], "credit_floor_usd": r["limits"]["credit_floor_usd"]}
     (STATE / "instance.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
     log(f"created instance {iid} (offer {a.offer_id}, ${offers[0]['dph_total']:.3f}/h, job {a.job})")
 
@@ -182,30 +191,45 @@ def cmd_run(a) -> None:
 
 
 def remote_counts(iid: int) -> tuple[int, int]:
-    out = ssh(iid, f"cd {REMOTE}/out && find . -type f | wc -l && find . -type f -printf '%s\\n' | "
-                   "awk '{s+=$1} END {print s+0}'", capture_output=True).stdout.split()
+    """(files, bytes) under the remote out/ (created if missing, e.g. a job that FAILED before writing)."""
+    r = ssh(iid, f"mkdir -p {REMOTE}/out && cd {REMOTE}/out && find . -type f | wc -l && find . -type f -printf "
+                 "'%s\\n' | awk '{s+=$1} END {print s+0}'", capture_output=True, check=False)
+    out = r.stdout.split() if r.stdout else []
+    if r.returncode != 0 or len(out) != 2:
+        raise RuntimeError("remote counts unavailable")
     return int(out[0]), int(out[1])
 
 
-def local_counts() -> tuple[int, int]:
-    files = [p for p in LOCAL_OUT.rglob("*") if p.is_file()] if LOCAL_OUT.is_dir() else []
+def local_dir(iid: int) -> Path:
+    return LOCAL_OUT / str(iid)                       # one folder per instance: counts never mix runs
+
+
+def local_counts(iid: int) -> tuple[int, int]:
+    d = local_dir(iid)
+    files = [p for p in d.rglob("*") if p.is_file()] if d.is_dir() else []
     return len(files), sum(p.stat().st_size for p in files)
 
 
 def pull(iid: int) -> None:
-    LOCAL_OUT.mkdir(parents=True, exist_ok=True)
-    rsync(iid, f"REMOTE:{REMOTE}/out/", str(LOCAL_OUT) + "/")
+    local_dir(iid).mkdir(parents=True, exist_ok=True)
+    rsync(iid, f"REMOTE:{REMOTE}/out/", str(local_dir(iid)) + "/")
 
 
 def cmd_pull(a) -> None:
     iid = state()["instance_id"]
     pull(iid)
-    log(f"pulled results: remote {remote_counts(iid)}, local {local_counts()} (files, bytes)")
+    log(f"pulled results: remote {remote_counts(iid)}, local {local_counts(iid)} (files, bytes)")
 
 
 def remote_status(iid: int) -> str:
-    r = ssh(iid, f"cat {REMOTE}/status 2>/dev/null || echo NONE", capture_output=True, check=False)
-    return (r.stdout or "UNREACHABLE").strip().split()[0] if r.returncode == 0 else "UNREACHABLE"
+    """RUNNING / DONE / FAILED / NONE, or UNREACHABLE on any error (API error, machine still loading, ssh down)."""
+    try:
+        r = ssh(iid, f"cat {REMOTE}/status 2>/dev/null || echo NONE", capture_output=True, check=False)
+    except (Exception, SystemExit):                   # noqa: BLE001 - the guard must keep going
+        return "UNREACHABLE"
+    if r.returncode != 0 or not r.stdout.strip():
+        return "UNREACHABLE"
+    return r.stdout.strip().split()[0]
 
 
 def cmd_status(a) -> None:
@@ -224,13 +248,16 @@ def destroy(iid: int, why: str) -> None:
 
 
 def cmd_destroy(a) -> None:
-    assert a.yes, "pass --yes"
+    if not a.yes:
+        raise SystemExit("pass --yes")
     destroy(state()["instance_id"], "manual")
 
 
 def cmd_guard_tick(a) -> None:
-    """One guard tick (every 5 min on the PI's PC): hourly copy home; destroy when the job is DONE/FAILED and the
-    copied counts match, or at the time limit / cost cap / credit floor (after a last copy attempt)."""
+    """One guard tick (every 5 min on the PI's PC). The limits (time, cost cap, credit floor) are checked FIRST, from
+    local state only, and destroy the machine whatever its state (after a best-effort last copy). Otherwise: copy home
+    hourly; destroy when the job is DONE/FAILED and the copied counts match the remote. An error in the status or copy
+    path is logged and never skips the limit check."""
     if not (STATE / "instance.json").is_file():
         return
     st = state()
@@ -241,10 +268,8 @@ def cmd_guard_tick(a) -> None:
     spent = hours * float(st["dph_at_create"])
     try:
         cr = credit()
-    except SystemExit:
+    except (Exception, SystemExit):                   # noqa: BLE001
         cr = float("nan")
-    status = remote_status(iid)
-    log(f"tick: instance {iid} status {status}, {hours:.2f} h, ~${spent:.2f} spent, credit ${cr:.2f}")
     limit = []
     if hours >= st["time_limit_h"]:
         limit.append(f"time limit {st['time_limit_h']} h")
@@ -252,21 +277,34 @@ def cmd_guard_tick(a) -> None:
         limit.append(f"cost cap ${st['cost_cap_usd']}")
     if cr == cr and cr <= st["credit_floor_usd"]:
         limit.append(f"credit floor ${st['credit_floor_usd']}")
-    last = g.get("last_pull_utc")
-    due = last is None or (now() - dt.datetime.fromisoformat(last)).total_seconds() >= 3600
-    if status != "UNREACHABLE" and (due or status in ("DONE", "FAILED") or limit):
+    status = remote_status(iid)
+    log(f"tick: instance {iid} status {status}, {hours:.2f} h, ~${spent:.2f} spent, credit ${cr:.2f}")
+
+    def try_pull() -> None:
         try:
             pull(iid)
             g["last_pull_utc"] = now().isoformat()
             g_path.write_text(json.dumps(g), encoding="utf-8")
-            log(f"copied home: local {local_counts()} (files, bytes)")
-        except subprocess.CalledProcessError:
-            log("copy failed")
+            log(f"copied home: local {local_counts(iid)} (files, bytes)")
+        except (Exception, SystemExit) as e:           # noqa: BLE001
+            log(f"copy failed: {type(e).__name__}")
+
     if limit:
+        if status != "UNREACHABLE":
+            try_pull()
         destroy(iid, "limit reached: " + ", ".join(limit))
         return
+    if status == "UNREACHABLE":
+        return
+    last = g.get("last_pull_utc")
+    if last is None or (now() - dt.datetime.fromisoformat(last)).total_seconds() >= 3600 or status in ("DONE", "FAILED"):
+        try_pull()
     if status in ("DONE", "FAILED"):
-        rc, lc = remote_counts(iid), local_counts()
+        try:
+            rc, lc = remote_counts(iid), local_counts(iid)
+        except (Exception, SystemExit):               # noqa: BLE001
+            log("counts unavailable; retry next tick")
+            return
         if rc == lc:
             destroy(iid, f"job {status}; copied counts match {lc}")
         else:

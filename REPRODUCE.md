@@ -714,8 +714,8 @@ docker run --rm -v "$PWD:/workspace" -w /workspace pathorefusal:0.3.0 python scr
 
 | Check | Expected |
 |---|---|
-| `results/m5/selection/selection.json` | 9,859 open DX files, 8,483 patients, 2,022 in PathoROB-TCGA (removed), 6,461 new, **1,260 selected** (60 x 21), 94 hospitals, 1,289 GB |
-| `selected_csv_sha256` | `f6528ac24d78f3de36d07509bbfc0f83506652f1994060678f5d1f76456bff96` (identical offline and at the pre-registration commit) |
+| `results/m5/selection/selection.json` | 9,859 open DX files, 8,483 patients, 2,022 in PathoROB-TCGA (removed), 6,461 new, **1,260 selected** (60 x 21), 94 hospitals (302 patients at brokers), 1,289 GB; 1,177 in the pinned TRIDENT release |
+| `selected_csv_sha256` | `207b9185723b38660158c38f6f450d131a71c10f890221567760f83cc13769d7` (identical offline and at the pre-registration commit) |
 | TSS table | `configs/tcga_tss_codes.csv`, 830 codes, SHA-256 pinned in `configs/m5.yaml` |
 | `make test` | includes `tests/test_m5_select.py` (4 tests) |
 

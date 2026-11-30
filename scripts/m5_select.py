@@ -64,6 +64,34 @@ def fetch_tss(out: Path = TSS_CSV) -> None:
     print(f"{len(df)} TSS codes -> {out} (sha256 {sha256(out)})")
 
 
+def pathorob_patients(data_config: str) -> set[str]:
+    """PathoROB-TCGA patient barcodes: from the downloaded metadata, or (replication without the PathoROB data) from
+    the committed M2b split files, which list every PathoROB-TCGA patient; both give the same 2,022 barcodes."""
+    try:
+        from refusal.data.pathorob import load_tile_metadata
+        data_cfg = yaml.safe_load(Path(data_config).read_text(encoding="utf-8"))
+        return set(load_tile_metadata(data_cfg["root"], "tcga").patient_id.unique())
+    except (FileNotFoundError, OSError, ValueError):
+        files = sorted(Path("results/splits_v23").glob("*_seed*.csv"))
+        assert files, "neither the PathoROB metadata nor results/splits_v23/ is available"
+        return set(pd.read_csv(files[0], usecols=["patient_id"]).patient_id)
+
+
+def trident_coverage(sel: pd.DataFrame, cfg: dict, out: Path) -> dict:
+    """Which selected slides have CONCHv1.5 features in the pinned TRIDENT release: the repo's FILE LIST only (no
+    feature is downloaded). Writes trident_files.txt (TCGA paths at the revision) and trident_coverage.csv."""
+    from huggingface_hub import HfApi
+    t = cfg["track_t"]["features"]
+    fs = sorted(f for f in HfApi().list_repo_files(t["repo"], repo_type=t["repo_type"], revision=t["revision"])
+                if f.startswith("TCGA/"))
+    (out / "trident_files.txt").write_text("\n".join(fs) + "\n", encoding="utf-8")
+    path = "TCGA/" + sel.project + "/" + sel.file_name.str.replace(".svs", ".h5", regex=False)
+    cov = sel[["patient_id", "label", "file_name"]].assign(trident_path=path, in_trident=path.isin(set(fs)))
+    cov.to_csv(out / "trident_coverage.csv", index=False, lineterminator="\n")
+    return {"trident_revision": t["revision"], "trident_tcga_files": len(fs), "selected_in_trident":
+            int(cov.in_trident.sum()), "selected_missing_by_label": cov[~cov.in_trident].groupby("label").size().to_dict()}
+
+
 def gdc_query(api: str, projects: list[str], page: int = 5000) -> tuple[list[dict], dict]:
     status = json.loads(urllib.request.urlopen(f"{api}/status", timeout=60).read())
     filt = {"op": "and", "content": [
@@ -176,9 +204,7 @@ def main(argv: list[str] | None = None) -> int:
             gz.write(payload.encode("utf-8"))
     f = files_table(hits, proj2label)
 
-    from refusal.data.pathorob import load_tile_metadata
-    data_cfg = yaml.safe_load(Path(args.data_config).read_text(encoding="utf-8"))
-    pathorob = set(load_tile_metadata(data_cfg["root"], "tcga").patient_id.unique())
+    pathorob = pathorob_patients(args.data_config)
     assert len(pathorob) == 2022
     sel, info = select(f, pathorob, cfg)
 
@@ -199,6 +225,14 @@ def main(argv: list[str] | None = None) -> int:
     avail = f[f.file_name.str.contains(s["dx_marker"], regex=False) & ~f.patient_id.isin(pathorob)]
     summ["new_patients_available"] = avail.groupby("label").patient_id.nunique()
     summ.round(2).to_csv(out / "summary.csv", lineterminator="\n")
+    if not args.offline:                                  # file list only; offline replication reuses the CSV
+        info.update(trident_coverage(sel, cfg, out))
+    elif (out / "trident_coverage.csv").is_file():
+        cov = pd.read_csv(out / "trident_coverage.csv")
+        assert cov.patient_id.tolist() == sel.patient_id.tolist(), "trident_coverage.csv is for another selection"
+        info.update({"trident_revision": cfg["track_t"]["features"]["revision"],
+                     "selected_in_trident": int(cov.in_trident.sum()),
+                     "selected_missing_by_label": cov[~cov.in_trident].groupby("label").size().to_dict()})
     info.update({"gdc_release": rel, "selected_bytes": int(sel.file_size.sum()), "diagnoses": int(sel.label.nunique()),
                  "hospitals": int(sel.hospital.nunique()), "brokers_patients": int(sel.broker.sum()),
                  "selected_csv_sha256": sha256(out / "selected.csv"), "gdc_files_sha256": sha256(raw),
