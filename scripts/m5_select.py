@@ -77,19 +77,99 @@ def pathorob_patients(data_config: str) -> set[str]:
         return set(pd.read_csv(files[0], usecols=["patient_id"]).patient_id)
 
 
-def trident_coverage(sel: pd.DataFrame, cfg: dict, out: Path) -> dict:
+def coverage_table(sel: pd.DataFrame, release_files: list[str]) -> pd.DataFrame:
+    """Methodology §17 amendment v2.17: match each SELECTED slide to the TRIDENT release by its slide ID (file stem =
+    barcode + UUID) across ALL folders of the release, not by the expected path. status:
+      release_same_path    - the slide's file is at TCGA/<project>/<stem>.h5
+      release_other_folder - the same slide is in another folder (e.g. KICH under TCGA-RCC)
+      other_slide_same_patient - the release holds only a different slide of the patient (we never swap; extract own)
+      no_slide_of_patient  - the release holds nothing for the patient (extract own)
+    feature_source = release for the first two, own otherwise. The selected slide is never changed."""
+    by_stem = {f.rsplit("/", 1)[1][:-3]: f for f in release_files if f.endswith(".h5")}
+    patients = {f.rsplit("/", 1)[1][:12] for f in release_files if f.endswith(".h5")}
+    stem = sel.file_name.str.replace(r"\.svs$", "", regex=True)
+    expected = "TCGA/" + sel.project + "/" + stem + ".h5"
+    found = stem.map(by_stem)                              # NaN when the slide ID is nowhere in the release
+    status = np.where(found == expected, "release_same_path",
+              np.where(found.notna(), "release_other_folder",
+               np.where(sel.patient_id.isin(patients), "other_slide_same_patient", "no_slide_of_patient")))
+    cov = sel[["patient_id", "label", "file_name"]].assign(trident_path=found.fillna(""), status=status)
+    cov["feature_source"] = np.where(found.notna(), "release", "own")
+    return cov
+
+
+def coverage_info(cov: pd.DataFrame) -> dict:
+    own = cov[cov.feature_source == "own"]
+    return {"coverage_by_status": cov.status.value_counts().sort_index().to_dict(),
+            "selected_release_features": int((cov.feature_source == "release").sum()),
+            "selected_own_extraction": len(own),
+            "own_extraction_by_label": own.groupby("label").size().to_dict()}
+
+
+def network_hospitals(sel: pd.DataFrame, hosp: dict) -> set[str]:
+    """v2.17: hospitals with >= 1 selected patient routed through a network intermediary (map flag network: true)."""
+    return set(sel.loc[sel.source_site.map(lambda c: bool(hosp[c].get("network", False))), "hospital"])
+
+
+def group_b_pool(sel: pd.DataFrame, hosp: dict, min_a_patients: int = 10, share: float = 0.15) -> dict:
+    """Group B feasibility (§8 + v2.17): eligible = not a broker, not network-routed, and passes the §8 rule on its
+    own (src/refusal/splits.py _b_rule_ok). Reported before and after the v2.17 network exclusion."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from refusal.splits import _b_rule_ok
+    p = sel[["patient_id", "hospital", "broker", "label"]]
+    net = network_hospitals(sel, hosp)
+    base = [h for h in sorted(p.loc[~p.broker, "hospital"].unique()) if _b_rule_ok(p, {h}, min_a_patients)]
+    elig = [h for h in base if h not in net]
+    n = lambda hs: int(p.hospital.isin(hs).sum())  # noqa: E731
+    return {"group_b_target_patients": round(share * len(p)),
+            "group_b_eligible_before_network_rule": {"hospitals": len(base), "patients": n(base)},
+            "network_routed_hospitals": sorted(net),
+            "network_routed_patients": int(sel.source_site.map(lambda c: bool(hosp[c].get("network", False))).sum()),
+            "group_b_removed_by_network_rule": {"hospitals": len(set(base) & net), "patients": n(set(base) & net)},
+            "group_b_eligible": {"hospitals": len(elig), "patients": n(elig)}}
+
+
+def _draw(rng: np.random.Generator, pool: pd.DataFrame, k: int) -> pd.DataFrame:
+    pool = pool.sort_values("file_name", kind="mergesort")
+    return pool.iloc[np.sort(rng.choice(len(pool), size=min(k, len(pool)), replace=False))]
+
+
+def smoke_slides(cov: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """configs/m5.yaml track_t.equivalence_check + compute.smoke_test (v2.17): 6 check slides from the release
+    (>= 2 GBM, >= 1 KICH, rest at random; seed 5001) and 4 own-extraction slides (2 GBM + 2 other; seed 5002)."""
+    eq = cfg["track_t"]["equivalence_check"]["slides"]
+    rel, own = cov[cov.feature_source == "release"], cov[cov.feature_source == "own"]
+    rng = np.random.default_rng(eq["seed"])
+    parts = [_draw(rng, rel[rel.label == lab], k) for lab, k in sorted(eq["min_per_label"].items())]
+    taken = pd.concat(parts)
+    parts.append(_draw(rng, rel[~rel.file_name.isin(taken.file_name)], eq["n"] - len(taken)))
+    check = pd.concat(parts).assign(role="equivalence_check")
+    rng = np.random.default_rng(5002)
+    gbm = own.label == "Glioblastoma_multiforme"
+    extra = pd.concat([_draw(rng, own[gbm], 2), _draw(rng, own[~gbm], 2)]).assign(role="own_extraction")
+    out = pd.concat([check, extra])[["patient_id", "label", "file_name", "feature_source", "trident_path", "role"]]
+    assert out.file_name.is_unique and len(out) == eq["n"] + 4
+    return out.reset_index(drop=True)
+
+
+def trident_coverage(sel: pd.DataFrame, cfg: dict, out: Path, offline: bool) -> dict:
     """Which selected slides have CONCHv1.5 features in the pinned TRIDENT release: the repo's FILE LIST only (no
-    feature is downloaded). Writes trident_files.txt (TCGA paths at the revision) and trident_coverage.csv."""
-    from huggingface_hub import HfApi
+    feature is downloaded). Live: writes trident_files.txt (TCGA paths at the revision); offline: reads it.
+    Writes trident_coverage.csv (status and feature_source per selected slide)."""
     t = cfg["track_t"]["features"]
-    fs = sorted(f for f in HfApi().list_repo_files(t["repo"], repo_type=t["repo_type"], revision=t["revision"])
-                if f.startswith("TCGA/"))
-    (out / "trident_files.txt").write_text("\n".join(fs) + "\n", encoding="utf-8")
-    path = "TCGA/" + sel.project + "/" + sel.file_name.str.replace(".svs", ".h5", regex=False)
-    cov = sel[["patient_id", "label", "file_name"]].assign(trident_path=path, in_trident=path.isin(set(fs)))
+    if offline:
+        fs = [x for x in (out / "trident_files.txt").read_text(encoding="utf-8").splitlines() if x]
+    else:
+        from huggingface_hub import HfApi
+        fs = sorted(f for f in HfApi().list_repo_files(t["repo"], repo_type=t["repo_type"], revision=t["revision"])
+                    if f.startswith("TCGA/"))
+        (out / "trident_files.txt").write_text("\n".join(fs) + "\n", encoding="utf-8")
+    cov = coverage_table(sel, fs)
     cov.to_csv(out / "trident_coverage.csv", index=False, lineterminator="\n")
-    return {"trident_revision": t["revision"], "trident_tcga_files": len(fs), "selected_in_trident":
-            int(cov.in_trident.sum()), "selected_missing_by_label": cov[~cov.in_trident].groupby("label").size().to_dict()}
+    smoke = smoke_slides(cov, cfg).merge(sel[["file_name", "file_id", "file_size", "md5sum"]], on="file_name")
+    smoke.to_csv(out / "smoke_slides.csv", index=False, lineterminator="\n")
+    return {"trident_revision": t["revision"], "trident_tcga_files": len(fs), **coverage_info(cov),
+            "smoke_slides": len(smoke), "smoke_slides_gb": round(smoke.file_size.sum() / 1e9, 2)}
 
 
 def gdc_query(api: str, projects: list[str], page: int = 5000) -> tuple[list[dict], dict]:
@@ -225,14 +305,9 @@ def main(argv: list[str] | None = None) -> int:
     avail = f[f.file_name.str.contains(s["dx_marker"], regex=False) & ~f.patient_id.isin(pathorob)]
     summ["new_patients_available"] = avail.groupby("label").patient_id.nunique()
     summ.round(2).to_csv(out / "summary.csv", lineterminator="\n")
-    if not args.offline:                                  # file list only; offline replication reuses the CSV
-        info.update(trident_coverage(sel, cfg, out))
-    elif (out / "trident_coverage.csv").is_file():
-        cov = pd.read_csv(out / "trident_coverage.csv")
-        assert cov.patient_id.tolist() == sel.patient_id.tolist(), "trident_coverage.csv is for another selection"
-        info.update({"trident_revision": cfg["track_t"]["features"]["revision"],
-                     "selected_in_trident": int(cov.in_trident.sum()),
-                     "selected_missing_by_label": cov[~cov.in_trident].groupby("label").size().to_dict()})
+    # file list only (no feature downloaded); offline replication uses the committed trident_files.txt
+    info.update(trident_coverage(sel, cfg, out, offline=args.offline))
+    info.update(group_b_pool(sel, hosp))
     info.update({"gdc_release": rel, "selected_bytes": int(sel.file_size.sum()), "diagnoses": int(sel.label.nunique()),
                  "hospitals": int(sel.hospital.nunique()), "brokers_patients": int(sel.broker.sum()),
                  "selected_csv_sha256": sha256(out / "selected.csv"), "gdc_files_sha256": sha256(raw),

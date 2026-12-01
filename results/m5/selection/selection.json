@@ -6,12 +6,19 @@
   "new_patients": 6461,
   "selected": 1260,
   "trident_revision": "3e42c35a170e01820943b36c06701eeec925c147",
-  "selected_in_trident": 1177,
-  "selected_missing_by_label": {
+  "trident_tcga_files": 9882,
+  "coverage_by_status": {
+    "no_slide_of_patient": 32,
+    "other_slide_same_patient": 31,
+    "release_other_folder": 20,
+    "release_same_path": 1177
+  },
+  "selected_release_features": 1197,
+  "selected_own_extraction": 63,
+  "own_extraction_by_label": {
     "Brain_Lower_Grade_Glioma": 4,
     "Glioblastoma_multiforme": 34,
     "Head_and_Neck_squamous_cell_carcinoma": 3,
-    "Kidney_Chromophobe": 20,
     "Kidney_renal_papillary_cell_carcinoma": 1,
     "Liver_hepatocellular_carcinoma": 5,
     "Pancreatic_adenocarcinoma": 9,
@@ -20,6 +27,36 @@
     "Stomach_adenocarcinoma": 1,
     "Thyroid_carcinoma": 1,
     "Uterine_Corpus_Endometrial_Carcinoma": 3
+  },
+  "smoke_slides": 10,
+  "smoke_slides_gb": 4.89,
+  "group_b_target_patients": 189,
+  "group_b_eligible_before_network_rule": {
+    "hospitals": 79,
+    "patients": 958
+  },
+  "network_routed_hospitals": [
+    "Baylor",
+    "CALGB",
+    "CHUV",
+    "Cleveland Clinic",
+    "Emory University",
+    "Mayo Clinic - Rochester",
+    "NYU",
+    "Rush University",
+    "UT Southwestern",
+    "University of Alabama",
+    "University of Chicago",
+    "Washington University"
+  ],
+  "network_routed_patients": 55,
+  "group_b_removed_by_network_rule": {
+    "hospitals": 11,
+    "patients": 142
+  },
+  "group_b_eligible": {
+    "hospitals": 68,
+    "patients": 816
   },
   "gdc_release": {
     "api_tag": "8.5.0",

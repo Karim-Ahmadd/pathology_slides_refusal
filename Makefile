@@ -10,6 +10,8 @@ RESULTS_DIR  ?= $(REPO)/results
 # Git Bash: stop MSYS rewriting /workspace paths, and give Docker a D:/... style path.
 export MSYS_NO_PATHCONV := 1
 REPO := $(shell pwd -W 2>/dev/null || pwd)
+# Windows Docker Desktop: put the docker CLI on PATH if Git Bash does not see it (scripts/docker_path.sh).
+export PATH := $(shell bash scripts/docker_path.sh)
 
 # On Linux/WSL write files as the calling user (Docker Desktop on Windows maps ownership itself).
 USER_FLAGS := $(if $(filter Linux,$(shell uname -s)),--user $(shell id -u):$(shell id -g),)

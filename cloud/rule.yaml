@@ -1,8 +1,10 @@
-# M5 rental rule (methodology §17 "Compute"). PROPOSAL until the PI approves it in the chat; cloud/vastctl.py create
-# refuses while approved is false and checks every offer against `machine` before renting.
-approved: false
-approved_note: null                      # e.g. "PI OK in chat 2026-12-xx: rule as below"
+# M5 rental rule (methodology §17 "Compute", v2.17). cloud/vastctl.py create refuses while approved is false and checks
+# every offer against `machine` (and rental_type) before renting.
+approved: true
+approved_note: "PI OK in chat 2026-12-01: rule as in rule.yaml (+ on-demand only)"
 machine:
+  rental_type: on-demand                 # v2.17: no interruptible (bid) machines; search --type on-demand, create
+                                         # without --bid_price, and an instance reporting is_bid is destroyed at once
   min_gpu_ram_gb: 24
   min_disk_gb: 300                       # streaming batches: slides are deleted after encoding
   max_dph: 0.60                          # $/h, GPU + storage, as vast reports dph_total

@@ -1,10 +1,10 @@
 {
   "run_id": "m5/selection",
-  "git_commit": "ac75ecb29d05b227e7da16db0665820748fae3f1",
-  "git_dirty": false,
-  "code_sha256": "36b3d1f1a1952209e5909cd12a0416f5111be12fc3868952dcb5fe6bb4288905",
+  "git_commit": "59b884301b6f3f5e7bdc2559a2e4988e2cc2c2b8",
+  "git_dirty": true,
+  "code_sha256": "0ec343677831cded3f46bb18f7abd3c7b5b99e3d95db615004b9f1ecb5793d0e",
   "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
-  "started_utc": "2026-11-30T22:52:47+00:00",
-  "host": "d0f88c5c3384",
+  "started_utc": "2026-12-01T22:37:22+00:00",
+  "host": "5586b19fe801",
   "python": "3.11.10"
 }

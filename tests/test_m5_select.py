@@ -68,3 +68,50 @@ def test_cloud_rule_query_and_approval_flag():
     q = vastctl.query(r)
     assert "gpu_ram>=24" in q and "direct_port_count>=1" in q and "inet_down_cost<=" in q
     assert isinstance(r["approved"], bool)
+    assert vastctl.rental_type(r) == "on-demand"                          # v2.17: on-demand machines only
+    with pytest.raises(SystemExit):
+        vastctl.rental_type({"machine": {"rental_type": "bid"}})
+
+
+def test_coverage_matches_slide_id_across_folders():
+    # v2.17: match by slide ID (barcode + UUID) in any folder; never swap the selected slide
+    sel = pd.DataFrame({"patient_id": ["TCGA-AA-0001", "TCGA-KL-0002", "TCGA-CC-0003", "TCGA-DD-0004"],
+                        "label": ["X", "KICH", "X", "X"],
+                        "project": ["TCGA-X", "TCGA-KICH", "TCGA-X", "TCGA-X"],
+                        "file_name": ["TCGA-AA-0001-01Z-00-DX1.U1.svs", "TCGA-KL-0002-01Z-00-DX1.U2.svs",
+                                      "TCGA-CC-0003-01Z-00-DX1.U3.svs", "TCGA-DD-0004-01Z-00-DX1.U4.svs"]})
+    release = ["TCGA/TCGA-X/TCGA-AA-0001-01Z-00-DX1.U1.h5",       # same path
+               "TCGA/TCGA-RCC/TCGA-KL-0002-01Z-00-DX1.U2.h5",     # same slide, other folder
+               "TCGA/TCGA-X/TCGA-CC-0003-01Z-00-DX2.U9.h5",       # another slide of patient CC-0003
+               "README.md"]
+    cov = m5.coverage_table(sel, release)
+    assert cov.status.tolist() == ["release_same_path", "release_other_folder", "other_slide_same_patient",
+                                   "no_slide_of_patient"]
+    assert cov.feature_source.tolist() == ["release", "release", "own", "own"]
+    assert cov.trident_path.tolist()[:2] == release[:2] and cov.trident_path.tolist()[2:] == ["", ""]
+    assert (cov.file_name == sel.file_name).all()                          # the selected slide is kept
+
+
+def test_committed_coverage_counts():
+    p = ROOT / "results" / "m5" / "selection" / "trident_coverage.csv"
+    if not p.is_file():
+        pytest.skip("selection not generated")
+    c = pd.read_csv(p)
+    assert c.status.value_counts().to_dict() == {"release_same_path": 1177, "other_slide_same_patient": 31,
+                                                 "no_slide_of_patient": 32, "release_other_folder": 20}
+    assert (c.feature_source == "own").sum() == 63
+
+
+def test_network_hospitals_excluded_from_group_b():
+    hosp = {"S1": {"hospital": "H1", "broker": False}, "Net - H2": {"hospital": "H2", "broker": False, "network": True},
+            "S2": {"hospital": "H2", "broker": False}, "B": {"hospital": "Bk", "broker": True}}
+    rows = []
+    for i, site in enumerate(["S1"] * 3 + ["S2"] * 2 + ["Net - H2"] + ["B"] * 20):
+        rows.append({"patient_id": f"P{i}", "label": "X", "source_site": site, "hospital": hosp[site]["hospital"],
+                     "broker": hosp[site]["broker"]})
+    sel = pd.DataFrame(rows)
+    assert m5.network_hospitals(sel, hosp) == {"H2"}
+    g = m5.group_b_pool(sel, hosp, min_a_patients=10)
+    assert g["group_b_eligible_before_network_rule"] == {"hospitals": 2, "patients": 6}
+    assert g["group_b_removed_by_network_rule"] == {"hospitals": 1, "patients": 3}
+    assert g["group_b_eligible"] == {"hospitals": 1, "patients": 3}

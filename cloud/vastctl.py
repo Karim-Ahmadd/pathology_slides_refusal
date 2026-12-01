@@ -57,6 +57,14 @@ def rule() -> dict:
     return yaml.safe_load(RULE.read_text(encoding="utf-8"))
 
 
+def rental_type(r: dict) -> str:
+    """v2.17: on-demand (non-interruptible) machines only."""
+    t = r["machine"].get("rental_type")
+    if t != "on-demand":
+        raise SystemExit(f"rule.yaml machine.rental_type must be 'on-demand' (methodology v2.17), got {t!r}")
+    return t
+
+
 def query(r: dict) -> str:
     m = r["machine"]
     return (f"gpu_ram>={m['min_gpu_ram_gb']} disk_space>={m['min_disk_gb']} dph_total<={m['max_dph']} "
@@ -71,7 +79,7 @@ FIELDS = ["id", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_s
 
 
 def cmd_search(a) -> None:
-    offers = vast("search", "offers", query(rule()), "-o", "dph_total")
+    offers = vast("search", "offers", query(rule()), "--type", rental_type(rule()), "-o", "dph_total")
     rows = [{k: o.get(k) for k in FIELDS} for o in offers[: a.limit]]
     for o in rows:                                     # GB from MB where the API reports MB
         o["gpu_ram"] = round((o["gpu_ram"] or 0) / 1024, 1)
@@ -102,15 +110,19 @@ def cmd_create(a) -> None:
     lim = r["limits"][a.job]
     if (STATE / "instance.json").is_file():
         raise SystemExit("an instance is already recorded; destroy it first")
-    offers = vast("search", "offers", f"id={a.offer_id} " + query(r))
+    offers = vast("search", "offers", f"id={a.offer_id} " + query(r), "--type", rental_type(r))
     if len(offers) != 1:
         raise SystemExit("the offer does not satisfy the approved rule (or is gone)")
     m = r["machine"]
     res = vast("create", "instance", str(a.offer_id), "--image", m["image"], "--disk", str(m["min_disk_gb"]),
-               "--ssh", "--direct", "--label", f"pathorefusal-{a.job}")
+               "--ssh", "--direct", "--cancel-unavail", "--label", f"pathorefusal-{a.job}")   # no --bid_price: on-demand
     iid = res.get("new_contract")
     if not iid:
         raise SystemExit("no instance id returned: check `cloud/vast.sh show` and the vast.ai console NOW")
+    if info(int(iid)).get("is_bid"):                   # v2.17: never keep an interruptible machine
+        vast("destroy", "instance", str(iid), raw=False)
+        log(f"instance {iid} reported is_bid=true; destroyed at once")
+        raise SystemExit("the new instance is interruptible; destroyed (rule: on-demand only)")
     STATE.mkdir(parents=True, exist_ok=True)
     st = {"instance_id": int(iid), "offer_id": int(a.offer_id), "job": a.job, "created_utc": now().isoformat(),
           "dph_at_create": offers[0]["dph_total"], "time_limit_h": lim["time_limit_h"],

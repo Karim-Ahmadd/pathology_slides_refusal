@@ -2,12 +2,10 @@
 # Shared by cloud/vast.sh, cloud/ssh.sh and cloud/guard.sh (host side, Git Bash / Linux / WSL).
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
-# Docker Desktop per-user install on Windows (not always on PATH in Git Bash)
-for d in "/c/Users/$USERNAME/AppData/Local/Programs/DockerDesktop/resources/bin" "/c/Program Files/Docker/Docker/resources/bin"; do
-  [ -d "$d" ] && PATH="$d:$PATH"
-done
 CLOUD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$CLOUD_DIR/.." && pwd)"
+# Docker Desktop on Windows (not always on PATH in Git Bash): the one shared helper, also used by the Makefile
+PATH="$(bash "$REPO_DIR/scripts/docker_path.sh")"
 REPO_HOST="$(cd "$REPO_DIR" && (pwd -W 2>/dev/null || pwd))"
 VAST_IMAGE="${VAST_IMAGE:-pathorefusal-vast:1.10.0}"
 # .secrets/ must be git-ignored before any key is used
