@@ -76,3 +76,25 @@ I already use this pattern in another project; reproduce it in this repo under `
 6. **Report:** `reports/M5_tcga_slides.md` with the pre-registration hash, costs (time and money), a **compute record for the paper** (provider, GPU model and memory, CPU/RAM/disk, CUDA and driver versions, Docker image digest, GPU-hours per phase and per encoder, total cost), every deviation and the open questions; every table in it is pasted from `figures/out/`.
 
 Reviewer subagent after Phase 1 and at the end; REPRODUCE.md section (incl. how a replicator reruns M5 with their own vast.ai account); commit, push, stop.
+
+---
+
+## PI decisions after Phase 1 (Dec 2026) — then continue with Phase 2
+Methodology **v2.17** amends §17 before any data exist (see the "Amendment (v2.17)" block at the end of §17). Commit it on its own first, together with the matching `configs/m5.yaml` changes and my review note `docs/m5_phase1_review.md` (add it to the README docs list): "M5 pre-data amendment (methodology v2.17)". Then:
+
+1. **Track T coverage: option (b), with an equivalence check.**
+   - **First fix the coverage check.** It matched exact paths only. Match by the slide's ID across all folders of the release: 20 of the 83 "missing" KICH slides are in `TCGA/TCGA-RCC/`. My count: 20 present elsewhere, 31 where the release has a different DX slide of the same patient, 32 with no slide of the patient (23 GBM), so **63** need our own extraction. Confirm these numbers, update `trident_coverage.csv` and `configs/m5.yaml`, and add a test.
+   - Keep the selected slide (first DX by file name) for both tracks; do not swap it for the slide that happens to be in the release.
+   - Note in the report whether the release documents why slides are absent (e.g. quality control); if it excluded slides for quality, say so.
+   - Pin the TRIDENT version and the settings the release used (patch size, magnification, segmentation) in `configs/m5.yaml`; if the release's settings cannot be confirmed, stop and ask.
+   - In the smoke test, also run our TRIDENT extraction on ≥ 5 slides that are in the release; pass if median patch-feature cosine ≥ 0.99 over matched coordinates and TITAN slide-embedding cosine ≥ 0.99. If it fails, stop and show me; do not mix sources.
+   - Record `feature_source` (release / own) per slide, and add the release-only sensitivity analysis to Phase 4 (and to figure/table outputs as a supplementary table).
+2. **Hospital mapping:** keep A2, plus the v2.17 rule: any hospital with at least one network-routed patient ("Washington University – X", "BLN – X") is ineligible for Group B. Report how many hospitals and patients this removes from the Group B pool and confirm Group B is still feasible.
+3. **SKCM:** no change; report the share of metastatic (06) slides per diagnosis in the M5 report.
+4. **Track M details in `configs/m5.yaml`:** approved as written.
+5. **Rental rule: approved with one addition** — on-demand (non-interruptible) machines only; add it to `cloud/rule.yaml` and to the create check. Set `approved: true` with `approved_note: "PI OK in chat 2026-12-01: rule as in rule.yaml (+ on-demand only)"`. Limits as proposed (smoke 4 h / $3; full 40 h / $30; credit floor $3).
+   - Add the Track T own-extraction time (63 slides + ≥ 5 check slides) to the estimate when you recompute it after the smoke test.
+6. **Keys:** I will put `vast_api_key`, `vast_ssh` and `hf_token_m5` in `.secrets/` and top up the account myself. Check only that the files exist and that the CLI can read the credit balance; never print them.
+7. **Docker on Git Bash (non-blocking):** put the Docker path handling in one place used by every `make` target (not only `cloud/`), and note it in `REPRODUCE.md` for Windows users.
+
+Then run **Phase 2 (smoke test)** and stop with the measured projection, the TITAN check against `TCGA_TITAN_features.pkl`, the TRIDENT equivalence check, and the recomputed balance table, as before.

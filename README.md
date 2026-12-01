@@ -5,6 +5,7 @@ Archive-aware refusal and cross-site robustness in pathology case retrieval.
 - **Methodology:** `docs/methodology.md` (single source of truth)
 - **Concepts explained with examples:** `docs/concepts.md`
 - **Milestones:** `docs/milestones.md`
+- **M5 Phase 1 review (selection, TITAN feature gap; PI note before any M5 data):** `docs/m5_phase1_review.md`
 - **Rules for Claude Code:** `CLAUDE.md`
 - **Current instructions:** `prompts/next.md`
 - **Milestone reports:** `reports/`

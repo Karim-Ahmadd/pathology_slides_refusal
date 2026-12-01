@@ -36,16 +36,17 @@ centres:
   #   A1 spelling / suffix variant of a listed institution -> that institution (alias merge, §2)
   #   A2 "<network> - <institution>" (Washington University -, BLN -): the tissue source is <institution>;
   #      mapped to it (TCGA slides were scanned centrally by the BCR, so the stain comes from the source hospital)
+  #      network: true -> v2.17: a hospital with >= 1 network-routed patient is never in Group B (seen side only)
   #   A3 units / affiliates of one institution or campus -> one hospital (when unsure: merge, so that an "unseen"
   #      hospital is never a seen one under another name)
   #   B1 brokers: commercial tissue suppliers, biobanks and cooperative groups pooling several hospitals (§8: Group A only)
   ABS - IUPUI:                                {hospital: ABS - IUPUI, broker: true}                    # B1 (ABS = commercial supplier)
   ABS - Lahey Clinic:                         {hospital: ABS - Lahey Clinic, broker: true}             # B1 (ABS = commercial supplier)
   Albert Einstein Medical Center:             {hospital: Albert Einstein Medical Center, broker: false}
-  BLN - Baylor:                               {hospital: Baylor, broker: false}                        # A2
-  BLN - Cleveland Clinic:                     {hospital: Cleveland Clinic, broker: false}              # A2
-  BLN - UT Southwestern Medical Center at Dallas: {hospital: UT Southwestern, broker: false}           # A2
-  BLN - University Of Chicago:                {hospital: University of Chicago, broker: false}         # A2
+  BLN - Baylor:                               {hospital: Baylor, broker: false, network: true}                        # A2
+  BLN - Cleveland Clinic:                     {hospital: Cleveland Clinic, broker: false, network: true}              # A2
+  BLN - UT Southwestern Medical Center at Dallas: {hospital: UT Southwestern, broker: false, network: true}           # A2
+  BLN - University Of Chicago:                {hospital: University of Chicago, broker: false, network: true}         # A2
   CHI-Penrose Colorado:                       {hospital: CHI-Penrose Colorado, broker: false}
   Candler:                                    {hospital: Candler, broker: false}
   Capital Biosciences:                        {hospital: Capital Biosciences, broker: true}            # B1 supplier
@@ -135,14 +136,14 @@ centres:
   University of Utah:                         {hospital: University of Utah, broker: false}
   University of Washington:                   {hospital: University of Washington, broker: false}
   Walter Reed:                                {hospital: Walter Reed, broker: false}
-  Washington University - Alabama:            {hospital: University of Alabama, broker: false}         # A2
-  Washington University - CALGB:              {hospital: CALGB, broker: true}                          # A2, B1 cooperative group
-  Washington University - CHUV:               {hospital: CHUV, broker: false}                          # A2
-  Washington University - Cleveland Clinic:   {hospital: Cleveland Clinic, broker: false}              # A2
-  Washington University - Emory:              {hospital: Emory University, broker: false}              # A2
-  Washington University - Mayo Clinic:        {hospital: Mayo Clinic - Rochester, broker: false}       # A2
-  Washington University - NYU:                {hospital: NYU, broker: false}                           # A2
-  Washington University - Rush University:    {hospital: Rush University, broker: false}               # A2
-  Washington University - St. Louis:          {hospital: Washington University, broker: false}         # A2
+  Washington University - Alabama:            {hospital: University of Alabama, broker: false, network: true}         # A2
+  Washington University - CALGB:              {hospital: CALGB, broker: true, network: true}                          # A2, B1 cooperative group
+  Washington University - CHUV:               {hospital: CHUV, broker: false, network: true}                          # A2
+  Washington University - Cleveland Clinic:   {hospital: Cleveland Clinic, broker: false, network: true}              # A2
+  Washington University - Emory:              {hospital: Emory University, broker: false, network: true}              # A2
+  Washington University - Mayo Clinic:        {hospital: Mayo Clinic - Rochester, broker: false, network: true}       # A2
+  Washington University - NYU:                {hospital: NYU, broker: false, network: true}                           # A2
+  Washington University - Rush University:    {hospital: Rush University, broker: false, network: true}               # A2
+  Washington University - St. Louis:          {hospital: Washington University, broker: false, network: true}         # A2
   Yale:                                       {hospital: Yale University, broker: false}               # A1
   Yale University:                            {hospital: Yale University, broker: false}
