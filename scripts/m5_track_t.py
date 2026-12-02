@@ -11,8 +11,9 @@ own TRIDENT extraction (feature_source = own):
   choice before any Track T analysis (no rerun needed). For the last block, attentional pooling = the final embedding
   (asserted).
 Checks (written to out/track_t/):
-- validity: cosine of our final embedding (release features) vs the official TCGA_TITAN_features.pkl, every slide in
-  both (§17: >= 0.99);
+- agreement (v2.18, descriptive, not pass/fail): cosine of our final embedding vs the official
+  TCGA_TITAN_features.pkl, every slide in both (median and range). The pass/fail code check is
+  scripts/m5_titan_code_check.py (official patch features -> official embedding);
 - equivalence (v2.17): for the check slides, own vs release features: coordinate overlap, median patch cosine over
   matched coordinates, TITAN cosine (deciding test >= 0.99).
 
@@ -21,6 +22,7 @@ Checks (written to out/track_t/):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pickle
 import sys
@@ -152,6 +154,7 @@ def main() -> int:
             finals.append(fin); layers.append(lay); keys.append(f"{r.stem}|{src}")
             k = ref_idx.get(r.stem.lower())
             rows.append({**row, "status": "ok", "n_patches": len(h[1]), "patch_size_level0": h[2],
+                         "features_sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
                          "seconds": round(time.time() - t0, 3),
                          "official_cosine": cosine(fin, ref["embeddings"][k]) if k is not None else np.nan})
         if len(got) == 2:
@@ -163,10 +166,14 @@ def main() -> int:
              layers=np.stack(layers).astype(np.float32), pools=np.array(POOLS), n_blocks=L)
     t = pd.DataFrame(rows)
     t.to_csv(out / "titan_slides.csv", index=False)
-    v = t[(t.source == "release") & t.official_cosine.notna()] if "official_cosine" in t else t.iloc[:0]
     summary = {"titan_revision": TITAN_REV, "n_blocks": L, "slides": len(s), "embeddings": len(keys),
-               "validity_n": int(len(v)), "validity_min_cosine": float(v.official_cosine.min()) if len(v) else None,
-               "validity_pass": bool(len(v) and (v.official_cosine >= 0.99).all())}
+               "n_ok": int((t.status == "ok").sum()) if len(t) else 0,
+               "n_missing_features": int((t.status == "missing_features").sum()) if len(t) else 0}
+    for src in ("release", "own"):              # v2.18: descriptive agreement with the official pkl, per source
+        v = t[(t.source == src) & t.official_cosine.notna()] if "official_cosine" in t else t.iloc[:0]
+        if len(v):
+            summary[f"agreement_{src}"] = {"n": int(len(v)), "median": float(v.official_cosine.median()),
+                                           "min": float(v.official_cosine.min()), "max": float(v.official_cosine.max())}
     if (out / "equivalence.csv").exists():
         e = pd.read_csv(out / "equivalence.csv")
         summary.update({"equivalence_n": len(e), "equivalence_min_titan_cosine": float(e.titan_cosine.min()),

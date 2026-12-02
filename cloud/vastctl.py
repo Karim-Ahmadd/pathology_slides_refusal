@@ -8,7 +8,7 @@ OK in the chat) and the offer satisfies it. ``search`` is read-only (no rental).
 
     python cloud/vastctl.py search [--limit 15] [--json out.json]
     python cloud/vastctl.py create OFFER_ID --job NAME
-    python cloud/vastctl.py show | credit | sshinfo | destroy --yes
+    python cloud/vastctl.py show | instances | credit | sshinfo | destroy --yes
     python cloud/vastctl.py ssh CMD... | push | pull | token | run JOB | status
     python cloud/vastctl.py guard-tick
 """
@@ -147,6 +147,15 @@ def cmd_show(a) -> None:
     keep = ["id", "actual_status", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_space",
             "dph_total", "cuda_max_good", "driver_version", "public_ipaddr", "geolocation", "image_uuid"]
     print(json.dumps({k: i.get(k) for k in keep}, indent=1))
+
+
+def cmd_instances(a) -> None:
+    """Every instance on the account (running, stopped or exited: a stopped instance still bills its disk)."""
+    rows = vast("show", "instances")
+    keep = ["id", "label", "actual_status", "intended_status", "gpu_name", "dph_total", "disk_space"]
+    print(f"{len(rows)} instance(s) on the account")
+    for i in rows:
+        print(json.dumps({k: i.get(k) for k in keep}))
 
 
 def credit() -> float:
@@ -360,7 +369,7 @@ def main() -> int:
     s.set_defaults(f=cmd_search)
     s = sp.add_parser("create"); s.add_argument("offer_id", type=int); s.add_argument("--job", required=True)
     s.set_defaults(f=cmd_create)
-    for name, f in (("show", cmd_show), ("credit", cmd_credit), ("push", cmd_push), ("pull", cmd_pull),
+    for name, f in (("show", cmd_show), ("instances", cmd_instances), ("credit", cmd_credit), ("push", cmd_push), ("pull", cmd_pull),
                     ("token", cmd_token), ("status", cmd_status), ("guard-tick", cmd_guard_tick)):
         sp.add_parser(name).set_defaults(f=f)
     s = sp.add_parser("sshinfo"); s.set_defaults(f=lambda a: print(*sshinfo(state()["instance_id"])))

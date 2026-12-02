@@ -35,30 +35,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from refusal import wsi  # noqa: E402
 
 ENCODERS = ["conch_v15", "resnet50", "uni2_h", "virchow2"]
+SLIDE_COLUMNS = ["file_name", "file_id", "label", "bytes", "sha256", "feature_source", "needs_trident", "t_download",
+                 "t_encode", "mpp0", "w0", "h0", "n_levels", "tile_level", "tile_read_px", "hist_level", "hist_read_px",
+                 "grid_tiles", "tissue_tiles", "mosaic_tiles", "colour_clusters", "t_mask", "t_hist", "t_mosaic",
+                 "t_read", "status"]
 
 
 # --- download -------------------------------------------------------------------------------------------------------
-def md5(path: Path) -> str:
-    h = hashlib.md5()
+def digests(path: Path) -> tuple[str, str]:
+    """(md5, sha256) in one read: md5 is checked against the GDC, sha256 goes into the manifest (Phase 3)."""
+    m, s = hashlib.md5(), hashlib.sha256()
     with open(path, "rb") as f:
         for b in iter(lambda: f.read(1 << 22), b""):
-            h.update(b)
-    return h.hexdigest()
+            m.update(b)
+            s.update(b)
+    return m.hexdigest(), s.hexdigest()
 
 
-def download(row, dest: Path, gdc_client: str, n_conn: int) -> tuple[Path, float]:
+def download(row, dest: Path, gdc_client: str, n_conn: int) -> tuple[Path, float, str]:
+    """(path, seconds, sha256) after the md5 matches the committed selection."""
     t0 = time.time()
     d = dest / row.file_id
     path = d / row.file_name
-    for attempt in range(3):
-        if path.is_file() and md5(path) == row.md5sum:
-            return path, time.time() - t0
+    for attempt in range(4):
+        if path.is_file():
+            m, sha = digests(path)
+            if m == row.md5sum:
+                return path, time.time() - t0, sha
+        if attempt == 3:
+            break
         shutil.rmtree(d, ignore_errors=True)
         subprocess.run([gdc_client, "download", row.file_id, "-d", str(dest), "-n", str(n_conn),
                         "--no-related-files", "--no-annotations", "--retry-amount", "5"],
                        check=False, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-    if path.is_file() and md5(path) == row.md5sum:
-        return path, time.time() - t0
     raise RuntimeError(f"download failed or md5 mismatch: {row.file_name}")
 
 
@@ -264,7 +273,7 @@ def main() -> int:
                    "feature_source": r.feature_source, "needs_trident": bool(r.needs_trident)}
             path = None
             try:
-                path, t_dl = fut.result()
+                path, t_dl, row["sha256"] = fut.result()
                 row["t_download"] = t_dl
                 m = mosaic_for_slide(path, cfg, pool, n_workers)
                 t0 = time.time()
@@ -280,7 +289,9 @@ def main() -> int:
             elif path is not None:
                 shutil.rmtree(path.parent, ignore_errors=True)          # raw slide deleted (track_m.delete_raw_slides)
             sem.release()
-            pd.DataFrame([row]).to_csv(done_csv, mode="a", header=not done_csv.exists(), index=False)
+            # fixed column order: a failed slide's shorter row must not shift the columns of the appended CSV
+            pd.DataFrame([row]).reindex(columns=SLIDE_COLUMNS).to_csv(done_csv, mode="a",
+                                                                      header=not done_csv.exists(), index=False)
             print(json.dumps({k: row.get(k) for k in ("file_name", "status", "tissue_tiles", "mosaic_tiles",
                                                       "t_download", "t_hist", "t_encode")}), flush=True)
             flush_trident()
