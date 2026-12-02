@@ -98,3 +98,16 @@ Methodology **v2.17** amends §17 before any data exist (see the "Amendment (v2.
 7. **Docker on Git Bash (non-blocking):** put the Docker path handling in one place used by every `make` target (not only `cloud/`), and note it in `REPRODUCE.md` for Windows users.
 
 Then run **Phase 2 (smoke test)** and stop with the measured projection, the TITAN check against `TCGA_TITAN_features.pkl`, the TRIDENT equivalence check, and the recomputed balance table, as before.
+
+---
+
+## PI decisions after Phase 2 (smoke test) — Dec 2026
+Smoke test reviewed: Track M 10/10 ok; own TRIDENT = release (6 slides, exact); Group B pool after the network rule 68 hospitals / 816 patients (fine); measured full-run estimate $9.51 expected / $18.22 high. Good work.
+
+**TITAN validity check (methodology v2.18).** The 0.932–0.997 agreement with `TCGA_TITAN_features.pkl` does not by itself show a bug: our own extraction reproduces the release exactly, so the difference is in the input patches, not in our code. But "different patch grid" must be shown, not assumed. Commit methodology v2.18 on its own first ("M5: methodology v2.18 (Track T validity check split)"), then, **locally on CPU (no rental)**:
+1. **Code check:** find official TITAN-author patch features for a TCGA slide that is in `TCGA_TITAN_features.pkl` (the TITAN model card / GitHub demo features at the pinned revision). Run our Track T code on exactly those features (same `patch_size_lv0` handling) and compare with the pkl entry: pass if cosine ≥ 0.99. If no official patch features exist anywhere, stop and tell me; do not substitute another check.
+2. **Evidence for the input difference:** for that demo slide (and any smoke slide where possible), compare the official patch set with the release's (patch count, coordinates / grid offset, patch size at level 0, magnification). Write what differs in one short table.
+3. Report the agreement as descriptive (median and range over all slides in both) in the M5 report; it is not a pass/fail criterion any more.
+4. If the code check passes: go on to Phase 3. If it fails: stop and show me.
+
+**Phase 3 (full extraction) is approved**, within the approved rule and limits (full: 40 h / $30; credit floor $3), once the code check passes and I confirm the top-up in the chat. Keep everything else in this file unchanged (streaming batches, manifest with SHA-256, feature counts and failures; slides and weights never copied home). Before renting, confirm the smoke-test instance is gone and no storage is still billed (`vast.sh show`), since destroy failed silently the first time.
