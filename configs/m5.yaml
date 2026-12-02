@@ -70,7 +70,12 @@ track_t:
              path: "TCGA/TCGA-<abbr>/<file name>.h5"}
   titan: {repo: MahmoodLab/TITAN, revision: dac6773d9961cfc75503440676ff157a2c6e8d2e}
   layers: "block indices round(L/3) - 1, round(L/2) - 1, round(3L/4) - 1 for L blocks, each through the final norm"
-  validity_check: {reference: TCGA_TITAN_features.pkl, min_cosine: 0.99, on: every slide present in both}
+  validity_check:                        # v2.18: split in two (smoke test: official pkl built from other patches)
+    code_check: {input: "official TITAN demo patch features (TCGA_demo_features/*.h5, pinned TITAN revision)",
+                 reference: TCGA_TITAN_features.pkl, min_cosine: 0.99, script: scripts/m5_titan_code_check.py,
+                 out: results/m5/titan_check}
+    agreement: "descriptive only: cosine of our final embeddings (release / own features) with the pkl, every slide
+      in both, median and range"
   search: slide-vector cosine, top-5 patients
   not_applicable: [tc, cmc]
   coverage:                              # v2.17: matched by slide ID (barcode + UUID) across ALL release folders

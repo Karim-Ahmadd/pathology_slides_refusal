@@ -738,5 +738,15 @@ Reference run (2026-12-02, instance 63598269, V100 32 GB, 16 cores): setup 303 s
 (10/10 ok, 50 mosaic tiles each), own TRIDENT 81 s/slide, TITAN 26 s; outputs in `results/m5/remote/63598269/`
 (embeddings `.npz` git-ignored). Equivalence (6 slides): coordinate overlap 100 %, median patch cosine 1.0, TITAN
 cosine >= 0.9999999 (exact up to GPU nondeterminism). TITAN vs `TCGA_TITAN_features.pkl`: 0.932-0.997 (validity
-check NOT passed; see the M5 report). Measured cost table: `results/m5/cost/estimate_phase2.csv`.
+check as in v2.16 not passed; v2.18 replaces it, below). Measured cost table: `results/m5/cost/estimate_phase2.csv`.
+
+### Track T code check (v2.18; CPU, ~10 min, no rental)
+```bash
+EF=""; [ -f .env ] && EF="--env-file .env"
+docker run --rm $EF -e HF_TOKEN -e HF_HOME=/workspace/weights/hf -v "$PWD:/workspace" -w /workspace pathorefusal:0.3.0   bash -c "python -m venv --system-site-packages /opt/titan && /opt/titan/bin/pip install -q --no-deps   -r cloud/jobs/titan.lock.txt && /opt/titan/bin/python scripts/m5_titan_code_check.py --release-dir /tmp/rel   --out results/m5/titan_check --device cpu"
+```
+Expected (`results/m5/titan_check/summary.json`): `code_check_pass: true`, min cosine 0.9999993 (tolerance: >= 0.99999)
+on the 4 official TITAN demo slides; release-feature TITAN vs pkl 0.993 / 0.960 / 0.976 / 0.994 (± 0.001).
+`input_difference.md`: 0 exact coordinate matches; the official patches come from CLAM contour patching (grids anchored
+per tissue contour, 3-10 % fewer patches), the release from TRIDENT (grid anchored at (0, 0)); both 1024 px at level 0.
 
