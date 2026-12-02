@@ -48,10 +48,17 @@ drop_token
 echo "token,deleted,$(date -u +%FT%TZ)" >> "$OUT/job_timing.csv"
 
 t0=$SECONDS
-python scripts/m5_track_m.py --slides "$SLIDES" --out "$OUT" --cache "$CACHE" \
-  --gdc-client "$CACHE/gdc/gdc-client" --trident-python /opt/trident/bin/python \
-  --trident-script /opt/TRIDENT/run_batch_of_slides.py --conch-ckpt "$(cat "$CACHE/conch_v15_ckpt.txt")" \
-  > "$OUT/track_m.log" 2>&1 || fail "track M (see out/track_m.log)"
+# chunks of 150 slides, each a fresh process (full run 2026-12-02: one process for all slides grew until the container's
+# memory limit killed it after ~5 h); resumable: done slides are skipped, unfinished TRIDENT batches redone
+pkill -f "scripts/m5_track_m.py" || true            # orphaned pool workers of a killed earlier run
+pkill -f "run_batch_of_slides.py" || true
+while :; do
+  python scripts/m5_track_m.py --slides "$SLIDES" --out "$OUT" --cache "$CACHE" --max-slides 150 \
+    --gdc-client "$CACHE/gdc/gdc-client" --trident-python /opt/trident/bin/python \
+    --trident-script /opt/TRIDENT/run_batch_of_slides.py --conch-ckpt "$(cat "$CACHE/conch_v15_ckpt.txt")" \
+    >> "$OUT/track_m.log" 2>&1 || fail "track M (see out/track_m.log)"
+  [ "$(cat "$OUT/track_m_remaining.txt")" = "0" ] && break
+done
 echo "track_m,$((SECONDS - t0))" >> "$OUT/job_timing.csv"
 
 t0=$SECONDS

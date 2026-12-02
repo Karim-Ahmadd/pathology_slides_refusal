@@ -40,3 +40,15 @@ def test_failed_rows_keep_columns_aligned(tmp_path):
     t = pd.read_csv(csv)
     assert list(t.columns) == tm.SLIDE_COLUMNS
     assert t.status.tolist() == ["ok", "failed: X"]
+
+
+def test_stale_trident_rows_redo_only_unfinished_batches(tmp_path):
+    feat = tmp_path / "tri" / "20x_512px_0px_overlap" / "features_conch_v15"
+    feat.mkdir(parents=True)
+    (feat / "a.h5").write_bytes(b"")                                   # TRIDENT finished
+    pd.DataFrame({"file_name": ["c.svs"], "status": ["failed"]}).to_csv(tmp_path / "trident_slides.csv", index=False)
+    done = pd.DataFrame({"file_name": ["a.svs", "b.svs", "c.svs", "d.svs", "e.svs"],
+                         "needs_trident": [True, True, True, False, True],
+                         "status": ["ok", "ok", "ok", "ok", "failed: X"]})
+    # b: needs TRIDENT, no features, not recorded -> redo; c: TRIDENT failure recorded -> keep; d: no TRIDENT; e: failed
+    assert tm.stale_trident_rows(done, tmp_path, tmp_path / "tri") == {"b.svs"}

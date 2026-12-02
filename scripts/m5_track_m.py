@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import multiprocessing
 import json
 import os
 import shutil
@@ -69,6 +70,41 @@ def download(row, dest: Path, gdc_client: str, n_conn: int) -> tuple[Path, float
                         "--no-related-files", "--no-annotations", "--retry-amount", "5"],
                        check=False, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     raise RuntimeError(f"download failed or md5 mismatch: {row.file_name}")
+
+
+def allotted_cpus(cap: int = 16) -> int:
+    """CPUs this container may use: the cgroup v2 quota (cpu.max) or the affinity mask, never the host's count."""
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 4)
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        if quota != "max":
+            n = min(n, max(1, int(float(quota) / float(period))))
+    except (OSError, ValueError):
+        pass
+    return max(1, min(n, cap))
+
+
+def rss_gb() -> float:
+    """Current resident memory of this process (GB), from /proc (Linux); nan elsewhere."""
+    try:
+        for line in Path("/proc/self/status").read_text().splitlines():
+            if line.startswith("VmRSS:"):
+                return int(line.split()[1]) / 1024 ** 2
+    except OSError:
+        pass
+    return float("nan")
+
+
+def stale_trident_rows(done: pd.DataFrame, out: Path, tri_out: Path) -> set[str]:
+    """Slides recorded as done that need TRIDENT but whose TRIDENT batch never ran to the end: no features file and
+    no row in trident_slides.csv (a TRIDENT failure IS recorded there and is not redone)."""
+    if "needs_trident" not in done:
+        return set()
+    need = done[(done.needs_trident.astype(str) == "True") & (done.status == "ok")]
+    tri_csv = out / "trident_slides.csv"
+    recorded = set(pd.read_csv(tri_csv).file_name) if tri_csv.exists() else set()
+    feat = tri_out / "20x_512px_0px_overlap" / "features_conch_v15"
+    return {f for f in need.file_name if f not in recorded and not (feat / f"{f[:-4]}.h5").is_file()}
 
 
 # --- tiles ----------------------------------------------------------------------------------------------------------
@@ -213,6 +249,7 @@ def main() -> int:
     ap.add_argument("--connections", type=int, default=8)
     ap.add_argument("--trident-batch", type=int, default=16)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--max-slides", type=int, default=0, help="process at most N slides, then exit (0 = all)")
     a = ap.parse_args()
     cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
     out, cache = Path(a.out), Path(a.cache)
@@ -229,12 +266,22 @@ def main() -> int:
     s["needs_trident"] = (s.feature_source == "own") | (s.get("role", pd.Series("", index=s.index))
                                                         == "equivalence_check")
     done_csv = out / "track_m_slides.csv"
+    if done_csv.exists():
+        stale = stale_trident_rows(pd.read_csv(done_csv), out, tri_out)
+        if stale:                       # their TRIDENT batch never finished (process killed): redo the whole slide
+            t = pd.read_csv(done_csv)
+            t[~t.file_name.isin(stale)].to_csv(done_csv, index=False)
+            print(f"redoing {len(stale)} slides whose TRIDENT batch did not finish: {sorted(stale)}", flush=True)
     done = set(pd.read_csv(done_csv).file_name) if done_csv.exists() else set()
     todo = s[~s.file_name.isin(done)].reset_index(drop=True)
+    remaining_after = max(0, len(todo) - a.max_slides) if a.max_slides else 0
+    if a.max_slides:                    # chunked runs: a fresh process per chunk bounds memory (full run: OOM at ~5 h)
+        todo = todo.iloc[: a.max_slides].reset_index(drop=True)
     print(f"{len(s)} slides, {len(done)} done, {len(todo)} to do, {int(s.needs_trident.sum())} need TRIDENT",
           flush=True)
 
-    n_workers = max(1, (os.cpu_count() or 4) - 2)
+    n_workers = max(1, allotted_cpus() - 2)
+    print(f"{n_workers} histogram workers (allotted CPUs {allotted_cpus()}, host {os.cpu_count()})", flush=True)
     runners = load_runners(a.device)
     sem = threading.Semaphore(a.ahead)
     dl = ThreadPoolExecutor(max_workers=max(1, min(4, a.ahead)))
@@ -267,7 +314,10 @@ def main() -> int:
         shutil.rmtree(bdir)
         batch = []
 
-    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+    # spawn, not fork: workers start from a fresh interpreter instead of copying the parent with four encoders loaded
+    # (full run 2026-12-02: 62 forked workers of ~2 GB each drifted to the container's 194 GB limit -> OOM kill)
+    with ProcessPoolExecutor(max_workers=n_workers, mp_context=multiprocessing.get_context("spawn"),
+                             max_tasks_per_child=500) as pool:
         for r, fut in zip(todo.itertuples(), futures):
             row = {"file_name": r.file_name, "file_id": r.file_id, "label": r.label, "bytes": int(r.file_size),
                    "feature_source": r.feature_source, "needs_trident": bool(r.needs_trident)}
@@ -292,14 +342,16 @@ def main() -> int:
             # fixed column order: a failed slide's shorter row must not shift the columns of the appended CSV
             pd.DataFrame([row]).reindex(columns=SLIDE_COLUMNS).to_csv(done_csv, mode="a",
                                                                       header=not done_csv.exists(), index=False)
-            print(json.dumps({k: row.get(k) for k in ("file_name", "status", "tissue_tiles", "mosaic_tiles",
-                                                      "t_download", "t_hist", "t_encode")}), flush=True)
+            print(json.dumps({**{k: row.get(k) for k in ("file_name", "status", "tissue_tiles", "mosaic_tiles",
+                                                         "t_download", "t_hist", "t_encode")},
+                              "rss_gb": round(rss_gb(), 2)}), flush=True)
             flush_trident()
         flush_trident(final=True)
     dl.shutdown()
     shutil.rmtree(slides_dir, ignore_errors=True)
     t = pd.read_csv(done_csv)
     print(f"Track M: {int((t.status == 'ok').sum())} ok, {int((t.status != 'ok').sum())} failed", flush=True)
+    (out / "track_m_remaining.txt").write_text(str(remaining_after), encoding="utf-8")
     return 0
 
 
