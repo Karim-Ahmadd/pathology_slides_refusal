@@ -52,6 +52,7 @@ t0=$SECONDS
 # memory limit killed it after ~5 h); resumable: done slides are skipped, unfinished TRIDENT batches redone
 pkill -f "scripts/m5_track_m.py" || true            # orphaned pool workers of a killed earlier run
 pkill -f "run_batch_of_slides.py" || true
+pkill -f "^/opt/conda/bin/python -c from multiprocessing" || true   # spawn-pool workers of a killed run
 while :; do
   python scripts/m5_track_m.py --slides "$SLIDES" --out "$OUT" --cache "$CACHE" --max-slides 150 \
     --gdc-client "$CACHE/gdc/gdc-client" --trident-python /opt/trident/bin/python \
