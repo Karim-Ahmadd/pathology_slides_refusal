@@ -143,7 +143,7 @@ def mosaic_for_slide(path: Path, cfg: dict, pool: ProcessPoolExecutor, n_workers
     t0 = time.time()
     tw = max(1, int(round(w0 * mpp0 / tm["tissue_mask"]["thumbnail_um_per_px"])))
     th = max(1, int(round(h0 * mpp0 / tm["tissue_mask"]["thumbnail_um_per_px"])))
-    thumb_img, streamed = wsi.thumbnail(s, (tw, th))    # streamed only for slides without a usable pyramid level
+    thumb_img, streamed = wsi.thumbnail(s, (tw, th), path=str(path), pool=pool)   # streamed: no usable pyramid
     thumb = np.asarray(thumb_img)
     if streamed:
         print(json.dumps({"file_name": path.name, "thumbnail": "streamed", "levels": len(ds)}), flush=True)

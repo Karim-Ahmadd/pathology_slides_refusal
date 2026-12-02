@@ -187,8 +187,11 @@ def ssh(iid: int, cmd: str, check: bool = True, **kw) -> subprocess.CompletedPro
 def rsync(iid: int, src: str, dst: str, extra: list[str] | None = None) -> None:
     b = ssh_base(iid)
     e = " ".join(shlex.quote(x) for x in b[:-1])
-    subprocess.run(["rsync", "-az", "--partial", "-e", e, *(extra or []), src.replace("REMOTE:", b[-1] + ":"),
-                    dst.replace("REMOTE:", b[-1] + ":")], check=True)
+    # timeouts: a copy that hangs must never block the guard's next limit check (full run 2026-12-02: one tick's copy
+    # hung for 45 min on the Windows bind mount and no tick ran meanwhile)
+    subprocess.run(["rsync", "-az", "--partial", "--timeout=120", "-e", e, *(extra or []),
+                    src.replace("REMOTE:", b[-1] + ":"), dst.replace("REMOTE:", b[-1] + ":")], check=True,
+                   timeout=1800)
 
 
 def cmd_push(a) -> None:
@@ -236,7 +239,8 @@ def local_dir(iid: int) -> Path:
 
 def local_counts(iid: int) -> tuple[int, int]:
     d = local_dir(iid)
-    files = [p for p in d.rglob("*") if p.is_file()] if d.is_dir() else []
+    # rsync's interrupted temp files (".name.XXXXXX") are not results; a Windows rename failure left two behind (full run)
+    files = [p for p in d.rglob("*") if p.is_file() and not p.name.startswith(".")] if d.is_dir() else []
     return len(files), sum(p.stat().st_size for p in files)
 
 

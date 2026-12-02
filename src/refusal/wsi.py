@@ -195,12 +195,25 @@ def select_mosaic(hists: np.ndarray, centres_um: np.ndarray, n_colour: int = 9, 
     return np.array(sorted(picked), dtype=np.int64), colour
 
 
-def thumbnail(slide, size: tuple[int, int], max_pixels: float = 8e9, block: int = 8192):
+def _thumb_block(args) -> tuple[int, int, "np.ndarray"]:
+    """One block of a streamed thumbnail (top level so a process pool can run it): read, composite on white, resize."""
+    import openslide
+    from PIL import Image
+    path, lv, f, x, y, bw, bh, tx0, ty0, tx1, ty1 = args
+    with openslide.OpenSlide(path) as s:
+        reg = s.read_region((int(x * f), int(y * f)), lv, (bw, bh))
+    rgb = Image.composite(reg, Image.new("RGBA", reg.size, (255, 255, 255, 255)), reg).convert("RGB")
+    return tx0, ty0, np.asarray(rgb.resize((tx1 - tx0, ty1 - ty0), Image.LANCZOS))
+
+
+def thumbnail(slide, size: tuple[int, int], max_pixels: float = 8e9, block: int = 8192, path: str | None = None,
+              pool=None):
     """(RGB PIL thumbnail, streamed?). OpenSlide's get_thumbnail reads its whole best level into memory; that is kept
     whenever that level has <= max_pixels pixels (every slide processed before 2026-12-02 17:00 UTC, so their results
-    are unchanged). A slide without a usable pyramid (M5 full run: TCGA-5P-A9KC, one level of 190k x 252k px, a 191 GB
-    read -> OOM kill) is read in blocks of the same level, composited on white like get_thumbnail, and each block is
-    resized (Lanczos) into its share of a size-exact thumbnail."""
+    are unchanged). A slide without a usable pyramid (M5 full run: TCGA-5P-A9KC, one JPEG-2000 level of 190k x 252k
+    px, a 191 GB read -> OOM kill) is read in blocks of the same level, composited on white like get_thumbnail, and
+    each block is resized (Lanczos) into its share of a size-exact thumbnail. With path and pool, the blocks are
+    decoded in parallel (JPEG 2000 decodes slowly)."""
     from PIL import Image
     w0, h0 = slide.dimensions
     lv = slide.get_best_level_for_downsample(max(w0 / size[0], h0 / size[1]))
@@ -209,15 +222,23 @@ def thumbnail(slide, size: tuple[int, int], max_pixels: float = 8e9, block: int 
         return slide.get_thumbnail(size).convert("RGB"), False
     f = slide.level_downsamples[lv]
     tw, th = size
-    out = Image.new("RGB", (tw, th), (255, 255, 255))
+    jobs = []
     for y in range(0, lh, block):
         for x in range(0, lw, block):
             bw, bh = min(block, lw - x), min(block, lh - y)
             tx0, ty0 = x * tw // lw, y * th // lh
             tx1, ty1 = (x + bw) * tw // lw, (y + bh) * th // lh
-            if tx1 <= tx0 or ty1 <= ty0:
-                continue
-            reg = slide.read_region((int(x * f), int(y * f)), lv, (bw, bh))
+            if tx1 > tx0 and ty1 > ty0:
+                jobs.append((path, lv, f, x, y, bw, bh, tx0, ty0, tx1, ty1))
+    out = Image.new("RGB", (tw, th), (255, 255, 255))
+    if path is not None and pool is not None:
+        results = pool.map(_thumb_block, jobs)
+    else:                                                     # in-process (tests, or no pool)
+        def one(j):
+            reg = slide.read_region((int(j[3] * f), int(j[4] * f)), lv, (j[5], j[6]))
             rgb = Image.composite(reg, Image.new("RGBA", reg.size, (255, 255, 255, 255)), reg).convert("RGB")
-            out.paste(rgb.resize((tx1 - tx0, ty1 - ty0), Image.LANCZOS), (tx0, ty0))
+            return j[7], j[8], np.asarray(rgb.resize((j[9] - j[7], j[10] - j[8]), Image.LANCZOS))
+        results = map(one, jobs)
+    for tx0, ty0, arr in results:
+        out.paste(Image.fromarray(arr), (tx0, ty0))
     return out, True
