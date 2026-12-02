@@ -27,6 +27,19 @@ python cloud/estimate.py --offers ... --out results/m5/cost/estimate_<phase>.csv
 - destroys it at the job's time limit, cost cap or the credit floor (`cloud/rule.yaml` `limits`), after a last copy;
 - logs to `cloud/state/guard.log` (git-ignored, no keys).
 
+## A job, start to end (smoke shown; full is the same with `--job full` / `run full`)
+```bash
+cloud/vast.sh search --json results/m5/cost/offers_<date>.json   # pick the cheapest fitting on-demand offer
+cloud/vast.sh create OFFER_ID --job smoke                       # rule checked again; on-demand only
+cloud/ssh.sh push && cloud/ssh.sh token && cloud/ssh.sh run smoke
+cloud/guard.sh --loop                                           # copies home, destroys at DONE/FAILED/limits
+```
+On the machine (`cloud/jobs/`): `run_job.sh` → `setup.sh` (study env as the Dockerfile; TRIDENT v0.3.2 and TITAN
+venvs from `trident.lock.txt` / `titan.lock.txt`; gdc-client 2.3 SHA-256 pinned; pinned weights) → release CONCHv1.5
+h5 downloads → **token deleted** → `scripts/m5_track_m.py` (download, mosaic, four encoders + layers, own TRIDENT
+extraction in batches, raw slides deleted) → `scripts/m5_track_t.py` (TITAN, validity vs `TCGA_TITAN_features.pkl`,
+equivalence check). `out/` (copied home) holds embeddings, per-slide tables, timings and logs only.
+
 ## Rules on the machine
 Only public TCGA slides (GDC, by file id), pinned gated weights (read-only token in `/root/.m5/hf_token`, mode 600,
 deleted at the end) and the repo code go to the machine. Only small result files come back; slides, weights, tokens and

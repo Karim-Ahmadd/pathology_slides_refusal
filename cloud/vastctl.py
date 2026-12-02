@@ -31,7 +31,7 @@ RULE = REPO / "cloud" / "rule.yaml"
 KEY = Path.home() / ".ssh" / "id_vast"
 REMOTE = "/workspace/m5"                              # code + jobs; results in REMOTE/out, status in REMOTE/status
 LOCAL_OUT = REPO / "results" / "m5" / "remote"        # results copied home (small files only)
-PUSH = ["src", "scripts", "configs", "cloud/jobs", "requirements.txt", "requirements-nodeps.txt"]
+PUSH = ["src", "scripts", "configs", "cloud/jobs", "results/m5/selection", "requirements.txt", "requirements-nodeps.txt"]
 
 
 def now() -> dt.datetime:
@@ -177,7 +177,8 @@ def rsync(iid: int, src: str, dst: str, extra: list[str] | None = None) -> None:
 
 def cmd_push(a) -> None:
     iid = state()["instance_id"]
-    ssh(iid, f"mkdir -p {REMOTE}/out {REMOTE}/cloud")
+    parents = sorted({f"{REMOTE}/{Path(p).parent.as_posix()}" for p in PUSH if "/" in p})
+    ssh(iid, f"mkdir -p {REMOTE}/out {' '.join(parents)}")
     for p in PUSH:
         rsync(iid, str(REPO / p) + ("/" if (REPO / p).is_dir() else ""), f"REMOTE:{REMOTE}/{p}" if
               (REPO / p).is_dir() else f"REMOTE:{REMOTE}/", ["--delete"] if (REPO / p).is_dir() else [])

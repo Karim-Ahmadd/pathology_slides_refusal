@@ -1,0 +1,28 @@
+# TRIDENT v0.3.2 (f3eb7f3) runtime dependencies from its pyproject.toml [tool.poetry.dependencies], core only (no
+# optional extras). torch / torchvision come from the base image. Resolved once into cloud/jobs/trident.lock.txt.
+ipywidgets
+numpy
+pandas
+tqdm
+h5py
+matplotlib
+opencv-python
+scikit-image>=0.20
+openslide-python
+Pillow
+geopandas
+shapely
+requests
+huggingface_hub
+openslide-bin
+bioio
+bioio-ome-tiff
+bioio-tifffile
+pyvips
+transformers>=4.51,<5
+timm>=0.9.16,<2
+einops
+einops_exts
+scipy
+segmentation-models-pytorch
+safetensors

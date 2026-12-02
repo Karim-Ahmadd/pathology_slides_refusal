@@ -24,6 +24,11 @@ ASSUME = {
     "track_t_gb": (20, 30, 60),
     "weights_gb": (8, 8, 8),
     "retry_share": (0.05, 0.10, 0.25),         # slides re-run after failures
+    # v2.17: own TRIDENT CONCHv1.5 extraction (all patches, 512 px at 20x) on the 63 uncovered slides + the 6 check
+    # slides (smoke: the 10 smoke slides), plus one TRIDENT model load per batch of 16
+    "trident_sec_per_slide": (60, 120, 300),
+    "trident_full_slides": (69, 69, 69),
+    "trident_smoke_slides": (10, 10, 10),
 }
 
 
@@ -47,9 +52,11 @@ def main() -> int:
     rows = []
     for i, case in enumerate(("low", "exp", "high")):
         g = {k: v[i] for k, v in assume.items()}
-        smoke_h = g["setup_h"] + g["smoke_slides"] * g["sec_per_slide"] / 3600
+        smoke_h = (g["setup_h"] + g["smoke_slides"] * g["sec_per_slide"] / 3600
+                   + g["trident_smoke_slides"] * g["trident_sec_per_slide"] / 3600)
         smoke_gb = g["weights_gb"] + g["smoke_slides"] * gb / n
-        full_h = g["setup_h"] + n * (1 + g["retry_share"]) * g["sec_per_slide"] / 3600 + g["track_t_h"]
+        full_h = (g["setup_h"] + n * (1 + g["retry_share"]) * g["sec_per_slide"] / 3600 + g["track_t_h"]
+                  + g["trident_full_slides"] * g["trident_sec_per_slide"] / 3600)
         full_gb = g["weights_gb"] + gb * (1 + g["retry_share"]) + g["track_t_gb"]
         for phase, h, d in (("smoke (Phase 2)", smoke_h, smoke_gb), ("full (Phase 3)", full_h, full_gb)):
             rows.append({"case": case, "phase": phase, "hours": round(h, 1), "dph_usd": price[case],
