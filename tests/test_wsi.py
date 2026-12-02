@@ -80,3 +80,40 @@ def test_nearest_unique_and_mosaic():
     assert sizes == [5, 10]
     again, _ = wsi.select_mosaic(hists, xy, n_colour=2, fraction=0.05, cap=50, seed=5000)
     assert again.tolist() == sel.tolist()                           # fixed seed: same mosaic
+
+
+class _FakeSlide:
+    """One-level 'slide': left half dark (tissue-like), right half white; RGBA reads like OpenSlide."""
+    def __init__(self, w=1000, h=600):
+        import numpy as np
+        a = np.full((h, w, 4), 255, np.uint8)
+        a[:, : w // 2, :3] = 60
+        self.a, self.dimensions = a, (w, h)
+        self.level_dimensions, self.level_downsamples = [(w, h)], [1.0]
+        self.reads = 0
+
+    def get_best_level_for_downsample(self, d):
+        return 0
+
+    def read_region(self, xy, level, size):
+        from PIL import Image
+        self.reads += 1
+        x, y = xy
+        return Image.fromarray(self.a[y: y + size[1], x: x + size[0]], "RGBA")
+
+    def get_thumbnail(self, size):
+        from PIL import Image
+        im = Image.fromarray(self.a, "RGBA").convert("RGB")
+        im.thumbnail(size, Image.LANCZOS)
+        return im
+
+
+def test_thumbnail_streams_only_above_budget_and_matches():
+    import numpy as np
+    s = _FakeSlide()
+    im, streamed = wsi.thumbnail(s, (100, 60))
+    assert not streamed and s.reads == 0                      # small level: OpenSlide's own get_thumbnail
+    im2, streamed2 = wsi.thumbnail(s, (100, 60), max_pixels=1000, block=128)
+    assert streamed2 and im2.size == (100, 60) and s.reads > 1
+    a, b = np.asarray(im, float), np.asarray(im2, float)
+    assert a.shape == b.shape and np.abs(a - b)[:, 5:45].max() < 1 and np.abs(a - b)[:, 55:].max() < 1

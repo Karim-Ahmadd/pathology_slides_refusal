@@ -143,7 +143,10 @@ def mosaic_for_slide(path: Path, cfg: dict, pool: ProcessPoolExecutor, n_workers
     t0 = time.time()
     tw = max(1, int(round(w0 * mpp0 / tm["tissue_mask"]["thumbnail_um_per_px"])))
     th = max(1, int(round(h0 * mpp0 / tm["tissue_mask"]["thumbnail_um_per_px"])))
-    thumb = np.asarray(s.get_thumbnail((tw, th)).convert("RGB"))
+    thumb_img, streamed = wsi.thumbnail(s, (tw, th))    # streamed only for slides without a usable pyramid level
+    thumb = np.asarray(thumb_img)
+    if streamed:
+        print(json.dumps({"file_name": path.name, "thumbnail": "streamed", "levels": len(ds)}), flush=True)
     mask = wsi.tissue_mask(thumb)
     g = wsi.tile_grid(w0, h0, mpp0, tile_um)
     ij = wsi.tissue_tiles(mask, g, w0, h0, tm["tiles"]["min_tissue_fraction"])
@@ -226,6 +229,9 @@ def run_trident(batch_dir: Path, job_dir: Path, cfg: dict, python: str, script: 
            "--patch_size", str(st["patch_size"]), "--overlap", str(st["overlap"]), "--segmenter", st["segmenter"],
            "--seg_conf_thresh", str(st["seg_conf_thresh"]), "--min_tissue_proportion",
            str(st["min_tissue_proportion"]), "--gpus", "0"]
+    rt = cfg["track_t"]["own_extraction"].get("runtime", {})
+    if "max_workers" in rt:              # reading parallelism only; the extracted features do not depend on it
+        cmd += ["--max_workers", str(rt["max_workers"])]
     if st["skip_errors"]:
         cmd.append("--skip_errors")
     t0 = time.time()

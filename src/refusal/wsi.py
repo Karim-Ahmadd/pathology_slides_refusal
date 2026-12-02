@@ -193,3 +193,31 @@ def select_mosaic(hists: np.ndarray, centres_um: np.ndarray, n_colour: int = 9, 
         km = KMeans(n_clusters=int(k), n_init=n_init, random_state=seed).fit(centres_um[idx])
         picked += idx[nearest_unique(centres_um[idx], km.cluster_centers_)].tolist()
     return np.array(sorted(picked), dtype=np.int64), colour
+
+
+def thumbnail(slide, size: tuple[int, int], max_pixels: float = 8e9, block: int = 8192):
+    """(RGB PIL thumbnail, streamed?). OpenSlide's get_thumbnail reads its whole best level into memory; that is kept
+    whenever that level has <= max_pixels pixels (every slide processed before 2026-12-02 17:00 UTC, so their results
+    are unchanged). A slide without a usable pyramid (M5 full run: TCGA-5P-A9KC, one level of 190k x 252k px, a 191 GB
+    read -> OOM kill) is read in blocks of the same level, composited on white like get_thumbnail, and each block is
+    resized (Lanczos) into its share of a size-exact thumbnail."""
+    from PIL import Image
+    w0, h0 = slide.dimensions
+    lv = slide.get_best_level_for_downsample(max(w0 / size[0], h0 / size[1]))
+    lw, lh = slide.level_dimensions[lv]
+    if lw * lh <= max_pixels:
+        return slide.get_thumbnail(size).convert("RGB"), False
+    f = slide.level_downsamples[lv]
+    tw, th = size
+    out = Image.new("RGB", (tw, th), (255, 255, 255))
+    for y in range(0, lh, block):
+        for x in range(0, lw, block):
+            bw, bh = min(block, lw - x), min(block, lh - y)
+            tx0, ty0 = x * tw // lw, y * th // lh
+            tx1, ty1 = (x + bw) * tw // lw, (y + bh) * th // lh
+            if tx1 <= tx0 or ty1 <= ty0:
+                continue
+            reg = slide.read_region((int(x * f), int(y * f)), lv, (bw, bh))
+            rgb = Image.composite(reg, Image.new("RGBA", reg.size, (255, 255, 255, 255)), reg).convert("RGB")
+            out.paste(rgb.resize((tx1 - tx0, ty1 - ty0), Image.LANCZOS), (tx0, ty0))
+    return out, True

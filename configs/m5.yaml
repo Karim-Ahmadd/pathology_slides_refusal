@@ -97,6 +97,8 @@ track_t:
                overlap: 0, segmenter: hest, seg_conf_thresh: 0.5, remove_holes: false, remove_artifacts: false,
                remove_penmarks: false, min_tissue_proportion: 0.0, reader_type: auto, skip_errors: true}
                # = TRIDENT v0.3.2 defaults except task and skip_errors (both as the release)
+    runtime: {max_workers: 8}            # DataLoader workers only (outputs unchanged). Default 0.5 x os.cpu_count() = 32 on
+                                         # the 64-core host: the full run was OOM-killed twice (194 GB limit), 2026-12-02
     failed_slides: "a slide on which TRIDENT fails is recorded as failed and drops out of Track T only (Track M
       keeps it); the release-only sensitivity analysis covers it"
   equivalence_check:                     # v2.17, in the Phase 2 smoke test, BEFORE the full run
