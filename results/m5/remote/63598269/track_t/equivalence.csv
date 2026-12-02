@@ -1,0 +1,7 @@
+file_name,label,n_own,n_release,n_matched,overlap_of_release,overlap_of_own,median_patch_cosine,titan_cosine
+TCGA-06-0649-01Z-00-DX1.6319b11e-055a-4ef9-98d7-02dac5f649fe.svs,Glioblastoma_multiforme,680,680,680,1.0,1.0,1.0,1.0
+TCGA-06-1800-01Z-00-DX1.0d4be66a-1d7d-499c-9a87-e1849f76c1b7.svs,Glioblastoma_multiforme,1526,1526,1526,1.0,1.0,1.0,1.0
+TCGA-UW-A72H-01Z-00-DX1.25A52BAA-4000-4AC7-9B93-9D9790C8834A.svs,Kidney_Chromophobe,3976,3976,3976,1.0,1.0,1.0,0.9999998807907104
+TCGA-44-6775-01Z-00-DX1.38d3bc6d-8bb5-4126-8d61-d39e6a1d7bcf.svs,Lung_adenocarcinoma,2014,2014,2014,1.0,1.0,1.0,0.9999999403953552
+TCGA-DU-5874-01Z-00-DX1.ce55b450-4580-43b8-9fd1-2023e5fb1f65.svs,Brain_Lower_Grade_Glioma,851,851,851,1.0,1.0,1.0,0.9999998807907104
+TCGA-HU-A4H6-01Z-00-DX1.0DD51B66-A983-44F4-9753-03ED9C606E77.svs,Stomach_adenocarcinoma,7070,7070,7070,1.0,1.0,1.0,1.0000001192092896

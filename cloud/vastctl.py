@@ -74,12 +74,13 @@ def query(r: dict) -> str:
             f"num_gpus=1 rentable=true verified=true")
 
 
-FIELDS = ["id", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_space", "dph_total", "storage_cost",
+FIELDS = ["id", "machine_id", "gpu_name", "gpu_ram", "cpu_cores_effective", "cpu_ram", "disk_space", "dph_total", "storage_cost",
           "inet_down", "inet_up", "inet_down_cost", "inet_up_cost", "reliability", "cuda_max_good", "geolocation"]
 
 
 def cmd_search(a) -> None:
-    offers = vast("search", "offers", query(rule()), "--type", rental_type(rule()), "-o", "dph_total")
+    offers = vast("search", "offers", query(rule()), "--type", rental_type(rule()), "-o", "dph_total",
+                  "--limit", "1000")
     rows = [{k: o.get(k) for k in FIELDS} for o in offers[: a.limit]]
     for o in rows:                                     # GB from MB where the API reports MB
         o["gpu_ram"] = round((o["gpu_ram"] or 0) / 1024, 1)
@@ -110,9 +111,15 @@ def cmd_create(a) -> None:
     lim = r["limits"][a.job]
     if (STATE / "instance.json").is_file():
         raise SystemExit("an instance is already recorded; destroy it first")
-    offers = vast("search", "offers", f"id={a.offer_id} " + query(r), "--type", rental_type(r))
+    # the CLI's id= filter matches nothing; take the full rule query (on-demand) and require the offer among them
+    # the CLI's id= filter matches nothing and offer ids rotate on multi-GPU hosts: take the full rule query
+    # (on-demand) and accept an offer id or a machine id (stable), renting the cheapest matching offer of this search
+    x = int(a.offer_id)
+    offers = sorted([o for o in vast("search", "offers", query(r), "--type", rental_type(r), "--limit", "1000")
+                     if int(o["id"]) == x or int(o["machine_id"]) == x], key=lambda o: o["dph_total"])[:1]
     if len(offers) != 1:
-        raise SystemExit("the offer does not satisfy the approved rule (or is gone)")
+        raise SystemExit("the offer / machine does not satisfy the approved rule (or is gone)")
+    a.offer_id = int(offers[0]["id"])
     m = r["machine"]
     res = vast("create", "instance", str(a.offer_id), "--image", m["image"], "--disk", str(m["min_disk_gb"]),
                "--ssh", "--direct", "--cancel-unavail", "--label", f"pathorefusal-{a.job}")   # no --bid_price: on-demand
@@ -120,7 +127,7 @@ def cmd_create(a) -> None:
     if not iid:
         raise SystemExit("no instance id returned: check `cloud/vast.sh show` and the vast.ai console NOW")
     if info(int(iid)).get("is_bid"):                   # v2.17: never keep an interruptible machine
-        vast("destroy", "instance", str(iid), raw=False)
+        vast("destroy", "instance", str(iid), "-y", raw=False)
         log(f"instance {iid} reported is_bid=true; destroyed at once")
         raise SystemExit("the new instance is interruptible; destroyed (rule: on-demand only)")
     STATE.mkdir(parents=True, exist_ok=True)
@@ -199,7 +206,8 @@ def cmd_token(a) -> None:
 def cmd_run(a) -> None:
     iid = state()["instance_id"]
     ssh(iid, f"mkdir -p {REMOTE}/logs && echo RUNNING > {REMOTE}/status && cd {REMOTE} && "
-             f"nohup bash cloud/jobs/run_job.sh {shlex.quote(a.job)} > {REMOTE}/logs/{a.job}.log 2>&1 < /dev/null &")
+             f"setsid nohup bash cloud/jobs/run_job.sh {shlex.quote(a.job)} > {REMOTE}/logs/{a.job}.log 2>&1 < /dev/null "
+             f"& disown; exit 0")              # setsid: the ssh session returns at once (smoke run: it hung)
     log(f"started job {a.job} on instance {iid}")
 
 
@@ -254,10 +262,26 @@ def cmd_ssh(a) -> None:
     ssh(state()["instance_id"], " ".join(a.cmd))
 
 
+def instance_gone(iid: int) -> bool:
+    """True when the account no longer lists the instance (or lists it as stopping / exited)."""
+    listed = {int(i["id"]): i for i in vast("show", "instances")}
+    i = listed.get(int(iid))
+    return i is None or i.get("intended_status") in ("stopped", "exited", "destroyed")         or i.get("actual_status") in ("exited", "destroyed")
+
+
 def destroy(iid: int, why: str) -> None:
-    vast("destroy", "instance", str(iid), raw=False)
-    log(f"DESTROYED instance {iid}: {why}")
-    (STATE / "instance.json").rename(STATE / f"instance_{iid}_destroyed.json")
+    """Destroy and VERIFY. vastai 1.10.0 asks for confirmation and, without -y, silently does nothing with exit 0
+    (smoke run, 2026-12-02: the guard logged a destroy that had not happened)."""
+    import time
+    for attempt in range(5):
+        vast("destroy", "instance", str(iid), "-y", raw=False)
+        time.sleep(10 * (attempt + 1))
+        if instance_gone(iid):
+            log(f"DESTROYED instance {iid} (verified): {why}")
+            (STATE / "instance.json").rename(STATE / f"instance_{iid}_destroyed.json")
+            return
+        log(f"destroy of instance {iid} not confirmed yet (attempt {attempt + 1})")
+    raise SystemExit(f"instance {iid} still listed after 5 destroy attempts: destroy it in the vast.ai console NOW")
 
 
 def cmd_destroy(a) -> None:
@@ -278,7 +302,12 @@ def cmd_guard_tick(a) -> None:
     g_path = STATE / "guard.json"
     g = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
     hours = (now() - dt.datetime.fromisoformat(st["created_utc"])).total_seconds() / 3600
-    spent = hours * float(st["dph_at_create"])
+    dph = float(st["dph_at_create"])
+    try:                                  # the live price includes the disk (higher than the offer's); use the larger
+        dph = max(dph, float(info(iid).get("dph_total") or 0))
+    except (Exception, SystemExit):       # noqa: BLE001 - API down: keep the create-time price
+        pass
+    spent = hours * dph
     try:
         cr = credit()
     except (Exception, SystemExit):                   # noqa: BLE001

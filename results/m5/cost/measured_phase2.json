@@ -1,0 +1,10 @@
+{
+ "_source": "smoke run 2026-12-02, instance 63598269 (V100 32 GB, 16 cores), results/m5/remote/63598269/",
+ "_notes": "sec_per_slide: measured processing 14.1 s/slide (max 21.1); smoke slides 0.49 GB vs 1.02 GB full mean, downloads 33 MB/s per stream (4 parallel) -> exp 22 s, high 40 s (download-bound at ~25 MB/s total). trident 806 s / 10 slides = 81 s. setup 303 s. TITAN 26 s / 16 embeddings; release h5 6 files in 6 s.",
+ "setup_h": [0.08, 0.1, 0.3],
+ "sec_per_slide": [14, 22, 40],
+ "track_t_h": [0.3, 0.6, 1.5],
+ "track_t_gb": [10, 15, 30],
+ "weights_gb": [9, 9, 9],
+ "trident_sec_per_slide": [60, 85, 160]
+}

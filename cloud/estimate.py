@@ -44,7 +44,11 @@ def main() -> int:
     assume = dict(ASSUME)
     if a.measured:
         assume.update({k: tuple(v) for k, v in json.loads(Path(a.measured).read_text()).items()})
-    dph = sorted(o["dph_total"] for o in offers)
+    # the billed hourly price adds the disk: storage_cost ($/GB/month) x rule disk / 730 h (smoke run: listed 0.212
+    # + 300 GB x 0.20 / 730 = 0.294, exactly the billed price)
+    import yaml
+    disk = yaml.safe_load(Path("cloud/rule.yaml").read_text(encoding="utf-8"))["machine"]["min_disk_gb"]
+    dph = sorted(o["dph_total"] + (o.get("storage_cost") or 0) * disk / 730 for o in offers)
     down = sorted(o["inet_down_cost"] for o in offers)
     price = {"low": dph[0], "exp": dph[len(dph) // 2], "high": dph[-1]}
     bw = {"low": down[0], "exp": down[len(down) // 2], "high": down[-1]}

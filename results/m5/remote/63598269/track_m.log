@@ -1,0 +1,12 @@
+10 slides, 0 done, 10 to do, 10 need TRIDENT
+{"file_name": "TCGA-06-0649-01Z-00-DX1.6319b11e-055a-4ef9-98d7-02dac5f649fe.svs", "status": "ok", "tissue_tiles": 1524, "mosaic_tiles": 50, "t_download": 5.652559518814087, "t_hist": 4.898, "t_encode": 5.942643165588379}
+{"file_name": "TCGA-06-1800-01Z-00-DX1.0d4be66a-1d7d-499c-9a87-e1849f76c1b7.svs", "status": "ok", "tissue_tiles": 4872, "mosaic_tiles": 50, "t_download": 16.723787546157837, "t_hist": 5.639, "t_encode": 2.428649663925171}
+{"file_name": "TCGA-UW-A72H-01Z-00-DX1.25A52BAA-4000-4AC7-9B93-9D9790C8834A.svs", "status": "ok", "tissue_tiles": 10680, "mosaic_tiles": 50, "t_download": 30.00375723838806, "t_hist": 7.55, "t_encode": 2.1722562313079834}
+{"file_name": "TCGA-44-6775-01Z-00-DX1.38d3bc6d-8bb5-4126-8d61-d39e6a1d7bcf.svs", "status": "ok", "tissue_tiles": 6866, "mosaic_tiles": 50, "t_download": 22.99303674697876, "t_hist": 9.23, "t_encode": 2.317078113555908}
+{"file_name": "TCGA-DU-5874-01Z-00-DX1.ce55b450-4580-43b8-9fd1-2023e5fb1f65.svs", "status": "ok", "tissue_tiles": 2436, "mosaic_tiles": 50, "t_download": 14.073852300643921, "t_hist": 3.869, "t_encode": 2.1804873943328857}
+{"file_name": "TCGA-HU-A4H6-01Z-00-DX1.0DD51B66-A983-44F4-9753-03ED9C606E77.svs", "status": "ok", "tissue_tiles": 15784, "mosaic_tiles": 50, "t_download": 16.584588766098022, "t_hist": 4.628, "t_encode": 2.180556297302246}
+{"file_name": "TCGA-08-0345-01Z-00-DX1.DEC032EE-E0D3-4F8A-9008-063BDC17DFBF.svs", "status": "ok", "tissue_tiles": 2563, "mosaic_tiles": 50, "t_download": 7.2204883098602295, "t_hist": 1.982, "t_encode": 2.4125378131866455}
+{"file_name": "TCGA-12-0828-01Z-00-DX1.05F4B5F3-F4A1-4763-A1AB-7082AB06D37D.svs", "status": "ok", "tissue_tiles": 8253, "mosaic_tiles": 50, "t_download": 4.302857160568237, "t_hist": 4.183, "t_encode": 2.496800184249878}
+{"file_name": "TCGA-AX-A05W-01Z-00-DX1.14D1DDC9-0E55-443C-9A7F-931D22B8E00D.svs", "status": "ok", "tissue_tiles": 7701, "mosaic_tiles": 50, "t_download": 18.585065603256226, "t_hist": 7.098, "t_encode": 2.603881597518921}
+{"file_name": "TCGA-HT-7882-01Z-00-DX1.B5224DF8-94F3-47F3-99F0-9D05DEB3B4BC.svs", "status": "ok", "tissue_tiles": 6592, "mosaic_tiles": 50, "t_download": 14.153957605361938, "t_hist": 6.25, "t_encode": 2.3210227489471436}
+Track M: 10 ok, 0 failed

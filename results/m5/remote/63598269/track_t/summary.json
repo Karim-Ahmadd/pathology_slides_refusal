@@ -1,0 +1,13 @@
+{
+ "titan_revision": "dac6773d9961cfc75503440676ff157a2c6e8d2e",
+ "n_blocks": 6,
+ "slides": 10,
+ "embeddings": 16,
+ "validity_n": 6,
+ "validity_min_cosine": 0.9319783449172974,
+ "validity_pass": false,
+ "equivalence_n": 6,
+ "equivalence_min_titan_cosine": 0.9999998807907104,
+ "equivalence_pass": true,
+ "equivalence_median_patch_cosine_min": 1.0
+}

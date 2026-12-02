@@ -714,10 +714,29 @@ docker run --rm -v "$PWD:/workspace" -w /workspace pathorefusal:0.3.0 python scr
 
 | Check | Expected |
 |---|---|
-| `results/m5/selection/selection.json` | 9,859 open DX files, 8,483 patients, 2,022 in PathoROB-TCGA (removed), 6,461 new, **1,260 selected** (60 x 21), 94 hospitals (302 patients at brokers), 1,289 GB; 1,177 in the pinned TRIDENT release |
+| `results/m5/selection/selection.json` | 9,859 open DX files, 8,483 patients, 2,022 in PathoROB-TCGA (removed), 6,461 new, **1,260 selected** (60 x 21), 94 hospitals (302 patients at brokers), 1,289 GB |
+| TRIDENT coverage (v2.17, by slide ID) | 1,177 same path + 20 other folder = **1,197 release**, 31 other slide of the patient + 32 none = **63 own** (`trident_coverage.csv`) |
+| Group B pool (v2.17) | 79 hospitals / 958 patients before the network rule; 11 / 142 removed; **68 / 816** eligible (target 189) |
+| `smoke_slides.csv` | 10 slides (6 equivalence-check incl. 2 GBM + 1 KICH, seed 5001; 4 own, seed 5002), 4.89 GB |
 | `selected_csv_sha256` | `207b9185723b38660158c38f6f450d131a71c10f890221567760f83cc13769d7` (identical offline and at the pre-registration commit) |
 | TSS table | `configs/tcga_tss_codes.csv`, 830 codes, SHA-256 pinned in `configs/m5.yaml` |
-| `make test` | includes `tests/test_m5_select.py` (4 tests) |
+| `make test` | includes `tests/test_m5_select.py` and `tests/test_wsi.py` |
 
 Tolerance: exact (fixed seed 5000; the GDC response is committed).
+
+Windows / Git Bash: `scripts/docker_path.sh` puts Docker Desktop's CLI on PATH (used by the Makefile and `cloud/`);
+without GNU make, run the `docker run` lines shown here directly.
+
+### Phase 2: smoke test (rented GPU, ~0.5 h, ~$0.20)
+```bash
+cloud/vast.sh search --json results/m5/cost/offers_<date>.json
+cloud/vast.sh create <offer or machine id> --job smoke       # rule + on-demand checked
+cloud/ssh.sh push && cloud/ssh.sh token && cloud/ssh.sh run smoke
+cloud/guard.sh --loop                                        # copies out/ home, destroys (verified) at DONE
+```
+Reference run (2026-12-02, instance 63598269, V100 32 GB, 16 cores): setup 303 s, Track M 14.1 s/slide processing
+(10/10 ok, 50 mosaic tiles each), own TRIDENT 81 s/slide, TITAN 26 s; outputs in `results/m5/remote/63598269/`
+(embeddings `.npz` git-ignored). Equivalence (6 slides): coordinate overlap 100 %, median patch cosine 1.0, TITAN
+cosine >= 0.9999999 (exact up to GPU nondeterminism). TITAN vs `TCGA_TITAN_features.pkl`: 0.932-0.997 (validity
+check NOT passed; see the M5 report). Measured cost table: `results/m5/cost/estimate_phase2.csv`.
 
