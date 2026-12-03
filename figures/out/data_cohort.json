@@ -1,0 +1,43 @@
+{
+  "name": "data_cohort",
+  "script": "figures/fig_data.py",
+  "git_commit": "8cea76cd2ad2b77424cf47cd5d0f04df9c43e1d8",
+  "code_dirty": false,
+  "inputs": {
+    "results/splits_v23/config_diagnoses.yaml": "ea0e303b68352c66008ab06a2ee2a4d7ee73e61d80aba7d124d3fbe0dcb0a0b2",
+    "results/splits_v23/far_seed0.csv": "2fe158273eb90ecf745110ca560d61b9f00b7692c310d0806be5f0bfd237f4db",
+    "results/splits_v23/far_seed1.csv": "c1bf1ea7b6b7672c44f7ce6c15af008b142282ee5c4c5fbac7045754ab3d7cdf",
+    "results/splits_v23/far_seed2.csv": "e1545aad95363dd65d747dad8337cd7046a921edda4efc79cb36ec5cec258e93",
+    "results/splits_v23/far_seed3.csv": "97f34972a786fee20062f83761ad7e15dac004c576c851350b9cf17e4f836051",
+    "results/splits_v23/far_seed4.csv": "1fd831a7be44471b3eab6371a995b692426bdb87577fc98a35cfd3c2e8a51935",
+    "results/splits_v23/far_seed5.csv": "3b56416e83f3ab1194bc6e661c8c4072896bcc4a00b837691551bcb2c466a04c",
+    "results/splits_v23/far_seed6.csv": "400924fff32b27dd173fcc1d3e0b106138f0cf731a0dd0b4004ed0a617d7ec6f",
+    "results/splits_v23/far_seed7.csv": "f992e4d30607636aedc6f51815900db6a8badd302a51a2d14fd2c24505e8eeec",
+    "results/splits_v23/far_seed8.csv": "40a9fe52392822329e3c028030c529747d74517366cc99fd7504ec47047393ff",
+    "results/splits_v23/far_seed9.csv": "86de05096beefc512844ece8479ebbd52d3a1325a778590fb7fadc890241b5a9",
+    "results/splits_v23/near_seed0.csv": "3242c224e74464317b54bf570a6136241893e7f61e34141a779b9cc2c3502059",
+    "results/splits_v23/near_seed1.csv": "f5fac2911cc754b5bc5a82d78807b4bb8b0b4bde485d18d30590cefc7792e4c3",
+    "results/splits_v23/near_seed2.csv": "bf09a1c86cd9613985d36c0641e2b9f64fc303da8197a767b42c4b99f67b120d",
+    "results/splits_v23/near_seed3.csv": "0083a4ec3e0e4639f57a037a4254f362ca86a1f4cd88db58e24941c6d429aa3c",
+    "results/splits_v23/near_seed4.csv": "3bab0337b39b55c198dc40ea38328cec389d87784218ff8c9d650a90c7f3d240",
+    "results/splits_v23/near_seed5.csv": "250eca0c9bd5fb3ec595ae16d86eb8de0571263d867f51ad09f729ca00a318a9",
+    "results/splits_v23/near_seed6.csv": "64083ae32a8eb3f913af480e2b224dbc3323c98a967ecc2ea14998991d6436d0",
+    "results/splits_v23/near_seed7.csv": "3ac82ca8778a397aa07d3cf2a910908e09ec5b3c68de026af7e414fe0a196c71",
+    "results/splits_v23/near_seed8.csv": "f99aeebe1dee32b7e97218c5fe23b493f538c779209434412c02010b20dd2e9f",
+    "results/splits_v23/near_seed9.csv": "9866becddb3e33ca53155c0f10cd1c2bee9cd9b2f8b8a913078b150a0571e58c",
+    "results/splits_v23/very_near_seed0.csv": "7e72c89f490e943942e1fccb8079c6ae152610d596651562eb0b8f526a098ba0",
+    "results/splits_v23/very_near_seed1.csv": "c37b8beeb8606060801719ff46bc94179a65a4997e833a60a0a0b5f4ec797be2",
+    "results/splits_v23/very_near_seed2.csv": "8dadb32f031ab1e7f97aea5062da61104f6bf099be594109c4a5d2ab3c16f84b",
+    "results/splits_v23/very_near_seed3.csv": "416554cd55e5caad900762fd3edc4a6b473203dc0f3ad27e14e427ca66fe5f13",
+    "results/splits_v23/very_near_seed4.csv": "29e75cab7f798dcdf218f6ab54845311c95b9b3ede2493e4ff2233117d452c7f",
+    "results/splits_v23/very_near_seed5.csv": "35b67ef1cd3b868e53ec9b8702bd1dc9dc8ba0dc481766c96af491cd36c26851",
+    "results/splits_v23/very_near_seed6.csv": "788478ba6731e6838a0e6dbae0824681a5a1124537282a06b249e799f50b1842",
+    "results/splits_v23/very_near_seed7.csv": "aabc8ac555ca143e4a9be1311b7c5d70ee82b536b9b955534daf05cec3603fb8",
+    "results/splits_v23/very_near_seed8.csv": "6d99d4cbefefb5e5d879d80f5929d75c78dfaa41e1fc0d9c1aae3e4ee4fc5d0e",
+    "results/splits_v23/very_near_seed9.csv": "be9a3740e811dd1c5016079736fc5ba64f0e5c7d7c89dd06693f8bc0f39832da"
+  },
+  "outputs": [
+    "figures/out/data_cohort.pdf",
+    "figures/out/data_cohort.png"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "vault_primary",
   "script": "figures/table_vault.py",
-  "git_commit": "6bd08838288031548d625b015cfd36768877f473",
+  "git_commit": "8cea76cd2ad2b77424cf47cd5d0f04df9c43e1d8",
   "code_dirty": false,
   "inputs": {
     "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
