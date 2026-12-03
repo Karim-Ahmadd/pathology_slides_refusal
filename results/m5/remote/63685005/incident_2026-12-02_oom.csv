@@ -1,0 +1,4 @@
+incident,2026-12-02T16:42:53Z
+track_m_killed_by_oom,~16:3x UTC (cgroup memory.max 194 GB; oom_kill 1)
+status_reset_to_RUNNING_by_operator,2026-12-02T16:42:53Z
+plan,restart Track M in fresh-process chunks on the same machine

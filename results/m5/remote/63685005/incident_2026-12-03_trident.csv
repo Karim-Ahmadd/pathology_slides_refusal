@@ -1,0 +1,8 @@
+time,event
+2026-12-03T00:56:50Z,track M failed in final TRIDENT batch; status reset to RUNNING to keep cache while investigating
+2026-12-03T00:58:45Z,TRIDENT OOM-killed on single-level TCGA-5P-A9KC (batch of 15 lost); fix 2934fd7+next: pyramid-less slides skipped and recorded; job restarted
+2026-12-03T02:33:21Z,GDC /data outage again (connection reset from rented machine and local PC); job session 992522 paused (SIGSTOP)
+2026-12-03T02:33:35Z,correction: paused session 992525 (run_job.sh); 992522 resumed
+2026-12-03T03:12:14Z,GDC /data back (two 8 MB range reads ok from local PC); session 992525 resumed (SIGCONT)
+2026-12-03T03:33:26Z,GDC /data failing again after ~20 min (8 more download failures); session 992525 paused again
+2026-12-03T04:25:15Z,GDC /data stable 15 min (4 range reads ok); session 992525 resumed

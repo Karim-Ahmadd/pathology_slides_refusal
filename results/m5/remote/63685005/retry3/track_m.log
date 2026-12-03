@@ -1,0 +1,6 @@
+3 slides, 0 done, 3 to do, 1 need TRIDENT
+13 histogram workers (allotted CPUs 15, host 64)
+{"file_name": "TCGA-D9-A4Z6-06Z-00-DX1.9AE8803C-4560-4E79-97A8-0CD6DA1890DC.svs", "status": "ok", "tissue_tiles": 9848, "mosaic_tiles": 50, "t_download": 128.09685516357422, "t_hist": 4.134, "t_encode": 2.4181997776031494, "rss_gb": 2.31}
+{"file_name": "TCGA-BR-4184-01Z-00-DX1.aa0818ba-92ea-4337-b9d3-c891161f5f9a.svs", "status": "failed: ValueError: slide has neither openslide.mpp-x nor a 20x/40x objective power", "tissue_tiles": null, "mosaic_tiles": null, "t_download": 6.767783880233765, "t_hist": null, "t_encode": null, "rss_gb": 2.31}
+{"file_name": "TCGA-HU-A4GX-01Z-00-DX1.0F1A15D3-2C6A-4F16-8D9D-CF44179AB161.svs", "status": "ok", "tissue_tiles": 9814, "mosaic_tiles": 50, "t_download": 130.88905262947083, "t_hist": 1.602, "t_encode": 2.13399076461792, "rss_gb": 2.31}
+Track M: 2 ok, 1 failed

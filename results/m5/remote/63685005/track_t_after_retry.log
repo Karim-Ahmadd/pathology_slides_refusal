@@ -1,0 +1,20 @@
+{
+ "titan_revision": "dac6773d9961cfc75503440676ff157a2c6e8d2e",
+ "n_blocks": 6,
+ "slides": 1260,
+ "embeddings": 1257,
+ "n_ok": 1257,
+ "n_missing_features": 3,
+ "agreement_release": {
+  "n": 1182,
+  "median": 0.9856204092502594,
+  "min": 0.6879979372024536,
+  "max": 0.9992441534996033
+ },
+ "agreement_own": {
+  "n": 60,
+  "median": 0.9808051586151123,
+  "min": 0.6082552075386047,
+  "max": 0.9984786510467529
+ }
+}

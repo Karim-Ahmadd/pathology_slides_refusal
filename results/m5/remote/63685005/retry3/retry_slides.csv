@@ -1,0 +1,4 @@
+patient_id,label,project,tss,source_site,hospital,broker,file_id,file_name,file_size,md5sum
+TCGA-D9-A4Z6,Skin_Cutaneous_Melanoma,TCGA-SKCM,D9,Greater Poland Cancer Center,Greater Poland Cancer Center,False,01c251e9-cf0f-415a-b4cc-bc1b44f59d16,TCGA-D9-A4Z6-06Z-00-DX1.9AE8803C-4560-4E79-97A8-0CD6DA1890DC.svs,1768418052,db96045ec380016011591272c1edba03
+TCGA-BR-4184,Stomach_adenocarcinoma,TCGA-STAD,BR,Asterand,Asterand,True,275f49a4-0aea-4986-b1e1-735935c44614,TCGA-BR-4184-01Z-00-DX1.aa0818ba-92ea-4337-b9d3-c891161f5f9a.svs,481768,be5347ffab6d22bcb2e188672a74ddf7
+TCGA-HU-A4GX,Stomach_adenocarcinoma,TCGA-STAD,HU,National Cancer Center Korea,National Cancer Center Korea,False,9e0f0a71-fd7a-4175-ab42-0c928b9e9a18,TCGA-HU-A4GX-01Z-00-DX1.0F1A15D3-2C6A-4F16-8D9D-CF44179AB161.svs,442406732,0c190e9b9e2db6bf485e7a8863fd40de
