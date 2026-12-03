@@ -226,7 +226,8 @@ def cmd_run(a) -> None:
 def remote_counts(iid: int) -> tuple[int, int]:
     """(files, bytes) under the remote out/ (created if missing, e.g. a job that FAILED before writing)."""
     r = ssh(iid, f"mkdir -p {REMOTE}/out && cd {REMOTE}/out && find . -type f | wc -l && find . -type f -printf "
-                 "'%s\\n' | awk '{s+=$1} END {print s+0}'", capture_output=True, check=False)
+                 "'%s\\n' | awk '{s+=$1} END {printf \"%.0f\\n\", s}'", capture_output=True, check=False)
+    # %.0f, not print: mawk prints sums >= 2^31 as 3.9667e+09 (full run: 3.97 GB of results -> guard could not destroy)
     out = r.stdout.split() if r.stdout else []
     if r.returncode != 0 or len(out) != 2:
         raise RuntimeError("remote counts unavailable")
