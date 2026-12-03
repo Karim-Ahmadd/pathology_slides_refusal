@@ -322,8 +322,10 @@ def main() -> int:
 
     # spawn, not fork: workers start from a fresh interpreter instead of copying the parent with four encoders loaded
     # (full run 2026-12-02: 62 forked workers of ~2 GB each drifted to the container's 194 GB limit -> OOM kill)
-    with ProcessPoolExecutor(max_workers=n_workers, mp_context=multiprocessing.get_context("spawn"),
-                             max_tasks_per_child=500) as pool:
+    # no max_tasks_per_child: on Python 3.11 the pool deadlocks once retired workers are not replaced (full run
+    # 2026-12-02 18:28 UTC: all workers gone, parent waiting forever for 5.5 h); chunks of 150 slides already bound
+    # each pool's lifetime (a fresh process per chunk, run_job.sh)
+    with ProcessPoolExecutor(max_workers=n_workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         for r, fut in zip(todo.itertuples(), futures):
             row = {"file_name": r.file_name, "file_id": r.file_id, "label": r.label, "bytes": int(r.file_size),
                    "feature_source": r.feature_source, "needs_trident": bool(r.needs_trident)}
