@@ -52,3 +52,9 @@ def test_stale_trident_rows_redo_only_unfinished_batches(tmp_path):
                          "status": ["ok", "ok", "ok", "ok", "failed: X"]})
     # b: needs TRIDENT, no features, not recorded -> redo; c: TRIDENT failure recorded -> keep; d: no TRIDENT; e: failed
     assert tm.stale_trident_rows(done, tmp_path, tmp_path / "tri") == {"b.svs"}
+
+
+def test_trident_too_large_only_without_pyramid():
+    assert tm.trident_too_large([(190464, 251630)])                                  # TCGA-5P-A9KC: one level
+    assert not tm.trident_too_large([(190464, 251630), (47616, 62907), (11904, 15726)])  # pyramid: small level exists
+    assert not tm.trident_too_large([(80000, 90000)])                                # 7.2e9 px <= 8e9 budget

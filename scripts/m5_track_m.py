@@ -107,6 +107,13 @@ def stale_trident_rows(done: pd.DataFrame, out: Path, tri_out: Path) -> set[str]
     return {f for f in need.file_name if f not in recorded and not (feat / f"{f[:-4]}.h5").is_file()}
 
 
+def trident_too_large(level_dimensions, max_pixels: float = 8e9) -> bool:
+    """True when even the slide's smallest level exceeds max_pixels (no usable pyramid). TRIDENT's tissue segmentation
+    reads a whole level into memory: on TCGA-5P-A9KC (one JPEG-2000 level of 190k x 252k px) the cgroup OOM-killed the
+    TRIDENT process and with it the whole batch (full run, 2026-12-03 00:5x UTC). Same budget as wsi.thumbnail."""
+    return min(w * h for w, h in level_dimensions) > max_pixels
+
+
 # --- tiles ----------------------------------------------------------------------------------------------------------
 def _read(slide, x0: int, y0: int, level: int, size_px: int):
     from PIL import Image
@@ -298,7 +305,8 @@ def main() -> int:
 
     futures = [dl.submit(fetch, r) for r in todo.itertuples()]
     batch: list[str] = []
-    tri_rows = []
+    tri_csv = out / "trident_slides.csv"           # rows of earlier chunks/runs are kept (this file is rewritten)
+    tri_rows = pd.read_csv(tri_csv).to_dict("records") if tri_csv.exists() else []
 
     def flush_trident(final: bool = False):
         nonlocal batch
@@ -342,7 +350,21 @@ def main() -> int:
                 row["status"] = "ok"
             except Exception as ex:  # noqa: BLE001 - one bad slide must not stop the run; recorded
                 row["status"] = f"failed: {type(ex).__name__}: {str(ex)[:200]}"
+            too_large = False
             if path is not None and r.needs_trident:
+                import openslide
+                try:
+                    with openslide.OpenSlide(str(path)) as sl:
+                        too_large = trident_too_large(sl.level_dimensions)
+                except Exception:  # noqa: BLE001 - unreadable here: let TRIDENT try (its --skip_errors records it)
+                    too_large = False
+            if too_large:                   # recorded TRIDENT failure (not retried); Track M row stays as computed
+                tri_rows.append({"file_name": r.file_name, "batch": "", "batch_slides": 0, "batch_seconds": 0.0,
+                                 "status": "skipped: no pyramid, smallest level > 8e9 px (TRIDENT OOM)"})
+                pd.DataFrame(tri_rows).to_csv(out / "trident_slides.csv", index=False)
+                shutil.rmtree(path.parent, ignore_errors=True)
+                print(json.dumps({"trident_skipped": r.file_name}), flush=True)
+            elif path is not None and r.needs_trident:
                 batch.append(str(path))
             elif path is not None:
                 shutil.rmtree(path.parent, ignore_errors=True)          # raw slide deleted (track_m.delete_raw_slides)
