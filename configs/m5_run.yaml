@@ -1,0 +1,51 @@
+# M5 Phase 4 (analysis) run configuration: paths and implementation details for methodology §17 (v2.16-v2.18) and
+# the PI decisions after Phase 3 (prompts/next.md). The fixed design stays in configs/m5.yaml (pre-registration);
+# nothing here changes it. CPU only, from the features copied home in Phase 3.
+prereg: configs/m5.yaml
+hospitals: configs/hospitals_tcga.yaml
+diagnoses: configs/diagnoses_tcga.yaml
+selection: results/m5/selection/selected.csv
+coverage: results/m5/selection/trident_coverage.csv
+
+# --- Phase 3 outputs (copied home by the guard; *.npz git-ignored) ---------------------------------------------------
+extraction:
+  run_dir: results/m5/remote/63685005          # instance 63685005, full run 2026-12-02/03
+  track_m_rounds: [main, retry, retry2, retry3]   # main = run_dir/track_m_slides.csv; the ok row of the latest round
+                                                  # wins (download retries after the GDC outages)
+  track_t: track_t                              # run_dir/track_t/{titan.npz, titan_slides.csv, summary.json}
+
+# --- analysis set (PI decision after Phase 3, item 1) ------------------------------------------------------------------
+# main = patients with features in BOTH tracks (1,243); excluded patients are not replaced (pre-registered selection).
+# The other sets are supplementary sensitivity analyses only.
+sets:
+  main: both                  # Track M ok AND Track T ok -> main analysis, both tracks
+  track_m_all: track_m        # every Track M ok patient (1,245) -> Track M sensitivity
+  track_t_all: track_t        # every Track T ok patient (1,257) -> Track T sensitivity
+  track_t_release: release    # Track T ok with feature_source release (v2.17 release-only sensitivity)
+analysis_dir: results/m5/analysis
+features_dir: features/m5     # git-ignored; per-encoder arrays rebuilt by scripts/m5_collect.py
+
+# --- splits (scripts/m5_splits.py; configs/m5.yaml `splits`, the study's v2.3 generator) ------------------------------
+splits_dir: results/m5/splits   # <set>/<level>_seed<k>.csv|json + summary.csv
+
+# --- evaluation (scripts/run_m5.py; the vault pipeline, refusal.vault_pipeline, unchanged) --------------------------
+eval_dir: results/m5/eval       # <set>/<track>/{seen,unseen}/<encoder>/{per_query,thresholds.csv,split_metrics.csv}
+similarity_block_patients: 32
+k: 5
+track_m:
+  encoders: [conch_v15, resnet50, uni2_h, virchow2]
+  scores: [r1, r2, r3, tc, ctrl_r1r3, c_r1r3_lcs, cmc]
+track_t:
+  encoders: [titan]
+  scores: [r1, r2, r3, ctrl_r1r3]          # TC and CMC do not apply to Track T (§17); the layer-consensus extension waits
+                                           # for the PI's choice of TITAN blocks / pooling (open question, M5 report)
+  primary_score_file: results/m5/eval/titan_primary.json   # §5 rule on TITAN's own Stage 1, committed before Stage 2
+thresholds:                                # §6, as configs/vault_scores.yaml / configs/m5.yaml `analyses`
+  grid_points: 100
+  alphas: [0.05, 0.10, 0.20]
+  delta: 0.05
+  min_coverage_start: 0.10
+  main_rules: [handset, risk_controlled]
+  sensitivity_rules: []
+fpir: [0.01, 0.05]
+tpr_for_fpr: 0.95

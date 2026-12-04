@@ -1,0 +1,32 @@
+label,hospital,patients
+Bladder_Urothelial_Carcinoma,UT Southwestern,2
+Bladder_Urothelial_Carcinoma,University of Sheffield,6
+Bladder_Urothelial_Carcinoma,University of Southern California,10
+Brain_Lower_Grade_Glioma,Thomas Jefferson University,3
+Brain_Lower_Grade_Glioma,University of New South Wales,3
+Breast_invasive_carcinoma,Albert Einstein Medical Center,1
+Breast_invasive_carcinoma,Walter Reed,8
+Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,University of Washington,1
+Head_and_Neck_squamous_cell_carcinoma,Fred Hutchinson,3
+Head_and_Neck_squamous_cell_carcinoma,Medical College of Georgia,1
+Head_and_Neck_squamous_cell_carcinoma,University of Colorado Denver,1
+Kidney_renal_papillary_cell_carcinoma,Gundersen Lutheran,1
+Kidney_renal_papillary_cell_carcinoma,Mary Bird Perkins Cancer Center,1
+Liver_hepatocellular_carcinoma,Proteogenex,1
+Liver_hepatocellular_carcinoma,Tayside Tissue Bank,1
+Lung_squamous_cell_carcinoma,CALGB,1
+Lung_squamous_cell_carcinoma,CHUV,3
+Pancreatic_adenocarcinoma,Columbia University,1
+Pancreatic_adenocarcinoma,Garvan Institute of Medical Research,2
+Pancreatic_adenocarcinoma,Providence Portland Medical Center,2
+Pancreatic_adenocarcinoma,Technical University of Munich,2
+Prostate_adenocarcinoma,Maine Medical Center,1
+Prostate_adenocarcinoma,PROCURE Biobank,6
+Skin_Cutaneous_Melanoma,Capital Biosciences,1
+Skin_Cutaneous_Melanoma,Essen,2
+Skin_Cutaneous_Melanoma,Greenville Health System,1
+Skin_Cutaneous_Melanoma,John Wayne Cancer Center,1
+Skin_Cutaneous_Melanoma,Norfolk and Norwich Hospital,3
+Skin_Cutaneous_Melanoma,University of Puerto Rico,1
+Skin_Cutaneous_Melanoma,University of Sydney,15
+Uterine_Corpus_Endometrial_Carcinoma,Gynecologic Oncology Group,5

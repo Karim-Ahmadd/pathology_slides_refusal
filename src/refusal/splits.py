@@ -77,9 +77,11 @@ def _b_rule_ok(p: pd.DataFrame, group_b: set[str], min_a_patients: int) -> bool:
 
 
 def choose_group_b(p: pd.DataFrame, rng: np.random.Generator, b_patient_share: float,
-                   min_a_patients: int) -> tuple[list[str], list[str]]:
-    """(chosen, eligible) Group B hospitals. Eligible = non-broker and passes the §8 rule on its own."""
-    hosp = sorted(p.loc[~p.broker, "hospital"].unique())
+                   min_a_patients: int, exclude: frozenset[str] | set[str] = frozenset()) -> tuple[list[str], list[str]]:
+    """(chosen, eligible) Group B hospitals. Eligible = non-broker, not in ``exclude`` and passes the §8 rule on its
+    own. ``exclude`` (M5, methodology v2.17): hospitals with >= 1 network-routed patient, never in Group B. Empty
+    ``exclude`` leaves the draw unchanged (the earlier splits are reproduced exactly)."""
+    hosp = sorted(h for h in p.loc[~p.broker, "hospital"].unique() if h not in exclude)
     eligible = [h for h in hosp if _b_rule_ok(p, {h}, min_a_patients)]
     chosen: set[str] = set()
     target = b_patient_share * len(p)
@@ -196,7 +198,8 @@ def make_split(meta: pd.DataFrame, p: pd.DataFrame, seed: int, level: str, cfg: 
     ``group_b_attempt`` > 0 is a deterministic Group B redraw, chosen by the caller for the whole seed when
     some level has no valid held-out set (v2.3; scripts/make_splits.py). Raises NoValidHeldOut."""
     rng_b = np.random.default_rng([seed, 0] if group_b_attempt == 0 else [seed, 0, group_b_attempt])
-    group_b, eligible = choose_group_b(p, rng_b, cfg["b_patient_share"], cfg["min_a_patients_per_diagnosis"])
+    group_b, eligible = choose_group_b(p, rng_b, cfg["b_patient_share"], cfg["min_a_patients_per_diagnosis"],
+                                       frozenset(cfg.get("group_b_exclude_hospitals", ())))
     p = p.copy()
     p["group"] = np.where(p.hospital.isin(group_b), "B", "A")
     p_a = p[p.group == "A"]
@@ -256,6 +259,7 @@ def check_split(s: SplitSpec, meta: pd.DataFrame, cfg: dict,
     assert seen_query_sites <= set(p.loc[p.role == "archive", "hospital"]), \
         "seen-site query from a hospital without archive patients"
     assert not p.loc[p.hospital.isin(b), "broker"].any(), "tissue broker in Group B"
+    assert not b & set(cfg.get("group_b_exclude_hospitals", ())), "network-routed hospital in Group B (v2.17)"
     assert _b_rule_ok(p, b, cfg["min_a_patients_per_diagnosis"]), "Group B rule (§8) violated"
     arch_labels = set(p.loc[p.role == "archive", "label"])
     assert not (arch_labels & set(s.held_out)), "held-out diagnosis in the archive"

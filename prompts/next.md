@@ -111,3 +111,20 @@ Smoke test reviewed: Track M 10/10 ok; own TRIDENT = release (6 slides, exact); 
 4. If the code check passes: go on to Phase 3. If it fails: stop and show me.
 
 **Phase 3 (full extraction) is approved**, within the approved rule and limits (full: 40 h / $30; credit floor $3), once the code check passes and I confirm the top-up in the chat. Keep everything else in this file unchanged (streaming batches, manifest with SHA-256, feature counts and failures; slides and weights never copied home). Before renting, confirm the smoke-test instance is gone and no storage is still billed (`vast.sh show`), since destroy failed silently the first time.
+
+---
+
+## Small extra task (any time after the current phase; do not interrupt a running job)
+`figures/fig_data.py` (written by the PI's reviewer, uncommitted) draws the Data-section figures from `results/splits_v23/` and `results/m5/selection/selected.csv`: `data_cohort`, `data_hospital_diagnosis`, `data_levels`, `data_splits`, `data_m5_cohort`. Review it against the figures rule, add it to `figures/make_all.py` (before `paper_numbers.py`), run `make figures` in the Docker image and check the five outputs regenerate byte-identically, then commit: "Figures: data-section figures (fig_data.py)".
+
+---
+
+## PI decisions after Phase 3 (Dec 2026) — then run Phase 4
+Phase 3 reviewed: 20.1 h, about $5.9; instance 63685005 destroyed and verified; Track T code check passed (v2.18, cosine ≥ 0.9999993) with the input-difference table. Good work on the incident handling (OOM, GDC outages, guard fix); list every incident and fix in the report.
+
+1. **Analysis set: the 1,243 patients with features in BOTH tracks** (Track M 1,245 ok; Track T 1,257 ok; intersection 1,243). Use this one set for Track M and Track T, so both tracks are compared on the same patients (§17 cross-track comparison). Do not replace excluded patients (the selection list is pre-registered).
+   - Report the 17 exclusions per diagnosis, hospital and reason (15 Track M: no `mpp` and no objective power in the slide metadata, all from tissue brokers (Indivumed 13, Asterand 2); 3 Track T: missing features (one pyramid-less slide skipped, one TRIDENT failure, one release gap); check the overlap so the total is 17).
+   - Sensitivity (supplement only): Track M on its 1,245 and Track T on its 1,257 slides, Stage 1 and the confirmatory results; state whether any conclusion changes.
+   - Re-check the §8 / v2.17 Group B rules on the 1,243 (≥ 60 no-match per Group B set; network rule); if a seed cannot be drawn, stop and ask.
+2. **Track T agreement (descriptive, v2.18):** report median and range by feature source (release / own) and list the slides below 0.90 (24) with their patch counts; most have small tissue areas. No exclusion based on agreement.
+3. **Everything else as §17 / v2.17 / v2.18.** Phase 4 runs on the laptop CPU from the copied features; no further rental. Then the figures (`fig_m5.py`, `table_m5.py`), the report `reports/M5_tcga_slides.md` (with the compute record) and the reviewer subagent, as already instructed.

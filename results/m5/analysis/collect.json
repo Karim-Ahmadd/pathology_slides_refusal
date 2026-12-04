@@ -1,0 +1,85 @@
+{
+ "commit": "a94df8a77b60cdf0800b94e24cc05e7ac53b7ed4",
+ "selected": 1260,
+ "track_m_ok": 1245,
+ "track_t_ok": 1257,
+ "main_both_tracks": 1243,
+ "excluded": 17,
+ "excluded_track_m": 15,
+ "excluded_track_t": 3,
+ "excluded_both_tracks": 1,
+ "sets": {
+  "main": 1243,
+  "track_m_all": 1245,
+  "track_t_all": 1257,
+  "track_t_release": 1197
+ },
+ "network_routed_hospitals": [
+  "Baylor",
+  "CALGB",
+  "CHUV",
+  "Cleveland Clinic",
+  "Emory University",
+  "Mayo Clinic - Rochester",
+  "NYU",
+  "Rush University",
+  "UT Southwestern",
+  "University of Alabama",
+  "University of Chicago",
+  "Washington University"
+ ],
+ "input_sha256": {
+  "selected.csv": "207b9185723b38660158c38f6f450d131a71c10f890221567760f83cc13769d7",
+  "track_m_slides.csv": "47bafacefb4f2bbeba664e1ae291f42ce022da23342757cd8873529b17d6fe6e"
+ },
+ "track_m": {
+  "patients": 1245,
+  "tiles": 61187,
+  "tiles_per_patient": {
+   "count": 1245.0,
+   "mean": 49.15,
+   "std": 4.66,
+   "min": 9.0,
+   "25%": 50.0,
+   "50%": 50.0,
+   "75%": 50.0,
+   "max": 50.0
+  },
+  "sha256": {
+   "tiles.csv": "b427d7745b77c69ee5d94eee5574e49dffe16b4a72e962c5b0c5f36808ee888a",
+   "conch_v15/study.npy": "4e7a3ef54285b6fa5e64eaa16b6ba82cd350c4bf9fedd9b5de2fd7c299638a16",
+   "conch_v15/block8.npy": "368f40d6227b4146ece085fea727a02c997d2ec37ad8eceaacec3a706852f7b6",
+   "conch_v15/block12.npy": "548f8862b4ea910f08fdeba86199ce7115dd2e1979c32ec1f3447e6681043dc5",
+   "conch_v15/block18.npy": "6ea15d1a4bf837fa4218b1dcf47fd1c701d6deff674a78d9d1cbb42724e97d94",
+   "resnet50/study.npy": "d9cc082170b40256bb0c1a878b403af93e72fdf3ba991b05414aec0c7ab9793a",
+   "resnet50/layer1.npy": "806cc5bd1436fd199315311f8c2a1619aed9626a4defc1aa8126a2bb9719e557",
+   "resnet50/layer2.npy": "17752c7d937cf74fb14b058753cffc7f60351f05683992931f0339a7536d07cf",
+   "resnet50/layer4.npy": "9d08e34c80fb50dcdeb3f325596875371c6c8d6d1cad82e89204a0f97f309468",
+   "uni2_h/study.npy": "6f2ed79a976b55ff74918a81e9311d485c98c60a14a93c77a68f685cbf7fe9b8",
+   "uni2_h/block8.npy": "2caa9e0e10e3f62ab069b1f4763d48e37ed4b51adefa93dae1a26941112882a9",
+   "uni2_h/block12.npy": "5f577474cb49fd07351a6bf8c6b30a65b77b5c4a0d8b48bb82ade24808f2664b",
+   "uni2_h/block18.npy": "4a8f1783dad3de87cf13f3d8fe0e6178452f9d62e191e0258e09c578e0292c92",
+   "virchow2/study.npy": "f210ed2d1fe5ba38b627ce1f7ccee6d7aefc515de8aa65318473d5eb5d2a9638",
+   "virchow2/block11.npy": "888885f5e5b6a6bbf70fc3af2f4eb87d76783d8b11a48c89805ac18269213eda",
+   "virchow2/block16.npy": "cbd8225e00011f8fc4dabea0e6e37ef4e92d17ec1f38f2fbb17a0052cd639120",
+   "virchow2/block24.npy": "8b567b603196db5e6368cfe7f636c632023458bcb2b71fa4ef5e75d09c19c7c7"
+  }
+ },
+ "track_t": {
+  "patients": 1257,
+  "n_blocks": 6,
+  "pools": [
+   "cls",
+   "mean",
+   "attnpool"
+  ],
+  "sha256": {
+   "titan_slides.csv": "f376b1c2399df4eaf34bab6e5bdca3dc317136b0e9e0deff944516f5711b57f6",
+   "titan_final.npy": "48e4001b30484cfbcac6f78f3f3f77629a344f4b613dc2ef5d9e7881eb6861a2",
+   "titan_layers.npy": "9bb52e66d285c66c8514c089863f88476b7b1033894ad92734aed4c14f48483e"
+  },
+  "input_sha256": {
+   "titan.npz": "d2c5ced395c75d0db02c161e46a4f0a97aa00056a473a4057ee5b6c69d92d829"
+  }
+ }
+}
