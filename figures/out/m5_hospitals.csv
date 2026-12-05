@@ -1,0 +1,95 @@
+Hospital,Main-set patients,Diagnoses,Broker,Network-routed (v2.17),Source sites,In PathoROB-TCGA
+Indivumed,88,8,yes,no,Indivumed,no
+NIH,29,5,no,no,NCI HRE Branch; NCI Urologic Oncology Branch; National Institutes of Health,no
+Henry Ford Hospital,28,2,no,no,Henry Ford Hospital,no
+Case Western,27,2,no,no,Case Western; Case Western - St Joes,no
+University of Michigan,21,5,no,no,University Of Michigan; University of Michigan,no
+Medical College of Wisconsin,19,2,no,no,Medical College of Wisconsin,no
+OICR,19,9,yes,no,Ontario Institute for Cancer Research; Ontario Institute for Cancer Research (OICR); Ontario Institute for Cancer Research (OICR)/Ottawa,no
+Prince Charles Hospital,15,2,no,no,Prince Charles Hospital,no
+University of Sydney,15,1,no,no,University of Sydney,no
+Emory University,14,6,no,yes,Emory University; Emory University - Winship Cancer Inst.; Washington University - Emory,no
+Fox Chase Cancer Center,13,5,no,no,Fox Chase; Fox Chase Cancer Center,no
+University of Chicago,13,3,no,yes,BLN - University Of Chicago; University of Chicago,no
+Cedars Sinai,12,3,no,no,Cedars Sinai,no
+ABS - Lahey Clinic,11,5,yes,no,ABS - Lahey Clinic,no
+ABS - IUPUI,10,9,yes,no,ABS - IUPUI,no
+Baylor,10,7,no,yes,BLN - Baylor,no
+Heidelberg University Hospital,10,3,no,no,Dept of Neurosurgery at University of Heidelberg; Thoraxklinik at University Hospital Heidelberg,no
+University of Southern California,10,1,no,no,University of Southern California,no
+Cleveland Clinic,9,4,no,yes,BLN - Cleveland Clinic; Cleveland Clinic; Washington University - Cleveland Clinic,no
+National Cancer Center Korea,9,2,no,no,National Cancer Center Korea,no
+Walter Reed,8,1,no,no,Walter Reed,no
+Candler,7,5,no,no,Candler,no
+Erasmus MC,7,2,no,no,Erasmus MC,no
+Fondazione Besta,6,2,no,no,"Fondazione-Besta; Milan - Italy, Fondazione IRCCS Instituto Neuroligico C. Besta",no
+PROCURE Biobank,6,1,yes,no,PROCURE Biobank,no
+University of Sao Paulo,6,5,no,no,University of Sao Paulo,no
+University of Sheffield,6,1,no,no,University of Sheffield,no
+Gynecologic Oncology Group,5,1,yes,no,Gynecologic Oncology Group,no
+NYU,5,2,no,yes,Washington University - NYU,no
+Spectrum Health,5,3,no,no,Spectrum Health,no
+St. Joseph's Medical Center (MD),5,3,no,no,St Joseph's Medical Center (MD); St. Joseph's Medical Center (MD); St. Joseph's Medical Center-(MD),no
+University Hospital Erlangen,5,2,no,no,University Hospital Erlangen,no
+University of Hawaii,5,2,no,no,University of Hawaii,no
+Yale University,5,2,no,no,Yale; Yale University,no
+Hartford Hospital,4,4,no,no,Hartford; Hartford Hospital,no
+Peter MacCallum Cancer Center,4,2,no,no,Peter MacCallum Cancer Center,no
+University of Alabama,4,2,no,yes,Washington University - Alabama,no
+University of Kansas,4,3,no,no,University of Kansas; University of Kansas Medical Center,no
+University of Oklahoma HSC,4,2,no,no,University of Oklahoma HSC,no
+CHUV,3,1,no,yes,Washington University - CHUV,no
+Fred Hutchinson,3,1,no,no,Fred Hutchinson,no
+Norfolk and Norwich Hospital,3,1,no,no,Norfolk and Norwich Hospital,no
+Ohio State University,3,2,no,no,Ohio State University,no
+Rush University,3,2,no,yes,Washington University - Rush University,no
+Thomas Jefferson University,3,1,no,no,Thomas Jefferson University,no
+University of New South Wales,3,1,no,no,The University of New South Wales,no
+University of Utah,3,2,no,no,Huntsman Cancer Institute; University of Utah,no
+CHI-Penrose Colorado,2,2,no,no,CHI-Penrose Colorado,no
+Essen,2,1,no,no,Essen,no
+Garvan Institute of Medical Research,2,1,yes,no,Garvan Institute of Medical Research,no
+Montefiore Medical Center,2,2,no,no,Montefiore Medical Center,no
+Providence Portland Medical Center,2,1,no,no,Providence Portland Medical Center,no
+St. Joseph's Hospital Arizona,2,2,no,no,St. Joseph's Hospital AZ; St. Joseph's Hospital Arizona,no
+Technical University of Munich,2,1,no,no,Technical University of Munich,no
+UT Southwestern,2,1,no,yes,BLN - UT Southwestern Medical Center at Dallas,no
+University of Minnesota,2,2,no,no,University of Minnesota,no
+Albert Einstein Medical Center,1,1,no,no,Albert Einstein Medical Center,no
+CALGB,1,1,yes,yes,Washington University - CALGB,no
+Capital Biosciences,1,1,yes,no,Capital Biosciences,no
+Columbia University,1,1,no,no,Columbia University,no
+Greenville Health System,1,1,no,no,Greenville Health System,no
+Gundersen Lutheran,1,1,no,no,Gundersen Lutheran,no
+John Wayne Cancer Center,1,1,no,no,John Wayne Cancer Center,no
+Maine Medical Center,1,1,no,no,Maine Medical Center,no
+Mary Bird Perkins Cancer Center,1,1,no,no,Mary Bird Perkins Cancer Center - Our Lady of the Lake,no
+Medical College of Georgia,1,1,no,no,Medical College of Georgia,no
+Proteogenex,1,1,yes,no,"Proteogenex, Inc",no
+Tayside Tissue Bank,1,1,yes,no,Tayside Tissue Bank,no
+University of Colorado Denver,1,1,no,no,St. University of Colorado Denver,no
+University of Puerto Rico,1,1,no,no,University of Puerto Rico,no
+University of Washington,1,1,no,no,University of Washington,no
+MD Anderson,108,15,no,no,MD Anderson; MD Anderson Cancer Center,yes
+Mayo Clinic - Rochester,73,11,no,yes,Mayo; Mayo Clinic; Mayo Clinic - Rochester; Mayo Clinic Arizona; Washington University - Mayo Clinic,yes
+MSKCC,72,15,no,no,MSKCC; Memorial Sloan Kettering; Memorial Sloan Kettering Cancer Center,yes
+International Genomics Consortium,50,16,yes,no,International Genomics Conosrtium; International Genomics Consortium,yes
+Asterand,47,15,yes,no,Asterand,yes
+University of Pittsburgh,44,14,no,no,University of Pittsburgh,yes
+UNC,43,16,no,no,UNC; University of North Carolina,yes
+ILSBio,36,9,yes,no,ILSBIO; ILSBio,yes
+Christiana Healthcare,30,15,no,no,Christiana Care; Christiana Healthcare,yes
+University Health Network,27,6,no,no,"Princess Margaret Hospital (Canada); University Health Network; University Health Network, Toronto",yes
+Roswell Park,24,11,no,no,Roswell; Roswell Park,yes
+Greater Poland Cancer Center,23,6,no,no,Greater Poland Cancer Center,yes
+Barretos Cancer Hospital,21,5,no,no,Barretos Cancer Hospital,yes
+Duke,18,5,no,no,Duke; Duke University,yes
+Alberta Health Services,16,2,no,no,Alberta Health Services,yes
+UCSF,15,6,no,no,UCSF; University of California San Francisco,yes
+Johns Hopkins,14,5,no,no,Johns Hopkins,yes
+Harvard,12,5,no,no,Harvard; Harvard Beth Israel,yes
+Cureline,9,7,yes,no,Cureline,yes
+University of Miami,8,6,no,no,University of Miami,yes
+Moffitt Cancer Center,6,3,no,no,Moffitt Cancer Center,yes
+Washington University,5,5,no,yes,Washington University; Washington University - St. Louis,yes
+University of Florida,2,2,no,no,University of Florida,yes

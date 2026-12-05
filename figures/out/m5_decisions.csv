@@ -1,64 +1,64 @@
 Set,Track,Family,Encoder,Level,Candidate vs reference,Better at seen sites,Better at unseen sites,Better (both)
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,CONCHv1.5,far,CMC (multi-model) vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,CONCHv1.5,near,CMC (multi-model) vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,CONCHv1.5,very_near,CMC (multi-model) vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,ResNet-50,far,CMC (multi-model) vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,ResNet-50,near,CMC (multi-model) vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,ResNet-50,very_near,CMC (multi-model) vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,UNI2-h,far,CMC (multi-model) vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,UNI2-h,near,CMC (multi-model) vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,UNI2-h,very_near,CMC (multi-model) vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,Virchow2,far,CMC (multi-model) vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,Virchow2,near,CMC (multi-model) vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs primary,Virchow2,very_near,CMC (multi-model) vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,far,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,near,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,near,CMC (multi-model) vs r₁+r₃+LCS,no,yes,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,far,r₁+r₃+LCS vs r₁,yes,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,far,TC vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,near,r₁+r₃+LCS vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,near,ctrl r₁+r₃ vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,near,TC vs r₁,no,yes,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,r₁+r₃+LCS vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,ctrl r₁+r₃ vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,TC vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,far,r₁+r₃+LCS vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,far,ctrl r₁+r₃ vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,far,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,near,r₁+r₃+LCS vs r₃,yes,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,near,ctrl r₁+r₃ vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,near,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,very_near,r₁+r₃+LCS vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,very_near,ctrl r₁+r₃ vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,ResNet-50,very_near,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,far,r₁+r₃+LCS vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,far,TC vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,near,r₁+r₃+LCS vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,near,ctrl r₁+r₃ vs r₁,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,near,TC vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,very_near,r₁+r₃+LCS vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,very_near,ctrl r₁+r₃ vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,UNI2-h,very_near,TC vs r₁,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,far,r₁+r₃+LCS vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,far,ctrl r₁+r₃ vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,far,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,near,r₁+r₃+LCS vs r₃,yes,yes,yes
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,near,ctrl r₁+r₃ vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,near,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,very_near,r₁+r₃+LCS vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,very_near,ctrl r₁+r₃ vs r₃,no,no,no
-"main (1,243, both tracks)",Track M (mosaics),confirmatory,Virchow2,very_near,TC vs r₃,no,no,no
-"main (1,243, both tracks)",Track T (TITAN),confirmatory,TITAN,far,ctrl r₁+r₃ vs r₁,no,no,no
-"main (1,243, both tracks)",Track T (TITAN),confirmatory,TITAN,near,ctrl r₁+r₃ vs r₁,no,no,no
-"main (1,243, both tracks)",Track T (TITAN),confirmatory,TITAN,very_near,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,CONCHv1.5,far,CMC (multi-model) vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,CONCHv1.5,near,CMC (multi-model) vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,CONCHv1.5,very_near,CMC (multi-model) vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,ResNet-50,far,CMC (multi-model) vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,ResNet-50,near,CMC (multi-model) vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,ResNet-50,very_near,CMC (multi-model) vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,UNI2-h,far,CMC (multi-model) vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,UNI2-h,near,CMC (multi-model) vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,UNI2-h,very_near,CMC (multi-model) vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,Virchow2,far,CMC (multi-model) vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,Virchow2,near,CMC (multi-model) vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs primary,Virchow2,very_near,CMC (multi-model) vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,CONCHv1.5,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,far,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,near,CMC (multi-model) vs r₁+r₃+LCS,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,ResNet-50,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,near,CMC (multi-model) vs r₁+r₃+LCS,no,yes,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,UNI2-h,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,far,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),CMC vs r₁+r₃+LCS,Virchow2,very_near,CMC (multi-model) vs r₁+r₃+LCS,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,far,r₁+r₃+LCS vs r₁,yes,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,far,TC vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,near,r₁+r₃+LCS vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,near,ctrl r₁+r₃ vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,near,TC vs r₁,no,yes,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,r₁+r₃+LCS vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,CONCHv1.5,very_near,TC vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,far,r₁+r₃+LCS vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,far,ctrl r₁+r₃ vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,far,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,near,r₁+r₃+LCS vs r₃,yes,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,near,ctrl r₁+r₃ vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,near,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,very_near,r₁+r₃+LCS vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,very_near,ctrl r₁+r₃ vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,ResNet-50,very_near,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,far,r₁+r₃+LCS vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,far,ctrl r₁+r₃ vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,far,TC vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,near,r₁+r₃+LCS vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,near,ctrl r₁+r₃ vs r₁,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,near,TC vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,very_near,r₁+r₃+LCS vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,very_near,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,UNI2-h,very_near,TC vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,far,r₁+r₃+LCS vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,far,ctrl r₁+r₃ vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,far,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,near,r₁+r₃+LCS vs r₃,yes,yes,yes
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,near,ctrl r₁+r₃ vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,near,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,very_near,r₁+r₃+LCS vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,very_near,ctrl r₁+r₃ vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track M (mosaics),confirmatory,Virchow2,very_near,TC vs r₃,no,no,no
+"main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,far,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,near,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,very_near,ctrl r₁+r₃ vs r₁,no,no,no

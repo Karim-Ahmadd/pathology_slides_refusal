@@ -3,21 +3,21 @@ M5 (TCGA whole slides, independent patients). Seeds 500-509; main analysis set =
 
 | Track | Sensitivity set | Encoder | Level | ΔAUROC primary, main | ΔAUROC primary, sensitivity | Confirmatory better, main | Confirmatory better, sensitivity | Conclusion changes |
 |---|---|---|---|---|---|---|---|---|
-| Track M (mosaics) | Track M all | CONCHv1.5 | far | 0.021 [-0.031, 0.067] | -0.002 [-0.047, 0.037] | r₁+r₃+LCS: no; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: yes; TC: no | no |
-| Track M (mosaics) | Track M all | CONCHv1.5 | near | 0.053 [0.002, 0.125] | 0.043 [-0.007, 0.111] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | yes |
-| Track M (mosaics) | Track M all | CONCHv1.5 | very_near | 0.049 [-0.046, 0.126] | 0.048 [-0.036, 0.121] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track M (mosaics) | Track M all | ResNet-50 | far | 0.144 [0.088, 0.215] | 0.135 [0.078, 0.203] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track M (mosaics) | Track M all | ResNet-50 | near | 0.088 [0.030, 0.153] | 0.073 [0.017, 0.134] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track M (mosaics) | Track M all | ResNet-50 | very_near | 0.068 [-0.007, 0.134] | 0.059 [-0.011, 0.123] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track M (mosaics) | Track M all | UNI2-h | far | 0.053 [0.008, 0.095] | 0.033 [-0.014, 0.081] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | yes |
-| Track M (mosaics) | Track M all | UNI2-h | near | 0.037 [-0.016, 0.118] | 0.049 [-0.010, 0.120] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | no |
-| Track M (mosaics) | Track M all | UNI2-h | very_near | 0.050 [-0.048, 0.123] | 0.044 [-0.054, 0.116] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track M (mosaics) | Track M all | Virchow2 | far | 0.026 [-0.042, 0.089] | 0.023 [-0.048, 0.095] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | no |
-| Track M (mosaics) | Track M all | Virchow2 | near | 0.033 [-0.010, 0.087] | 0.039 [-0.002, 0.091] | r₁+r₃+LCS: yes; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | yes |
-| Track M (mosaics) | Track M all | Virchow2 | very_near | 0.026 [-0.047, 0.097] | 0.026 [-0.048, 0.098] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
-| Track T (TITAN) | Track T all | TITAN | far | -0.004 [-0.015, 0.009] | -0.003 [-0.013, 0.010] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
-| Track T (TITAN) | Track T all | TITAN | near | 0.031 [0.003, 0.077] | 0.027 [-0.005, 0.073] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | yes |
-| Track T (TITAN) | Track T all | TITAN | very_near | -0.011 [-0.079, 0.052] | -0.022 [-0.099, 0.042] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
-| Track T (TITAN) | Track T release only | TITAN | far | -0.004 [-0.015, 0.009] | -0.007 [-0.017, 0.006] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
-| Track T (TITAN) | Track T release only | TITAN | near | 0.031 [0.003, 0.077] | 0.030 [-0.002, 0.082] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | yes |
-| Track T (TITAN) | Track T release only | TITAN | very_near | -0.011 [-0.079, 0.052] | -0.013 [-0.099, 0.059] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | CONCHv1.5 | far | 0.021 [-0.031, 0.067] | -0.002 [-0.047, 0.037] | r₁+r₃+LCS: no; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: yes; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | CONCHv1.5 | near | 0.053 [0.002, 0.125] | 0.043 [-0.007, 0.111] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | yes |
+| Track M (mosaics) | Track M all (1,245 patients) | CONCHv1.5 | very_near | 0.049 [-0.046, 0.126] | 0.048 [-0.036, 0.121] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | ResNet-50 | far | 0.144 [0.088, 0.215] | 0.135 [0.078, 0.203] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | ResNet-50 | near | 0.088 [0.030, 0.153] | 0.073 [0.017, 0.134] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | ResNet-50 | very_near | 0.068 [-0.007, 0.134] | 0.059 [-0.011, 0.123] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | UNI2-h | far | 0.053 [0.008, 0.095] | 0.033 [-0.014, 0.081] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | yes |
+| Track M (mosaics) | Track M all (1,245 patients) | UNI2-h | near | 0.037 [-0.016, 0.118] | 0.049 [-0.010, 0.120] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | UNI2-h | very_near | 0.050 [-0.048, 0.123] | 0.044 [-0.054, 0.116] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | Virchow2 | far | 0.026 [-0.042, 0.089] | 0.023 [-0.048, 0.095] | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | r₁+r₃+LCS: yes; ctrl r₁+r₃: yes; TC: no | no |
+| Track M (mosaics) | Track M all (1,245 patients) | Virchow2 | near | 0.033 [-0.010, 0.087] | 0.039 [-0.002, 0.091] | r₁+r₃+LCS: yes; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | yes |
+| Track M (mosaics) | Track M all (1,245 patients) | Virchow2 | very_near | 0.026 [-0.047, 0.097] | 0.026 [-0.048, 0.098] | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | r₁+r₃+LCS: no; ctrl r₁+r₃: no; TC: no | no |
+| Track T (TITAN) | Track T all (1,257 patients) | TITAN | far | -0.004 [-0.015, 0.009] | -0.003 [-0.013, 0.010] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
+| Track T (TITAN) | Track T all (1,257 patients) | TITAN | near | 0.031 [0.003, 0.077] | 0.027 [-0.005, 0.073] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | yes |
+| Track T (TITAN) | Track T all (1,257 patients) | TITAN | very_near | -0.011 [-0.079, 0.052] | -0.022 [-0.099, 0.042] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
+| Track T (TITAN) | Track T release only (1,197 patients) | TITAN | far | -0.004 [-0.015, 0.009] | -0.007 [-0.017, 0.006] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |
+| Track T (TITAN) | Track T release only (1,197 patients) | TITAN | near | 0.031 [0.003, 0.077] | 0.030 [-0.002, 0.082] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | yes |
+| Track T (TITAN) | Track T release only (1,197 patients) | TITAN | very_near | -0.011 [-0.079, 0.052] | -0.013 [-0.099, 0.059] | ctrl r₁+r₃: no | ctrl r₁+r₃: no | no |

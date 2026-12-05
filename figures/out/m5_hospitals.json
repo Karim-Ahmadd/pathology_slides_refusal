@@ -1,0 +1,15 @@
+{
+  "name": "m5_hospitals",
+  "script": "figures/table_m5.py",
+  "git_commit": "8bf5f4289dfa1f63a35e5c945c0d8f6c24aabc35",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/analysis/patients.csv": "6ff74c2a1b94f70b04b5b99b85534f2f24c6543723106415317e4927e1b67bab",
+    "results/splits_v23/far_seed0.csv": "2fe158273eb90ecf745110ca560d61b9f00b7692c310d0806be5f0bfd237f4db"
+  },
+  "outputs": [
+    "figures/out/m5_hospitals.csv",
+    "figures/out/m5_hospitals.md",
+    "figures/out/m5_hospitals.tex"
+  ]
+}
