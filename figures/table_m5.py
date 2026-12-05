@@ -193,26 +193,28 @@ def rq1_signal() -> tuple[pd.DataFrame, list[Path]]:
 
 
 def rq1_rule() -> tuple[pd.DataFrame, list[Path]]:
+    """§13 v2.4 rule part with the study's own counting and verdict (figures/table_rq1.py: seeds where the rule's
+    threshold is certified and answers, those with test risk > α; ties with HS = not met, v2.5)."""
+    import table_rq1 as r1
+    run, _ = cfgs()
+    delta = run["thresholds"]["delta"]
     rows, inputs = [], []
     for track in TRACKS:
         d = run_dir("main", track) / "seen"
-        inputs.append(d / "summary.csv")
-        s = read_summary(d)
-        r = s[(s.metric == "risk") & s.score.isin(["r1", "r2", "r3"]) & s.rule.isin(["risk_controlled", "handset"])]
-        for (enc, lv, sc, a), g in r.groupby(["encoder", "level", "score", "alpha"], sort=False):
-            k = g.set_index("rule")
-
-            def cell(rule):
-                x = k.loc[rule]
-                cert = int(x.n_seeds - (x.n_not_certifiable if pd.notna(x.n_not_certifiable) else 0))
-                sh = x.share_seeds_risk_gt_alpha
-                return cert, sh, (f"{sh:.2f} of {cert}" if pd.notna(sh) else f"– of {cert}")
-            rc, hs = cell("risk_controlled"), cell("handset")
-            keeps = pd.notna(rc[1]) and rc[1] <= cfgs()[0]["thresholds"]["delta"]
-            more_often = pd.notna(rc[1]) and (pd.isna(hs[1]) or rc[1] < hs[1])
-            rows.append({"Track": TRACKS[track], "Encoder": ENC[enc], "Level": lv, "Score": NAMES[sc], "α": a,
-                         "RC: share risk > α (certified seeds)": rc[2], "HS: share risk > α": hs[2],
-                         "Rule part (RC ≤ δ and below HS)": YN[bool(keeps and more_often)] if rc[0] else "not certifiable"})
+        for enc in run[f"track_{track}"]["encoders"]:
+            sm = pd.read_csv(d / enc / "split_metrics.csv", dtype={"score": str, "rule": str, "alpha": str})
+            thr = pd.read_csv(d / enc / "thresholds.csv")
+            inputs += [d / enc / "split_metrics.csv", d / enc / "thresholds.csv"]
+            for lv in LEVELS:
+                for sc in ("r1", "r2", "r3"):
+                    for a in run["thresholds"]["alphas"]:
+                        n_rc, k_rc = r1._seed_counts(sm, thr, lv, sc, "risk_controlled", float(a))
+                        n_hs, k_hs = r1._seed_counts(sm, thr, lv, sc, "handset", float(a))
+                        met = ("not certifiable" if n_rc == 0 else
+                               r1.rule_verdict(1 - k_rc / n_rc, 1 - k_hs / n_hs if n_hs else float("nan"), n_hs, delta))
+                        rows.append({"Track": TRACKS[track], "Encoder": ENC[enc], "Level": lv, "Score": NAMES[sc],
+                                     "α": f"{a:g}", "RC: seeds answering": n_rc, "RC: risk > α": k_rc,
+                                     "HS: seeds answering": n_hs, "HS: risk > α": k_hs, "Rule met": met})
     return pd.DataFrame(rows), inputs
 
 
@@ -431,7 +433,7 @@ def compute() -> tuple[pd.DataFrame, list[Path]]:
         mach = r["machines"].get(str(i["offer_id"]), {})
         run = r["runs"].get(str(i["instance_id"]), {})
         gpu = run.get("gpu_reported", {})
-        rows.append({"Phase": i["phase"], "Instance": i["instance_id"],
+        rows.append({"Phase": i["phase"], "Instance": str(i["instance_id"]),
                      "GPU": gpu.get("name", mach.get("gpu_name", "not recorded")),
                      "GPU memory": gpu.get("memory", f"{mach['gpu_ram']:g} GB" if "gpu_ram" in mach else "–"),
                      "Driver": gpu.get("driver", "–"),
@@ -477,9 +479,9 @@ def main() -> int:
                "p < 0.05 and bootstrap CI excluding 0); signal = better on ≥ 1 of AUROC, FNIR@FPIR 5%, AURC and worse "
                "on none.")
     t, i = rq1_rule()
-    save_table(t, "m5_rq1_rule", __file__, i, note + f"RQ1 rule part (§13): share of certified seeds whose seen-site "
-               f"test risk exceeds α; the rule part holds when the risk-controlled share is ≤ δ = "
-               f"{run['thresholds']['delta']:g} and below the hand-set share.")
+    save_table(t, "m5_rq1_rule", __file__, i, note + f"RQ1 rule part (§13 v2.4; counting and verdict of figures/table_rq1.py): seeds whose threshold is certified and "
+               f"answers ≥ 1 seen-site test patient, and those with test risk > α; met when the risk-controlled rule keeps "
+               f"risk ≤ α in ≥ 1 − δ (δ = {run['thresholds']['delta']:g}) of its seeds and in a larger share than the hand-set rule (ties = not met).")
     t, i, _ = guarantee()
     save_table(t, "m5_guarantee", __file__, i, note + "RQ1 pooled check (v2.8; the v2.9 patient-cluster bootstrap CI "
                "decides): certified (seed × level × r₁/r₂/r₃) runs answering ≥ 1 seen-site test patient.")
