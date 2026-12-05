@@ -10685,11 +10685,11 @@
  },
  "m5.left_out_sensitivity": {
   "rq1_rule_met_raw": 20,
-  "rq1_rule_met_standardised": 12,
-  "rq1_rule_verdict_changes": 10,
+  "rq1_rule_met_standardised": 17,
+  "rq1_rule_verdict_changes": 5,
   "rq2_verdict_changes": 8,
   "nomatch_share_seen_mean": 0.4837,
-  "nomatch_share_pre_rule_mean": 0.5218
+  "nomatch_share_pre_rule_mean": 0.5132
  },
  "m5.rq2.main.m.conch_v15.far.delta_auroc.r1..": {
   "value": 0.020693,

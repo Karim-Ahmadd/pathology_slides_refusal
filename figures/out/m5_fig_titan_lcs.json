@@ -1,7 +1,7 @@
 {
   "name": "m5_fig_titan_lcs",
   "script": "figures/fig_m5.py",
-  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
+  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
   "code_dirty": false,
   "inputs": {
     "configs/m5_run.yaml": "5430838beb10dc957f757882e8cbd98233acfbe7cd34bed9a72c13f227f51112",

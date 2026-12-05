@@ -1,5 +1,5 @@
 {
-  "commit": "6dbed95e9816e0850ba66bfc6803a794a7bafbdd",
+  "commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
   "stage2_verdict_changes": [
     {
       "track": "m",
@@ -175,33 +175,6 @@
     },
     {
       "track": "m",
-      "encoder": "conch_v15",
-      "level": "near",
-      "score": "r1",
-      "alpha": 0.2,
-      "verdict_raw": "yes",
-      "verdict_standardised": "no"
-    },
-    {
-      "track": "m",
-      "encoder": "conch_v15",
-      "level": "near",
-      "score": "r3",
-      "alpha": 0.1,
-      "verdict_raw": "yes",
-      "verdict_standardised": "no"
-    },
-    {
-      "track": "m",
-      "encoder": "uni2_h",
-      "level": "near",
-      "score": "r3",
-      "alpha": 0.2,
-      "verdict_raw": "yes",
-      "verdict_standardised": "no"
-    },
-    {
-      "track": "m",
       "encoder": "virchow2",
       "level": "far",
       "score": "r2",
@@ -226,28 +199,10 @@
       "alpha": 0.2,
       "verdict_raw": "yes",
       "verdict_standardised": "no"
-    },
-    {
-      "track": "t",
-      "encoder": "titan",
-      "level": "near",
-      "score": "r1",
-      "alpha": 0.1,
-      "verdict_raw": "yes",
-      "verdict_standardised": "no"
-    },
-    {
-      "track": "t",
-      "encoder": "titan",
-      "level": "near",
-      "score": "r2",
-      "alpha": 0.1,
-      "verdict_raw": "yes",
-      "verdict_standardised": "no"
     }
   ],
   "rq1_rule_met_raw": 20,
-  "rq1_rule_met_standardised": 12,
+  "rq1_rule_met_standardised": 17,
   "nomatch_share_seen_mean": 0.4837,
-  "nomatch_share_pre_rule_mean": 0.5218
+  "nomatch_share_pre_rule_mean": 0.5132
 }

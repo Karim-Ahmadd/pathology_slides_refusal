@@ -1,7 +1,7 @@
 {
   "name": "m5_cohort",
   "script": "figures/table_m5.py",
-  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
+  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
   "code_dirty": false,
   "inputs": {
     "results/m5/analysis/patients.csv": "6ff74c2a1b94f70b04b5b99b85534f2f24c6543723106415317e4927e1b67bab"

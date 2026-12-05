@@ -1,7 +1,7 @@
 {
   "name": "stage1_patient_comparisons",
   "script": "figures/tables_stage1.py",
-  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
+  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/differences.csv": "4c3b8bfc1eee5c671e721cc1aa6df11429bb748e803e4857b7e22539c3679d13",
