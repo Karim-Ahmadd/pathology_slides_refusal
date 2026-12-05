@@ -693,9 +693,9 @@ Tolerance: exact on the committed per-query files (deterministic CPU computation
 replicates). Per-query scores must be read with `float_precision="round_trip"` (pandas' default parser can merge
 floats that differ in the last bit and so create ties in the rank-averaged scores).
 
-## M5: TCGA whole-slide track (methodology v2.16 §17) — Phases 0-1 (local, metadata only)
+## M5: TCGA whole-slide track (methodology v2.16 §17, amendments v2.17-v2.19) — Phases 0-4
 Pre-registered in `configs/m5.yaml` with the selection list (`results/m5/selection/`), before any slide or feature was
-downloaded. Phases 2-4 (rented GPU) follow after the PI's approval of the rental rule.
+downloaded. Phases 2-3 ran on a rented GPU (approved rule, `cloud/rule.yaml`); Phase 4 runs on CPU.
 
 ### Phase 0: cloud tooling (`cloud/`, see `cloud/README.md`)
 A replicator uses their own vast.ai account: put `.secrets/vast_api_key`, `.secrets/vast_ssh` (public half in the
@@ -750,3 +750,44 @@ on the 4 official TITAN demo slides; release-feature TITAN vs pkl 0.993 / 0.960 
 `input_difference.md`: 0 exact coordinate matches; the official patches come from CLAM contour patching (grids anchored
 per tissue contour, 3-10 % fewer patches), the release from TRIDENT (grid anchored at (0, 0)); both 1024 px at level 0.
 
+
+### Phase 3: full extraction (rented GPU, 20.1 h, $5.91; done 2026-12-02/03)
+```bash
+cloud/vast.sh create <offer id> --job full     # V100 32 GB used (offer 32302952), rule + on-demand checked
+cloud/ssh.sh push && cloud/ssh.sh token && cloud/ssh.sh run full
+cloud/guard.sh --loop                          # hourly copy home; destroys (verified) at DONE with matching counts
+```
+The job (`cloud/jobs/run_job.sh full`, then `cloud/jobs/after_main.sh`: two download-retry rounds after the GDC /data
+outages and a Track T rerun) writes `results/m5/remote/63685005/` (manifest, logs, incidents; `*.npz` git-ignored).
+Expected: Track M 1,245 / 1,260 ok (15 slides without mpp or objective power), own TRIDENT 60 / 62 (+ 1 pyramid-less
+slide skipped), Track T 1,257 embeddings; compute record `results/m5/compute/compute_record.json` (20.53 billed GPU-h,
+$6.04 with the smoke test). Exact numbers will differ only through GDC availability (retries) and GPU nondeterminism
+(TITAN cosine >= 0.9999999 between reruns, smoke test).
+
+### Phase 4: analysis (laptop CPU, ~3 h in total; no rental)
+Replication level 2 starts here, from the copied features (or the released embeddings once uploaded):
+```bash
+make m5-collect      # analysis set (1,243 in both tracks, 17 exclusions) + features/m5/ (git-ignored) + compute record
+make m5-feasibility  # v2.18 diagnostic (far / near 0 of 40,000 draws) and the v2.19 Group B share (0.15)
+# m5-splits draws seeds 500-509 for the four sets; it refuses to overwrite the committed results/m5/splits/
+make m5-eval         # retrieval, scores, thresholds (Track M ~15 min per set; Track T Stage 2 < 1 min per set)
+make m5-stats        # Stage 1/2 summaries, RQ2 (patient and hospital-cluster bootstrap), decisions (~2 h)
+make m5-figures      # figures/out/m5_*  (or make figures for everything)
+```
+Without GNU make (Windows): `docker run --rm -v "$PWD:/workspace" -w /workspace -e PYTHONPATH=/workspace/src
+pathorefusal:0.3.0 python scripts/<script>.py ...` with the arguments in the Makefile. TITAN's primary score is a
+committed result (`results/m5/eval/titan_primary.json`, set by the §5 rule on its Stage 1 before Stage 2: `python
+scripts/run_m5.py --set main --track t --stage 1` refuses to overwrite it).
+
+| Check (main set) | Expected (tolerance) |
+|---|---|
+| `results/m5/analysis/collect.json` | 1,260 selected; Track M 1,245; Track T 1,257; main 1,243; 17 excluded (exact) |
+| `results/m5/splits/main/summary.csv` | 30 splits; Group B no-match >= 60 in each; left out (v2.19): far 26-89, near 14-42, very near 0-11 (exact) |
+| `results/m5/eval/titan_primary.json` | r1 (mean AURC 0.261 vs r2 0.346, r3 0.407; ± 0.001) |
+| Mean seen-site AUROC of the primary score (decision/scores.csv) | CONCHv1.5 0.802, ResNet-50 0.651, UNI2-h 0.789, Virchow2 0.717, TITAN 0.897 (± 0.001) |
+| Confirmatory decisions (`decision/decisions.csv`) | Track M 10 of 36 cells better (ctrl_r1r3 5, c_r1r3_lcs 5, TC 0); Track T 0 of 3 (exact) |
+| Secondary | CMC vs primary 8 of 12; CMC vs c_r1r3_lcs 2 of 12 (exact) |
+| `make test` | all pass (incl. tests/test_m5_splits.py, tests/test_m5_track_m.py) |
+
+Retrieval and thresholds are deterministic (CPU float32); bootstrap CIs use fixed seeds (2026 patients, 2027
+hospitals), so all numbers reproduce exactly on the same image.

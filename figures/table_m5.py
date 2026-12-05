@@ -7,6 +7,7 @@ Outputs figures/out/m5_<name>.{csv,md,tex,json}:
                        share of metastatic (sample type 06) slides (v2.17 reporting)
   m5_exclusions        the patients outside the main set (diagnosis, hospital, reason)
   m5_group_b           Group B pool before / after the v2.17 network rule; v2.18 split feasibility per level; v2.19
+  m5_hospitals         per M5 hospital: main-set patients, broker / network flags, new vs PathoROB-TCGA
   m5_splits            per split: archive, calibration, seen-site test, Group B, Group B no-match, left out (v2.19)
   m5_stage1_{m,t}      Stage 1 (seen sites): AUROC, FNIR@FPIR 5%, AURC, coverage at α = 10% / 20%
   m5_rq1_signal        RQ1 signal part: r₂ / r₃ vs r₁ on AUROC, FNIR@FPIR 5%, AURC (Wilcoxon and bootstrap CI)
@@ -124,6 +125,23 @@ def group_b() -> tuple[pd.DataFrame, list[Path]]:
                  " drawing all 30 splits)", "Value": f"{ch['chosen']:g} (tried: " +
                  ", ".join(f"{s:g}" for s in ch["tried"]) + ")"})
     return pd.DataFrame(rows), [gb_f, fe_f, ch_f]
+
+
+def hospitals() -> tuple[pd.DataFrame, list[Path]]:
+    """M5 hospitals (canonical, configs/hospitals_tcga.yaml extended in Phase 1): patients in the main set, broker and
+    network flags, and whether PathoROB-TCGA has the hospital (committed v2.3 study split = every PathoROB patient)."""
+    f, s = M5 / "analysis" / "patients.csv", ROOT / "results" / "splits_v23" / "far_seed0.csv"
+    p = pd.read_csv(f)
+    study = set(pd.read_csv(s, usecols=["hospital"]).hospital)
+    rows = []
+    for h, g in p.groupby("hospital"):
+        m = g[g.in_main]
+        rows.append({"Hospital": h, "Main-set patients": len(m), "Diagnoses": int(m.label.nunique()),
+                     "Broker": YN[bool(g.broker.any())], "Network-routed (v2.17)": YN[bool(g.network_routed.any())],
+                     "Source sites": "; ".join(sorted(set(g.source_site))),
+                     "In PathoROB-TCGA": YN[h in study]})
+    t = pd.DataFrame(rows).sort_values(["In PathoROB-TCGA", "Main-set patients"], ascending=[True, False])
+    return t, [f, s]
 
 
 def splits_table() -> tuple[pd.DataFrame, list[Path]]:
@@ -467,6 +485,10 @@ def main() -> int:
     t, i = group_b()
     save_table(t, "m5_group_b", __file__, i, note + "Group B feasibility (§8, v2.17 network rule; v2.18 diagnostic; "
                "v2.19 rules).")
+    t, i = hospitals()
+    save_table(t, "m5_hospitals", __file__, i, note + "M5 hospitals (TSS code -> canonical hospital, the §2/§8 alias "
+               "and broker rules; configs/hospitals_tcga.yaml extended in Phase 1). 'In PathoROB-TCGA' = the hospital "
+               "also contributes PathoROB-TCGA patients (different patients).")
     t, i = splits_table()
     save_table(t, "m5_splits", __file__, i, note + "Patients per role and split (v2.19: left out = Group A patients "
                "whose hospital has no archive patient in the split; neither seen- nor unseen-site queries).")

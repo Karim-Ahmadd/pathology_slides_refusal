@@ -187,3 +187,67 @@ sources:
   access: open
   notes: committed snapshot; the 1,260 selected slides (GDC file ids, md5) are in results/m5/selection/selected.csv
     and are downloaded on the rented machine only (never copied home or committed)
+- name: gdc-tcga-dx-slides-m5
+  dataset: the 1,260 selected TCGA FFPE diagnostic slides (M5, methodology §17), raw SVS from the GDC
+  url: https://api.gdc.cancer.gov/data/<file_id> (gdc-client 2.3, file ids in results/m5/selection/selected.csv)
+  version_or_revision: GDC Data Release 46.0 (file ids and md5 pinned in selected.csv)
+  licence: NIH GDC open-access data
+  size_bytes: 1289355849843
+  sha256: null
+  local_path: rented machine only (/workspace/m5/cache/slides; deleted after encoding, never copied home)
+  access: open
+  notes: per-slide md5 (GDC) verified on download; per-slide SHA-256 recorded in results/m5/remote/63685005/track_m_slides.csv
+    (+ retry*/); 15 slides lack mpp and objective power (Track M exclusions, results/m5/analysis/exclusions.csv)
+- name: tool-gdc-client
+  dataset: GDC Data Transfer Tool 2.3 (Ubuntu x64)
+  url: https://gdc.cancer.gov/system/files/public/file/gdc-client_2.3_Ubuntu_x64-py3.8-ubuntu-20.04.zip
+  version_or_revision: '2.3'
+  licence: Apache-2.0
+  size_bytes: null
+  sha256: 5805635e5551962280589f5a59d047bde93b380c653de2b9b62460e7336c8189
+  local_path: rented machine only (cloud/jobs/setup.sh checks the SHA-256)
+  access: open
+  notes: zip SHA-256 pinned in cloud/jobs/setup.sh
+- name: dataset-trident-conch_v15-features
+  dataset: public TRIDENT CONCHv1.5 patch features of TCGA (Track T input for 1,197 selected slides)
+  url: https://huggingface.co/datasets/sofieneb/conch_v15_features/tree/3e42c35a170e01820943b36c06701eeec925c147
+  version_or_revision: 3e42c35a170e01820943b36c06701eeec925c147
+  licence: see the dataset card (terms of the CONCHv1.5 weights apply to the features)
+  size_bytes: null
+  sha256: null
+  local_path: rented machine only (/workspace/m5/cache/release; never copied home)
+  access: 'gated dataset: accept the terms on the dataset page, read-only HF token'
+  notes: per-file SHA-256 of every h5 used in results/m5/remote/63685005/track_t/titan_slides.csv (features_sha256);
+    file list at the revision in results/m5/selection/trident_files.txt
+- name: code-trident-v0.3.2
+  dataset: TRIDENT (Mahmood Lab) for our own CONCHv1.5 patch extraction of the 63 slides absent from the release (v2.17)
+  url: https://github.com/mahmoodlab/TRIDENT/tree/f3eb7f301ce34f875306b545e6cfefc5d3335a5c
+  version_or_revision: v0.3.2 (f3eb7f301ce34f875306b545e6cfefc5d3335a5c)
+  licence: CC-BY-NC-ND-4.0
+  size_bytes: null
+  sha256: null
+  local_path: rented machine only (/opt/TRIDENT, cloud/jobs/setup.sh)
+  access: open
+  notes: settings in configs/m5.yaml track_t.own_extraction; tissue segmenter MahmoodLab/hest-tissue-seg at revision
+    4d24a57afbc450cac404d5e0b409adb480b1b7e0 (deeplabv3_seg_v4.ckpt)
+- name: model-titan
+  dataset: TITAN slide encoder weights (Mahmood Lab), Track T
+  url: https://huggingface.co/MahmoodLab/TITAN/resolve/dac6773d9961cfc75503440676ff157a2c6e8d2e/model.safetensors
+  version_or_revision: dac6773d9961cfc75503440676ff157a2c6e8d2e
+  licence: see the model card (gated, non-commercial terms)
+  size_bytes: 635494504
+  sha256: 4e92128317dca5c9e47d8173467105c21e4095f88d3bde9077e7f1e784b195fe
+  local_path: weights/hf/hub/models--MahmoodLab--TITAN (Hugging Face cache; laptop for the v2.18 code check, rented machine for Track T)
+  access: 'gated: request access at https://huggingface.co/MahmoodLab/TITAN, then set HF_TOKEN in .env'
+  notes: never redistribute the weights
+- name: titan-tcga-official-embeddings
+  dataset: TCGA_TITAN_features.pkl, official TITAN slide embeddings (v2.18 code check reference and descriptive agreement)
+  url: https://huggingface.co/MahmoodLab/TITAN/resolve/dac6773d9961cfc75503440676ff157a2c6e8d2e/TCGA_TITAN_features.pkl
+  version_or_revision: dac6773d9961cfc75503440676ff157a2c6e8d2e
+  licence: see the model card (gated)
+  size_bytes: 36548156
+  sha256: af92e22a324cf164d4d1a57d1df27b2046fd57be64e1fc4788182d87bcfe6256
+  local_path: weights/hf/hub/models--MahmoodLab--TITAN (Hugging Face cache)
+  access: 'gated (as model-titan)'
+  notes: the official demo patch features (TCGA_demo_features/*.h5) at the same revision; their SHA-256 in
+    results/m5/titan_check/summary.json
