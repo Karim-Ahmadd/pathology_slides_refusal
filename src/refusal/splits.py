@@ -28,6 +28,10 @@ import numpy as np
 import pandas as pd
 
 ROLES = ("archive", "calibration", "test_seen", "test_unseen")
+# v2.19 (M5 only, off by default): Group A patients whose hospital has no archive patient in the split are neither
+# seen- nor unseen-site queries; they get this role and enter no role set of the evaluation
+SEEN_SITE_PER_SPLIT = "archive_per_split"
+LEFT_OUT = "left_out"
 LEVELS = ("far", "near", "very_near")
 # rng stream per level; far / very_near keep their v2.2 numbers so the v2.2 splits stay reproducible
 _LEVEL_STREAM = {"far": 1, "very_near": 2, "near": 3}
@@ -205,11 +209,15 @@ def make_split(meta: pd.DataFrame, p: pd.DataFrame, seed: int, level: str, cfg: 
     p_a = p[p.group == "A"]
     by_type = cfg.get("difficulty") == "v2.3"
     min_b_nm = cfg.get("min_group_b_nomatch_patients", 0)
+    per_split_sites = cfg.get("seen_site_rule") == SEEN_SITE_PER_SPLIT
+    assert cfg.get("seen_site_rule") in (None, SEEN_SITE_PER_SPLIT), cfg.get("seen_site_rule")
     for attempt in range(max_attempts):
         stream = [seed, _LEVEL_STREAM[level], attempt] + ([group_b_attempt] if group_b_attempt else [])
         rng = np.random.default_rng(stream)
         held = choose_held_out(p_a, level, rng, tuple(cfg["nomatch_patient_share"]), sibling_groups, by_type)
-        keeps_sites = (p_a.groupby("hospital").label.apply(lambda d: (~d.isin(held)).any())).all()
+        # v2.19 (M5 option ``seen_site_rule: archive_per_split``): this acceptance condition is dropped; seen-site
+        # queries of hospitals left without archive patients are left out below instead
+        keeps_sites = per_split_sites or (p_a.groupby("hospital").label.apply(lambda d: (~d.isin(held)).any())).all()
         enough_b = ((p.group == "B") & p.label.isin(held)).sum() >= min_b_nm
         if held and tuple(held) not in exclude_held_out and keeps_sites and enough_b:
             break
@@ -223,6 +231,9 @@ def make_split(meta: pd.DataFrame, p: pd.DataFrame, seed: int, level: str, cfg: 
     a_nomatch = p[(p.group == "A") & p.is_nomatch]
     p.loc[a_match.index, "role"] = _stratified_roles(a_match, cfg["match_shares"], rng)
     p.loc[a_nomatch.index, "role"] = _stratified_roles(a_nomatch, cfg["nomatch_shares"], rng)
+    if per_split_sites:      # v2.19: a seen-site query needs >= 1 archive patient of its hospital in this split
+        arch_h = set(p.loc[p.role == "archive", "hospital"])
+        p.loc[p.role.isin(["calibration", "test_seen"]) & ~p.hospital.isin(arch_h), "role"] = LEFT_OUT
 
     # one random tile per calibration patient (v2.2)
     cal = p.loc[p.role == "calibration", "patient_id"]
@@ -243,7 +254,13 @@ def check_split(s: SplitSpec, meta: pd.DataFrame, cfg: dict,
     """Leakage assertions (CLAUDE.md rule 1; methodology §8, §13). Raises AssertionError."""
     p = s.patients
     assert p.patient_id.is_unique, "a patient has more than one role"
-    assert set(p.role) <= set(ROLES)
+    if cfg.get("seen_site_rule") == SEEN_SITE_PER_SPLIT:      # v2.19: left-out Group A patients, never queries
+        lo = p[p.role == LEFT_OUT]
+        assert (lo.group == "A").all(), "left-out patient outside Group A"
+        assert not set(lo.hospital) & set(p.loc[p.role == "archive", "hospital"]), "left out although site in archive"
+        assert set(p.role) <= set(ROLES) | {LEFT_OUT}
+    else:
+        assert set(p.role) <= set(ROLES)
     by_role = {r: set(p.loc[p.role == r, "patient_id"]) for r in ROLES}
     for i, a in enumerate(ROLES):
         for b in ROLES[i + 1:]:
@@ -307,4 +324,7 @@ def split_info(s: SplitSpec, meta: pd.DataFrame) -> dict:
         "held_out": s.held_out,
         "archive_diagnoses": sorted(set(p.loc[p.role == "archive", "label"])),
         "counts": roles, "nomatch_query_share": share,
-    }
+    } | ({"left_out": {"patients": int((p.role == LEFT_OUT).sum()),             # v2.19 (M5): only when present
+                       "nomatch_patients": int(((p.role == LEFT_OUT) & p.is_nomatch).sum()),
+                       "hospitals": sorted(set(p.loc[p.role == LEFT_OUT, "hospital"]))}}
+         if (p.role == LEFT_OUT).any() else {})

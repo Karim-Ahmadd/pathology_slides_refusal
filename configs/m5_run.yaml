@@ -27,6 +27,10 @@ features_dir: features/m5     # git-ignored; per-encoder arrays rebuilt by scrip
 
 # --- splits (scripts/m5_splits.py; configs/m5.yaml `splits`, the study's v2.3 generator) ------------------------------
 splits_dir: results/m5/splits   # <set>/<level>_seed<k>.csv|json + summary.csv
+splits:                         # methodology v2.19 (configs/m5.yaml `splits` otherwise unchanged)
+  seen_site_rule: archive_per_split   # (1) seen-site query only if its hospital has >= 1 archive patient in the split
+  b_patient_share: 0.15         # (2) first of 0.15, 0.20, 0.25, 0.30 drawing all 30 seed x level splits
+                                #     (scripts/m5_split_feasibility.py --mode v2.19); filled and committed before the draw
 
 # --- evaluation (scripts/run_m5.py; the vault pipeline, refusal.vault_pipeline, unchanged) --------------------------
 eval_dir: results/m5/eval       # <set>/<track>/{seen,unseen}/<encoder>/{per_query,thresholds.csv,split_metrics.csv}

@@ -1,0 +1,16 @@
+{
+ "set": "main",
+ "patients": 1243,
+ "order": [
+  0.15,
+  0.2,
+  0.25,
+  0.3
+ ],
+ "tried": [
+  0.15
+ ],
+ "chosen": 0.15,
+ "commit": "4208f5c847a30d88746466162704e5dc84a5fbbc",
+ "rule": "first share drawing all 30 seed x level splits (methodology v2.19)"
+}

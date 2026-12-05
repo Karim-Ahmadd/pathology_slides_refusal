@@ -1,0 +1,11 @@
+set,b_patient_share,seed,drawn,group_b_attempt,group_b_attempts_failed,attempts_failed_far,attempts_failed_near,attempts_failed_very_near
+main,0.15,500,True,6,6,0,3,4
+main,0.15,501,True,5,5,1,2,3
+main,0.15,502,True,5,5,0,3,3
+main,0.15,503,True,2,2,0,2,2
+main,0.15,504,True,4,4,2,2,3
+main,0.15,505,True,3,3,0,2,3
+main,0.15,506,True,1,1,0,1,1
+main,0.15,507,True,0,0,0,0,0
+main,0.15,508,True,10,10,0,6,4
+main,0.15,509,True,2,2,0,0,2
