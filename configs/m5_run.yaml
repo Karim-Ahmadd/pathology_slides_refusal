@@ -53,3 +53,28 @@ thresholds:                                # §6, as configs/vault_scores.yaml /
   sensitivity_rules: []
 fpir: [0.01, 0.05]
 tpr_for_fpr: 0.95
+
+# --- statistics (scripts/m5_stats.py, which runs the study's scripts unchanged on the M5 folders) --------------------
+# Stage 1 summary + RQ1 signal (scripts/summarise_stage1.py), RQ2 / frozen thresholds (scripts/rq2_stage2.py), RQ2 with
+# the hospital-cluster bootstrap as primary (scripts/rq2_posthoc.py, §17 / v2.6), confirmatory decisions
+# (scripts/m5_decide.py = the vault decision statistics of scripts/m7_decide.py).
+bootstrap: {n_boot: 1000, patient_seed: 2026, hospital_seed: 2027}   # configs/m5.yaml `analyses.bootstrap`
+rq2_scores: [r1, r2, r3]                   # §5 main scores (no Mahalanobis gate in §17)
+rq2_min_seeds: 3                           # v2.5: risk part counted only with >= 3 certified seeds
+rq2_leave_out_hospital: largest            # the Group B hospital with the most unseen-site queries over the splits
+                                           # (M4a's Barretos analogue; chosen from the split files, not from results)
+decision:                                  # §17 confirmatory family (v2.15) with the §15c rule (vault statistics)
+  metric: aurc
+  certified_rule: risk_controlled
+  certified_alpha: 0.10
+  test_level: 0.05
+  ci_level: 0.95
+  families:
+    m:
+      - {name: confirmatory, role: primary, candidates: [tc, ctrl_r1r3, c_r1r3_lcs], reference: primary}  # Holm over 3
+      - {name: b_cmc_vs_primary, role: secondary, candidates: [cmc], reference: primary}
+      - {name: c_cmc_vs_lcs, role: secondary, candidates: [cmc], reference: c_r1r3_lcs}
+    t:
+      - {name: confirmatory, role: primary, candidates: [ctrl_r1r3], reference: primary}
+      # extension (TITAN layer consensus, not a confirmation): pending the PI's choice of blocks / pooling
+  report_scores: {m: [tc, ctrl_r1r3, c_r1r3_lcs, cmc], t: [ctrl_r1r3]}
