@@ -56,5 +56,7 @@ def test_pre_rule_nomatch_share_counts_left_out_patients():
                  "test_unseen", "test_unseen"],
         "is_nomatch": [False, False, False, True, False, False, True, True, True, True],
     })
-    # calibration + seen test + left out = 6 patients, 3 no-match (archive and Group B ignored)
-    assert los.pre_rule_nomatch_share(s) == 0.5
+    # seen test: 2 match patients; half of the 2 left-out no-match patients would have been test -> 1 / 3
+    assert abs(los.pre_rule_nomatch_share(s, 0.5) - 1 / 3) < 1e-12
+    # no left-out patient: the observed test share
+    assert los.pre_rule_nomatch_share(s[s.role != "left_out"], 0.5) == 0.0

@@ -6,9 +6,9 @@ case-mix shift drives any RQ2 or Stage 1 conclusion, with the study's existing s
 
 Stage 1 (seen sites), per track × encoder × level × score × α, risk-controlled rule (§6):
   the seen-site test risk at the frozen thresholds, raw and prevalence-standardised (``rq2_stage2.standardised_risk``,
-  v2.5: same FPIR, match answer rate and wrong-vote rate) to the no-match share the seen-site queries would have had
-  without the v2.19 rule = the no-match share of the split's Group A non-archive patients (calibration + seen-site test
-  + left out). Counts over the certified seeds: seeds with test risk > α, raw and standardised.
+  v2.5: same FPIR, match answer rate and wrong-vote rate) to the no-match share the seen-site test would have had
+  without the v2.19 rule (the left-out no-match patients shared between calibration and test with the design's no-match
+  shares, configs/m5.yaml). Counts over the certified seeds: seeds with test risk > α, raw and standardised.
 Stage 2 (RQ2), per track × encoder × level × score (r1-r3), read from the committed outputs of scripts/rq2_posthoc.py
   and scripts/rq2_stage2.py (nothing recomputed):
   ΔAUROC with the hospital-cluster CI (primary, v2.6) and the diagnosis-standardised ΔAUROC (v2.5; unseen queries
@@ -42,15 +42,17 @@ TRACKS = ("m", "t")
 RULE = "risk_controlled"
 
 
-def pre_rule_nomatch_share(split: pd.DataFrame) -> float:
-    """No-match share of the Group A non-archive patients (calibration, seen-site test and left out): the seen-site
-    case mix without the v2.19 rule."""
-    a = split[(split.group == "A") & split.role.isin(["calibration", "test_seen", LEFT_OUT])]
-    assert set(a.role) <= {"calibration", "test_seen", LEFT_OUT}
-    return float(a.is_nomatch.mean())
+def pre_rule_nomatch_share(split: pd.DataFrame, test_share: float) -> float:
+    """Expected no-match share of the seen-site test without the v2.19 rule: the left-out patients (all no-match in M5,
+    asserted) would have gone to the seen-site test with the design's no-match share ``test_share`` (configs/m5.yaml
+    splits.nomatch_shares.test_seen; the rest to calibration), so test = observed test + test_share × left out."""
+    t = split[split.role == "test_seen"]
+    lo = split[split.role == LEFT_OUT]
+    assert lo.is_nomatch.all(), "left-out patients are no-match patients in M5"
+    return float((t.is_nomatch.sum() + test_share * len(lo)) / (len(t) + test_share * len(lo)))
 
 
-def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame]) -> list[dict]:
+def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame], test_share: float) -> list[dict]:
     d = Path(run["eval_dir"]) / "main" / f"track_{track}" / "seen"
     scores, alphas = run[f"track_{track}"]["scores"], run["thresholds"]["alphas"]
     rows = []
@@ -61,7 +63,7 @@ def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame]) -> list[
             t = thr[thr.split == name]
             taus = taus_from_thresholds(t)
             cert = {(r.score, r.rule, float(r.alpha)): bool(r.certified) for r in t.itertuples()}
-            pi_now, pi_pre = float(q.is_nomatch.mean()), pre_rule_nomatch_share(split)
+            pi_now, pi_pre = float(q.is_nomatch.mean()), pre_rule_nomatch_share(split, test_share)
             v = split_values(q, np.arange(len(q)), taus, scores, [RULE], alphas, [])
             nm = q.is_nomatch.to_numpy(bool)
             for s in scores:
@@ -137,7 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     start_run(out.relative_to(Path(run["eval_dir"]).parent).as_posix(), {"m5_left_out_sensitivity": {
         "rule": RULE, "alphas": run["thresholds"]["alphas"], "rq2_min_seeds": run["rq2_min_seeds"]}},
         results_root=Path(run["eval_dir"]).parent)
-    per = pd.DataFrame([r for t in TRACKS for r in stage1_rows(run, t, splits)])
+    pre = yaml.safe_load(Path(run["prereg"]).read_text(encoding="utf-8"))
+    test_share = float(pre["splits"]["nomatch_shares"]["test_seen"])
+    per = pd.DataFrame([r for t in TRACKS for r in stage1_rows(run, t, splits, test_share)])
     s1 = stage1_summary(per)
     s2 = pd.DataFrame([r for t in TRACKS for r in stage2_rows(run, t)])
     kw = dict(index=False, lineterminator="\n")
