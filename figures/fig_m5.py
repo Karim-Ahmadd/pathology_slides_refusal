@@ -16,7 +16,7 @@ Outputs figures/out/m5_fig_<name>.{pdf,png,json}:
   (h) m5_fig_closed_set      closed-set top-1 / top-5 macro-F1 next to Lei 2026 (reported values; Alfasly 2025 in the
                              table only, its metric is not confirmed to be macro-F1)
   (g) the TITAN layer-consensus extension is not drawn: §17 fixes its blocks but not their pooling, and at L = 6 the
-      ¾-depth index round(4.5) - 1 is 3 or 4; both wait for the PI.
+      ¾-depth index round(3L/4) - 1 is a rounding tie (3 or 4); both wait for the PI.
 
     python figures/fig_m5.py
 """
