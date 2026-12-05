@@ -46,6 +46,7 @@ import pandas as pd
 import yaml
 
 from refusal.layer_features import layer_names
+from refusal.manifest import sha256_file
 from refusal.m7_scores import tile_patient_best
 from refusal.retrieval import l2_normalise
 from refusal.retrieval_patient import _groups, patient_similarity
@@ -149,6 +150,8 @@ def add_titan_layers(run: dict, patients: pd.DataFrame, data: EncoderData) -> di
     blocks = titan_blocks(n_blocks)
     assert blocks == list(tl["blocks"]) and max(blocks) < n_blocks - 1, (blocks, tl["blocks"])
     sel = [pools.index(p) for p in tl["pooling"]]                     # [cls, mean]: the stored post-norm poolings
+    for f in ("titan_slides.csv", "titan_layers.npy"):                # the collected (or released) files, unchanged
+        assert sha256_file(root / f) == info["sha256"][f], f"{f} differs from results/m5/analysis/collect.json"
     t = pd.read_csv(root / "titan_slides.csv")
     idx = pd.Series(np.arange(len(t)), index=t.patient_id).loc[patients.patient_id].to_numpy()
     arr = np.load(root / "titan_layers.npy", mmap_mode="r")
@@ -185,11 +188,9 @@ class Writer:
         pd.DataFrame(self.rows).to_csv(self.dir / "split_metrics.csv", index=False, lineterminator="\n")
 
 
-def titan_split(base: dict, patients: pd.DataFrame, label_names: list[str], split: pd.DataFrame, cfg: dict,
-                layers: list[str] = ()):
-    """Track T: ctrl_r1r3 (F = archive LOPO CDF), thresholds on Group A calibration, seen / unseen tables.
-    ``layers`` (Track TL): also lcs_soft and c_r1r3_lcs as refusal.vault_scores.add_candidates."""
-    sr = split_roles(patients, split, label_names)
+def titan_candidates(base: dict, layers: list[str] = ()) -> None:
+    """ctrl_r1r3 (and with ``layers`` lcs_soft, c_r1r3_lcs) in every role dict, in place; F = archive LOPO CDF.
+    Same values as refusal.vault_scores.add_candidates (tests/test_m5_v220.py), without CMC (one encoder)."""
     arch = base["archive"]
     if layers:
         for sc in base.values():                          # sorted layer-name order, as add_candidates
@@ -199,6 +200,14 @@ def titan_split(base: dict, patients: pd.DataFrame, label_names: list[str], spli
         sc["ctrl_r1r3"] = ctrl_r1r3(f_r1, f_r3)
         if layers:
             sc["c_r1r3_lcs"] = c_r1r3_lcs(f_r1, f_r3, archive_cdf(sc["lcs_soft"], arch["lcs_soft"]))
+
+
+def titan_split(base: dict, patients: pd.DataFrame, label_names: list[str], split: pd.DataFrame, cfg: dict,
+                layers: list[str] = ()):
+    """Track T: ctrl_r1r3 (F = archive LOPO CDF), thresholds on Group A calibration, seen / unseen tables.
+    ``layers`` (Track TL): also lcs_soft and c_r1r3_lcs as refusal.vault_scores.add_candidates."""
+    sr = split_roles(patients, split, label_names)
+    titan_candidates(base, layers)
     lab = patients.label.map({n: i for i, n in enumerate(label_names)}).to_numpy()
     cal = sr.idx["calibration"]
     err_c = sr.nomatch[cal] | (base["calibration"]["vote"] != lab[cal])     # §4: wrong vote or no-match
@@ -299,10 +308,11 @@ def main(argv: list[str] | None = None) -> int:
                   f"{p_uns[('aurc', 'c_r1r3_lcs', '', '')]:.3f}", flush=True)
         for wr in w.values():
             wr.close()
-        a = pd.read_csv(t_dir / "seen" / "titan" / "thresholds.csv")      # shared scores: same thresholds as Track T
-        b = pd.read_csv(out / "seen" / "titan" / "thresholds.csv")
-        b = b[b.score.isin(set(a.score))].reset_index(drop=True)
-        pd.testing.assert_frame_equal(a.reset_index(drop=True), b)
+        for site in ("seen", "unseen"):                   # shared scores: same thresholds as Track T, both sites
+            a = pd.read_csv(t_dir / site / "titan" / "thresholds.csv")
+            b = pd.read_csv(out / site / "titan" / "thresholds.csv")
+            b = b[b.score.isin(set(a.score))].reset_index(drop=True)
+            pd.testing.assert_frame_equal(a.reset_index(drop=True), b)
     else:
         assert args.stage in (1, 2), "Track T needs --stage 1 or 2"
         prim_file = Path(run["track_t"]["primary_score_file"])

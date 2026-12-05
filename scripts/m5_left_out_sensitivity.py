@@ -8,14 +8,17 @@ Stage 1 (seen sites), per track × encoder × level × score × α, hand-set and
 rule part (§13 v2.4, figures/table_rq1.py counting and verdict) with the standardised risk in place of the raw one:
   the seen-site test risk at the frozen thresholds, raw and prevalence-standardised (``rq2_stage2.standardised_risk``,
   v2.5: same FPIR, match answer rate and wrong-vote rate) to the no-match share the seen-site test would have had
-  without the v2.19 rule (the left-out no-match patients shared between calibration and test with the design's no-match
-  shares, configs/m5.yaml). Counts over the certified seeds: seeds with test risk > α, raw and standardised.
+  without the v2.19 rule (the left-out patients the generator had allocated to the test, reproduced exactly with its
+  own allocation, refusal.splits._stratified_roles). Calibration thresholds stay as committed: this is the committed
+  test shifted to the pre-rule case mix, not a rerun of the design without the rule. Counts over the certified seeds:
+  seeds with test risk > α, raw and standardised.
 Stage 2 (RQ2), per track × encoder × level × score (r1-r3), read from the committed outputs of scripts/rq2_posthoc.py
   and scripts/rq2_stage2.py (nothing recomputed):
   ΔAUROC with the hospital-cluster CI (primary, v2.6) and the diagnosis-standardised ΔAUROC (v2.5; unseen queries
   reweighted to the seen-site diagnosis mix of the same split); the unseen risk at the frozen risk-controlled thresholds,
   raw (hospital-cluster CI) and standardised to the seen-site no-match share (rq2_stage2), with the verdicts (CI above
-  0 / above α; risk part only with >= rq2_min_seeds certified seeds). Both standardised CIs are patient bootstraps, so
+  0 / above α; risk part only with >= rq2_min_seeds certified seeds). Both standardisations target the observed
+  (post-rule) seen-site mix, so this part is the existing v2.5 sensitivity, not a pre-rule one. Both standardised CIs are patient bootstraps, so
   they are also compared with the unweighted patient-bootstrap verdict (verdict_raw_patient): a change against that
   one is due to the standardisation, a change against the cluster verdict may also be the narrower bootstrap.
 Writes <eval_dir>/main/left_out_sensitivity/{stage1_risk_per_split.csv.gz, stage1_risk.csv, stage1_rq1_rule.csv,
@@ -36,7 +39,7 @@ import pandas as pd
 import yaml
 
 from refusal.runinfo import git_commit, start_run, write_json
-from refusal.splits import LEFT_OUT
+from refusal.splits import LEFT_OUT, _stratified_roles
 from refusal.stage1 import taus_from_thresholds
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -51,17 +54,30 @@ RULE = "risk_controlled"
 RULES = ("handset", "risk_controlled")
 
 
-def pre_rule_nomatch_share(split: pd.DataFrame, test_share: float) -> float:
-    """Expected no-match share of the seen-site test without the v2.19 rule: the left-out patients (all no-match in M5,
-    asserted) would have gone to the seen-site test with the design's no-match share ``test_share`` (configs/m5.yaml
-    splits.nomatch_shares.test_seen; the rest to calibration), so test = observed test + test_share × left out."""
+def pre_rule_test_count(left_out: pd.DataFrame, nomatch_shares: dict) -> int:
+    """How many left-out patients the generator had put in the seen-site test: refusal.splits._stratified_roles on the
+    left-out patients with the design's no-match shares. The v2.19 rule leaves out whole (hospital, label) strata and the
+    allocation counts are deterministic (largest remainder, ties to the first role, calibration; the RNG only permutes
+    who), so this reproduces the generator's counts exactly."""
+    if left_out.empty:
+        return 0
+    roles = _stratified_roles(left_out, dict(nomatch_shares), np.random.default_rng(0))
+    return int((roles == "test_seen").sum())
+
+
+def pre_rule_nomatch_share(split: pd.DataFrame, nomatch_shares: dict) -> float:
+    """No-match share the seen-site test would have had without the v2.19 rule: observed test + the left-out patients
+    (all no-match in M5, asserted) the generator had allocated to the test."""
     t = split[split.role == "test_seen"]
     lo = split[split.role == LEFT_OUT]
     assert lo.is_nomatch.all(), "left-out patients are no-match patients in M5"
-    return float((t.is_nomatch.sum() + test_share * len(lo)) / (len(t) + test_share * len(lo)))
+    kept = split[split.role.isin(["calibration", "test_seen"])]
+    assert not set(lo.hospital) & set(kept.hospital), "left-out hospitals must be left out whole (whole strata)"
+    k = pre_rule_test_count(lo, nomatch_shares)
+    return float((t.is_nomatch.sum() + k) / (len(t) + k))
 
 
-def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame], test_share: float) -> list[dict]:
+def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame], nomatch_shares: dict) -> list[dict]:
     d = Path(run["eval_dir"]) / "main" / f"track_{track}" / "seen"
     scores, alphas = run[f"track_{track}"]["scores"], run["thresholds"]["alphas"]
     rows = []
@@ -72,7 +88,7 @@ def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame], test_sha
             t = thr[thr.split == name]
             taus = taus_from_thresholds(t)
             cert = {(r.score, r.rule, float(r.alpha)): bool(r.certified) for r in t.itertuples()}
-            pi_now, pi_pre = float(q.is_nomatch.mean()), pre_rule_nomatch_share(split, test_share)
+            pi_now, pi_pre = float(q.is_nomatch.mean()), pre_rule_nomatch_share(split, nomatch_shares)
             v = split_values(q, np.arange(len(q)), taus, scores, list(RULES), alphas, [])
             nm = q.is_nomatch.to_numpy(bool)
             for s in scores:
@@ -199,8 +215,8 @@ def main(argv: list[str] | None = None) -> int:
         "rule": RULE, "alphas": run["thresholds"]["alphas"], "rq2_min_seeds": run["rq2_min_seeds"]}},
         results_root=Path(run["eval_dir"]).parent)
     pre = yaml.safe_load(Path(run["prereg"]).read_text(encoding="utf-8"))
-    test_share = float(pre["splits"]["nomatch_shares"]["test_seen"])
-    per = pd.DataFrame([r for t in TRACKS for r in stage1_rows(run, t, splits, test_share)])
+    nomatch_shares = pre["splits"]["nomatch_shares"]
+    per = pd.DataFrame([r for t in TRACKS for r in stage1_rows(run, t, splits, nomatch_shares)])
     s1 = stage1_summary(per)
     s2 = pd.DataFrame([r for t in TRACKS for r in stage2_rows(run, t)])
     kw = dict(index=False, lineterminator="\n")
