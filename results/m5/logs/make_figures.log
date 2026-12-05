@@ -1,0 +1,34 @@
+split table splits
+split table splits_v23
+split table splits_4x4
+tables for tile
+tables for patient
+tables for patient_v22splits
+tables for unseen
+tables for tcga4x4_seen
+tables for tcga4x4_unseen
+tables for tcga4x4_unseen_gpcc_jhu
+tile vs patient tables
+RQ1 tables
+RQ1 guarantee check
+risk-coverage figure risk_coverage_tile_vs_patient_conch_v15
+risk-coverage figure risk_coverage_patient_v23_conch_v15
+threshold calibration figure
+primary score {'conch_v15': 'r1', 'resnet50': 'r3', 'uni2_h': 'r1', 'virchow2': 'r3'} (expected {'conch_v15': 'r1', 'resnet50': 'r3'})
+held-out unit table
+Stage 2 tables
+RQ2 sensitivity tables
+Stage 2 hospital table
+Stage 2 figures
+Stage 3 tables
+Stage 3 figures
+oracle centring table and figure
+M3 four-encoder tables and figure
+cluster bootstrap variants
+m7 development tables
+m7 evaluation tables
+vault tables
+data figures written
+M5 tables
+M5 figures
+11697 quoted numbers -> figures/out/paper_numbers.json; 64929 in paper_numbers_full.json.gz

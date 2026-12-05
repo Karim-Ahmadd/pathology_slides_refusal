@@ -22,7 +22,9 @@ Outputs figures/out/m5_<name>.{csv,md,tex,json}:
   m5_closed_set        closed-set top-1 / top-5 macro-F1 (no refusal) next to Lei 2026 / Alfasly 2025 (reported values)
   m5_titan_agreement   TITAN slide embeddings vs the official TCGA_TITAN_features.pkl (v2.18, descriptive)
   m5_titan_low         slides below configs/m5_run.yaml `titan_low_agreement`, with their patch counts
-  m5_sensitivity       main set vs the sensitivity sets (Track M all 1,245; Track T all 1,257; Track T release only)
+  m5_sensitivity       main set vs the sensitivity sets (all Track M patients; all Track T patients; Track T release
+                       features only); each set has its own splits (same generator and seeds)
+  m5_left_out          v2.19 left-out patients per level: share of the Group A no-match patients, diagnoses, hospitals
   m5_compute           compute record (instances, GPU, hours, cost)
 
     python figures/table_m5.py
@@ -55,9 +57,19 @@ LABEL = "M5 (TCGA whole slides, independent patients)"
 NAMES = {**SCORE_NAMES, "tc": "TC", "ctrl_r1r3": "ctrl r₁+r₃", "c_r1r3_lcs": "r₁+r₃+LCS", "cmc": "CMC (multi-model)"}
 ENC = {**ENCODER_NAMES, "titan": "TITAN"}
 FAMILY = {"confirmatory": "confirmatory", "b_cmc_vs_primary": "CMC vs primary", "c_cmc_vs_lcs": "CMC vs r₁+r₃+LCS"}
-SETS = {"main": "main (1,243, both tracks)", "track_m_all": "Track M all", "track_t_all": "Track T all",
-        "track_t_release": "Track T release only"}
 YN = {True: "yes", False: "no"}
+
+
+def _set_labels() -> dict[str, str]:
+    """Set name -> label with its patient count read from results/m5/analysis/collect.json (never typed in)."""
+    names = {"main": "main, both tracks", "track_m_all": "Track M all", "track_t_all": "Track T all",
+             "track_t_release": "Track T release only"}
+    f = M5 / "analysis" / "collect.json"
+    n = json.loads(f.read_text(encoding="utf-8"))["sets"] if f.is_file() else {}
+    return {k: f"{v} ({n[k]:,} patients)" if k in n else v for k, v in names.items()}
+
+
+SETS = _set_labels()
 
 
 def cfgs() -> tuple[dict, dict]:
@@ -142,6 +154,32 @@ def hospitals() -> tuple[pd.DataFrame, list[Path]]:
                      "In PathoROB-TCGA": YN[h in study]})
     t = pd.DataFrame(rows).sort_values(["In PathoROB-TCGA", "Main-set patients"], ascending=[True, False])
     return t, [f, s]
+
+
+def left_out() -> tuple[pd.DataFrame, list[Path]]:
+    """v2.19 rule (1) per level over the seeds: left-out patients (Group A patients whose hospital has no archive
+    patient in the split), their share of the Group A no-match patients, their diagnoses and hospitals."""
+    files = sorted((M5 / "splits" / "main").glob("*_seed*.csv"))
+    diag = yaml.safe_load((ROOT / "configs" / "diagnoses_tcga.yaml").read_text(encoding="utf-8"))["diagnoses"]
+    rows = []
+    for lv in LEVELS:
+        per, dx, hosp, nm_only = [], {}, set(), True
+        for f in [f for f in files if f.name.startswith(f"{lv}_seed")]:
+            s = pd.read_csv(f)
+            a_nm = s[(s.group == "A") & s.is_nomatch]
+            lo = s[s.role == "left_out"]
+            nm_only &= bool(lo.is_nomatch.all())
+            per.append((len(lo), len(lo) / len(a_nm) if len(a_nm) else np.nan))
+            for d, n in lo.label.value_counts().items():
+                dx[d] = dx.get(d, 0) + int(n)
+            hosp |= set(lo.hospital)
+        n, sh = np.array([p[0] for p in per]), np.array([p[1] for p in per])
+        rows.append({"Level": lv, "Splits": len(per), "Left out per split (min–max)": f"{n.min()}–{n.max()}",
+                     "Share of Group A no-match (min–max)": f"{100 * np.nanmin(sh):.0f}–{100 * np.nanmax(sh):.0f}%",
+                     "All left-out patients are no-match": YN[nm_only], "Hospitals (any seed)": len(hosp),
+                     "Diagnoses (patients summed over seeds)": "; ".join(
+                         f"{diag[d]['abbr']} {c}" for d, c in sorted(dx.items(), key=lambda x: -x[1]))})
+    return pd.DataFrame(rows), files
 
 
 def splits_table() -> tuple[pd.DataFrame, list[Path]]:
@@ -489,13 +527,22 @@ def main() -> int:
     save_table(t, "m5_hospitals", __file__, i, note + "M5 hospitals (TSS code -> canonical hospital, the §2/§8 alias "
                "and broker rules; configs/hospitals_tcga.yaml extended in Phase 1). 'In PathoROB-TCGA' = the hospital "
                "also contributes PathoROB-TCGA patients (different patients).")
+    t, i = left_out()
+    save_table(t, "m5_left_out", __file__, i, note + "v2.19 rule (1): Group A patients whose hospital keeps no archive "
+               "patient in the split are left out of calibration and seen-site test (neither seen- nor unseen-site "
+               "queries). They come from hospitals contributing only held-out diagnoses, so they shift the seen-site "
+               "no-match mix.")
     t, i = splits_table()
     save_table(t, "m5_splits", __file__, i, note + "Patients per role and split (v2.19: left out = Group A patients "
                "whose hospital has no archive patient in the split; neither seen- nor unseen-site queries).")
     for tr in TRACKS:
         t, i = stage1(tr)
         save_table(t, f"m5_stage1_{tr}", __file__, i, note + f"{TRACKS[tr]}, Stage 1 (seen-site test). Means over "
-                   "the 10 seeds; 95% CIs from the patient bootstrap. RC = risk-controlled rule.")
+                   "the 10 seeds; 95% CIs from the patient bootstrap. RC = risk-controlled rule; its coverage is 0 "
+                   "where nothing is certified, which can happen at a high AUROC because the errors that count include "
+                   "wrong votes among confident matches and the fixed-sequence scan stops at the first failure (§6). "
+                   "FNIR@FPIR 5% = 1 for r₃ is a tie artefact: r₃ takes few values and r₃ = 1 for more than 5% of "
+                   "no-match queries, so the oracle threshold must refuse every query with r₃ = 1.")
     t, i = rq1_signal()
     save_table(t, "m5_rq1_signal", __file__, i, note + "RQ1 signal part (§13): mean differences vs r₁ (* = Wilcoxon "
                "p < 0.05 and bootstrap CI excluding 0); signal = better on ≥ 1 of AUROC, FNIR@FPIR 5%, AURC and worse "

@@ -3,8 +3,9 @@ the M5 runs. CPU, committed per-query files only.
 
 Statistics (scripts/m7_decide.py, imported unchanged), per encoder × level × site (seen = Group A test, unseen =
 Group B): ΔAURC = AURC(candidate) − AURC(reference) per seed; Wilcoxon over the 10 seeds; two-sided bootstrap p of the
-mean ΔAURC (patient Poisson bootstrap at seen sites, hospital-cluster at unseen sites; this p decides); Holm over the
-candidates of a family within encoder × level × site; certified part (C1) at α = 10% (risk-controlled): candidate
+mean ΔAURC (patient Poisson bootstrap at seen sites, hospital-cluster at unseen sites); Holm over the
+candidates of a family within encoder × level × site, separately for both p-values; AURC part = mean ΔAURC < 0 AND
+Holm-adjusted Wilcoxon p < 0.05 AND Holm-adjusted bootstrap p < 0.05; certified part (C1) at α = 10% (risk-controlled): candidate
 strictly more counted certified seeds; better at a site = AURC part AND certified part; better = seen AND unseen.
 Families (configs/m5_run.yaml `decision.families`):
   Track M  confirmatory: TC, ctrl_r1r3, c_r1r3_lcs, each vs the encoder's primary score, Holm over the three;

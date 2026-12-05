@@ -13,8 +13,10 @@ Outputs figures/out/m5_fig_<name>.{pdf,png,json}:
   (e) m5_fig_cross_track     AUROC and certified coverage at α = 10% of the primary score and ctrl_r1r3: PathoROB tile
                              (M2), PathoROB patient mosaic (M2b; ctrl_r1r3 from the vault), M5 Track M, M5 Track T
   (f) m5_fig_rq2_forest      ΔAUROC seen − unseen with hospital-cluster 95% CIs (RQ2), primary score and r₁–r₃
-  (h) m5_fig_closed_set      closed-set top-1 / top-5 macro-F1 next to Lei 2026 / Alfasly 2025 (reported values)
-  (g) the TITAN layer-consensus extension is not drawn: it waits for the PI's choice of TITAN blocks / pooling.
+  (h) m5_fig_closed_set      closed-set top-1 / top-5 macro-F1 next to Lei 2026 (reported values; Alfasly 2025 in the
+                             table only, its metric is not confirmed to be macro-F1)
+  (g) the TITAN layer-consensus extension is not drawn: §17 fixes its blocks but not their pooling, and at L = 6 the
+      ¾-depth index round(4.5) - 1 is 3 or 4; both wait for the PI.
 
     python figures/fig_m5.py
 """
@@ -331,9 +333,7 @@ def closed_set() -> None:
         if isinstance(v, float):
             ax.axhline(v, color="black", ls=next(ls_cycle), lw=0.8,
                        label=f"Lei 2026 {k} (reported value, different setting)")
-    a = run["closed_set_reference"]["alfasly_2025"]
-    ax.axhline(a["value_fraction"], color="grey", ls="-", lw=0.8,
-               label=f"Alfasly 2025 {a['method']} ({a['metric']}; reported value, different setting)")
+    # Alfasly 2025 is not drawn: its metric is not confirmed to be macro-F1 (listed in the m5_closed_set table only)
     ax.set_xticks(x, [ENC[e] for _, e in encs], fontsize=7)
     ax.set_ylabel("Macro-F1 (seen-site test, no refusal)")
     ax.set_ylim(0, 1)

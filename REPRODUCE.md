@@ -765,11 +765,17 @@ $6.04 with the smoke test). Exact numbers will differ only through GDC availabil
 (TITAN cosine >= 0.9999999 between reruns, smoke test).
 
 ### Phase 4: analysis (laptop CPU, ~3 h in total; no rental)
-Replication level 2 starts here, from the copied features (or the released embeddings once uploaded):
+Replication level 2 starts here. Two starting points: (a) on the original machine, from the Phase 3 copies in
+`results/m5/remote/63685005/` (git-ignored `*.npz`): run `make m5-collect` first; (b) from the released embeddings
+(`features/m5/`, to be uploaded with the other embeddings): skip `make m5-collect`, since `results/m5/analysis/patients.csv`
+and `collect.json` are committed, and check the arrays against the SHA-256 in `collect.json`.
 ```bash
-make m5-collect      # analysis set (1,243 in both tracks, 17 exclusions) + features/m5/ (git-ignored) + compute record
+make m5-collect      # (a) only: analysis set (1,243 in both tracks, 17 exclusions) + features/m5/ (git-ignored)
+# make m5-compute: original machine only (reads the git-ignored cloud/state); a fresh clone keeps the committed record
 make m5-feasibility  # v2.18 diagnostic (far / near 0 of 40,000 draws) and the v2.19 Group B share (0.15)
 # m5-splits draws seeds 500-509 for the four sets; it refuses to overwrite the committed results/m5/splits/
+# m5-eval refuses to write into an existing run: move the run folders aside first (eval/<set>/track_*; for Track T on the
+# main set only eval/main/track_t/unseen, since its seen side is the committed Stage 1), then compare with git diff
 make m5-eval         # retrieval, scores, thresholds (Track M ~15 min per set; Track T Stage 2 < 1 min per set)
 make m5-stats        # Stage 1/2 summaries, RQ2 (patient and hospital-cluster bootstrap), decisions (~2 h)
 make m5-figures      # figures/out/m5_*  (or make figures for everything)

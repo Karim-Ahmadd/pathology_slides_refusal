@@ -32,7 +32,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
-        m5-collect m5-feasibility m5-splits m5-eval m5-stats m5-figures
+        m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures
 
 dirs:
 	@mkdir -p data weights features results
@@ -274,7 +274,8 @@ M5_SETS_M := main track_m_all
 M5_SETS_T := main track_t_all track_t_release
 m5-collect: dirs
 	$(RUN) $(IMAGE) python scripts/m5_collect.py --config configs/m5_run.yaml
-	$(RUN) $(IMAGE) python scripts/m5_compute_record.py
+m5-compute: dirs          # original machine only (reads the git-ignored cloud/state); a fresh clone keeps the committed record
+	$(RUN) $(IMAGE) python scripts/m5_compute_record.py --update
 m5-feasibility: dirs
 	$(RUN) $(IMAGE) python scripts/m5_split_feasibility.py --mode v2.18 --set main
 	$(RUN) $(IMAGE) python scripts/m5_split_feasibility.py --mode v2.19 --set main

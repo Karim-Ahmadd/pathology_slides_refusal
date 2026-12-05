@@ -63,3 +63,55 @@ def test_per_split_seen_site_rule_leaves_out_queries_without_archive_site():
     assert s.info["left_out"]["patients"] == 12
     with pytest.raises(NoValidHeldOut):            # option off: the old condition rejects every D3-only draw
         make_split(meta, p, seed, "very_near", cfg, sib, max_attempts=50, exclude_held_out=only_d3)
+
+
+def test_v23_study_splits_regenerate_with_the_m5_options_off():
+    """The M5 options (network exclusion, per-split seen-site rule) are off by default: the committed v2.3 PathoROB
+    splits are drawn again (same generator loop as scripts/make_splits.py, one pseudo-tile per patient; the tile pick
+    of calibration patients uses the rng only after the roles) and group, role and no-match flag agree for every
+    patient of all 30 splits."""
+    import sys
+    from pathlib import Path
+
+    import yaml
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    from m5_splits import draw_all
+    cfg = yaml.safe_load((root / "configs" / "m2b_splits.yaml").read_text(encoding="utf-8"))
+    diag = yaml.safe_load((root / cfg["diagnoses"]).read_text(encoding="utf-8"))
+    d = root / cfg["out_dir"]
+    cols = ["patient_id", "hospital", "broker", "label", "organ", "histotype"]
+    p = pd.read_csv(d / "far_seed0.csv", usecols=cols).sort_values("patient_id", kind="mergesort").reset_index(drop=True)
+    assert "seen_site_rule" not in cfg and "group_b_exclude_hospitals" not in cfg
+    specs, rec = draw_all(p, cfg, cfg, diag["sibling_groups"], log=lambda m: None)
+    assert all(r["drawn"] for r in rec)
+    for seed in cfg["seeds"]:
+        for lv in cfg["levels"]:
+            ref = pd.read_csv(d / f"{lv}_seed{seed}.csv").set_index("patient_id")
+            got = specs[seed][lv].patients.set_index("patient_id").loc[ref.index]
+            for c in ("group", "role", "is_nomatch"):
+                assert (got[c].to_numpy() == ref[c].to_numpy()).all(), f"{lv}_seed{seed}: {c} differs"
+
+
+def test_check_split_rejects_bad_left_out_patients():
+    """v2.19: a left-out patient must be in Group A and its hospital must have no archive patient in the split."""
+    import pytest
+    from refusal.splits import LEFT_OUT, SplitSpec, check_split
+    p = pd.DataFrame({"patient_id": ["a1", "a2", "c1", "s1", "b1"], "hospital": ["H1", "H1", "H1", "Solo", "HB"],
+                      "broker": False, "label": ["D1", "D1", "D2", "D2", "D2"], "organ": ["o1", "o1", "o2", "o2", "o2"],
+                      "group": ["A", "A", "A", "A", "B"], "is_nomatch": [False, False, True, True, True],
+                      "role": ["archive", "test_seen", "calibration", LEFT_OUT, "test_unseen"],
+                      "cal_tile_id": [None, None, "c1", None, None]})
+    meta = pd.DataFrame({"tile_id": p.patient_id, "patient_id": p.patient_id, "label": p.label})
+    cfg = {"seen_site_rule": "archive_per_split", "min_a_patients_per_diagnosis": 0}
+    spec = SplitSpec(0, "far", ["HB"], ["HB"], ["D2"], p)
+    check_split(spec, meta, cfg)                                            # valid: Solo has no archive patient
+    bad = p.copy()
+    bad.loc[bad.patient_id == "c1", "role"] = LEFT_OUT                      # H1 has an archive patient
+    bad.loc[bad.patient_id == "c1", "cal_tile_id"] = None
+    with pytest.raises(AssertionError, match="left out although"):
+        check_split(SplitSpec(0, "far", ["HB"], ["HB"], ["D2"], bad), meta, cfg)
+    bad = p.copy()
+    bad.loc[bad.patient_id == "b1", "role"] = LEFT_OUT                      # Group B patient left out
+    with pytest.raises(AssertionError, match="outside Group A"):
+        check_split(SplitSpec(0, "far", ["HB"], ["HB"], ["D2"], bad), meta, cfg)

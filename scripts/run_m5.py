@@ -5,8 +5,8 @@ Track M (Yottixel mosaics, 4 tile encoders): the vault pipeline unchanged (``ref
   (study embedding, L2-normalised); top-5 patients, majority vote d̂, r1-r3 (§5); TC (M7); the layer retrievals of
   c_r1r3_lcs (the vault layers, configs/vault_scores.yaml `layers`); ctrl_r1r3, c_r1r3_lcs, cmc (4 encoders).
 Track T (TITAN slide embeddings): one vector per patient; patient similarity = cosine of the final slide embeddings;
-  the same search, r1-r3 and ctrl_r1r3 (TC and CMC do not apply, §17; the layer-consensus extension waits for the PI's
-  choice of TITAN blocks / pooling).
+  the same search, r1-r3 and ctrl_r1r3 (TC and CMC do not apply, §17; the layer-consensus extension waits for the PI:
+  §17 fixes the blocks but not their pooling, and at L = 6 the ¾-depth index round(4.5) - 1 is 3 or 4).
 Thresholds: every score its own label-free grid (archive leave-one-patient-out quantiles + -inf), the §6 rules on the
 Group A calibration set, frozen for the seen-site and the unseen-site (Group B) queries (CLAUDE.md rule 2).
 Left-out patients (v2.19 role ``left_out``) are in no role set: never queries, never archive.

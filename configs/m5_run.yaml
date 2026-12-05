@@ -42,7 +42,8 @@ track_m:
 track_t:
   encoders: [titan]
   scores: [r1, r2, r3, ctrl_r1r3]          # TC and CMC do not apply to Track T (§17); the layer-consensus extension waits
-                                           # for the PI's choice of TITAN blocks / pooling (open question, M5 report)
+                                           # for the PI: §17 fixes the blocks but not the pooling (CLS / mean / attentional
+                                           # pool), and at L = 6 the ¾-depth index round(4.5) - 1 is 3 or 4 (M5 report)
   primary_score_file: results/m5/eval/titan_primary.json   # §5 rule on TITAN's own Stage 1, committed before Stage 2
 thresholds:                                # §6, as configs/vault_scores.yaml / configs/m5.yaml `analyses`
   grid_points: 100
@@ -76,7 +77,7 @@ decision:                                  # §17 confirmatory family (v2.15) wi
       - {name: c_cmc_vs_lcs, role: secondary, candidates: [cmc], reference: c_r1r3_lcs}
     t:
       - {name: confirmatory, role: primary, candidates: [ctrl_r1r3], reference: primary}
-      # extension (TITAN layer consensus, not a confirmation): pending the PI's choice of blocks / pooling
+      # extension (TITAN layer consensus, not a confirmation): pending the PI's choice of pooling and the L = 6 tie
   report_scores: {m: [tc, ctrl_r1r3, c_r1r3_lcs, cmc], t: [ctrl_r1r3]}
 
 # --- reporting (figures/table_m5.py, figures/fig_m5.py) ----------------------------------------------------------------

@@ -81,7 +81,7 @@ def v219(p: pd.DataFrame, sc: dict, diag: dict, net: set, set_name: str, out: Pa
             break
     pd.DataFrame(rows).to_csv(out / "split_feasibility_v2.19.csv", index=False, lineterminator="\n")
     info = {"set": set_name, "patients": len(p), "order": list(SHARES), "tried": tried, "chosen": chosen,
-            "commit": git_commit()[0], "rule": "first share drawing all 30 seed x level splits (methodology v2.19)"}
+            "commit": git_commit()[0], "git_dirty": git_commit()[1], "rule": "first share drawing all 30 seed x level splits (methodology v2.19)"}
     (out / "split_feasibility_v2.19.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8")
     if chosen is None:
         print("no share up to 0.30 draws every split: stop and ask the PI")

@@ -11,7 +11,7 @@ Inputs (all written during Phases 2-3; nothing is estimated here):
                           track_t/titan_slides.csv, study_env_freeze.txt}
 Writes results/m5/compute/compute_record.json and instances.csv.
 
-    python scripts/m5_compute_record.py
+    python scripts/m5_compute_record.py --update     # needs the git-ignored cloud/state of the renting machine
 """
 
 from __future__ import annotations
@@ -91,7 +91,18 @@ def run_timing(d: Path) -> dict:
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--update", action="store_true", help="overwrite the committed record (original machine only)")
+    args = ap.parse_args(argv)
+    if not (STATE / "guard.log").is_file() or not list(STATE.glob("instance_*_destroyed.json")):
+        print("no cloud/state (git-ignored guard state, e.g. a fresh clone): the committed "
+              "results/m5/compute/compute_record.json is kept")
+        return 0
+    if (OUT / "compute_record.json").is_file() and not args.update:
+        print("results/m5/compute/compute_record.json exists: pass --update to rebuild it from cloud/state")
+        return 0
     rule = yaml.safe_load(Path("cloud/rule.yaml").read_text(encoding="utf-8"))
     ev = guard_events(STATE / "guard.log")
     insts = []

@@ -132,8 +132,10 @@ def main(argv: list[str] | None = None) -> int:
     commit, dirty = git_commit()
     assert commit and dirty is False, "the M5 splits are drawn from a clean committed tree (v2.19 choice committed)"
     p = patient_frame(patients, args.set, diag["diagnoses"])
-    study = set(pd.read_csv(STUDY_SPLITS / "far_seed0.csv", usecols=["patient_id"]).patient_id)
-    assert len(study) > 2000 and not study & set(p.patient_id), "M5 patient in PathoROB-TCGA"
+    # §17: asserted on the TCGA barcode (12 characters, TCGA-XX-XXXX) over every committed v2.3 study split
+    study = set().union(*(set(pd.read_csv(f, usecols=["patient_id"]).patient_id.str[:12])
+                          for f in sorted(STUDY_SPLITS.glob("*_seed*.csv"))))
+    assert len(study) > 2000 and not study & set(p.patient_id.str[:12]), "M5 patient in PathoROB-TCGA"
     net = set(patients.loc[patients.network_routed, "hospital"])     # selection-wide (m5_select.network_hospitals)
     cfg = split_config(sc, share, net)
 
