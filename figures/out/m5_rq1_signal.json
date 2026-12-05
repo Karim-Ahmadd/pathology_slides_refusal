@@ -1,0 +1,17 @@
+{
+  "name": "m5_rq1_signal",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/seen/differences.csv": "97cd9ad6b7c4533dbafb060d8071336e178a5a09e49f62500749f58544e6ef9a",
+    "results/m5/eval/main/track_m/seen/wilcoxon.csv": "811e3d39ec30e20fe5cc679530a7649480cfaa5e42304a0ac76902ea7440cc94",
+    "results/m5/eval/main/track_t/seen/differences.csv": "dbbe30c781668a1b2ded7e1f90e163461acd325ec9f78cd7a66c8bd2c9778e8e",
+    "results/m5/eval/main/track_t/seen/wilcoxon.csv": "67d15e5e4deb2ea24920370f383547f2eca2bd1f200e30b327158e6fa5183b89"
+  },
+  "outputs": [
+    "figures/out/m5_rq1_signal.csv",
+    "figures/out/m5_rq1_signal.md",
+    "figures/out/m5_rq1_signal.tex"
+  ]
+}

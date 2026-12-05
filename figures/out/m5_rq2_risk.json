@@ -1,0 +1,15 @@
+{
+  "name": "m5_rq2_risk",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/rq2_posthoc/sensitivity.csv": "8e74f68c48acc4fdaa84b29f6cea04986e348a1683afe5c2016c90c14ea0f1ae",
+    "results/m5/eval/main/track_t/rq2_posthoc/sensitivity.csv": "fbc294919493fa947da242bce8e02bbe638d7f6ff1dc4ed17ed251fcf72303f4"
+  },
+  "outputs": [
+    "figures/out/m5_rq2_risk.csv",
+    "figures/out/m5_rq2_risk.md",
+    "figures/out/m5_rq2_risk.tex"
+  ]
+}

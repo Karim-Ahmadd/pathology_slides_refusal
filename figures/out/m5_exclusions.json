@@ -1,0 +1,14 @@
+{
+  "name": "m5_exclusions",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/analysis/exclusions.csv": "1de6f6de7276b4069f86e18bae531e21fb4b2c814a5a733a146be1dae0bf7b60"
+  },
+  "outputs": [
+    "figures/out/m5_exclusions.csv",
+    "figures/out/m5_exclusions.md",
+    "figures/out/m5_exclusions.tex"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "m5_titan_agreement",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/remote/63685005/track_t/titan_slides.csv": "4fac25281f447dedb68f6630966329bcfca6ee9b80a3661df58c65d8ed4eb5cd"
+  },
+  "outputs": [
+    "figures/out/m5_titan_agreement.csv",
+    "figures/out/m5_titan_agreement.md",
+    "figures/out/m5_titan_agreement.tex"
+  ]
+}

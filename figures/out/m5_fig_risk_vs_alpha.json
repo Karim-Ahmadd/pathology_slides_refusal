@@ -1,0 +1,32 @@
+{
+  "name": "m5_fig_risk_vs_alpha",
+  "script": "figures/fig_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/seen/conch_v15/split_metrics.csv": "234f56454d5e9d58c77dc9b20e3be86027fd6a0ccd382ba216d217d132f5fe78",
+    "results/m5/eval/main/track_m/seen/conch_v15/thresholds.csv": "53ff2b34db69f77f6228d8859ca7a36ce23a80787539b6096e9ccecf41a11b79",
+    "results/m5/eval/main/track_m/seen/resnet50/split_metrics.csv": "6f55f6765e1405140d6397170b715ac99013a9f2d6d7e26577b585e2c7588efc",
+    "results/m5/eval/main/track_m/seen/resnet50/thresholds.csv": "d6ac5eb48b44072e84a6c244920d1bd31d33b526d89f0c3d54feb4e65b8533de",
+    "results/m5/eval/main/track_m/seen/uni2_h/split_metrics.csv": "68c170bfb521d573cd048a4b10e3ebc011ae3395f547b968ec276c63c7ad001a",
+    "results/m5/eval/main/track_m/seen/uni2_h/thresholds.csv": "b93928c569dfc75e07b6a62fe585fb892cc94f392494cc59f7462a2ac85e112c",
+    "results/m5/eval/main/track_m/seen/virchow2/split_metrics.csv": "2c5ec175f48de4ccae77e69c53f0eacd4de71b392424d769d09c23b98fc1d1da",
+    "results/m5/eval/main/track_m/seen/virchow2/thresholds.csv": "ea1132d8f2ca2d3fa7097a5433ab22c7dfee65058f0e1b179fcb1cdb89239690",
+    "results/m5/eval/main/track_m/unseen/conch_v15/split_metrics.csv": "9b6edea6e22fcf967f483f2647147b7c6fc2bd92d63fc51c5602d7d6c444f60a",
+    "results/m5/eval/main/track_m/unseen/conch_v15/thresholds.csv": "53ff2b34db69f77f6228d8859ca7a36ce23a80787539b6096e9ccecf41a11b79",
+    "results/m5/eval/main/track_m/unseen/resnet50/split_metrics.csv": "7d751c56acc207bf156cd9467eeae8ff15afc387bb8222e43037e656a509a47e",
+    "results/m5/eval/main/track_m/unseen/resnet50/thresholds.csv": "d6ac5eb48b44072e84a6c244920d1bd31d33b526d89f0c3d54feb4e65b8533de",
+    "results/m5/eval/main/track_m/unseen/uni2_h/split_metrics.csv": "1d7c26d6b20015585ccefbef5ca903c646622ff4ee45a0c189f37b8ed61c82f1",
+    "results/m5/eval/main/track_m/unseen/uni2_h/thresholds.csv": "b93928c569dfc75e07b6a62fe585fb892cc94f392494cc59f7462a2ac85e112c",
+    "results/m5/eval/main/track_m/unseen/virchow2/split_metrics.csv": "d7087117dc2f98178bc133d7ca0534c6f0c3ff7a68b5ded87fbed4c4a43fe101",
+    "results/m5/eval/main/track_m/unseen/virchow2/thresholds.csv": "ea1132d8f2ca2d3fa7097a5433ab22c7dfee65058f0e1b179fcb1cdb89239690",
+    "results/m5/eval/main/track_t/seen/titan/split_metrics.csv": "0df3e3d3c21960e4db9bac7a08a4ac808afc9e69e1ed98f17d29d28e90328b2e",
+    "results/m5/eval/main/track_t/seen/titan/thresholds.csv": "5b0faefc95fd2f81f08dc6b829bbf01682b90b9fd6a13876c2e2b1bcabca0009",
+    "results/m5/eval/main/track_t/unseen/titan/split_metrics.csv": "8d0f8c05262569fc4b759385b458e45555b468c015ab83434f9ba30ea85701c7",
+    "results/m5/eval/main/track_t/unseen/titan/thresholds.csv": "5b0faefc95fd2f81f08dc6b829bbf01682b90b9fd6a13876c2e2b1bcabca0009"
+  },
+  "outputs": [
+    "figures/out/m5_fig_risk_vs_alpha.pdf",
+    "figures/out/m5_fig_risk_vs_alpha.png"
+  ]
+}

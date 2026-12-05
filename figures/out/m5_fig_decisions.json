@@ -1,0 +1,14 @@
+{
+  "name": "m5_fig_decisions",
+  "script": "figures/fig_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/decision/comparisons.csv": "2aa397e1a6481eecbf6fba0ac38fdf263f99cce7933f9fb0a7921d6eb0f52c89",
+    "results/m5/eval/main/track_t/decision/comparisons.csv": "cd365e3309755cf34440660e0551a7cfd8598a1b4a35ae6ef1eb96c90586b36f"
+  },
+  "outputs": [
+    "figures/out/m5_fig_decisions.pdf",
+    "figures/out/m5_fig_decisions.png"
+  ]
+}

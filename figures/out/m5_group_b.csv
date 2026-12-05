@@ -1,0 +1,8 @@
+Item,Value
+Group B pool before the network rule (hospitals / patients),79 / 956
+Removed by the v2.17 network rule (hospitals / patients),11 / 141
+Group B pool after the network rule (hospitals / patients),68 / 815
+"v2.18 rules, far: valid draws (failing: site rule only / B no-match < 60 only / both)",0 of 40000 (21141 / 11 / 18848)
+"v2.18 rules, near: valid draws (failing: site rule only / B no-match < 60 only / both)",0 of 40000 (3831 / 34 / 36135)
+"v2.18 rules, very_near: valid draws (failing: site rule only / B no-match < 60 only / both)",1043 of 40000 (7924 / 3237 / 27796)
+"v2.19 Group B share (first of 0.15, 0.2, 0.25, 0.3 drawing all 30 splits)",0.15 (tried: 0.15)

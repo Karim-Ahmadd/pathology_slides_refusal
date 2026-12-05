@@ -1,0 +1,14 @@
+{
+  "name": "m5_compute",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/compute/compute_record.json": "c1de7110b8d654521ec7093ca032f910fcf444cc1dfbd94f2aee07d19c20097f"
+  },
+  "outputs": [
+    "figures/out/m5_compute.csv",
+    "figures/out/m5_compute.md",
+    "figures/out/m5_compute.tex"
+  ]
+}

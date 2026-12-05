@@ -1,0 +1,4 @@
+Feature source,Slides in both,Median cosine,Range,Below 0.9,Median patches
+own,60,0.981,0.608–0.998,3,2297
+release,1182,0.986,0.688–0.999,21,3534
+all,1242,0.985,0.608–0.999,24,3477

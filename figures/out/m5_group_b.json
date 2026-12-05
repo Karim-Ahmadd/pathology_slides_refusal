@@ -1,0 +1,16 @@
+{
+  "name": "m5_group_b",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/analysis/split_feasibility.csv": "7a483b112640b89cca82e58608808250ab40129352acd063f8518164b6d40109",
+    "results/m5/analysis/split_feasibility_v2.19.json": "7ff4e437ff296d8c9345fdaa0273f0b90840a1a073604b0edd015539f5aa92e5",
+    "results/m5/splits/main/group_b.json": "f5a61cc5bb53419a29dea7b73fd4045e5622825998da5aebbe82b42c67a2ad5d"
+  },
+  "outputs": [
+    "figures/out/m5_group_b.csv",
+    "figures/out/m5_group_b.md",
+    "figures/out/m5_group_b.tex"
+  ]
+}

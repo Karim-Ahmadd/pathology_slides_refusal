@@ -1,0 +1,4 @@
+Phase,Instance,GPU,GPU memory,Driver,CPU cores / RAM / disk,Billed hours,Cost (USD),Track M encode h,Own TRIDENT h,TITAN h
+Phase 2 smoke test,63598269.0,Tesla V100-SXM2-32GB,32768 MiB,580.159.03,not recorded,0.44,0.13,0.01,0.22,0.005
+Phase 3 full extraction,63685005.0,Tesla V100-SXM2-32GB,32768 MiB,580.65.06,16 / 94 GB / 790 GB,20.09,5.91,0.96,1.14,0.53
+Total,,,,,,20.53,6.04,,,

@@ -1,0 +1,28 @@
+{
+  "name": "m5_sensitivity",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/decision/decisions.csv": "ca58a1424e2b48cb1c862d810d00f9e8dc1085596bdbf3795e6ddd5e38968a62",
+    "results/m5/eval/main/track_m/rq2/delta_auroc.csv": "b020f4f72bc001998d8f78b9e076b40ffc830816ec7ccfd1126266eaa53791b5",
+    "results/m5/eval/main/track_m/rq2_posthoc/sensitivity.csv": "8e74f68c48acc4fdaa84b29f6cea04986e348a1683afe5c2016c90c14ea0f1ae",
+    "results/m5/eval/main/track_t/decision/decisions.csv": "4fff3f086aabdbf6bfb3a100f89cf917d656c5a400674ad36723246a510c2a42",
+    "results/m5/eval/main/track_t/rq2/delta_auroc.csv": "826c2caf23e7268ae6e38326df94c74ad8221d578fe7a69478caa00324113e4f",
+    "results/m5/eval/main/track_t/rq2_posthoc/sensitivity.csv": "fbc294919493fa947da242bce8e02bbe638d7f6ff1dc4ed17ed251fcf72303f4",
+    "results/m5/eval/track_m_all/track_m/decision/decisions.csv": "8a2d4c75c5cc477753d2c56799402122ace7af608453f3ff3f2b37425ab9bace",
+    "results/m5/eval/track_m_all/track_m/rq2/delta_auroc.csv": "669a64976a827f8eccfa6e199e9488f77f6773385d022a67e9cbfa567e3d5954",
+    "results/m5/eval/track_m_all/track_m/rq2_posthoc/sensitivity.csv": "f4b07c2315fe8356e8bda7d49ccdd4a922a5e44eeaf72a5ed9028c6bd7f0b960",
+    "results/m5/eval/track_t_all/track_t/decision/decisions.csv": "4fff3f086aabdbf6bfb3a100f89cf917d656c5a400674ad36723246a510c2a42",
+    "results/m5/eval/track_t_all/track_t/rq2/delta_auroc.csv": "d86d0ecc51741b5344e14854606e54ac529867b94b83dcde650d04a1a80f7bde",
+    "results/m5/eval/track_t_all/track_t/rq2_posthoc/sensitivity.csv": "f4b0051fd848545a661d072f8bca9684acd7e033d7d30c119dd8a33a917a19f7",
+    "results/m5/eval/track_t_release/track_t/decision/decisions.csv": "4fff3f086aabdbf6bfb3a100f89cf917d656c5a400674ad36723246a510c2a42",
+    "results/m5/eval/track_t_release/track_t/rq2/delta_auroc.csv": "ce35c1cbd6f8cc79d0badeb10fc7185a04e6128c17802ce6f534d4c80533afee",
+    "results/m5/eval/track_t_release/track_t/rq2_posthoc/sensitivity.csv": "c14a3b9bd6d95936e177d509b3f45dd9c049f14985c1c3a452886bb43e8cc5b2"
+  },
+  "outputs": [
+    "figures/out/m5_sensitivity.csv",
+    "figures/out/m5_sensitivity.md",
+    "figures/out/m5_sensitivity.tex"
+  ]
+}

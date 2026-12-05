@@ -1,0 +1,15 @@
+{
+  "name": "m5_rq1_rule",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/seen/summary.csv": "e7dfd8b9b9f2dce2a3db68594b800ee793d9da57de8f0a0da04eb0c40107980d",
+    "results/m5/eval/main/track_t/seen/summary.csv": "8b7e877c50b5f332f46054d39dea96364d864078edd2d19c894fb46fea8362d6"
+  },
+  "outputs": [
+    "figures/out/m5_rq1_rule.csv",
+    "figures/out/m5_rq1_rule.md",
+    "figures/out/m5_rq1_rule.tex"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "m5_scores",
+  "script": "figures/table_m5.py",
+  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/track_m/decision/scores.csv": "9d8a39c0cea1f16f6b35a22979f9d13c51db7f0188021db3ae39fe6da43eee69",
+    "results/m5/eval/main/track_t/decision/scores.csv": "97a428e0b889d11667dfe371f8d64c73ec7c404fc26b9021f0c1d445da183f8a"
+  },
+  "outputs": [
+    "figures/out/m5_scores.csv",
+    "figures/out/m5_scores.md",
+    "figures/out/m5_scores.tex"
+  ]
+}
