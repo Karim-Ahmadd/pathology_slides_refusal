@@ -12,7 +12,7 @@ Archive-aware refusal and cross-site robustness in pathology case retrieval (CSC
 5. **Never use the query's own label to compute a refusal score.** Labels are used only for evaluation and calibration counts.
 6. **Reproducibility.** Every run is driven by a config file in `configs/`, uses fixed seeds, and writes outputs under `results/<run_id>/` together with the exact config and git commit hash.
 7. **Data, weights and features are never committed.** They live under `data/`, `weights/`, `features/` (git-ignored, except `data/MANIFEST.yaml`). Never print or commit access tokens (Hugging Face, GDC); read them from environment variables (`HF_TOKEN`), passed into Docker via the git-ignored `.env` file (`--env-file .env`) or `-e HF_TOKEN`. **Never open, print, echo or copy `.env` or the token** (no `cat .env`, `printenv`, `echo $HF_TOKEN`); to check it is set, test only `[ -n "$HF_TOKEN" ]` or that `.env` exists.
-8. **Cost control.** Do not start long GPU jobs or downloads larger than ~5 GB without the user's explicit OK in the chat. Estimate time and disk first.
+8. **Cost control.** Do not start long GPU jobs or downloads larger than ~5 GB without the user's explicit OK in the chat. Estimate time and disk first. Never edit the guard's state, limits or status files to keep a machine alive; if the guard would destroy a machine you want to keep, stop and ask the PI first. Before reporting the status of a running job, check its stall alarm.
 
 ## Replication is a deliverable, not an afterthought
 The professor or another student may be asked to reproduce this work without talking to us. Build for that from M0 onward:

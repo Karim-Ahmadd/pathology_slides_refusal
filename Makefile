@@ -285,9 +285,12 @@ m5-splits: dirs
 m5-eval: dirs
 	@for s in $(M5_SETS_M); do $(RUN) $(IMAGE) python scripts/run_m5.py --set $$s --track m || exit 1; done
 	@for s in $(M5_SETS_T); do $(RUN) $(IMAGE) python scripts/run_m5.py --set $$s --track t --stage 2 || exit 1; done
+	$(RUN) $(IMAGE) python scripts/run_m5.py --set main --track tl    # v2.20 TITAN layer-consensus extension
 m5-stats: dirs
 	@for s in $(M5_SETS_M); do $(RUN) $(IMAGE) python scripts/m5_stats.py --set $$s --track m || exit 1; done
 	@for s in $(M5_SETS_T); do $(RUN) $(IMAGE) python scripts/m5_stats.py --set $$s --track t || exit 1; done
+	$(RUN) $(IMAGE) python scripts/m5_stats.py --set main --track tl --steps stage1 decide
+	$(RUN) $(IMAGE) python scripts/m5_left_out_sensitivity.py
 m5-figures: dirs
 	$(RUN) $(IMAGE) python figures/table_m5.py
 	$(RUN) $(IMAGE) python figures/fig_m5.py

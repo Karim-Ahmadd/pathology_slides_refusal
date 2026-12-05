@@ -11,7 +11,8 @@ Families (configs/m5_run.yaml `decision.families`):
   Track M  confirmatory: TC, ctrl_r1r3, c_r1r3_lcs, each vs the encoder's primary score, Holm over the three;
            secondary (each a family of one): CMC vs the primary score; CMC vs c_r1r3_lcs
   Track T  confirmatory: ctrl_r1r3 vs TITAN's primary score (results/m5/eval/titan_primary.json)
-Writes <eval_dir>/<set>/track_<m|t>/decision/{scores,comparisons,decisions}.csv.
+  Track TL extension (v2.20, pre-specified, not a confirmation): TITAN c_r1r3_lcs vs TITAN's primary score
+Writes <eval_dir>/<set>/track_<m|t|tl>/decision/{scores,comparisons,decisions}.csv.
 
     python scripts/m5_decide.py --set main --track m
 """
@@ -69,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/m5_run.yaml")
     ap.add_argument("--set", default="main")
-    ap.add_argument("--track", choices=["m", "t"], required=True)
+    ap.add_argument("--track", choices=["m", "t", "tl"], required=True)
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
     args = ap.parse_args(argv)
     run = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))

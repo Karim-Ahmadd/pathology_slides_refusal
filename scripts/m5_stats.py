@@ -47,7 +47,8 @@ def configs(run: dict, set_name: str, track: str) -> dict[str, dict]:
     d = Path(run["eval_dir"]) / set_name / f"track_{track}"
     t = run[f"track_{track}"]
     b = run["bootstrap"]
-    title = f"M5 ({'TCGA mosaics, Track M' if track == 'm' else 'TITAN, Track T'}; set {set_name})"
+    what = {"m": "TCGA mosaics, Track M", "t": "TITAN, Track T", "tl": "TITAN layer-consensus extension, Track TL"}
+    title = f"M5 ({what[track]}; set {set_name})"
     common = {"unit": "patient", "k": run["k"], "scores": list(t["scores"]), "thresholds": run["thresholds"],
               "fpir": run["fpir"], "tpr_for_fpr": run["tpr_for_fpr"],
               "bootstrap": {"n_boot": b["n_boot"], "seed": b["patient_seed"]}}
@@ -68,7 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/m5_run.yaml")
     ap.add_argument("--set", default="main")
-    ap.add_argument("--track", choices=["m", "t"], required=True)
+    ap.add_argument("--track", choices=["m", "t", "tl"], required=True,
+                    help="tl = TITAN layer-consensus extension (v2.20; run with --steps stage1 decide)")
     ap.add_argument("--steps", nargs="*", default=list(STEPS), choices=STEPS)
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args(argv)
