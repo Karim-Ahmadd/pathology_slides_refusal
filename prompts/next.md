@@ -152,3 +152,16 @@ Very good report: clear stops, honest incidents, pre-registration order intact. 
 5. **ResNet-50:** a sentence in the main text plus its rows in the supplement is enough. It is the non-pathology baseline; PathoROB showed the same pattern.
 
 Then: regenerate figures/tables (`make figures`), add the extension and sensitivity to the report as an addendum (do not rewrite the earlier sections), run the reviewer subagent, commit, push, stop.
+
+---
+
+## PI answers to the M5 addendum questions (Dec 2026) — closes M5
+1. **Stage 1 target:** yes, the pre-rule seen-test no-match share with the committed thresholds is the intended reading. Supplement only, labelled post hoc; the primary RQ1 result stays 20 met cells, with "17 under the pre-rule case mix" next to it.
+2. **Stage 2 target:** no change; keep the existing v2.5 estimators (observed mix). No further variants.
+3. **Confirmatory family:** "not re-evaluated" is enough, with the one-line reason (both arms are scored on the same queries, so a case-mix shift enters both). No standardised AURC.
+4. **Weighted pooled guarantee check:** no; that would be a new method. One sentence in the limitations.
+5. **Generator tie-breaking:** yes, one sentence in the supplement methods (calibration takes the extra patient of odd (hospital, diagnosis) strata, so the M5 seen-site test is smaller than its design share); the realised sizes are already in `m5_splits`. No change to frozen splits.
+6. **Alfasly 2025:** I will verify the 0.44 against the paper. In the main closed-set section of the report, add a one-line pointer "superseded by the addendum table" next to the old "≈ 44%" row (do not rewrite the section).
+Also in the paper: the four revisions of the left-out sensitivity script are disclosed in the supplement (as in your process note).
+
+Then commit ("M5 closed: PI answers"), push and stop. M5 is complete; do not start anything else.

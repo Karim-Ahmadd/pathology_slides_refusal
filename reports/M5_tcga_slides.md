@@ -465,6 +465,8 @@ macro-F1 (Open questions 3).
 | Lei 2026 (reported): mosaic_conch | 0.656 |  | reported value, different setting (60 diagnoses) |
 | Alfasly 2025 (reported): Yottixel-UNI |  |  | ≈ 44% (as stated in methodology §11); reported value, different setting |
 
+*Alfasly 2025 row: superseded by the addendum table (§3 of the addendum below).*
+
 ## Sensitivity analyses (supplement)
 - **Sets:** the same generator and seeds on Track M all (1,245), Track T all (1,257) and Track T release only (1,197).
   Each set has its own splits.
@@ -858,3 +860,35 @@ As the PI decided: one sentence in the paper's main text plus its supplement row
 - **Docs:** `CLAUDE.md` (guard rule); `docs/methodology.md` v2.20 (PI); `REPRODUCE.md` (M5 v2.20 steps).
 - **Tests:** `tests/test_m5_v220.py`.
 - **Results:** `results/m5/eval/main/track_tl/`, `results/m5/eval/main/left_out_sensitivity/`; `figures/out/m5_*`.
+
+## PI answers to the addendum questions (Dec 2026) — M5 closed
+Recorded as decided; no code, config, split or result changed.
+
+1. **Stage 1 target:** the pre-rule seen-test no-match share with the committed thresholds is the intended reading.
+   Supplement only, labelled post hoc. The primary RQ1 result stays **20 met cells**, reported with "17 under the
+   pre-rule case mix" next to it.
+2. **Stage 2 target:** no change. The existing v2.5 estimators (observed mix) are kept; no further variants.
+3. **Confirmatory family:** "not re-evaluated", with the reason: both arms are scored on the same queries, so a
+   case-mix shift enters both. No standardised AURC.
+4. **Weighted pooled guarantee check:** not done (it would be a new method). One sentence in the limitations.
+5. **Generator tie-breaking:** one sentence in the supplement methods. The realised sizes are already in
+   `figures/out/m5_splits`. The frozen splits are not changed.
+6. **Alfasly 2025:** the PI verifies the 0.44 against the paper. The old "≈ 44%" row in the closed-set section now
+   carries the pointer "superseded by the addendum table"; the section is otherwise unchanged.
+
+### Text for the paper (drafts, to be placed when the paper is written)
+There is no paper draft in the repo yet, so these are recorded here.
+- **RQ1 (main text):** "The rule part of RQ1 was met in 20 of 135 cells (17 under the pre-rule case mix; supplement,
+  post hoc)."
+- **Confirmatory family (supplement):** "The confirmatory comparisons were not re-evaluated under the pre-rule case
+  mix: both arms are scored on the same queries, so a case-mix shift enters both."
+- **Limitations:** "The pooled guarantee check was not repeated under prevalence standardisation, because that would
+  need a weighted pooled check, which is not part of the pre-specified methods."
+- **Supplement methods (generator):** "The split generator allocates each (hospital, diagnosis) stratum by largest
+  remainder with ties to calibration, so calibration takes the extra patient of odd strata; the M5 seen-site test is
+  therefore smaller than its design share (realised sizes in Table m5_splits)."
+- **Supplement (disclosure):** the left-out sensitivity script was revised four times after its earlier outputs had
+  been seen; each version, its reason and its result are listed as in the process notes above.
+- **ResNet-50 (main text):** one sentence; rows in the supplement (as decided in the PI review).
+
+M5 is complete.
