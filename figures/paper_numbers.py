@@ -33,6 +33,12 @@ Writes figures/out/paper_numbers.json:
       decision.<family>.<encoder>.<level>.<candidate> | guarantee.<site>.<encoder>.<candidates>.<alpha>.<rule>}
                                                  vault evaluation (v2.14 §15c, POST-STUDY ADDITION), from
                                                  results/vault/eval/decision/ and figures/table_vault.py (when it exists)
+  m5.{cohort | titan_primary | splits.<set>.<split> | scores.<set>.<track>.<encoder>.<site>.<level>.<score> |
+      comparisons.<set>.<track>.<family>.<encoder>.<site>.<level>.<candidate> |
+      decisions.<set>.<track>.<family>.<encoder>.<level>.<candidate> |
+      rq2.<set>.<track>.<encoder>.<level>.<metric>.<score>.<rule>.<alpha> | titan_agreement.<source> | compute.totals}
+                                                 M5 TCGA whole-slide track (§17), from results/m5/ and
+                                                 figures/table_m5.py (when the M5 decisions exist)
   rq1_guarantee.<track>.<encoder>.<alpha>.<rule> v2.8 guarantee check (post hoc): pooled errors / answered with CP CI,
                                                  per-run CP failures, answered per run (figures/table_rq1_guarantee.py)
 plus a sidecar paper_numbers_meta.json (script, commit, input SHA-256).
@@ -101,7 +107,7 @@ def quoted(key: str, value) -> tuple[bool, object]:
         return True, {k: v for k, v in value.items() if k in Q_FIELDS}
     if p[0] == "stage2":
         return (p[1] in Q_STAGE2_FULL or "delta_auroc" in p), value
-    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled", "m7", "vault"} and not key.startswith("splits.splits."), value
+    return p[0] in {"splits", "primary_score", "stage3", "stage3_cluster", "m3", "rq1_guarantee", "cluster_pooled", "m7", "vault", "m5"} and not key.startswith("splits.splits."), value
 
 
 def main() -> int:
@@ -256,6 +262,53 @@ def main() -> int:
                 k: (r[k] if isinstance(r.get(k), str) else _num(r.get(k))) for k in (
                     "runs", "errors", "answered", "pooled_risk", "pooled_lo", "pooled_hi", "boot_lo", "boot_hi",
                     "boot_verdict", "cp_fail")}
+    import table_m5 as m5t                                        # M5 TCGA whole-slide track (§17)
+    if (m5t.run_dir("main", "m") / "decision" / "decisions.csv").is_file():
+        coll = m5t.M5 / "analysis" / "collect.json"
+        tp = m5t.ROOT / m5t.cfgs()[0]["track_t"]["primary_score_file"]
+        inputs += [coll, tp]
+        c = json.loads(coll.read_text(encoding="utf-8"))
+        out["m5.cohort"] = {k: c[k] for k in ("selected", "track_m_ok", "track_t_ok", "main_both_tracks", "excluded",
+                                              "excluded_track_m", "excluded_track_t", "excluded_both_tracks")}
+        out["m5.titan_primary"] = json.loads(tp.read_text(encoding="utf-8"))["primary_score"]
+        for set_name in m5t.SETS:
+            sp = m5t.M5 / "splits" / set_name / "summary.csv"
+            if sp.is_file():
+                inputs.append(sp)
+                for r in pd.read_csv(sp).to_dict("records"):
+                    out[f"m5.splits.{set_name}.{r['split']}"] = _vals(r, {"split", "group_b", "held_out"})
+            for tr in m5t.TRACKS:
+                d = m5t.run_dir(set_name, tr)
+                for kind in ("scores", "comparisons", "decisions"):
+                    f = d / "decision" / f"{kind}.csv"
+                    if not f.is_file():
+                        continue
+                    inputs.append(f)
+                    for r in pd.read_csv(f).to_dict("records"):
+                        if kind == "scores":
+                            key = f"{r['encoder']}.{r['site']}.{r['level']}.{r['score']}"
+                        elif kind == "comparisons":
+                            key = f"{r['family']}.{r['encoder']}.{r['site']}.{r['level']}.{r['candidate']}"
+                        else:
+                            key = f"{r['family']}.{r['encoder']}.{r['level']}.{r['candidate']}"
+                        out[f"m5.{kind}.{set_name}.{tr}.{key}"] = _vals(
+                            r, {"family", "role", "encoder", "site", "level", "score", "candidate"})
+                f = d / "rq2_posthoc" / "sensitivity.csv"
+                if f.is_file():
+                    inputs.append(f)
+                    s = pd.read_csv(f)
+                    for r in s[s.variant == "cluster_bootstrap"].to_dict("records"):
+                        key = ".".join(_part(r[k]) for k in ("encoder", "level", "metric", "score", "rule", "alpha"))
+                        out[f"m5.rq2.{set_name}.{tr}.{key}"] = _vals(r, {"variant", "encoder", "level", "metric",
+                                                                         "score", "rule", "alpha"})
+        a, low, a_in = m5t.titan_agreement()
+        inputs += a_in
+        for r in a.to_dict("records"):
+            out[f"m5.titan_agreement.{r['Feature source']}"] = r
+        out["m5.titan_agreement.below_threshold_slides"] = int(len(low))
+        cr = m5t.M5 / "compute" / "compute_record.json"
+        inputs.append(cr)
+        out["m5.compute.totals"] = json.loads(cr.read_text(encoding="utf-8"))["totals"]
     primary = OUT / "primary_score.json"
     if primary.is_file():
         inputs.append(primary)

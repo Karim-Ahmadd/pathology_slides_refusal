@@ -31,7 +31,8 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
-        m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval
+        m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
+        m5-collect m5-feasibility m5-splits m5-eval m5-stats m5-figures
 
 dirs:
 	@mkdir -p data weights features results
@@ -264,6 +265,31 @@ vault-eval: dirs
 	$(RUN) $(IMAGE) python scripts/run_vault.py --config configs/vault_scores.yaml
 	$(RUN) $(IMAGE) python scripts/vault_decide.py --config configs/vault_scores.yaml
 	$(RUN) $(IMAGE) python figures/table_vault.py
+
+# M5 Phase 4 (methodology §17, v2.17-v2.19), CPU, from the Phase 3 features (results/m5/remote/<instance>/, npz
+# git-ignored; or the released embeddings under features/m5/). Splits and the TITAN primary score are committed results:
+# m5-collect rebuilds features/m5/ and the analysis set; m5-eval reruns retrieval + thresholds (~20 min); m5-stats the
+# statistics (~2 h); the draw of new splits (m5-splits) refuses to overwrite the committed ones.
+M5_SETS_M := main track_m_all
+M5_SETS_T := main track_t_all track_t_release
+m5-collect: dirs
+	$(RUN) $(IMAGE) python scripts/m5_collect.py --config configs/m5_run.yaml
+	$(RUN) $(IMAGE) python scripts/m5_compute_record.py
+m5-feasibility: dirs
+	$(RUN) $(IMAGE) python scripts/m5_split_feasibility.py --mode v2.18 --set main
+	$(RUN) $(IMAGE) python scripts/m5_split_feasibility.py --mode v2.19 --set main
+m5-splits: dirs
+	@for s in main track_m_all track_t_all track_t_release; do \
+	    $(RUN) $(IMAGE) python scripts/m5_splits.py --set $$s || exit 1; done
+m5-eval: dirs
+	@for s in $(M5_SETS_M); do $(RUN) $(IMAGE) python scripts/run_m5.py --set $$s --track m || exit 1; done
+	@for s in $(M5_SETS_T); do $(RUN) $(IMAGE) python scripts/run_m5.py --set $$s --track t --stage 2 || exit 1; done
+m5-stats: dirs
+	@for s in $(M5_SETS_M); do $(RUN) $(IMAGE) python scripts/m5_stats.py --set $$s --track m || exit 1; done
+	@for s in $(M5_SETS_T); do $(RUN) $(IMAGE) python scripts/m5_stats.py --set $$s --track t || exit 1; done
+m5-figures: dirs
+	$(RUN) $(IMAGE) python figures/table_m5.py
+	$(RUN) $(IMAGE) python figures/fig_m5.py
 
 # Every figure and table from the committed result files -> figures/out/ (CPU, ~1 min)
 figures: dirs

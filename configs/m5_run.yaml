@@ -78,3 +78,9 @@ decision:                                  # §17 confirmatory family (v2.15) wi
       - {name: confirmatory, role: primary, candidates: [ctrl_r1r3], reference: primary}
       # extension (TITAN layer consensus, not a confirmation): pending the PI's choice of blocks / pooling
   report_scores: {m: [tc, ctrl_r1r3, c_r1r3_lcs, cmc], t: [ctrl_r1r3]}
+
+# --- reporting (figures/table_m5.py, figures/fig_m5.py) ----------------------------------------------------------------
+closed_set_reference:                      # reported values of other studies (methodology §11 / §17), not our results
+  alfasly_2025: {method: Yottixel-UNI, value: "≈ 44%", value_fraction: 0.44,
+                 metric: "as stated in methodology §11"}
+titan_low_agreement: 0.90                  # PI decision after Phase 3: list the slides below this cosine (no exclusion)
