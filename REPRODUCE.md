@@ -793,7 +793,25 @@ scripts/run_m5.py --set main --track t --stage 1` refuses to overwrite it).
 | Mean seen-site AUROC of the primary score (decision/scores.csv) | CONCHv1.5 0.802, ResNet-50 0.651, UNI2-h 0.789, Virchow2 0.717, TITAN 0.897 (± 0.001) |
 | Confirmatory decisions (`decision/decisions.csv`) | Track M 10 of 36 cells better (ctrl_r1r3 5, c_r1r3_lcs 5, TC 0); Track T 0 of 3 (exact) |
 | Secondary | CMC vs primary 8 of 12; CMC vs c_r1r3_lcs 2 of 12 (exact) |
-| `make test` | all pass (incl. tests/test_m5_splits.py, tests/test_m5_track_m.py) |
+| `make test` | all pass (incl. tests/test_m5_splits.py, tests/test_m5_track_m.py, tests/test_m5_v220.py) |
 
 Retrieval and thresholds are deterministic (CPU float32); bootstrap CIs use fixed seeds (2026 patients, 2027
 hospitals), so all numbers reproduce exactly on the same image.
+
+### M5 after the PI review (methodology v2.20; CPU, ~10 min)
+Both steps are part of `make m5-eval` and `make m5-stats`. To run them alone, move the existing output folder aside
+first, then compare with `git diff`:
+```bash
+D="docker run --rm -v $PWD:/workspace -w /workspace -e PYTHONPATH=/workspace/src pathorefusal:0.3.0"
+# TITAN layer-consensus extension (pre-specified, not a confirmation): blocks 1-3 of 6, final norm,
+# concat(CLS, mean of tissue tokens), from the stored features/m5/track_t/titan_layers.npy (no GPU)
+$D python scripts/run_m5.py --set main --track tl                    # ~1 min -> results/m5/eval/main/track_tl
+$D python scripts/m5_stats.py --set main --track tl --steps stage1 decide   # ~3 min
+# left-out (v2.19) sensitivity: committed per-query, threshold and RQ2 files only
+$D python scripts/m5_left_out_sensitivity.py                          # ~2 min -> .../left_out_sensitivity
+make figures         # or make m5-figures: adds m5_fig_titan_lcs, m5_titan_lcs, m5_left_out_rq1, m5_left_out_rq2
+```
+| Check | Expected (exact) |
+|---|---|
+| `results/m5/eval/main/track_tl/decision/decisions.csv` | c_r1r3_lcs better than r₁ at 0 of 3 levels |
+| `results/m5/eval/main/left_out_sensitivity/summary.json` | RQ1 rule part met 20 raw, 17 standardised; 8 RQ2 verdicts differ from the hospital-cluster ones, 7 from the patient-bootstrap ones; mean seen-site no-match share 0.4837 observed, 0.5132 pre-rule (324 of the 864 left-out patients allocated to the test) |

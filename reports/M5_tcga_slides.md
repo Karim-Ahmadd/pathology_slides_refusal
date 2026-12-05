@@ -609,3 +609,252 @@ The machine was destroyed (verified) at 07:40 UTC on 12-03, and the account has 
 - **Results:** `results/m5/{analysis,splits,eval,compute,logs}/`; `figures/out/m5_*`.
 - **Docs:** `REPRODUCE.md` (M5 Phases 3-4), `data/MANIFEST.yaml` (slides, gdc-client, TRIDENT release and v0.3.2,
   TITAN weights and official embeddings); `docs/methodology.md` v2.19 (PI).
+
+---
+
+## Addendum: PI review of the M5 report (methodology v2.20)
+The sections above are unchanged. This addendum covers the PI review in `prompts/next.md` ("PI review of the M5
+report"). Every table below is pasted verbatim from `figures/out/`; where only some rows are shown, they are the
+rows of that file with "yes" in a "Changes" column. Counts come from `figures/out/paper_numbers.json`
+(`m5.left_out_sensitivity`, `m5.*.main.tl.*`).
+
+### Order of commits
+| Commit | Content |
+|---|---|
+| `28c8b2e` | Methodology v2.20 on its own (and `prompts/next.md`), before any TITAN layer score existed |
+| `2977b34` | Code: `run_m5.py --track tl`, `m5_left_out_sensitivity.py`, `m5_decide.py` / `m5_stats.py` (track `tl`), config (`track_tl`, extension family, Alfasly 2025 with a `# verify` note), CLAUDE.md guard rule, tests |
+| `28396f4`, `1c81b79`, `6dbed95` | Three corrections to the sensitivity script before its results were committed (see "Process notes") |
+| `7e2a7e8` | Figure (g), extension and sensitivity tables, Alfasly line on figure (h), paper numbers |
+| `f41d16e` | Results (`results/m5/eval/main/track_tl/`, `left_out_sensitivity/`) and all figures regenerated (`figures/make_all.py`, the `make figures` target) |
+| `e9a604d` | Reviewer fixes: the exact pre-rule allocation; `titan_candidates` tested against the vault's `add_candidates`; SHA-256 check of `titan_layers.npy`; threshold check at both sites. Rerunning Track TL with this code reproduces all 68 committed output files exactly (decompressed content) |
+| `fbdfde4` | Left-out sensitivity rerun with the exact allocation; figures regenerated |
+
+### 1. TITAN layer consensus: pre-specified extension, not a confirmation
+- **Blocks:** 1, 2 and 3 (0-based) of TITAN's L = 6 blocks. The code derives them from round(L/3) − 1, round(L/2) − 1
+  and round(3L/4) − 1 with Python's round, and asserts that they match the config and lie below the final block.
+- **Pooling:** each block's output through the final norm, then concat(CLS, mean of the tissue tokens), L2-normalised,
+  as the vault's ViT layers. These are the CLS and mean poolings stored in Phase 3 (`titan_layers.npy`), so nothing was
+  re-extracted. The attentional pooling and block 4 are not used.
+- **Score:** c_r1r3_lcs with the vault formula (`refusal.vault_scores`), the same thresholds procedure, and the same
+  decision statistics as the confirmatory family (one comparison, no Holm partner). The run asserts that every score
+  shared with Track T (r₁–r₃, ctrl_r1r3) has thresholds identical to the committed Track T ones.
+- **Result: better than TITAN's primary score (r₁) at 0 of 3 levels.**
+  - At far and near, the AURC difference is not significant at either site.
+  - At very near, the extension is significantly worse at both sites.
+  - The extension certifies more seeds at α = 10% at far and near, so it passes the certified part there but fails
+    the AURC part.
+- **Figure (g)** (`figures/out/m5_fig_titan_lcs.png`):
+  - The top row shows how often each block's top-5 retrieval agrees with the final vote. Agreement rises with block
+    depth and is lowest at far and near.
+  - The bottom row shows the extension's standardised risk–coverage curves next to r₁ and ctrl_r1r3.
+
+*`figures/out/m5_titan_lcs.md`*
+
+| Track | Family | Encoder | Level | Site | Candidate − reference | ΔAURC [CI] | Seeds lower | Wilcoxon p (raw / Holm) | Bootstrap p (raw / Holm) | Certified α=0.1 cand. / ref. | AURC part | Certified part | Better at site |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | far | seen | r₁+r₃+LCS − r₁ | -0.010 [-0.027, 0.008] | 6/10 | 0.160 | 0.292 | 8 / 0 | no | yes | no |
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | near | seen | r₁+r₃+LCS − r₁ | -0.000 [-0.009, 0.007] | 5/10 | 1.000 | 0.943 | 10 / 6 | no | yes | no |
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | very_near | seen | r₁+r₃+LCS − r₁ | 0.022 [0.009, 0.034] | 0/10 | 0.002 * | 0.002 * | 0 / 0 | no | no | no |
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | far | unseen | r₁+r₃+LCS − r₁ | 0.008 [-0.028, 0.027] | 4/10 | 0.432 | 0.651 | 8 / 0 | no | yes | no |
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | near | unseen | r₁+r₃+LCS − r₁ | -0.003 [-0.021, 0.009] | 6/10 | 0.770 | 0.623 | 10 / 6 | no | yes | no |
+| Track T (TITAN), layer-consensus extension | TITAN layer consensus (pre-specified extension, not a confirmation) | TITAN | very_near | unseen | r₁+r₃+LCS − r₁ | 0.033 [0.005, 0.054] | 0/10 | 0.002 * | 0.026 * | 0 / 0 | no | no | no |
+
+The extension rows are also in `figures/out/m5_decisions.md` ("TITAN layer consensus (pre-specified extension, not a
+confirmation)").
+
+### 2. Left-out patients (v2.19): supplement sensitivity
+Method (`scripts/m5_left_out_sensitivity.py`; the study's existing estimators, no new method):
+- **Stage 2 (RQ2):**
+  - The diagnosis-standardised ΔAUROC (v2.5, `rq2_posthoc.py`) and the unseen risk standardised to the seen-site
+    no-match share (`rq2_stage2.py`) are read from the committed outputs and set next to the primary hospital-cluster
+    verdicts.
+  - Both standardised CIs are patient bootstraps, so they are also compared with the unweighted patient-bootstrap
+    verdict, which uses the same bootstrap.
+  - Both standardisations target the **observed (post-rule)** seen-site mix. This part is therefore the existing v2.5
+    sensitivity applied to M5, not a pre-rule analysis.
+- **Stage 1 (seen sites):**
+  - Each certified seed's seen-site test risk is standardised with `rq2_stage2.standardised_risk` (same FPIR, match
+    answer rate and wrong-vote rate).
+  - The target is the no-match share the seen-site test would have had without the v2.19 rule. The left-out patients
+    are whole (hospital, diagnosis) strata (asserted). The generator's allocation (`refusal.splits._stratified_roles`:
+    largest remainder, ties to calibration) puts a deterministic number of each stratum in the test, so the pre-rule
+    test count is reproduced exactly. The RNG only decides which patients, not how many.
+  - The calibration thresholds stay as committed. This is the committed test shifted to the pre-rule case mix, not
+    the design rerun without the rule: with the rule off, the left-out patients would also have been in calibration
+    and the thresholds would have changed. Those patients' hospitals also have no archive patient, so they behave
+    more like unseen-site queries than the seen-site FPIR assumes.
+  - The RQ1 rule part then uses `figures/table_rq1.py`'s counting and verdict; the raw counts are asserted to equal
+    the committed `m5_rq1_rule` counts.
+  - Without the rule, the seen-site no-match share would be 0.5132 on average (observed: 0.4837).
+
+**Conclusions.**
+- **RQ2:**
+  - No degradation found by the primary analysis (hospital-cluster CI) is lost: every one is still a degradation
+    under diagnosis standardisation.
+  - No unseen-risk verdict changes.
+  - Against the cluster CI, 8 ΔAUROC verdicts change, all of them gains. Three are primary-score cells (UNI2-h near,
+    Virchow2 far, Virchow2 near). Part of these gains comes from the narrower patient bootstrap.
+  - Like for like (patient bootstrap), the diagnosis standardisation moves 7 verdicts in both directions:
+    - 5 lose degradation, all at very near;
+    - 2 gain, both primary scores (UNI2-h near, Virchow2 far).
+  - No cluster-level version of the standardised ΔAUROC exists. So "unchanged" holds for the losses only; for the
+    gains it cannot be shown like for like.
+- **RQ1 rule part:** met in 17 of 135 cells instead of 20. 4 cells lose, all at far (the level with the most
+  left-out patients), and 1 tie becomes met.
+  - In each lost cell, exactly one certified seed of the risk-controlled rule moves above α.
+  - In all 4 lost cells, the risk-controlled rule still has a smaller share of seeds above α than the hand-set rule.
+    What they fail is the absolute ≥ 1 − δ part, which with 2 to 6 certified seeds allows no failure.
+- **Confirmatory family:** not re-evaluated; this is an open question for the PI (below).
+  - The decision compares two scores on the same queries, so a case-mix shift enters both arms.
+  - The C1 certified part counts seeds certified on calibration.
+  - A prevalence-standardised AURC could be computed from the existing weighted risk–coverage curves
+    (`figures/fig_stage2.py`, used in figure (g)). It is not used in any decision of the study, so it was not applied
+    without the PI's OK.
+- **Not repeated:** the pooled guarantee check (v2.8), which decides RQ1's guarantee question. Weighting it would be a
+  new method.
+
+*`figures/out/m5_left_out_rq2.md` (rows with a change; the file has every encoder × level × score and the risk rows)*
+
+| Track | Encoder | Level | Score | Quantity | Primary analysis [hospital-cluster CI] | [patient CI] | Standardised [patient CI] | Degradation: cluster / patient / standardised | Changes vs primary | Changes vs patient CI |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Track M (mosaics) | CONCHv1.5 | far | r₂ | ΔAUROC | 0.070 [-0.019, 0.136] | [0.027, 0.112] | 0.077 [0.025, 0.125] | no / yes / yes | yes | no |
+| Track M (mosaics) | CONCHv1.5 | far | r₃ | ΔAUROC | 0.053 [-0.029, 0.107] | [0.016, 0.089] | 0.064 [0.021, 0.109] | no / yes / yes | yes | no |
+| Track M (mosaics) | CONCHv1.5 | very_near | r₁ (primary) | ΔAUROC | 0.049 [-0.046, 0.126] | [0.004, 0.092] | 0.024 [-0.021, 0.075] | no / yes / no | no | yes |
+| Track M (mosaics) | ResNet-50 | very_near | r₁ | ΔAUROC | 0.056 [-0.052, 0.124] | [0.011, 0.103] | -0.023 [-0.079, 0.041] | no / yes / no | no | yes |
+| Track M (mosaics) | ResNet-50 | very_near | r₃ (primary) | ΔAUROC | 0.068 [-0.007, 0.134] | [0.026, 0.112] | 0.035 [-0.011, 0.087] | no / yes / no | no | yes |
+| Track M (mosaics) | UNI2-h | near | r₁ (primary) | ΔAUROC | 0.037 [-0.016, 0.118] | [-0.000, 0.071] | 0.085 [0.036, 0.127] | no / no / yes | yes | yes |
+| Track M (mosaics) | UNI2-h | very_near | r₁ (primary) | ΔAUROC | 0.050 [-0.048, 0.123] | [0.002, 0.095] | 0.042 [-0.016, 0.091] | no / yes / no | no | yes |
+| Track M (mosaics) | UNI2-h | very_near | r₂ | ΔAUROC | 0.101 [-0.001, 0.174] | [0.055, 0.144] | 0.060 [0.007, 0.115] | no / yes / yes | yes | no |
+| Track M (mosaics) | Virchow2 | far | r₁ | ΔAUROC | 0.039 [-0.009, 0.091] | [0.012, 0.066] | 0.039 [0.004, 0.074] | no / yes / yes | yes | no |
+| Track M (mosaics) | Virchow2 | far | r₂ | ΔAUROC | 0.062 [-0.015, 0.136] | [0.021, 0.105] | 0.101 [0.048, 0.152] | no / yes / yes | yes | no |
+| Track M (mosaics) | Virchow2 | far | r₃ (primary) | ΔAUROC | 0.026 [-0.042, 0.089] | [-0.013, 0.064] | 0.066 [0.013, 0.117] | no / no / yes | yes | yes |
+| Track M (mosaics) | Virchow2 | near | r₃ (primary) | ΔAUROC | 0.033 [-0.010, 0.087] | [0.001, 0.063] | 0.051 [0.013, 0.089] | no / yes / yes | yes | no |
+| Track M (mosaics) | Virchow2 | very_near | r₂ | ΔAUROC | 0.070 [-0.010, 0.138] | [0.026, 0.114] | 0.034 [-0.017, 0.089] | no / yes / no | no | yes |
+
+*`figures/out/m5_left_out_rq1.md` (rows with a change; the file has all 135 cells)*
+
+| Track | Encoder | Level | Score | α | RC seeds | RC risk > α (raw / std.) | HS seeds | HS risk > α (raw / std.) | Rule met, raw | Rule met, standardised | Changes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Track M (mosaics) | CONCHv1.5 | far | r₂ | 0.2 | 2 | 0 / 1 | 5 | 2 / 4 | yes | no | yes |
+| Track M (mosaics) | CONCHv1.5 | far | r₃ | 0.1 | 2 | 0 / 1 | 5 | 3 / 3 | yes | no | yes |
+| Track M (mosaics) | Virchow2 | far | r₂ | 0.2 | 6 | 0 / 1 | 8 | 6 / 7 | yes | no | yes |
+| Track M (mosaics) | Virchow2 | near | r₃ | 0.1 | 5 | 0 / 0 | 10 | 0 / 1 | no (tie with HS) | yes | yes |
+| Track T (TITAN) | TITAN | far | r₁ | 0.2 | 3 | 0 / 1 | 10 | 6 / 7 | yes | no | yes |
+
+### 3. Alfasly 2025
+- 0.44 top-1 macro-F1 (Yottixel-UNI, 117 subtypes, 23 organs), from our literature notes. It is now drawn on figure (h)
+  and listed in the closed-set table as "reported value, 117 subtypes (different setting)", next to Lei 2026.
+- `configs/m5_run.yaml` carries a `# verify` note: the PI checks the number against the paper's table before the paper
+  is written. The figure does not carry the note.
+
+*`figures/out/m5_closed_set.md` (reference rows)*
+
+| Method | Top-1 macro-F1 | Top-5 macro-F1 | Setting |
+|---|---|---|---|
+| Lei 2026 (reported): titan | 0.689 |  | reported value, different setting (60 diagnoses) |
+| Lei 2026 (reported): mosaic_conch | 0.656 |  | reported value, different setting (60 diagnoses) |
+| Alfasly 2025 (reported): Yottixel-UNI | 0.44 |  | reported value, 117 subtypes, 23 organs (different setting) |
+
+### 4. Guard override and status reports
+- The two FAILED → RUNNING resets in Phase 3 were accepted this time. CLAUDE.md now says, under Cost control: "Never
+  edit the guard's state, limits or status files to keep a machine alive; if the guard would destroy a machine you
+  want to keep, stop and ask the PI first."
+- The 19:27 "running normally" message in Phase 3 was wrong (see the incident table). CLAUDE.md now also says to check
+  a job's stall alarm before reporting its status.
+
+### 5. ResNet-50
+As the PI decided: one sentence in the paper's main text plus its supplement rows (`m5_rq1_rule`, `m5_scores`,
+`m5_confirmatory`). ResNet-50 is the non-pathology baseline, and PathoROB showed the same pattern. No analysis change.
+
+### Process notes and deviations
+- **The sensitivity script was corrected four times, and I looked at the outputs of the earlier versions.** Each
+  version was committed before it ran, and each run used a clean tree. Only the final outputs are committed. Each
+  version, the reason it changed, and what it gave:
+  1. `2977b34`:
+     - What it did: the pre-rule target was the no-match share of calibration + seen-site test + left-out patients.
+     - What it gave: mean target 0.4728, below the observed 0.4837; 11 Stage 1 cells with a seed newly above α (no
+       RQ1 verdict yet).
+     - Why it changed: in the committed splits, calibration has a lower no-match share than the test. The reason is
+       the generator's tie-breaking, which gives calibration the extra patient of every odd stratum; the design shares
+       alone would not differ.
+  2. `28396f4`:
+     - What it did: the target added half of the left-out patients to the test.
+     - What it gave: mean target 0.5218.
+     - Why it changed: the reviewer found that the generator actually sends 37.5% of them to the test (324 of 864),
+       not 50%.
+  3. `1c81b79`:
+     - What it did: added the hand-set rule and the RQ1 verdict, still with the 50% target.
+     - What it gave: RQ1 rule part 20 → 12. That number was in a draft of this addendum and is withdrawn.
+  4. `6dbed95`:
+     - What it did: added the patient-bootstrap comparison, still with the 50% target.
+     - What it gave: unchanged Stage 2 conclusions.
+  5. Final, `e9a604d`:
+     - What it does: uses the generator's exact allocation.
+     - What it gives: mean target 0.5132; RQ1 rule part 20 → 17.
+  - The direction of every change follows from the design or the generator's code, not from the results. But the
+    reader should know that the analysis was revised after its outputs were seen.
+- **Interpretation to confirm:** "prevalence-standardised risk for M5 Stage 1" is applied as the seen-site risk
+  standardised to the pre-rule no-match share, with the calibration thresholds kept (above). The study had no Stage 1
+  standardisation before.
+- **Generator tie-breaking (finding, predates v2.20):** `_stratified_roles` uses largest remainder with stable ties,
+  so with many 1- and 2-patient (hospital, diagnosis) strata in M5:
+  - calibration receives more patients than the test (for example far_seed500: 169 vs 91 match patients);
+  - calibration has a lower no-match share than the test.
+  The committed splits are frozen. This bears on how the M5 seen-site results are read: the seen-site test is smaller
+  than its design share.
+- **Layer names:** the per-query columns of the extension are `lcs_share_block2` to `lcs_share_block4`. These are the
+  vault's 1-based names for the 0-based blocks 1–3 (`refusal.layer_features.layer_name`).
+- **`make figures`** ran as `figures/make_all.py` in the Docker image (no `make` on this machine). Only M5 outputs
+  changed content; the other figures and tables changed only their sidecar commit.
+
+### Checks (addendum)
+- `pytest`: 210 passed (3 new tests in `tests/test_m5_v220.py`):
+  - the block rule at L = 6, 24 and 32;
+  - `titan_candidates` equal to the vault's `add_candidates` on toy role dicts;
+  - the pre-rule allocation on hand-computed strata (sizes 1, 3, 4 → 3 test patients).
+- **Methodology reviewer:**
+  - Verdict: the extension is correct (blocks, pooling verified in the TITAN model code, formula, order, labels), and
+    the figure and table inputs match their sidecar hashes.
+  - Findings fixed:
+    - exact pre-rule allocation (B1);
+    - corrected process note (B2);
+    - Stage 2 framed as a post-rule analysis (S1);
+    - RQ2 wording (S2);
+    - Stage 1 caveat on the fixed thresholds (S3);
+    - confirmatory question raised to the PI (S4);
+    - equivalence test and SHA-256 check (S5);
+    - threshold check at both sites (nit).
+  - Not changed: the order of the methodology changelog (the PI's file) and the `make m5-eval` behaviour on an
+    existing folder (documented in REPRODUCE).
+- **Assertions in the runs:**
+  - Track TL thresholds equal Track T's for the shared scores, at both sites.
+  - `titan_layers.npy` matches its SHA-256 in `collect.json`.
+  - Left-out hospitals are left out whole.
+  - TITAN's primary score and the Track T thresholds were committed before the extension ran.
+  - The sensitivity's raw RQ1 counts equal the committed counting.
+  - Every left-out patient is a no-match patient.
+
+### Open questions (addendum)
+1. **Stage 1 standardisation target:** is the pre-rule seen-test no-match share, with the committed thresholds, the
+   intended reading? With it, the RQ1 rule part goes from 20 to 17 met cells.
+2. **Stage 2 target:** should the Stage 2 risk also be standardised to the pre-rule share rather than the observed one
+   (same function, a different π)?
+3. **Confirmatory family:** is "not re-evaluated" enough? Or should a prevalence-standardised AURC (from the existing
+   weighted risk–coverage curves) be run as a supplement check?
+4. **Pooled guarantee check under standardisation:** should it be repeated? That would need a weighted pooled check,
+   which is a new method.
+5. **Generator tie-breaking:** should the paper report that the M5 seen-site test is smaller than its design share?
+6. **Alfasly 2025:** the 0.44 still has to be checked against the paper's table (`# verify` in `configs/m5_run.yaml`).
+   The original closed-set section above still shows the old "≈ 44%" row; this addendum's table supersedes it.
+
+### Files changed (addendum)
+- **Code:**
+  - `scripts/run_m5.py` (`--track tl`), `scripts/m5_left_out_sensitivity.py` (new), `scripts/m5_decide.py` and
+    `scripts/m5_stats.py` (track `tl`);
+  - `figures/table_m5.py` (`m5_titan_lcs`, `m5_left_out_rq1`, `m5_left_out_rq2`, extension rows, Alfasly value),
+    `figures/fig_m5.py` (figure (g), Alfasly line), `figures/paper_numbers.py`;
+  - `Makefile` (`m5-eval`, `m5-stats`).
+- **Config:** `configs/m5_run.yaml` (`track_tl`, extension family, Alfasly reference).
+- **Docs:** `CLAUDE.md` (guard rule); `docs/methodology.md` v2.20 (PI); `REPRODUCE.md` (M5 v2.20 steps).
+- **Tests:** `tests/test_m5_v220.py`.
+- **Results:** `results/m5/eval/main/track_tl/`, `results/m5/eval/main/left_out_sensitivity/`; `figures/out/m5_*`.
