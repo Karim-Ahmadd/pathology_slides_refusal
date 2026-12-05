@@ -1,0 +1,1246 @@
+patient_id,hospital,broker,label,organ,histotype,group,role,is_nomatch,cal_tile_id
+TCGA-02-0003,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0011,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0016,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0026,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0033,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0034,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0325,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0332,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0430,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-02-0432,MD Anderson,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-05-4396,Indivumed,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-05-4418,Indivumed,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-05-4427,Indivumed,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-05-4427
+TCGA-05-4430,Indivumed,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-06-0141,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-0148,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-0152,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-06-0152
+TCGA-06-0157,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-0187,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-06-0197,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-06-0197
+TCGA-06-0209,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-0221,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-0649,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-06-0744,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-06-1087,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-1800,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-06-1800
+TCGA-06-5408,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-5410,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-5413,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-06-6391,Henry Ford Hospital,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-08-0345,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-08-0359,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-08-0386,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-08-0509,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-08-0512,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-08-0520,UCSF,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-08-0520
+TCGA-12-0620,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-12-0775,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-12-0778,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-12-0821,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-12-0828,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-12-3652,Duke,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-14-0813,Emory University,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-14-1452,Emory University,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-14-1458,Emory University,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-14-1458
+TCGA-14-1794,Emory University,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-14-1821,Emory University,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-15-1444,Mayo Clinic - Rochester,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-18-3408,University Health Network,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-18-3408
+TCGA-18-3412,University Health Network,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-18-4721,University Health Network,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-18-5592,University Health Network,False,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-19-0955,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-19-0957,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-19-0957
+TCGA-19-0964,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-19-1387,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-19-1788,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-19-2621,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,test_seen,False,
+TCGA-19-5952,Case Western,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-19-5952
+TCGA-21-1072,Fox Chase Cancer Center,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-21-1082,Fox Chase Cancer Center,False,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-21-5783,Fox Chase Cancer Center,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-21-5783
+TCGA-21-A5DI,Fox Chase Cancer Center,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-22-4596,Mayo Clinic - Rochester,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-22-4605,Mayo Clinic - Rochester,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-22-5471,Mayo Clinic - Rochester,False,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-22-5473,Mayo Clinic - Rochester,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-22-5473
+TCGA-26-5136,University of Florida,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-27-2521,Fondazione Besta,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-27-2523,Fondazione Besta,False,Glioblastoma_multiforme,brain,glioma,A,calibration,False,TCGA-27-2523
+TCGA-27-2524,Fondazione Besta,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-28-1745,Cedars Sinai,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-28-1750,Cedars Sinai,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-2A-AAYF,MSKCC,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-2A-AAYF
+TCGA-2A-AAYU,MSKCC,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-2F-A9KQ,Erasmus MC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-2H-A9GG,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-2H-A9GI,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-2H-A9GL,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-2H-A9GL
+TCGA-2H-A9GM,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-2H-A9GQ,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-2H-A9GR,Erasmus MC,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-2J-AAB4,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-2J-AAB4
+TCGA-2J-AAB8,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-2J-AABH,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-2J-AABK,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-2J-AABR,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-2J-AABR
+TCGA-2J-AABU,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,test_seen,False,
+TCGA-2J-AABV,Mayo Clinic - Rochester,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-2L-AAQJ,Technical University of Munich,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-2L-AAQJ
+TCGA-2L-AAQL,Technical University of Munich,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-2Y-A9GT,Moffitt Cancer Center,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-2Z-A9J3,Moffitt Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-2Z-A9J3
+TCGA-2Z-A9J9,Moffitt Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-2Z-A9JM,Moffitt Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-33-4582,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-33-AASD,Johns Hopkins,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-33-AASD
+TCGA-35-4123,Cureline,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-37-4129,Cureline,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-39-5040,MSKCC,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-3A-A9IH,Moffitt Cancer Center,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-3A-A9IH
+TCGA-3A-A9IZ,Moffitt Cancer Center,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-3E-AAAZ,Columbia University,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-3M-AB47,University of Kansas,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-3N-A9WD,Greenville Health System,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-41-3915,Christiana Healthcare,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-41-5651,Christiana Healthcare,False,Glioblastoma_multiforme,brain,glioma,B,test_unseen,False,
+TCGA-43-6143,Christiana Healthcare,False,Lung_squamous_cell_carcinoma,lung,squamous,B,test_unseen,False,
+TCGA-44-2656,Christiana Healthcare,False,Lung_adenocarcinoma,lung,adenocarcinoma,B,test_unseen,False,
+TCGA-44-2665,Christiana Healthcare,False,Lung_adenocarcinoma,lung,adenocarcinoma,B,test_unseen,False,
+TCGA-44-2668,Christiana Healthcare,False,Lung_adenocarcinoma,lung,adenocarcinoma,B,test_unseen,False,
+TCGA-44-3918,Christiana Healthcare,False,Lung_adenocarcinoma,lung,adenocarcinoma,B,test_unseen,False,
+TCGA-44-6775,Christiana Healthcare,False,Lung_adenocarcinoma,lung,adenocarcinoma,B,test_unseen,False,
+TCGA-46-3767,St. Joseph's Medical Center (MD),False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-46-3767
+TCGA-46-3768,St. Joseph's Medical Center (MD),False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-49-AAQV,Johns Hopkins,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-49-AARO,Johns Hopkins,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-49-AARO
+TCGA-4A-A93X,Mary Bird Perkins Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-4W-AA9S,University of Miami,False,Glioblastoma_multiforme,brain,glioma,A,archive,False,
+TCGA-4Z-AA7N,Barretos Cancer Hospital,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-51-4081,UNC,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-52-7812,University of Miami,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-53-A4EZ,University of Miami,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-55-6712,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-55-6980,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-55-6987,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-55-7576,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-55-7576
+TCGA-55-7815,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-55-8087,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-55-8087
+TCGA-55-A57B,International Genomics Consortium,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-56-7823,International Genomics Consortium,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-58-A46K,Heidelberg University Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-5C-A9VH,Cureline,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-5M-AAT6,University of Sao Paulo,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-5M-AAT6
+TCGA-5N-A9KI,University Hospital Erlangen,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-5P-A9JU,University Hospital Erlangen,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-5P-A9JU
+TCGA-5P-A9K4,University Hospital Erlangen,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-5P-A9K6,University Hospital Erlangen,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-5P-A9KC,University Hospital Erlangen,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-5P-A9KE,University Hospital Erlangen,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-5R-AA1C,Proteogenex,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-62-A46O,Heidelberg University Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-62-A470,Heidelberg University Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-62-A470
+TCGA-63-7020,OICR,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-63-7023,OICR,True,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-63-A5MI,OICR,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-63-A5MJ,OICR,True,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-63-A5MJ
+TCGA-63-A5MT,OICR,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-64-5779,Fox Chase Cancer Center,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-64-5779
+TCGA-64-5781,Fox Chase Cancer Center,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-66-2737,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-66-2753,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-66-2758,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-66-2759,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-66-2768,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-66-2768
+TCGA-66-2773,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-66-2781,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-66-2781
+TCGA-66-2800,Indivumed,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-67-3772,St. Joseph's Medical Center (MD),False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-67-3772
+TCGA-67-6216,St. Joseph's Medical Center (MD),False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-68-7756,Cleveland Clinic,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-69-7973,Cleveland Clinic,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-69-7980,Cleveland Clinic,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-69-7980
+TCGA-69-A59K,Cleveland Clinic,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-75-7025,OICR,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-75-7030,OICR,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-75-7031,OICR,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-75-7031
+TCGA-77-6843,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-77-7139,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-77-7139
+TCGA-77-7141,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-77-7141
+TCGA-77-7463,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-77-8008,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,test_seen,False,
+TCGA-77-8139,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-77-8146,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-77-A5G6,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-77-A5G7,Prince Charles Hospital,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-78-7148,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-78-7159,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-78-7161,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-78-7537,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-78-8648,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-78-8660,Prince Charles Hospital,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-78-8660
+TCGA-80-5608,OICR,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-85-7950,Asterand,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-86-6562,Asterand,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-86-6562
+TCGA-86-A4P7,Asterand,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-90-7964,ABS - IUPUI,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-92-7340,Washington University,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-93-8067,Washington University,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-94-8491,Emory University,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-94-A5I4,Emory University,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-94-A5I4
+TCGA-95-7567,Emory University,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-95-7567
+TCGA-95-A4VK,Emory University,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-96-8170,NYU,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-97-7941,NYU,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-97-8171,NYU,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-97-A4M3,NYU,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-97-A4M6,NYU,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-97-A4M6
+TCGA-98-7454,University of Alabama,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-98-A53I,University of Alabama,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-98-A53J,University of Alabama,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-98-A53J
+TCGA-99-8032,University of Alabama,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-A2-A0CP,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-A2-A0CY,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-A2-A0CY
+TCGA-A2-A0T0,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A2-A1FX,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A2-A1G6,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A2-A25F,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-A2-A25F
+TCGA-A2-A3KC,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A2-A3XZ,Walter Reed,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A3-3320,International Genomics Consortium,True,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-A3-3376,International Genomics Consortium,True,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-A3-3376
+TCGA-A3-3383,International Genomics Consortium,True,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-A4-7996,International Genomics Consortium,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-A4-8515,International Genomics Consortium,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-A4-8515
+TCGA-A4-A5Y0,International Genomics Consortium,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-A5-A0G5,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A0GH,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A0GI,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A0GM,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A0R9,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A2K2,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A5-A3LP,Cedars Sinai,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-A6-2686,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-A6-3809,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-A6-6138,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-A6-A566,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-A6-A567,Christiana Healthcare,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-A7-A13H,Christiana Healthcare,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-A8-A06Q,Indivumed,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A8-A07O,Indivumed,True,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-A8-A07O
+TCGA-A8-A07S,Indivumed,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A8-A081,Indivumed,True,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-A8-A08O,Indivumed,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-A8-A0A7,Indivumed,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AA-3516,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3516
+TCGA-AA-3524,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3525,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3527,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3549,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3554,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3554
+TCGA-AA-3678,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3715,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3715
+TCGA-AA-3811,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3811
+TCGA-AA-3814,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3814
+TCGA-AA-3819,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3819
+TCGA-AA-3837,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3837
+TCGA-AA-3841,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3841
+TCGA-AA-3844,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3845,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3856,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3860,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3860
+TCGA-AA-3870,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3870
+TCGA-AA-3939,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3966,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-3980,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3980
+TCGA-AA-3986,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-3986
+TCGA-AA-A010,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-A01D,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-A01K,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-A01K
+TCGA-AA-A024,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-A024
+TCGA-AA-A02E,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-A02H,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AA-A03F,Indivumed,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AA-A03F
+TCGA-AC-A2FE,International Genomics Consortium,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AD-A5EJ,International Genomics Consortium,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AD-A5EJ
+TCGA-AF-3913,Christiana Healthcare,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-AF-A56K,Christiana Healthcare,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-AF-A56L,Christiana Healthcare,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-AG-3574,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3575,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3575
+TCGA-AG-3578,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3578
+TCGA-AG-3580,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3581,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3581
+TCGA-AG-3582,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3583,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3593,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3593
+TCGA-AG-3598,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3611,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3727,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3727
+TCGA-AG-3878,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3881,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3881
+TCGA-AG-3882,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3883,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3887,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3887
+TCGA-AG-3890,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3890
+TCGA-AG-3892,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3894,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-3896,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3896
+TCGA-AG-3999,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-3999
+TCGA-AG-4001,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-4008,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-A002,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-A002
+TCGA-AG-A008,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-A008
+TCGA-AG-A01L,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-A01N,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-A01N
+TCGA-AG-A026,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-A026
+TCGA-AG-A02N,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AG-A02X,Indivumed,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AG-A02X
+TCGA-AH-6549,International Genomics Consortium,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AH-6549
+TCGA-AH-6644,International Genomics Consortium,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AH-6897,International Genomics Consortium,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AH-6897
+TCGA-AJ-A3BD,International Genomics Consortium,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AJ-A3NC,International Genomics Consortium,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AJ-A3OJ,International Genomics Consortium,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AJ-A3QS,International Genomics Consortium,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-AJ-A3QS
+TCGA-AJ-A8CV,International Genomics Consortium,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-AK-3427,Fox Chase Cancer Center,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-AK-3427
+TCGA-AK-3433,Fox Chase Cancer Center,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-AK-3436,Fox Chase Cancer Center,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-AK-3443,Fox Chase Cancer Center,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-AL-3473,Fox Chase Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-AL-7173,Fox Chase Cancer Center,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-AL-7173
+TCGA-AN-A0XN,Cureline,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AO-A03M,MSKCC,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AO-A0J6,MSKCC,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-AO-A0J6
+TCGA-AO-A0JF,MSKCC,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AO-A129,MSKCC,False,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-AP-A056,MSKCC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-AP-A056
+TCGA-AP-A05D,MSKCC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AP-A5FX,MSKCC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AQ-A0Y5,UNC,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AR-A0TX,Mayo Clinic - Rochester,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AR-A1AN,Mayo Clinic - Rochester,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AR-A1AV,Mayo Clinic - Rochester,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-AR-A1AV
+TCGA-AR-A24P,Mayo Clinic - Rochester,False,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-AR-A2LL,Mayo Clinic - Rochester,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-AX-A05W,Gynecologic Oncology Group,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AX-A05Y,Gynecologic Oncology Group,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-AX-A062,Gynecologic Oncology Group,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AX-A1CA,Gynecologic Oncology Group,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-AX-A1CC,Gynecologic Oncology Group,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-AX-A1CC
+TCGA-AY-5543,UNC,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-AY-A54L,UNC,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AY-A54L
+TCGA-AZ-6598,University of Pittsburgh,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-AZ-6598
+TCGA-B0-4699,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B0-4818,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-B0-4818
+TCGA-B0-4819,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B0-4843,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-B0-4843
+TCGA-B0-4844,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B0-5083,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B0-5098,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B0-5691,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-B0-5700,University of Pittsburgh,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-B1-7332,University of Pittsburgh,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B2-4102,Christiana Healthcare,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-B2-5641,Christiana Healthcare,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-B3-4103,Christiana Healthcare,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-B3-4104,Christiana Healthcare,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-B4-5378,Cureline,True,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B4-5843,Cureline,True,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-B4-5843
+TCGA-B5-A0JU,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B5-A0K4,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B5-A0K8,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B5-A11R,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B5-A11W,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B5-A3FA,Duke,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-B6-A0IG,Duke,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-B6-A0WS,Duke,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-B8-4153,UNC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B8-5545,UNC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-B8-5545
+TCGA-B8-5551,UNC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-B8-A54F,UNC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-B9-A5W9,UNC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BA-5558,UNC,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-BA-A6DG,UNC,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-BA-A6DG
+TCGA-BB-7861,Johns Hopkins,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-BB-7872,Johns Hopkins,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-BB-7872
+TCGA-BC-A110,UNC,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-BF-A1PU,Cureline,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-BG-A0MH,University of Pittsburgh,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-BG-A0MH
+TCGA-BG-A220,University of Pittsburgh,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-BH-A0B5,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-BH-A0B5
+TCGA-BH-A0BZ,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-BH-A0EA,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-BH-A0HQ,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-BH-A1F8,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-BH-A1F8
+TCGA-BH-A28O,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-BH-A42V,University of Pittsburgh,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-BI-A20A,University of Pittsburgh,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-BI-A20A
+TCGA-BJ-A28Z,University of Pittsburgh,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-BJ-A28Z
+TCGA-BJ-A45E,University of Pittsburgh,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-BJ-A45H,University of Pittsburgh,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-BK-A0CB,Christiana Healthcare,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-BK-A0CC,Christiana Healthcare,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-BL-A13I,Christiana Healthcare,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,B,test_unseen,False,
+TCGA-BP-4169,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-4326,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-4330,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-BP-4344,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-BP-4344
+TCGA-BP-4346,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-BP-4346
+TCGA-BP-4759,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-BP-4759
+TCGA-BP-4776,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-4787,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-4974,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-4989,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-BP-4993,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-BP-5008,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-5180,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-5186,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-5194,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BP-5195,MSKCC,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BQ-5889,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BQ-5891,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BQ-5894,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BQ-7045,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-BQ-7048,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-BQ-7048
+TCGA-BQ-7050,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-BQ-7050
+TCGA-BQ-7060,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BQ-7062,MSKCC,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-BR-6563,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-7704,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-7716,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-BR-7851,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-7901,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-8059,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-8285,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-8362,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-BR-8362
+TCGA-BR-8373,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-BR-8373
+TCGA-BR-8676,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-BR-A4IY,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BR-A4PE,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-BR-A4PF,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-BR-A4PF
+TCGA-BR-A4QL,Asterand,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-BS-A0TI,University of Hawaii,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-BS-A0U5,University of Hawaii,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-BS-A0VI,University of Hawaii,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-BS-A0VI
+TCGA-BS-A0WQ,University of Hawaii,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-BT-A2LD,University of Pittsburgh,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-BW-A5NO,St. Joseph's Medical Center (MD),False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-C4-A0F7,Indivumed,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-C5-A1BN,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A1ME,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A1ME
+TCGA-C5-A1MH,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A1MH
+TCGA-C5-A1MJ,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A1MN,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A1MP,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A1MP
+TCGA-C5-A2LV,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A2LV
+TCGA-C5-A2LZ,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A2M1,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A2M1
+TCGA-C5-A2M2,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A2M2
+TCGA-C5-A7CL,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A7UE,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A7UE
+TCGA-C5-A7X3,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A7X8,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A7X8
+TCGA-C5-A8XK,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A8ZZ,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-C5-A907,Medical College of Wisconsin,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-C5-A907
+TCGA-C8-A12T,ILSBio,True,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-C8-A12T
+TCGA-C8-A1HO,ILSBio,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-C8-A27B,ILSBio,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-CA-5796,ILSBio,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-CA-6718,ILSBio,True,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-CA-6718
+TCGA-CC-5264,ILSBio,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-CC-A3MB,ILSBio,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-CC-A9FW,ILSBio,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-CC-A9FW
+TCGA-CD-8525,ILSBio,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-CD-8533,ILSBio,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-CD-8533
+TCGA-CD-8535,ILSBio,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-CE-A27D,ILSBio,True,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-CF-A27C,ILSBio,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-CF-A3MG,ILSBio,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-CF-A3MG
+TCGA-CG-4436,Indivumed,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-CG-4440,Indivumed,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-CG-4449,Indivumed,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-CG-4462,Indivumed,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-CG-4462
+TCGA-CG-4472,Indivumed,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-CH-5740,Indivumed,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-CH-5740
+TCGA-CH-5745,Indivumed,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-CH-5745
+TCGA-CH-5762,Indivumed,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-CH-5762
+TCGA-CH-5765,Indivumed,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-CH-5767,Indivumed,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-CI-6624,University of Pittsburgh,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-CI-6624
+TCGA-CJ-4636,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4639,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4640,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4870,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4885,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4888,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4894,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4897,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4916,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-4918,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CJ-6033,MD Anderson,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-CK-4948,Harvard,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-CK-4948
+TCGA-CL-4957,Harvard,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-CL-4957
+TCGA-CM-5348,MSKCC,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-CM-5864,MSKCC,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-CM-5864
+TCGA-CN-4725,University of Pittsburgh,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CN-4725
+TCGA-CN-4733,University of Pittsburgh,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CN-4733
+TCGA-CN-5366,University of Pittsburgh,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-CN-A63W,University of Pittsburgh,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-CN-A63Y,University of Pittsburgh,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CN-A63Y
+TCGA-CQ-5324,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CQ-5324
+TCGA-CQ-6225,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-CQ-6227,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-CQ-7063,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CQ-7063
+TCGA-CQ-7071,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CQ-7071
+TCGA-CQ-A4C7,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-CQ-A4CG,University Health Network,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-CQ-A4CG
+TCGA-CS-4944,Thomas Jefferson University,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-CS-6188,Thomas Jefferson University,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-CS-6188
+TCGA-CS-6668,Thomas Jefferson University,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-CU-A0YO,UNC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-CU-A72E,UNC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-CU-A72E
+TCGA-CV-5430,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-5966,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-5973,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-5977,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6433,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6937,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6943,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6950,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6954,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-6960,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7090,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7100,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7180,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7253,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7416,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7435,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-7568,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A45P,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A45Z,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A464,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A6JE,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A6JU,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A6JZ,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CV-A6K2,MD Anderson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-CX-7082,Medical College of Georgia,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,left_out,True,
+TCGA-CZ-4860,Harvard,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-CZ-5451,Harvard,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-CZ-5451
+TCGA-CZ-5458,Harvard,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-CZ-5466,Harvard,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-CZ-5986,Harvard,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-D1-A0ZQ,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A103,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A15W,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A15X,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-D1-A16O,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-D1-A16O
+TCGA-D1-A16S,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A16X,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-D1-A16X
+TCGA-D1-A17C,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-D1-A17C
+TCGA-D1-A17R,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A1O0,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-D1-A2G5,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D1-A3JP,Mayo Clinic - Rochester,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-D3-A2JB,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A2JK,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A3CC,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A51E,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A51G,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A5GO,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A5GT,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A8GK,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A8GL,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A8GO,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D3-A8GQ,MD Anderson,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-D5-5537,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-D5-5537
+TCGA-D5-6532,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-D5-6532
+TCGA-D5-6930,Greater Poland Cancer Center,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-D6-6515,Greater Poland Cancer Center,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-D6-6515
+TCGA-D6-A6EK,Greater Poland Cancer Center,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-D6-A6EM,Greater Poland Cancer Center,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-D6-A6EM
+TCGA-D7-6526,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-D7-6815,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-D7-6817,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-D7-8579,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-D7-A4YT,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-D7-A4YT
+TCGA-D7-A4YU,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-D7-A6ET,Greater Poland Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-D7-A6ET
+TCGA-D8-A1X5,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,,A,test_seen,False,
+TCGA-D8-A1XC,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-D8-A1Y0,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-D8-A27N,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-D8-A27P,Greater Poland Cancer Center,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-D8-A27P
+TCGA-D9-A4Z3,Greater Poland Cancer Center,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-D9-A4Z6,Greater Poland Cancer Center,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-D9-A6EA,Greater Poland Cancer Center,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-D9-A6EA
+TCGA-DA-A1HW,Yale University,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,test_seen,False,
+TCGA-DA-A3F2,Yale University,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-DA-A3F3,Yale University,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-DA-A95V,Yale University,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-DA-A95V
+TCGA-DB-A4XH,Mayo Clinic - Rochester,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DB-A64X,Mayo Clinic - Rochester,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-DB-A64X
+TCGA-DB-A75O,Mayo Clinic - Rochester,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DC-4749,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DC-4749
+TCGA-DC-6154,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DC-6155,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DC-6155
+TCGA-DC-6156,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DC-6157,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DC-6157
+TCGA-DC-6682,MSKCC,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DD-A113,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A115,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A11B,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A1EI,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A1EJ,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A3A3,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A3A4,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-A3A9,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-A4NA,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-A4NA
+TCGA-DD-A4NB,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-A4ND,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A4NG,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A4NK,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A4NN,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A4NO,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-A4NO
+TCGA-DD-A4NV,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-A4NV
+TCGA-DD-A73A,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-A73C,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-A73C
+TCGA-DD-AA3A,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-AA3A
+TCGA-DD-AACE,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-AACN,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AACV,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-AAD1,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AADA,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AADD,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-DD-AADD
+TCGA-DD-AADE,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AADJ,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AAE2,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-DD-AAEA,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DD-AAVS,Mayo Clinic - Rochester,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-DE-A69J,UNC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DF-A2KY,OICR,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-DG-A2KH,OICR,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-DG-A2KL,OICR,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-DG-A2KL
+TCGA-DH-5143,University of Florida,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DI-A1C3,MD Anderson,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-DJ-A13R,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A13S,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A1QN,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A2PT,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-DJ-A2PT
+TCGA-DJ-A2PU,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A2Q4,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A2QC,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A3UQ,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A3V4,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-DJ-A3VJ,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-DJ-A3VJ
+TCGA-DJ-A3VL,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,test_seen,False,
+TCGA-DJ-A4V2,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,test_seen,False,
+TCGA-DJ-A4V4,MSKCC,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-DJ-A4V4
+TCGA-DK-A1A7,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-DK-A2I4,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-DK-A3IK,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-DK-A3IN,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-DK-A3IT,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-DK-A3IT
+TCGA-DK-A3X1,MSKCC,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-DM-A1D9,University of Michigan,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DM-A280,University of Michigan,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DM-A280
+TCGA-DM-A28A,University of Michigan,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DM-A28M,University of Michigan,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DM-A28M
+TCGA-DQ-7590,University of Michigan,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-DQ-7592,University of Michigan,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-DQ-7592
+TCGA-DR-A0ZM,University of Hawaii,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-DR-A0ZM
+TCGA-DS-A0VK,Cedars Sinai,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-DS-A1OC,Cedars Sinai,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-DS-A1OD,Cedars Sinai,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-DU-5847,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-DU-5847
+TCGA-DU-5874,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-6392,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-6393,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-6396,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-DU-6397,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-7006,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-7015,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-7294,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-DU-7294
+TCGA-DU-7300,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-DU-A76L,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-DU-A76L
+TCGA-DU-A7TC,Henry Ford Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-DV-5576,NIH,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-DV-5576
+TCGA-DV-A4W0,NIH,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-DW-7839,NIH,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-DW-7840,NIH,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-DW-7840
+TCGA-DW-7841,NIH,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-DY-A0XA,University of Michigan,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-DY-A1DE,University of Michigan,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DY-A1DE
+TCGA-DY-A1DF,University of Michigan,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-DY-A1DF
+TCGA-E1-A7Z3,Duke,False,Brain_Lower_Grade_Glioma,brain,glioma,B,test_unseen,False,
+TCGA-E2-A108,Roswell Park,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-E2-A150,Roswell Park,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-E2-A15J,Roswell Park,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-E2-A1B0,Roswell Park,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-E2-A1L8,Roswell Park,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-E3-A3DZ,Roswell Park,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-E5-A2PC,Roswell Park,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,B,test_unseen,False,
+TCGA-E6-A1LX,Roswell Park,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-E7-A8O7,Asterand,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-E9-A1R6,Asterand,True,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-E9-A3HO,Asterand,True,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-E9-A3HO
+TCGA-EA-A4BA,Asterand,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-EA-A4BA
+TCGA-EB-A3HV,Asterand,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,test_seen,False,
+TCGA-EB-A430,Asterand,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EB-A4IQ,Asterand,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EB-A6QY,Asterand,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-EB-A6QY
+TCGA-EC-A24G,Asterand,True,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-ED-A7XP,Asterand,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-EE-A17Y,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A182,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A29D,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A29M,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A29N,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,test_seen,False,
+TCGA-EE-A29P,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A29Q,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A29V,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A2A2,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A2GE,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-EE-A2GE
+TCGA-EE-A2GK,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,test_seen,False,
+TCGA-EE-A2GP,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,test_seen,False,
+TCGA-EE-A3AA,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-EE-A3AA
+TCGA-EE-A3AC,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-EE-A3JB,University of Sydney,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-EE-A3JB
+TCGA-EI-6508,Greater Poland Cancer Center,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-EI-6508
+TCGA-EI-7004,Greater Poland Cancer Center,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-EJ-5507,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-EJ-7321,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-EJ-7321
+TCGA-EJ-7328,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-EJ-7789,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-EJ-7794,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-EJ-7794
+TCGA-EJ-A46D,University of Pittsburgh,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-EJ-A46D
+TCGA-EL-A3CN,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3D0,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3D5,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3GU,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3H3,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3T0,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3T3,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A3ZT,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A4JV,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A4JX,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A4K0,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EL-A4K4,MD Anderson,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-EM-A1CT,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,test_seen,False,
+TCGA-EM-A1YA,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-EM-A1YA
+TCGA-EM-A2CO,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A2P2,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A2P3,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A3AL,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A3AP,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-EM-A3AP
+TCGA-EM-A3FK,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A3O8,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EM-A4FF,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,test_seen,False,
+TCGA-EM-A4FR,University Health Network,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EO-A22R,University Health Network,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-EO-A22R
+TCGA-EO-A2CH,University Health Network,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-EO-A3AS,University Health Network,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-EP-A26S,Christiana Healthcare,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,B,test_unseen,False,
+TCGA-EP-A2KA,Christiana Healthcare,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,B,test_unseen,False,
+TCGA-ER-A19M,University of Pittsburgh,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-ER-A19S,University of Pittsburgh,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-ER-A19S
+TCGA-ER-A1A1,University of Pittsburgh,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-ET-A25J,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-ET-A25K,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,test_seen,False,
+TCGA-ET-A25M,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-ET-A25O,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-ET-A25O
+TCGA-ET-A3BW,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-ET-A40T,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-EU-5905,CHI-Penrose Colorado,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-EV-5901,CHI-Penrose Colorado,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-EW-A1OY,University of Miami,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-EW-A3U0,University of Miami,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-EW-A6SD,University of Miami,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-EW-A6SD
+TCGA-EX-A449,UNC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-EX-A449
+TCGA-EX-A69L,UNC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-EY-A1G7,UNC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-EY-A1GK,UNC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,calibration,False,TCGA-EY-A1GK
+TCGA-EY-A210,UNC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-EY-A212,UNC,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,test_seen,False,
+TCGA-F1-6875,UNC,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-F2-6879,UNC,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-F2-6879
+TCGA-F2-7276,UNC,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-F2-A44H,UNC,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-F5-6464,Asterand,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-F5-6464
+TCGA-F5-6810,Asterand,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-F5-6812,Asterand,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-F5-6812
+TCGA-F5-6861,Asterand,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-F5-6864,Asterand,True,Rectum_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-F5-6864
+TCGA-F7-A50I,Asterand,True,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-F7-A50I
+TCGA-F9-A7VF,Asterand,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-F9-A7VF
+TCGA-F9-A97G,Asterand,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-FB-A4P5,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,test_seen,False,
+TCGA-FB-A5VM,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-FB-A7DR,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-FB-A7DR
+TCGA-FB-AAPP,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-FB-AAPU,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-FB-AAPU
+TCGA-FB-AAPY,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-FB-AAPZ,Asterand,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-FC-7708,Asterand,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-FC-7708
+TCGA-FC-A5OB,Asterand,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-FD-A3SM,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-FD-A3SM
+TCGA-FD-A43N,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A43Y,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-FD-A5BV,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A5C0,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A5C1,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A62N,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A6TA,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FD-A6TE,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-FD-A6TH,University of Chicago,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-FD-A6TH
+TCGA-FE-A233,Ohio State University,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-FE-A233
+TCGA-FE-A239,Ohio State University,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-FG-6688,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-FG-6688
+TCGA-FG-7636,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-FG-8189,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-FG-A4MY,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-FG-A60K,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-FG-A70Y,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-FG-A70Y
+TCGA-FI-A2CX,Washington University,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-FJ-A3Z9,Baylor,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-FK-A3S3,Johns Hopkins,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-FK-A3S3
+TCGA-FR-A2OS,UNC,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-FR-A7U9,UNC,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-FR-A7U9
+TCGA-FS-A1ZC,Essen,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-FS-A1ZP,Essen,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-FU-A2QG,International Genomics Consortium,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-FU-A2QG
+TCGA-FV-A3I0,International Genomics Consortium,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-FV-A3I0
+TCGA-FV-A496,International Genomics Consortium,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-FW-A3R5,International Genomics Consortium,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-FY-A4B3,International Genomics Consortium,True,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-FZ-5921,University of Pittsburgh,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-FZ-5921
+TCGA-FZ-5924,University of Pittsburgh,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-FZ-5926,University of Pittsburgh,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-G2-A2ES,MD Anderson,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,B,test_unseen,False,
+TCGA-G3-A25W,Alberta Health Services,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-G3-A25W
+TCGA-G3-A3CH,Alberta Health Services,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,test_seen,False,
+TCGA-G3-A5SI,Alberta Health Services,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-G3-AAV5,Alberta Health Services,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-G4-6311,Roswell Park,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-G4-6317,Roswell Park,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-G4-6321,Roswell Park,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-G5-6235,Roswell Park,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-G5-6641,Roswell Park,False,Rectum_adenocarcinoma,colorectum,adenocarcinoma,B,test_unseen,True,
+TCGA-G6-A5PC,Roswell Park,False,Kidney_renal_clear_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-G7-A8LB,Roswell Park,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-G9-6354,Roswell Park,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-G9-6356,Roswell Park,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-G9-6379,Roswell Park,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-G9-6499,Roswell Park,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-G9-7522,Roswell Park,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-GC-A3WC,International Genomics Consortium,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-GC-A3WC
+TCGA-GC-A4ZW,International Genomics Consortium,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-GD-A76B,ABS - IUPUI,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-GF-A6C8,ABS - IUPUI,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-GJ-A6C0,ABS - IUPUI,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-GL-A59R,ABS - IUPUI,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-GL-A9DC,ABS - IUPUI,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-GL-A9DC
+TCGA-GM-A2DL,MD Anderson,False,Breast_invasive_carcinoma,breast,,B,test_unseen,False,
+TCGA-GN-A26A,Roswell Park,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-GN-A4U7,Roswell Park,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-GN-A8LN,Roswell Park,False,Skin_Cutaneous_Melanoma,skin,melanoma,B,test_unseen,False,
+TCGA-GU-A766,UT Southwestern,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-GU-A766
+TCGA-GU-AATQ,UT Southwestern,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-GV-A3JZ,Cleveland Clinic,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-GV-A3JZ
+TCGA-GV-A3QF,Cleveland Clinic,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-GV-A3QI,Cleveland Clinic,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-H2-A3RI,Christiana Healthcare,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,B,test_unseen,False,
+TCGA-H6-A45N,Christiana Healthcare,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,B,test_unseen,False,
+TCGA-H7-A6C4,ABS - IUPUI,True,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-H7-A6C4
+TCGA-H8-A6C1,ABS - IUPUI,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-H9-A6BX,ABS - IUPUI,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-H9-A6BX
+TCGA-HC-7075,International Genomics Consortium,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-HC-7075
+TCGA-HC-7213,International Genomics Consortium,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-HC-7213
+TCGA-HC-7742,International Genomics Consortium,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-HC-7742
+TCGA-HC-8265,International Genomics Consortium,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-HC-8266,International Genomics Consortium,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-HE-7129,OICR,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-HE-A5NI,OICR,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-HE-A5NK,OICR,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-HE-A5NK
+TCGA-HF-7134,OICR,True,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-HG-A9SC,Roswell Park,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-HI-7168,Fox Chase Cancer Center,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-HI-7168
+TCGA-HM-A3JJ,Christiana Healthcare,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-HQ-A5NE,OICR,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-HR-A5NC,OICR,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-HT-7472,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-7474,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-HT-7605,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-7608,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-7676,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-HT-7860,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-7880,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-HT-7882,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-8106,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-8114,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-A5R7,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-HT-A5R7
+TCGA-HT-A5RC,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-A618,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HT-A74K,Case Western,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-HT-A74K
+TCGA-HU-8249,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-HU-A4GC,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-HU-A4GD,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-HU-A4GD
+TCGA-HU-A4GN,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-HU-A4GX,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-HU-A4H6,National Cancer Center Korea,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-HV-A5A5,National Cancer Center Korea,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-HV-A5A5
+TCGA-HV-A7OL,National Cancer Center Korea,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HV-A7OP,National Cancer Center Korea,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HW-8322,MSKCC,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-HZ-7926,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-HZ-7926
+TCGA-HZ-8002,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HZ-8519,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,test_seen,False,
+TCGA-HZ-8637,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HZ-A49H,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HZ-A4BK,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HZ-A8P0,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-HZ-A9TJ,International Genomics Consortium,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-HZ-A9TJ
+TCGA-IA-A83T,Cleveland Clinic,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-IA-A83T
+TCGA-IA-A83V,Cleveland Clinic,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-IB-7645,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-IB-7645
+TCGA-IB-7646,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-7647,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-7651,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,test_seen,False,
+TCGA-IB-7888,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,test_seen,False,
+TCGA-IB-7893,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-A5SO,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-A5SP,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-A5SS,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-IB-A5SS
+TCGA-IB-AAUM,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-IB-AAUM
+TCGA-IB-AAUQ,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IB-AAUW,Alberta Health Services,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-IG-A7DP,Asterand,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-IG-A7DP
+TCGA-IG-A8O2,Asterand,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-IG-A97H,Asterand,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-IM-A3EB,University of Miami,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-IN-7806,University of Pittsburgh,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-IQ-A6SH,University of Miami,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-IQ-A6SH
+TCGA-IR-A3LF,MSKCC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-IR-A3LI,MSKCC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-IR-A3LI
+TCGA-IR-A3LK,MSKCC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-IR-A3LK
+TCGA-IZ-A6M8,ABS - Lahey Clinic,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-J2-A4AE,ABS - Lahey Clinic,True,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-J4-A67K,ABS - Lahey Clinic,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-J4-A67K
+TCGA-J4-A67L,ABS - Lahey Clinic,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-J4-A67L
+TCGA-J4-A83K,ABS - Lahey Clinic,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-J4-A83K
+TCGA-J4-A83L,ABS - Lahey Clinic,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-J4-AATV,ABS - Lahey Clinic,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-J7-8537,ILSBio,True,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-J8-A3YF,Mayo Clinic - Rochester,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-J8-A4HY,Mayo Clinic - Rochester,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-J8-A4HY
+TCGA-JW-A5VH,Baylor,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-JW-A5VH
+TCGA-JW-A69B,Baylor,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-JX-A3PZ,Washington University,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-JX-A3PZ
+TCGA-JY-A93D,University Health Network,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-K4-A3WV,ABS - Lahey Clinic,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-K4-A6FZ,ABS - Lahey Clinic,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-K4-A6FZ
+TCGA-K4-A6MB,ABS - Lahey Clinic,True,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-K7-A5RG,ABS - Lahey Clinic,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-KB-A6F7,University Health Network,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-KH-A6WC,MSKCC,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-KK-A5A1,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A7AP,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A7AV,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A7AZ,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A7B1,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A7B2,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A8I5,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A8IC,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A8IG,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KK-A8IK,MD Anderson,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,B,test_unseen,True,
+TCGA-KL-8328,MSKCC,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KL-8328
+TCGA-KL-8330,MSKCC,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-KL-8333,MSKCC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KL-8334,MSKCC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KL-8341,MSKCC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-8439,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-KM-8440,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-8441,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KM-8441
+TCGA-KM-8442,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KM-8442
+TCGA-KM-8443,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-8476,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-8477,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-KM-A7QA,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QB,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QC,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KM-A7QC
+TCGA-KM-A7QD,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-KM-A7QE,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QG,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QH,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QI,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KM-A7QI
+TCGA-KM-A7QJ,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QK,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KM-A7QL,NIH,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KN-8425,Harvard,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-KN-8425
+TCGA-KN-8429,Harvard,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KN-8436,Harvard,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-KN-8437,Harvard,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-KO-8403,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8404,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8405,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8406,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8407,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8408,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8409,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8410,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8411,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8413,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8415,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8416,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KO-8417,MD Anderson,False,Kidney_Chromophobe,kidney,renal_cell,B,test_unseen,False,
+TCGA-KS-A4I5,University of Michigan,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-KS-A4I9,University of Michigan,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,calibration,False,TCGA-KS-A4I9
+TCGA-KU-A6H8,Hartford Hospital,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-KU-A6H8
+TCGA-KV-A6GE,Hartford Hospital,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-L1-A7W4,Hartford Hospital,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-L5-A43H,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OG,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OM,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OO,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OP,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-L5-A4OR,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-L5-A4OR
+TCGA-L5-A4OS,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OU,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-L5-A4OW,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-L5-A4OX,University of Michigan,False,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-L5-A4OX
+TCGA-L6-A4EP,NIH,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-L7-A6VZ,Christiana Healthcare,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-L9-A50W,Candler,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-LB-A7SX,Candler,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-LG-A9QD,Hartford Hospital,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-LL-A50Y,Candler,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-LL-A6FR,Candler,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-LL-A6FR
+TCGA-LN-A49L,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-LN-A49M,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A49N,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A49R,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A49S,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-LN-A49U,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A49V,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-LN-A49V
+TCGA-LN-A49X,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-LN-A49X
+TCGA-LN-A49Y,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-LN-A49Y
+TCGA-LN-A4A2,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A4A3,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A4A8,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A4A9,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A5U5,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-LN-A5U6,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A5U7,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LN-A7HW,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-LN-A7HW
+TCGA-LN-A7HZ,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,test_seen,False,
+TCGA-LN-A8HZ,ILSBio,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-LP-A4AW,ILSBio,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-LP-A4AW
+TCGA-LP-A7HU,ILSBio,True,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-M7-A720,UNC,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-M7-A725,UNC,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-M7-A725
+TCGA-M9-A5M8,OICR,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-MA-AA3W,MD Anderson,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-MA-AA3X,MD Anderson,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-MH-A55Z,Baylor,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-MH-A855,Baylor,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-MH-A855
+TCGA-MH-A856,Baylor,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-MI-A75H,Baylor,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-MK-A4N6,Baylor,False,Thyroid_carcinoma,thyroid,thyroid_carcinoma,A,archive,False,
+TCGA-MN-A4N4,Baylor,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-MP-A4SW,Mayo Clinic - Rochester,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-MP-A4SW
+TCGA-MP-A4T6,Mayo Clinic - Rochester,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-MP-A4T7,Mayo Clinic - Rochester,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,test_seen,False,
+TCGA-MP-A5C7,Mayo Clinic - Rochester,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-MT-A67G,University of Minnesota,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,left_out,True,
+TCGA-MU-A51Y,University of Minnesota,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,left_out,True,
+TCGA-MX-A5UG,MSKCC,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-MY-A5BF,Montefiore Medical Center,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,B,test_unseen,True,
+TCGA-NC-A5HD,CHUV,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-NC-A5HF,CHUV,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-NC-A5HR,CHUV,False,Lung_squamous_cell_carcinoma,lung,squamous,A,calibration,False,TCGA-NC-A5HR
+TCGA-NH-A8F7,Candler,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-NH-A8F7
+TCGA-NH-A8F8,Candler,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,test_seen,True,
+TCGA-NJ-A4YF,Rush University,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,calibration,False,TCGA-NJ-A4YF
+TCGA-NJ-A55A,Rush University,False,Lung_adenocarcinoma,lung,adenocarcinoma,A,archive,False,
+TCGA-NK-A5D1,Rush University,False,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-NP-A5B3,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-NP-A5GY,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-NP-A5GY
+TCGA-NP-A5H1,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-NP-A5H5,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-NP-A5H6,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-NP-A5H7,International Genomics Consortium,True,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-O2-A52V,CALGB,True,Lung_squamous_cell_carcinoma,lung,squamous,A,archive,False,
+TCGA-OL-A5D7,University of Chicago,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-OL-A66L,University of Chicago,False,Breast_invasive_carcinoma,breast,,A,calibration,False,TCGA-OL-A66L
+TCGA-P3-A5Q5,Fred Hutchinson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,left_out,True,
+TCGA-P3-A6T0,Fred Hutchinson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,left_out,True,
+TCGA-P3-A6T2,Fred Hutchinson,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,left_out,True,
+TCGA-P4-A5E6,MD Anderson,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-P4-AAVK,MD Anderson,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-P4-AAVO,MD Anderson,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,B,test_unseen,False,
+TCGA-PG-A917,Montefiore Medical Center,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,B,test_unseen,False,
+TCGA-PJ-A5Z8,Gundersen Lutheran,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-Q1-A5R2,University of Oklahoma HSC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-Q1-A5R2
+TCGA-Q1-A6DV,University of Oklahoma HSC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-Q1-A73O,University of Oklahoma HSC,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-Q1-A73O
+TCGA-Q3-A5QY,University of Oklahoma HSC,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-Q9-A6FU,Emory University,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-QG-A5YX,Baylor,False,Colon_adenocarcinoma,colorectum,adenocarcinoma,A,calibration,True,TCGA-QG-A5YX
+TCGA-QH-A65X,Fondazione Besta,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-QH-A65X
+TCGA-QH-A6CU,Fondazione Besta,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-QH-A6X5,Fondazione Besta,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-QK-A6VB,Emory University,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-QK-A6VB
+TCGA-QK-A8ZA,Emory University,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,test_seen,True,
+TCGA-QK-AA3K,Emory University,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-QK-AA3K
+TCGA-QS-A744,Candler,False,Uterine_Corpus_Endometrial_Carcinoma,uterus,,A,archive,False,
+TCGA-QU-A6IP,Harvard,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-QU-A6IP
+TCGA-R5-A7O7,MD Anderson,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,B,test_unseen,False,
+TCGA-R5-A7ZI,MD Anderson,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,B,test_unseen,False,
+TCGA-R6-A6KZ,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R6-A6L4,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R6-A6XG,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R6-A6XQ,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R6-A6Y0,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R6-A8WC,MD Anderson,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-R8-A73M,MD Anderson,False,Brain_Lower_Grade_Glioma,brain,glioma,B,test_unseen,False,
+TCGA-RB-AA9M,Emory University,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-RC-A6M6,University of Utah,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-RC-A7SF,University of Utah,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-RC-A7SF
+TCGA-RD-A8MV,Peter MacCallum Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-RD-A8MV
+TCGA-RD-A8N6,Peter MacCallum Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-RD-A8N9,Peter MacCallum Cancer Center,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-RE-A7BO,Peter MacCallum Cancer Center,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-RP-A690,St. Joseph's Hospital Arizona,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-RY-A83Y,UCSF,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-S3-AA15,Albert Einstein Medical Center,False,Breast_invasive_carcinoma,breast,,A,archive,False,
+TCGA-S4-A8RM,University of Chicago,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-S8-A6BV,ABS - IUPUI,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-S9-A6TX,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-S9-A6TX
+TCGA-S9-A6U9,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-S9-A6UA,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-S9-A6UA
+TCGA-S9-A6WD,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-S9-A6WG,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-S9-A7J0,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-S9-A7QZ,Heidelberg University Hospital,False,Brain_Lower_Grade_Glioma,brain,glioma,A,test_seen,False,
+TCGA-SX-A7SL,Mayo Clinic - Rochester,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-SX-A7SL
+TCGA-SX-A7SN,Mayo Clinic - Rochester,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,test_seen,False,
+TCGA-SX-A7SQ,Mayo Clinic - Rochester,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-SX-A7SU,Mayo Clinic - Rochester,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-T2-A6X2,University of Colorado Denver,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,B,test_unseen,True,
+TCGA-TM-A7C5,University of New South Wales,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-TM-A84I,University of New South Wales,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-TM-A84R,University of New South Wales,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-TM-A84R
+TCGA-TN-A7HJ,Ohio State University,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-TN-A7HJ
+TCGA-TP-A8TV,Maine Medical Center,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-TQ-A7RM,University of Sao Paulo,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-TQ-A7RS,University of Sao Paulo,False,Brain_Lower_Grade_Glioma,brain,glioma,A,calibration,False,TCGA-TQ-A7RS
+TCGA-UB-A7MC,UCSF,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-UB-A7MC
+TCGA-UB-AA0U,UCSF,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-UC-A7PD,University of Washington,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,left_out,True,
+TCGA-UF-A7JH,Barretos Cancer Hospital,False,Head_and_Neck_squamous_cell_carcinoma,head_and_neck,squamous,A,calibration,True,TCGA-UF-A7JH
+TCGA-US-A77E,Garvan Institute of Medical Research,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-US-A77G,Garvan Institute of Medical Research,True,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-US-A77G
+TCGA-UW-A72H,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A72I,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A72J,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A72L,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A72M,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-UW-A72M
+TCGA-UW-A72N,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-UW-A72P,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-UW-A7GG,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A7GJ,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-UW-A7GJ
+TCGA-UW-A7GN,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A7GP,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,calibration,False,TCGA-UW-A7GP
+TCGA-UW-A7GU,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A7GX,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,archive,False,
+TCGA-UW-A7GY,UNC,False,Kidney_Chromophobe,kidney,renal_cell,A,test_seen,False,
+TCGA-UY-A78P,UCSF,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-UZ-A9PN,UCSF,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-UZ-A9PN
+TCGA-UZ-A9PX,UCSF,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-V1-A8WL,UCSF,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-V1-A9O9,UCSF,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-V1-A9O9
+TCGA-V1-A9Z7,UCSF,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-V1-A9Z7
+TCGA-V5-A7RB,Duke,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-V5-A7RE,Duke,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-V5-AASX,Duke,False,Esophageal_carcinoma,oesophagus,,B,test_unseen,False,
+TCGA-VM-A8CA,University of Utah,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-VP-A872,Washington University,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-VP-A872
+TCGA-VQ-A8E0,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-VQ-A8P3,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-VQ-A8PD,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-VQ-A8PD
+TCGA-VQ-A8PS,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-VQ-A8PT,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-VQ-A91A,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,calibration,False,TCGA-VQ-A91A
+TCGA-VQ-A928,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,test_seen,False,
+TCGA-VQ-A94T,Barretos Cancer Hospital,False,Stomach_adenocarcinoma,stomach,adenocarcinoma,A,archive,False,
+TCGA-VR-A8EP,Barretos Cancer Hospital,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-VR-A8EU,Barretos Cancer Hospital,False,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-VR-A8EU
+TCGA-VS-A8EH,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-VS-A8EH
+TCGA-VS-A8QH,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-VS-A957,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-VS-A957
+TCGA-VS-A9UJ,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-VS-A9UJ
+TCGA-VS-A9UM,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-VS-A9UP,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-VS-A9UP
+TCGA-VS-A9UR,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-VS-A9V1,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-VS-AA62,Barretos Cancer Hospital,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-VS-AA62
+TCGA-W3-AA1Q,John Wayne Cancer Center,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-WE-A8JZ,Norfolk and Norwich Hospital,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-WE-A8K5,Norfolk and Norwich Hospital,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,calibration,False,TCGA-WE-A8K5
+TCGA-WE-A8ZR,Norfolk and Norwich Hospital,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-WN-A9G9,University of Kansas,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-WX-AA46,Yale University,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-WY-A85A,Johns Hopkins,False,Brain_Lower_Grade_Glioma,brain,glioma,A,archive,False,
+TCGA-X8-AAAR,St. Joseph's Hospital Arizona,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-XD-AAUG,Providence Portland Medical Center,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-XD-AAUI,Providence Portland Medical Center,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,calibration,False,TCGA-XD-AAUI
+TCGA-XF-A8HB,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-A8HD,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-A8HH,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-XF-A8HH
+TCGA-XF-A9SH,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-A9SK,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-A9SU,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-XF-A9T2,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-A9T8,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-XF-AAMF,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-XF-AAN4,University of Southern California,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-XF-AAN4
+TCGA-XJ-A83F,University of Kansas,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-XJ-A9DX,University of Kansas,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-XJ-A9DX
+TCGA-XK-AAIW,Mayo Clinic - Rochester,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,calibration,True,TCGA-XK-AAIW
+TCGA-XK-AAJP,Mayo Clinic - Rochester,False,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,test_seen,True,
+TCGA-XN-A8T3,University of Sao Paulo,False,Pancreatic_adenocarcinoma,pancreas,adenocarcinoma,A,archive,False,
+TCGA-XP-A8T7,University of Sao Paulo,False,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-XR-A8TC,University of Sao Paulo,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-XV-AAZV,Capital Biosciences,True,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-Y8-A894,Spectrum Health,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-Y8-A8RY,Spectrum Health,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,calibration,False,TCGA-Y8-A8RY
+TCGA-Y8-A8S0,Spectrum Health,False,Kidney_renal_papillary_cell_carcinoma,kidney,renal_cell,A,archive,False,
+TCGA-YC-A9TC,Spectrum Health,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-YD-A9TB,Spectrum Health,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-YG-AA3P,University of Puerto Rico,False,Skin_Cutaneous_Melanoma,skin,melanoma,A,archive,False,
+TCGA-YL-A8HM,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-YL-A8HO,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-YL-A8SP,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-YL-A9WH,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-YL-A9WK,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-YL-A9WX,PROCURE Biobank,True,Prostate_adenocarcinoma,prostate,adenocarcinoma,A,left_out,True,
+TCGA-Z6-A8JD,Cureline,True,Esophageal_carcinoma,oesophagus,,A,archive,False,
+TCGA-Z6-A8JE,Cureline,True,Esophageal_carcinoma,oesophagus,,A,calibration,False,TCGA-Z6-A8JE
+TCGA-ZF-A9R3,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,calibration,False,TCGA-ZF-A9R3
+TCGA-ZF-A9RM,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-ZF-A9RN,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-ZF-AA4N,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,test_seen,False,
+TCGA-ZF-AA52,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-ZF-AA5H,University of Sheffield,False,Bladder_Urothelial_Carcinoma,bladder,urothelial,A,archive,False,
+TCGA-ZJ-A8QR,NIH,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-ZJ-A8QR
+TCGA-ZJ-AAX8,NIH,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-ZJ-AAXA,NIH,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-ZJ-AAXA
+TCGA-ZJ-AAXF,NIH,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,test_seen,True,
+TCGA-ZJ-AAXU,NIH,False,Cervical_squamous_cell_carcinoma_and_endocervical_adenocarcinoma,cervix,squamous,A,calibration,True,TCGA-ZJ-AAXU
+TCGA-ZP-A9CV,Medical College of Wisconsin,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,calibration,False,TCGA-ZP-A9CV
+TCGA-ZP-A9D0,Medical College of Wisconsin,False,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,
+TCGA-ZS-A9CF,Tayside Tissue Bank,True,Liver_hepatocellular_carcinoma,liver,hepatocellular,A,archive,False,

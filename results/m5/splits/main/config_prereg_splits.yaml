@@ -1,0 +1,33 @@
+seeds:
+- 500
+- 501
+- 502
+- 503
+- 504
+- 505
+- 506
+- 507
+- 508
+- 509
+levels:
+- far
+- near
+- very_near
+difficulty: v2.3
+b_patient_share: 0.15
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60
+nomatch_patient_share:
+- 0.2
+- 0.32
+match_shares:
+  archive: 0.6
+  calibration: 0.2
+  test_seen: 0.2
+nomatch_shares:
+  calibration: 0.5
+  test_seen: 0.5
+max_attempts: 200
+max_group_b_attempts: 20
+assert_no_pathorob_patient: true
+group_b_exclude_network_hospitals: true

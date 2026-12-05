@@ -1,0 +1,28 @@
+difficulty: v2.3
+b_patient_share: 0.15
+min_a_patients_per_diagnosis: 10
+min_group_b_nomatch_patients: 60
+nomatch_patient_share:
+- 0.2
+- 0.32
+match_shares:
+  archive: 0.6
+  calibration: 0.2
+  test_seen: 0.2
+nomatch_shares:
+  calibration: 0.5
+  test_seen: 0.5
+group_b_exclude_hospitals:
+- Baylor
+- CALGB
+- CHUV
+- Cleveland Clinic
+- Emory University
+- Mayo Clinic - Rochester
+- NYU
+- Rush University
+- UT Southwestern
+- University of Alabama
+- University of Chicago
+- Washington University
+seen_site_rule: archive_per_split

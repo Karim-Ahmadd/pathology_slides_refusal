@@ -1,0 +1,240 @@
+{
+  "set": "track_t_all",
+  "patients": 1257,
+  "b_patient_share": 0.15,
+  "network_routed_hospitals": [
+    "Baylor",
+    "CALGB",
+    "CHUV",
+    "Cleveland Clinic",
+    "Emory University",
+    "Mayo Clinic - Rochester",
+    "NYU",
+    "Rush University",
+    "UT Southwestern",
+    "University of Alabama",
+    "University of Chicago",
+    "Washington University"
+  ],
+  "eligible_before_network_rule": {
+    "hospitals": 79,
+    "patients": 956
+  },
+  "removed_by_network_rule": {
+    "hospitals": 11,
+    "patients": 141,
+    "names": [
+      "Baylor",
+      "CHUV",
+      "Cleveland Clinic",
+      "Emory University",
+      "Mayo Clinic - Rochester",
+      "NYU",
+      "Rush University",
+      "UT Southwestern",
+      "University of Alabama",
+      "University of Chicago",
+      "Washington University"
+    ]
+  },
+  "eligible_after_network_rule": {
+    "hospitals": 68,
+    "patients": 815
+  },
+  "target_patients": 188.5,
+  "draw": [
+    {
+      "seed": 500,
+      "drawn": true,
+      "group_b_attempt": 6,
+      "failing_levels_per_attempt": [
+        [
+          "near",
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 501,
+      "drawn": true,
+      "group_b_attempt": 5,
+      "failing_levels_per_attempt": [
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "far",
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 502,
+      "drawn": true,
+      "group_b_attempt": 5,
+      "failing_levels_per_attempt": [
+        [
+          "near",
+          "very_near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 503,
+      "drawn": true,
+      "group_b_attempt": 2,
+      "failing_levels_per_attempt": [
+        [
+          "near",
+          "very_near"
+        ],
+        [
+          "near"
+        ]
+      ]
+    },
+    {
+      "seed": 504,
+      "drawn": true,
+      "group_b_attempt": 4,
+      "failing_levels_per_attempt": [
+        [
+          "far",
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "near",
+          "very_near"
+        ],
+        [
+          "far",
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 505,
+      "drawn": true,
+      "group_b_attempt": 3,
+      "failing_levels_per_attempt": [
+        [
+          "very_near"
+        ],
+        [
+          "near",
+          "very_near"
+        ],
+        [
+          "near",
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 506,
+      "drawn": true,
+      "group_b_attempt": 1,
+      "failing_levels_per_attempt": [
+        [
+          "near",
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 507,
+      "drawn": true,
+      "group_b_attempt": 0,
+      "failing_levels_per_attempt": []
+    },
+    {
+      "seed": 508,
+      "drawn": true,
+      "group_b_attempt": 10,
+      "failing_levels_per_attempt": [
+        [
+          "near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "very_near"
+        ],
+        [
+          "near"
+        ],
+        [
+          "very_near"
+        ]
+      ]
+    },
+    {
+      "seed": 509,
+      "drawn": true,
+      "group_b_attempt": 2,
+      "failing_levels_per_attempt": [
+        [
+          "very_near"
+        ],
+        [
+          "very_near"
+        ]
+      ]
+    }
+  ]
+}
