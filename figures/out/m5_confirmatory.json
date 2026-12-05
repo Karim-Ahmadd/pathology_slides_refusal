@@ -1,7 +1,7 @@
 {
   "name": "m5_confirmatory",
   "script": "figures/table_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/decision/comparisons.csv": "2aa397e1a6481eecbf6fba0ac38fdf263f99cce7933f9fb0a7921d6eb0f52c89",

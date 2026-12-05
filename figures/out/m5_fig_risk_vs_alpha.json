@@ -1,7 +1,7 @@
 {
   "name": "m5_fig_risk_vs_alpha",
   "script": "figures/fig_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/seen/conch_v15/split_metrics.csv": "234f56454d5e9d58c77dc9b20e3be86027fd6a0ccd382ba216d217d132f5fe78",

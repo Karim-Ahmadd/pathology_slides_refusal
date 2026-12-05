@@ -1,7 +1,7 @@
 {
   "name": "m5_group_b",
   "script": "figures/table_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
     "results/m5/analysis/split_feasibility.csv": "7a483b112640b89cca82e58608808250ab40129352acd063f8518164b6d40109",

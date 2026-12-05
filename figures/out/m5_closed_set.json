@@ -1,7 +1,7 @@
 {
   "name": "m5_closed_set",
   "script": "figures/table_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
     "configs/m5.yaml": "8dbbbb22a3e07146357b5d4c3c534e05fd56e5482164a0eeb06b711fdf4bb6aa",

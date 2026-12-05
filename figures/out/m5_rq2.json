@@ -1,7 +1,7 @@
 {
   "name": "m5_rq2",
   "script": "figures/table_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/rq2/delta_auroc.csv": "b020f4f72bc001998d8f78b9e076b40ffc830816ec7ccfd1126266eaa53791b5",

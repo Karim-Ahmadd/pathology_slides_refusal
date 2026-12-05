@@ -1,11 +1,19 @@
 {
   "name": "m5_rq1_rule",
   "script": "figures/table_m5.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "3704e32e0b9c7de17f26bf52de7a32b0f05e3392",
   "code_dirty": false,
   "inputs": {
-    "results/m5/eval/main/track_m/seen/summary.csv": "e7dfd8b9b9f2dce2a3db68594b800ee793d9da57de8f0a0da04eb0c40107980d",
-    "results/m5/eval/main/track_t/seen/summary.csv": "8b7e877c50b5f332f46054d39dea96364d864078edd2d19c894fb46fea8362d6"
+    "results/m5/eval/main/track_m/seen/conch_v15/split_metrics.csv": "234f56454d5e9d58c77dc9b20e3be86027fd6a0ccd382ba216d217d132f5fe78",
+    "results/m5/eval/main/track_m/seen/conch_v15/thresholds.csv": "53ff2b34db69f77f6228d8859ca7a36ce23a80787539b6096e9ccecf41a11b79",
+    "results/m5/eval/main/track_m/seen/resnet50/split_metrics.csv": "6f55f6765e1405140d6397170b715ac99013a9f2d6d7e26577b585e2c7588efc",
+    "results/m5/eval/main/track_m/seen/resnet50/thresholds.csv": "d6ac5eb48b44072e84a6c244920d1bd31d33b526d89f0c3d54feb4e65b8533de",
+    "results/m5/eval/main/track_m/seen/uni2_h/split_metrics.csv": "68c170bfb521d573cd048a4b10e3ebc011ae3395f547b968ec276c63c7ad001a",
+    "results/m5/eval/main/track_m/seen/uni2_h/thresholds.csv": "b93928c569dfc75e07b6a62fe585fb892cc94f392494cc59f7462a2ac85e112c",
+    "results/m5/eval/main/track_m/seen/virchow2/split_metrics.csv": "2c5ec175f48de4ccae77e69c53f0eacd4de71b392424d769d09c23b98fc1d1da",
+    "results/m5/eval/main/track_m/seen/virchow2/thresholds.csv": "ea1132d8f2ca2d3fa7097a5433ab22c7dfee65058f0e1b179fcb1cdb89239690",
+    "results/m5/eval/main/track_t/seen/titan/split_metrics.csv": "0df3e3d3c21960e4db9bac7a08a4ac808afc9e69e1ed98f17d29d28e90328b2e",
+    "results/m5/eval/main/track_t/seen/titan/thresholds.csv": "5b0faefc95fd2f81f08dc6b829bbf01682b90b9fd6a13876c2e2b1bcabca0009"
   },
   "outputs": [
     "figures/out/m5_rq1_rule.csv",
