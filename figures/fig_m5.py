@@ -13,16 +13,19 @@ Outputs figures/out/m5_fig_<name>.{pdf,png,json}:
   (e) m5_fig_cross_track     AUROC and certified coverage at α = 10% of the primary score and ctrl_r1r3: PathoROB tile
                              (M2), PathoROB patient mosaic (M2b; ctrl_r1r3 from the vault), M5 Track M, M5 Track T
   (f) m5_fig_rq2_forest      ΔAUROC seen − unseen with hospital-cluster 95% CIs (RQ2), primary score and r₁–r₃
-  (h) m5_fig_closed_set      closed-set top-1 / top-5 macro-F1 next to Lei 2026 (reported values; Alfasly 2025 in the
-                             table only, its metric is not confirmed to be macro-F1)
-  (g) the TITAN layer-consensus extension is not drawn: §17 fixes its blocks but not their pooling, and at L = 6 the
-      ¾-depth index round(3L/4) - 1 is a rounding tie (3 or 4); both wait for the PI.
+  (g) m5_fig_titan_lcs       TITAN layer consensus (v2.20; pre-specified extension, not a confirmation): per level and
+                             site, the mean share of each block's top-5 archive patients with the final vote d̂ (and r₃
+                             for the final block); prevalence-standardised risk–coverage of the primary score,
+                             ctrl_r1r3 and c_r1r3_lcs, seen vs unseen (results/m5/eval/main/track_tl)
+  (h) m5_fig_closed_set      closed-set top-1 / top-5 macro-F1 next to Lei 2026 and Alfasly 2025 (reported values,
+                             different setting)
 
     python figures/fig_m5.py
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -310,6 +313,66 @@ def rq2_forest() -> None:
     plt.close(fig)
 
 
+def titan_lcs() -> None:
+    """(g) v2.20 extension: block agreement with the final vote and the extension's risk–coverage curves."""
+    import matplotlib.pyplot as plt
+    run, _ = cfgs()
+    d = run_dir("main", "tl")
+    if not (d / "decision" / "decisions.csv").is_file():
+        print("m5_fig_titan_lcs skipped: no results/m5/eval/main/track_tl (scripts/run_m5.py --track tl)")
+        return
+    prim = primary("t")["titan"]
+    blocks = list(run["track_tl"]["blocks"])
+    cols = [f"lcs_share_block{b + 1}" for b in blocks] + ["r3"]        # per-query names are 1-based (block<i+1>)
+    ticks = [f"block {b}" for b in blocks] + ["final (r₃)"]
+    colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+    site_col = {"seen": "#0072B2", "unseen": "#D55E00"}
+    fig, axes = plt.subplots(2, len(LEVELS), figsize=(7.0, 4.6), sharey="row")
+    inputs = []
+    for j, lv in enumerate(LEVELS):
+        q = {}
+        for site in SITES:
+            files = sorted((d / site / "titan" / "per_query").glob(f"{lv}_seed*.csv.gz"))
+            inputs += files
+            q[site] = {f.name: pd.read_csv(f, float_precision="round_trip") for f in files}
+        assert q["seen"].keys() == q["unseen"].keys()
+        ax = axes[0, j]
+        x = np.arange(len(cols))
+        for k, site in enumerate(SITES):
+            m = [np.mean([df[c].mean() for df in q[site].values()]) for c in cols]
+            ax.bar(x + (k - 0.5) * 0.4, m, 0.36, color=site_col[site], label=f"{site} sites")
+        ax.set_xticks(x, ticks, fontsize=6)
+        ax.set_ylim(0, 1)
+        ax.set_title(f"TITAN, {lv}", fontsize=8)
+        if j == 0:
+            ax.set_ylabel("Share of block's top-5\nwith the final vote d̂", fontsize=7)
+        ax = axes[1, j]
+        for c, sc in zip(colours, [prim, "ctrl_r1r3", "c_r1r3_lcs"]):
+            for site, ls in (("seen", "-"), ("unseen", "--")):
+                if site == "unseen":
+                    ys = [curve_weighted(z, sc, prevalence_weights(z, q["seen"][n].is_nomatch.mean()))
+                          for n, z in q[site].items()]
+                else:
+                    ys = [curve(z, sc) for z in q[site].values()]
+                lab = (NAMES[sc] + (" (primary)" if sc == prim else "")) if site == "seen" else None
+                ax.plot(GRID, np.mean(ys, axis=0), ls=ls, color=c, lw=1.0, label=lab)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("Coverage")
+        if j == 0:
+            ax.set_ylabel("Selective risk (standardised)", fontsize=7)
+    axes[0, 0].legend(fontsize=6, loc="upper left")
+    axes[1, 0].legend(fontsize=6, loc="upper left")
+    collect = ROOT / "results" / "m5" / "analysis" / "collect.json"
+    n_blocks = json.loads(collect.read_text(encoding="utf-8"))["track_t"]["n_blocks"]
+    fig.suptitle(f"{LABEL}: TITAN layer consensus, pre-specified extension, not a confirmation\n(blocks 0-based of "
+                 f"L = {n_blocks}; bottom: solid = seen, dashed = unseen sites, unseen standardised to the seen "
+                 "no-match share)", fontsize=7)
+    fig.tight_layout()
+    save_figure(fig, "m5_fig_titan_lcs", __file__, inputs + [RUN_CFG, collect])
+    plt.close(fig)
+
+
 def closed_set() -> None:
     import matplotlib.pyplot as plt
     run, pre = cfgs()
@@ -333,7 +396,9 @@ def closed_set() -> None:
         if isinstance(v, float):
             ax.axhline(v, color="black", ls=next(ls_cycle), lw=0.8,
                        label=f"Lei 2026 {k} (reported value, different setting)")
-    # Alfasly 2025 is not drawn: its metric is not confirmed to be macro-F1 (listed in the m5_closed_set table only)
+    a = run["closed_set_reference"]["alfasly_2025"]
+    ax.axhline(a["value_fraction"], color="grey", ls=next(ls_cycle), lw=0.8,
+               label=f"Alfasly 2025 {a['method']} (reported value, {a['setting'].split(',')[0]}; different setting)")
     ax.set_xticks(x, [ENC[e] for _, e in encs], fontsize=7)
     ax.set_ylabel("Macro-F1 (seen-site test, no refusal)")
     ax.set_ylim(0, 1)
@@ -356,6 +421,7 @@ def main() -> int:
     coverage()
     cross_track()
     rq2_forest()
+    titan_lcs()
     closed_set()
     print("M5 figures")
     return 0

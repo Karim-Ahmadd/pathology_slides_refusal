@@ -25,6 +25,11 @@ Outputs figures/out/m5_<name>.{csv,md,tex,json}:
   m5_sensitivity       main set vs the sensitivity sets (all Track M patients; all Track T patients; Track T release
                        features only); each set has its own splits (same generator and seeds)
   m5_left_out          v2.19 left-out patients per level: share of the Group A no-match patients, diagnoses, hospitals
+  m5_left_out_rq2      v2.20 supplement: RQ2 ΔAUROC raw vs diagnosis-standardised, unseen risk raw vs prevalence-
+                       standardised, with the verdicts (scripts/m5_left_out_sensitivity.py)
+  m5_left_out_rq1      v2.20 supplement: RQ1 rule part with the seen-site risk standardised to the pre-rule no-match share
+  m5_titan_lcs         v2.20 TITAN layer-consensus extension (pre-specified, not a confirmation): c_r1r3_lcs vs the
+                       TITAN primary score, the confirmatory statistics, per level × site
   m5_compute           compute record (instances, GPU, hours, cost)
 
     python figures/table_m5.py
@@ -56,7 +61,9 @@ TRACKS = {"m": "Track M (mosaics)", "t": "Track T (TITAN)"}
 LABEL = "M5 (TCGA whole slides, independent patients)"
 NAMES = {**SCORE_NAMES, "tc": "TC", "ctrl_r1r3": "ctrl r₁+r₃", "c_r1r3_lcs": "r₁+r₃+LCS", "cmc": "CMC (multi-model)"}
 ENC = {**ENCODER_NAMES, "titan": "TITAN"}
-FAMILY = {"confirmatory": "confirmatory", "b_cmc_vs_primary": "CMC vs primary", "c_cmc_vs_lcs": "CMC vs r₁+r₃+LCS"}
+FAMILY = {"confirmatory": "confirmatory", "b_cmc_vs_primary": "CMC vs primary", "c_cmc_vs_lcs": "CMC vs r₁+r₃+LCS",
+          "titan_lcs_extension": "TITAN layer consensus (pre-specified extension, not a confirmation)"}
+EXTENSION = {"tl": "Track T (TITAN), layer-consensus extension"}       # v2.20, results/m5/eval/main/track_tl
 YN = {True: "yes", False: "no"}
 
 
@@ -339,9 +346,14 @@ def rq2_risk() -> tuple[pd.DataFrame, list[Path]]:
 
 
 # --- confirmatory ----------------------------------------------------------------------------------------------------
-def decision_files(set_name: str = "main") -> dict[str, dict[str, Path]]:
+def decision_files(set_name: str = "main", extension: bool = False) -> dict[str, dict[str, Path]]:
+    tracks = list(TRACKS) + (list(EXTENSION) if extension and set_name == "main" else [])
     return {t: {k: run_dir(set_name, t) / "decision" / f"{k}.csv" for k in ("scores", "comparisons", "decisions")}
-            for t in TRACKS}
+            for t in tracks}
+
+
+def track_label(t: str) -> str:
+    return TRACKS.get(t) or EXTENSION[t]
 
 
 def _p(p: float, holm: float, n: int) -> str:
@@ -368,13 +380,14 @@ def scores_table() -> tuple[pd.DataFrame, list[Path]]:
 
 def comparisons(role: str) -> tuple[pd.DataFrame, list[Path]]:
     rows, inputs = [], []
-    for t, fs in decision_files().items():
-        inputs.append(fs["comparisons"])
+    for t, fs in decision_files(extension=True).items():
         c = pd.read_csv(fs["comparisons"])
         c = c[c.role == role]
+        if len(c):
+            inputs.append(fs["comparisons"])
         sizes = c.groupby(["family", "encoder", "site", "level"]).candidate.transform("size")
         for r, n in zip(c.itertuples(), sizes):
-            rows.append({"Track": TRACKS[t], "Family": FAMILY[r.family], "Encoder": ENC[r.encoder], "Level": r.level,
+            rows.append({"Track": track_label(t), "Family": FAMILY[r.family], "Encoder": ENC[r.encoder], "Level": r.level,
                          "Site": r.site, "Candidate − reference": f"{NAMES[r.candidate]} − {NAMES[r.reference]}",
                          "ΔAURC [CI]": fmt_ci(r.delta_aurc, r.ci_low, r.ci_high),
                          "Seeds lower": f"{r.seeds_candidate_lower}/{r.n_seeds}",
@@ -388,12 +401,12 @@ def comparisons(role: str) -> tuple[pd.DataFrame, list[Path]]:
 
 def decisions(set_name: str = "main") -> tuple[pd.DataFrame, list[Path]]:
     rows, inputs = [], []
-    for t, fs in decision_files(set_name).items():
+    for t, fs in decision_files(set_name, extension=True).items():
         if not fs["decisions"].is_file():
             continue
         inputs.append(fs["decisions"])
         for r in pd.read_csv(fs["decisions"]).itertuples():
-            rows.append({"Set": SETS[set_name], "Track": TRACKS[t], "Family": FAMILY[r.family],
+            rows.append({"Set": SETS[set_name], "Track": track_label(t), "Family": FAMILY[r.family],
                          "Encoder": ENC[r.encoder], "Level": r.level,
                          "Candidate vs reference": f"{NAMES[r.candidate]} vs {NAMES[r.reference]}",
                          "Better at seen sites": YN[bool(r.better_seen)],
@@ -422,8 +435,8 @@ def closed_set() -> tuple[pd.DataFrame, list[Path]]:
             rows.append({"Method": f"Lei 2026 (reported): {k}", "Top-1 macro-F1": f"{v:.3f}", "Top-5 macro-F1": "",
                          "Setting": f"reported value, different setting ({ref['lei_2026']['n_diagnoses']} diagnoses)"})
     a = run["closed_set_reference"]["alfasly_2025"]
-    rows.append({"Method": f"Alfasly 2025 (reported): {a['method']}", "Top-1 macro-F1": "", "Top-5 macro-F1": "",
-                 "Setting": f"{a['value']} ({a['metric']}); reported value, different setting"})
+    rows.append({"Method": f"Alfasly 2025 (reported): {a['method']}", "Top-1 macro-F1": f"{a['value_fraction']:.2f}",
+                 "Top-5 macro-F1": "", "Setting": f"reported value, {a['setting']} (different setting)"})
     return pd.DataFrame(rows), inputs + [PREREG, RUN_CFG]
 
 
@@ -479,6 +492,47 @@ def sensitivity() -> tuple[pd.DataFrame, list[Path]]:
                                  "Confirmatory better, main": cm, "Confirmatory better, sensitivity": cs,
                                  "Conclusion changes": YN[bool(dm[0] != ds[0] or cm != cs)]})
     return pd.DataFrame(rows), list(dict.fromkeys(inputs))
+
+
+LOS = EVAL / "main" / "left_out_sensitivity"          # scripts/m5_left_out_sensitivity.py (v2.20)
+
+
+def left_out_rq2() -> tuple[pd.DataFrame, list[Path]]:
+    """v2.20 supplement, RQ2: the primary analysis next to the study's standardised versions (r₁-r₃)."""
+    f = LOS / "stage2.csv"
+    s = pd.read_csv(f)
+    rows = []
+    for r in s.itertuples():
+        prim = primary(r.track)[r.encoder] == r.score
+        part = "ΔAUROC" if r.part == "auroc" else f"unseen risk, RC α={r.alpha:g}"
+
+        def v(x):
+            return "few seeds" if x is None or (isinstance(x, float) and np.isnan(x)) else YN[bool(x)]
+        rows.append({"Track": TRACKS[r.track], "Encoder": ENC[r.encoder], "Level": r.level,
+                     "Score": NAMES[r.score] + (" (primary)" if prim else ""), "Quantity": part,
+                     "Primary analysis [hospital-cluster CI]": fmt_ci(r.raw, r.raw_ci_low, r.raw_ci_high),
+                     "[patient CI]": ("–" if pd.isna(r.raw_patient_ci_low) else
+                                      f"[{r.raw_patient_ci_low:.3f}, {r.raw_patient_ci_high:.3f}]"),
+                     "Standardised [patient CI]": fmt_ci(r.standardised, r.std_ci_low, r.std_ci_high),
+                     "Degradation: cluster / patient / standardised": " / ".join(
+                         v(x) for x in (r.verdict_raw, r.verdict_raw_patient, r.verdict_standardised)),
+                     "Changes vs primary": "–" if pd.isna(r.verdict_raw) else
+                     YN[bool(r.verdict_raw != r.verdict_standardised)],
+                     "Changes vs patient CI": "–" if pd.isna(r.verdict_raw) else
+                     YN[bool(r.verdict_raw_patient != r.verdict_standardised)]})
+    return pd.DataFrame(rows), [f]
+
+
+def left_out_rq1() -> tuple[pd.DataFrame, list[Path]]:
+    f = LOS / "stage1_rq1_rule.csv"
+    s = pd.read_csv(f)
+    rows = [{"Track": TRACKS[r.track], "Encoder": ENC[r.encoder], "Level": r.level, "Score": NAMES[r.score],
+             "α": f"{r.alpha:g}", "RC seeds": r.rc_seeds,
+             "RC risk > α (raw / std.)": f"{r.rc_risk_gt_alpha} / {r.rc_risk_std_gt_alpha}", "HS seeds": r.hs_seeds,
+             "HS risk > α (raw / std.)": f"{r.hs_risk_gt_alpha} / {r.hs_risk_std_gt_alpha}",
+             "Rule met, raw": r.verdict_raw, "Rule met, standardised": r.verdict_standardised,
+             "Changes": YN[r.verdict_raw != r.verdict_standardised]} for r in s.itertuples()]
+    return pd.DataFrame(rows), [f]
 
 
 def compute() -> tuple[pd.DataFrame, list[Path]]:
@@ -574,7 +628,28 @@ def main() -> int:
                "primary score; CMC vs c_r1r3_lcs. CMC is multi-model (four encoders per query).")
     t, i = decisions()
     save_table(t, "m5_decisions", __file__, i, note + "Decision rule (§15c with C1): better = better at seen AND unseen "
-               "sites.")
+               "sites. The TITAN layer-consensus rows are a pre-specified extension, not a confirmation (v2.20).")
+    t, i = comparisons("extension")
+    tl = run["track_tl"]
+    save_table(t, "m5_titan_lcs", __file__, i + [RUN_CFG], cap + " TITAN layer consensus (methodology §17 v2.20): "
+               "pre-specified extension, not a confirmation. c_r1r3_lcs with TITAN blocks "
+               + ", ".join(str(b) for b in tl["blocks"]) + " (0-based) of its slide encoder, each through the final "
+               "norm, then concat(CLS, mean of the tissue tokens), vs TITAN's primary score; same statistics as the "
+               "confirmatory family (a single comparison, no Holm partner).")
+    t, i = left_out_rq2()
+    save_table(t, "m5_left_out_rq2", __file__, i, note + "Supplement (v2.20), left-out patients: RQ2 primary analysis "
+               "(hospital-cluster CI) next to the study's standardised versions: ΔAUROC with the unseen queries "
+               "reweighted to the seen-site diagnosis mix (v2.5) and the unseen risk at the frozen risk-controlled "
+               "thresholds standardised to the seen-site no-match share (rq2_stage2). Both standardised CIs are patient "
+               "bootstraps, so they are compared with the unweighted patient-bootstrap CI too ('changes vs patient CI' "
+               "= due to the standardisation; 'changes vs primary' may also reflect the narrower bootstrap). Risk "
+               f"cells with < {run['rq2_min_seeds']} certified seeds are 'few seeds' and omitted from the verdicts.")
+    t, i = left_out_rq1()
+    save_table(t, "m5_left_out_rq1", __file__, i, note + "Supplement (v2.20), left-out patients: RQ1 rule part (§13 v2.4, "
+               "counting and verdict of figures/table_rq1.py) with each certified seed's seen-site test risk raw and "
+               "prevalence-standardised (same FPIR, match answer rate and wrong-vote rate) to the no-match share the "
+               "seen-site test would have had without the v2.19 rule (left-out no-match patients shared between "
+               "calibration and test with the design's no-match shares).")
     t, i = closed_set()
     save_table(t, "m5_closed_set", __file__, i, note + "Closed-set sanity check (§17, rough): top-1 / top-5 macro-F1 "
                "without refusal on match queries; reported values of other studies are from a different setting.")

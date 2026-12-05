@@ -277,7 +277,7 @@ def main() -> int:
                 inputs.append(sp)
                 for r in pd.read_csv(sp).to_dict("records"):
                     out[f"m5.splits.{set_name}.{r['split']}"] = _vals(r, {"split", "group_b", "held_out"})
-            for tr in m5t.TRACKS:
+            for tr in list(m5t.TRACKS) + (list(m5t.EXTENSION) if set_name == "main" else []):   # tl: v2.20
                 d = m5t.run_dir(set_name, tr)
                 for kind in ("scores", "comparisons", "decisions"):
                     f = d / "decision" / f"{kind}.csv"
@@ -306,6 +306,16 @@ def main() -> int:
         for r in a.to_dict("records"):
             out[f"m5.titan_agreement.{r['Feature source']}"] = r
         out["m5.titan_agreement.below_threshold_slides"] = int(len(low))
+        los = m5t.LOS / "summary.json"                            # v2.20 left-out sensitivity (supplement)
+        if los.is_file():
+            inputs.append(los)
+            j = json.loads(los.read_text(encoding="utf-8"))
+            out["m5.left_out_sensitivity"] = {
+                "rq1_rule_met_raw": j["rq1_rule_met_raw"], "rq1_rule_met_standardised": j["rq1_rule_met_standardised"],
+                "rq1_rule_verdict_changes": len(j["rq1_rule_verdict_changes"]),
+                "rq2_verdict_changes": len(j["stage2_verdict_changes"]),
+                "nomatch_share_seen_mean": j["nomatch_share_seen_mean"],
+                "nomatch_share_pre_rule_mean": j["nomatch_share_pre_rule_mean"]}
         cr = m5t.M5 / "compute" / "compute_record.json"
         inputs.append(cr)
         out["m5.compute.totals"] = json.loads(cr.read_text(encoding="utf-8"))["totals"]
