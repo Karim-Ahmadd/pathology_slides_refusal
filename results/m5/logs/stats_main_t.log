@@ -1,0 +1,77 @@
+  bootstrap titan far_seed500
+  bootstrap titan far_seed501
+  bootstrap titan far_seed502
+  bootstrap titan far_seed503
+  bootstrap titan far_seed504
+  bootstrap titan far_seed505
+  bootstrap titan far_seed506
+  bootstrap titan far_seed507
+  bootstrap titan far_seed508
+  bootstrap titan far_seed509
+  bootstrap titan near_seed500
+  bootstrap titan near_seed501
+  bootstrap titan near_seed502
+  bootstrap titan near_seed503
+  bootstrap titan near_seed504
+  bootstrap titan near_seed505
+  bootstrap titan near_seed506
+  bootstrap titan near_seed507
+  bootstrap titan near_seed508
+  bootstrap titan near_seed509
+  bootstrap titan very_near_seed500
+  bootstrap titan very_near_seed501
+  bootstrap titan very_near_seed502
+  bootstrap titan very_near_seed503
+  bootstrap titan very_near_seed504
+  bootstrap titan very_near_seed505
+  bootstrap titan very_near_seed506
+  bootstrap titan very_near_seed507
+  bootstrap titan very_near_seed508
+  bootstrap titan very_near_seed509
+wrote results/m5/eval/main/track_t/seen/summary.md (525 rows; 0 plausibility flags)
+  bootstrap titan far_seed500
+  bootstrap titan far_seed501
+  bootstrap titan far_seed502
+  bootstrap titan far_seed503
+  bootstrap titan far_seed504
+  bootstrap titan far_seed505
+  bootstrap titan far_seed506
+  bootstrap titan far_seed507
+  bootstrap titan far_seed508
+  bootstrap titan far_seed509
+  bootstrap titan near_seed500
+  bootstrap titan near_seed501
+  bootstrap titan near_seed502
+  bootstrap titan near_seed503
+  bootstrap titan near_seed504
+  bootstrap titan near_seed505
+  bootstrap titan near_seed506
+  bootstrap titan near_seed507
+  bootstrap titan near_seed508
+  bootstrap titan near_seed509
+  bootstrap titan very_near_seed500
+  bootstrap titan very_near_seed501
+  bootstrap titan very_near_seed502
+  bootstrap titan very_near_seed503
+  bootstrap titan very_near_seed504
+  bootstrap titan very_near_seed505
+  bootstrap titan very_near_seed506
+  bootstrap titan very_near_seed507
+  bootstrap titan very_near_seed508
+  bootstrap titan very_near_seed509
+wrote results/m5/eval/main/track_t/unseen/summary.md (525 rows; 1 plausibility flags)
+  m5 titan far: 1000 replicates
+  m5 titan near: 1000 replicates
+  m5 titan very_near: 1000 replicates
+wrote results/m5/eval/main/track_t/rq2
+  titan far: 1000 replicates
+  titan near: 1000 replicates
+  titan very_near: 1000 replicates
+wrote results/m5/eval/main/track_t/rq2_posthoc
+titan seen far
+titan seen near
+titan seen very_near
+titan unseen far
+titan unseen near
+titan unseen very_near
+confirmatory: 0 of 3 encoder × level × candidate cells 'better'

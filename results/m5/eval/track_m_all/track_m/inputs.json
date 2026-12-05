@@ -1,0 +1,49 @@
+{
+  "encoders": {
+    "conch_v15": {
+      "encoder": "conch_v15",
+      "tiles": 61187,
+      "seconds_study_embedding": 43.7,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "seconds_block8": 40.6,
+      "seconds_block12": 39.3,
+      "seconds_block18": 39.5,
+      "seconds_scoring_all_splits": 4.9
+    },
+    "resnet50": {
+      "encoder": "resnet50",
+      "tiles": 61187,
+      "seconds_study_embedding": 49.4,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "seconds_layer1": 16.7,
+      "seconds_layer2": 19.7,
+      "seconds_layer4": 38.9,
+      "seconds_scoring_all_splits": 5.0
+    },
+    "uni2_h": {
+      "encoder": "uni2_h",
+      "tiles": 61187,
+      "seconds_study_embedding": 62.2,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "seconds_block8": 50.7,
+      "seconds_block12": 50.6,
+      "seconds_block18": 50.8,
+      "seconds_scoring_all_splits": 4.9
+    },
+    "virchow2": {
+      "encoder": "virchow2",
+      "tiles": 61187,
+      "seconds_study_embedding": 84.8,
+      "max_abs_check_vs_patient_similarity": 0.0,
+      "seconds_block11": 44.5,
+      "seconds_block16": 44.3,
+      "seconds_block24": 44.5,
+      "seconds_scoring_all_splits": 4.9
+    }
+  },
+  "set": "track_m_all",
+  "patients": 1245,
+  "splits": 30,
+  "commit": "a7abf61a4d317580682b7c0eff3cc650a5b953a4",
+  "seconds_total": 756.4
+}

@@ -1,0 +1,39 @@
+unit: patient
+k: 5
+scores:
+- r1
+- r2
+- r3
+- tc
+- ctrl_r1r3
+- c_r1r3_lcs
+- cmc
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules: []
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+bootstrap:
+  n_boot: 1000
+  seed: 2026
+rq2:
+  scores:
+  - r1
+  - r2
+  - r3
+  out_dir: results/m5/eval/track_m_all/track_m/rq2
+  comparisons:
+    m5:
+      seen: results/m5/eval/track_m_all/track_m/seen
+      unseen: results/m5/eval/track_m_all/track_m/unseen

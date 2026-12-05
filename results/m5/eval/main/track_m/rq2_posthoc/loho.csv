@@ -1,0 +1,2269 @@
+encoder,level,score,left_out_hospital,splits_with_hospital,delta_auroc
+conch_v15,far,r1,Albert Einstein Medical Center,1,0.0206867
+conch_v15,far,r2,Albert Einstein Medical Center,1,0.0697824
+conch_v15,far,r3,Albert Einstein Medical Center,1,0.0524106
+conch_v15,far,r1,Alberta Health Services,2,0.0217899
+conch_v15,far,r2,Alberta Health Services,2,0.0713137
+conch_v15,far,r3,Alberta Health Services,2,0.0541673
+conch_v15,far,r1,Barretos Cancer Hospital,1,0.0201212
+conch_v15,far,r2,Barretos Cancer Hospital,1,0.0670389
+conch_v15,far,r3,Barretos Cancer Hospital,1,0.0504677
+conch_v15,far,r1,CHI-Penrose Colorado,1,0.0208695
+conch_v15,far,r2,CHI-Penrose Colorado,1,0.0702038
+conch_v15,far,r3,CHI-Penrose Colorado,1,0.0531607
+conch_v15,far,r1,Candler,1,0.0210677
+conch_v15,far,r2,Candler,1,0.0694196
+conch_v15,far,r3,Candler,1,0.0527787
+conch_v15,far,r1,Case Western,1,0.0242062
+conch_v15,far,r2,Case Western,1,0.0732025
+conch_v15,far,r3,Case Western,1,0.0550145
+conch_v15,far,r1,Cedars Sinai,3,0.0192809
+conch_v15,far,r2,Cedars Sinai,3,0.0689425
+conch_v15,far,r3,Cedars Sinai,3,0.0507533
+conch_v15,far,r1,Christiana Healthcare,5,0.0243309
+conch_v15,far,r2,Christiana Healthcare,5,0.063939
+conch_v15,far,r3,Christiana Healthcare,5,0.0514153
+conch_v15,far,r1,Columbia University,2,0.0207343
+conch_v15,far,r2,Columbia University,2,0.0698226
+conch_v15,far,r3,Columbia University,2,0.0531954
+conch_v15,far,r1,Duke,5,0.0198581
+conch_v15,far,r2,Duke,5,0.0715369
+conch_v15,far,r3,Duke,5,0.0590648
+conch_v15,far,r1,Erasmus MC,2,0.0206595
+conch_v15,far,r2,Erasmus MC,2,0.0674168
+conch_v15,far,r3,Erasmus MC,2,0.0508071
+conch_v15,far,r1,Essen,2,0.0209987
+conch_v15,far,r2,Essen,2,0.0701378
+conch_v15,far,r3,Essen,2,0.0542945
+conch_v15,far,r1,Fondazione Besta,1,0.0215922
+conch_v15,far,r2,Fondazione Besta,1,0.0679316
+conch_v15,far,r3,Fondazione Besta,1,0.0528027
+conch_v15,far,r1,Fox Chase Cancer Center,4,0.0194288
+conch_v15,far,r2,Fox Chase Cancer Center,4,0.0642886
+conch_v15,far,r3,Fox Chase Cancer Center,4,0.0466948
+conch_v15,far,r1,Fred Hutchinson,2,0.0206978
+conch_v15,far,r2,Fred Hutchinson,2,0.07025
+conch_v15,far,r3,Fred Hutchinson,2,0.0534659
+conch_v15,far,r1,Greater Poland Cancer Center,2,0.0188511
+conch_v15,far,r2,Greater Poland Cancer Center,2,0.0671285
+conch_v15,far,r3,Greater Poland Cancer Center,2,0.0507694
+conch_v15,far,r1,Greenville Health System,1,0.0207631
+conch_v15,far,r2,Greenville Health System,1,0.0699103
+conch_v15,far,r3,Greenville Health System,1,0.0531127
+conch_v15,far,r1,Gundersen Lutheran,1,0.0208026
+conch_v15,far,r2,Gundersen Lutheran,1,0.0697695
+conch_v15,far,r3,Gundersen Lutheran,1,0.0534565
+conch_v15,far,r1,Hartford Hospital,3,0.0205365
+conch_v15,far,r2,Hartford Hospital,3,0.0706553
+conch_v15,far,r3,Hartford Hospital,3,0.0542525
+conch_v15,far,r1,Harvard,2,0.0207799
+conch_v15,far,r2,Harvard,2,0.0703528
+conch_v15,far,r3,Harvard,2,0.0520115
+conch_v15,far,r1,Heidelberg University Hospital,4,0.0232131
+conch_v15,far,r2,Heidelberg University Hospital,4,0.0677426
+conch_v15,far,r3,Heidelberg University Hospital,4,0.0556238
+conch_v15,far,r1,John Wayne Cancer Center,2,0.0203706
+conch_v15,far,r2,John Wayne Cancer Center,2,0.0699245
+conch_v15,far,r3,John Wayne Cancer Center,2,0.0537064
+conch_v15,far,r1,Johns Hopkins,2,0.0194871
+conch_v15,far,r2,Johns Hopkins,2,0.072258
+conch_v15,far,r3,Johns Hopkins,2,0.0541751
+conch_v15,far,r1,MD Anderson,5,0.0117036
+conch_v15,far,r2,MD Anderson,5,0.068925
+conch_v15,far,r3,MD Anderson,5,0.038022
+conch_v15,far,r1,MSKCC,1,0.0201075
+conch_v15,far,r2,MSKCC,1,0.0742017
+conch_v15,far,r3,MSKCC,1,0.0588082
+conch_v15,far,r1,Mary Bird Perkins Cancer Center,5,0.0213069
+conch_v15,far,r2,Mary Bird Perkins Cancer Center,5,0.0710206
+conch_v15,far,r3,Mary Bird Perkins Cancer Center,5,0.0532662
+conch_v15,far,r1,Medical College of Georgia,1,0.0205559
+conch_v15,far,r2,Medical College of Georgia,1,0.0694268
+conch_v15,far,r3,Medical College of Georgia,1,0.0527203
+conch_v15,far,r1,Medical College of Wisconsin,1,0.0199328
+conch_v15,far,r2,Medical College of Wisconsin,1,0.067474
+conch_v15,far,r3,Medical College of Wisconsin,1,0.0503167
+conch_v15,far,r1,Moffitt Cancer Center,2,0.0208414
+conch_v15,far,r2,Moffitt Cancer Center,2,0.0712121
+conch_v15,far,r3,Moffitt Cancer Center,2,0.0523833
+conch_v15,far,r1,Montefiore Medical Center,5,0.0216496
+conch_v15,far,r2,Montefiore Medical Center,5,0.0687306
+conch_v15,far,r3,Montefiore Medical Center,5,0.0527296
+conch_v15,far,r1,NIH,5,0.0176193
+conch_v15,far,r2,NIH,5,0.0570222
+conch_v15,far,r3,NIH,5,0.0408482
+conch_v15,far,r1,National Cancer Center Korea,1,0.0206022
+conch_v15,far,r2,National Cancer Center Korea,1,0.069034
+conch_v15,far,r3,National Cancer Center Korea,1,0.0520772
+conch_v15,far,r1,Norfolk and Norwich Hospital,1,0.0208112
+conch_v15,far,r2,Norfolk and Norwich Hospital,1,0.069891
+conch_v15,far,r3,Norfolk and Norwich Hospital,1,0.0529332
+conch_v15,far,r1,Ohio State University,4,0.0205373
+conch_v15,far,r2,Ohio State University,4,0.0713997
+conch_v15,far,r3,Ohio State University,4,0.0546028
+conch_v15,far,r1,Peter MacCallum Cancer Center,1,0.0204647
+conch_v15,far,r2,Peter MacCallum Cancer Center,1,0.0691553
+conch_v15,far,r3,Peter MacCallum Cancer Center,1,0.0520976
+conch_v15,far,r1,Prince Charles Hospital,6,0.0179992
+conch_v15,far,r2,Prince Charles Hospital,6,0.063631
+conch_v15,far,r3,Prince Charles Hospital,6,0.0532071
+conch_v15,far,r1,Providence Portland Medical Center,2,0.0204234
+conch_v15,far,r2,Providence Portland Medical Center,2,0.0691983
+conch_v15,far,r3,Providence Portland Medical Center,2,0.0526208
+conch_v15,far,r1,Roswell Park,3,0.0188676
+conch_v15,far,r2,Roswell Park,3,0.0743392
+conch_v15,far,r3,Roswell Park,3,0.0551251
+conch_v15,far,r1,Spectrum Health,2,0.0190589
+conch_v15,far,r2,Spectrum Health,2,0.0708059
+conch_v15,far,r3,Spectrum Health,2,0.0502636
+conch_v15,far,r1,St. Joseph's Hospital Arizona,4,0.0189528
+conch_v15,far,r2,St. Joseph's Hospital Arizona,4,0.0687435
+conch_v15,far,r3,St. Joseph's Hospital Arizona,4,0.0532618
+conch_v15,far,r1,St. Joseph's Medical Center (MD),3,0.0210645
+conch_v15,far,r2,St. Joseph's Medical Center (MD),3,0.0692004
+conch_v15,far,r3,St. Joseph's Medical Center (MD),3,0.0549653
+conch_v15,far,r1,Technical University of Munich,2,0.0206901
+conch_v15,far,r2,Technical University of Munich,2,0.0693848
+conch_v15,far,r3,Technical University of Munich,2,0.0533124
+conch_v15,far,r1,Thomas Jefferson University,3,0.0216239
+conch_v15,far,r2,Thomas Jefferson University,3,0.0691795
+conch_v15,far,r3,Thomas Jefferson University,3,0.0543436
+conch_v15,far,r1,UCSF,5,0.0262343
+conch_v15,far,r2,UCSF,5,0.0770415
+conch_v15,far,r3,UCSF,5,0.0596896
+conch_v15,far,r1,UNC,4,0.0177329
+conch_v15,far,r2,UNC,4,0.0572965
+conch_v15,far,r3,UNC,4,0.0465421
+conch_v15,far,r1,University Health Network,3,0.021898
+conch_v15,far,r2,University Health Network,3,0.0749191
+conch_v15,far,r3,University Health Network,3,0.0574578
+conch_v15,far,r1,University Hospital Erlangen,2,0.0218445
+conch_v15,far,r2,University Hospital Erlangen,2,0.0689382
+conch_v15,far,r3,University Hospital Erlangen,2,0.052032
+conch_v15,far,r1,University of Colorado Denver,3,0.0209968
+conch_v15,far,r2,University of Colorado Denver,3,0.0693217
+conch_v15,far,r3,University of Colorado Denver,3,0.0531745
+conch_v15,far,r1,University of Florida,2,0.0209952
+conch_v15,far,r2,University of Florida,2,0.0686914
+conch_v15,far,r3,University of Florida,2,0.0533481
+conch_v15,far,r1,University of Kansas,3,0.021171
+conch_v15,far,r2,University of Kansas,3,0.0737916
+conch_v15,far,r3,University of Kansas,3,0.0546583
+conch_v15,far,r1,University of Miami,2,0.0213485
+conch_v15,far,r2,University of Miami,2,0.0701405
+conch_v15,far,r3,University of Miami,2,0.0536001
+conch_v15,far,r1,University of Michigan,1,0.0209268
+conch_v15,far,r2,University of Michigan,1,0.0665988
+conch_v15,far,r3,University of Michigan,1,0.0510788
+conch_v15,far,r1,University of New South Wales,3,0.0213472
+conch_v15,far,r2,University of New South Wales,3,0.0695145
+conch_v15,far,r3,University of New South Wales,3,0.053717
+conch_v15,far,r1,University of Oklahoma HSC,2,0.0211287
+conch_v15,far,r2,University of Oklahoma HSC,2,0.0690142
+conch_v15,far,r3,University of Oklahoma HSC,2,0.0528271
+conch_v15,far,r1,University of Pittsburgh,1,0.0216944
+conch_v15,far,r2,University of Pittsburgh,1,0.0744477
+conch_v15,far,r3,University of Pittsburgh,1,0.0543506
+conch_v15,far,r1,University of Puerto Rico,2,0.0206927
+conch_v15,far,r2,University of Puerto Rico,2,0.0699438
+conch_v15,far,r3,University of Puerto Rico,2,0.0531716
+conch_v15,far,r1,University of Sao Paulo,3,0.0217184
+conch_v15,far,r2,University of Sao Paulo,3,0.0687948
+conch_v15,far,r3,University of Sao Paulo,3,0.053904
+conch_v15,far,r1,University of Sheffield,1,0.0200468
+conch_v15,far,r2,University of Sheffield,1,0.0724988
+conch_v15,far,r3,University of Sheffield,1,0.0525734
+conch_v15,far,r1,University of Southern California,1,0.0215566
+conch_v15,far,r2,University of Southern California,1,0.0686812
+conch_v15,far,r3,University of Southern California,1,0.0534958
+conch_v15,far,r1,University of Sydney,1,0.0218338
+conch_v15,far,r2,University of Sydney,1,0.0708081
+conch_v15,far,r3,University of Sydney,1,0.0556689
+conch_v15,far,r1,University of Utah,2,0.0209931
+conch_v15,far,r2,University of Utah,2,0.0703748
+conch_v15,far,r3,University of Utah,2,0.0536699
+conch_v15,far,r1,University of Washington,1,0.020675
+conch_v15,far,r2,University of Washington,1,0.0694303
+conch_v15,far,r3,University of Washington,1,0.0527041
+conch_v15,far,r1,Yale University,3,0.019962
+conch_v15,far,r2,Yale University,3,0.0716408
+conch_v15,far,r3,Yale University,3,0.0546684
+conch_v15,near,r1,Albert Einstein Medical Center,1,0.0530291
+conch_v15,near,r2,Albert Einstein Medical Center,1,0.00140052
+conch_v15,near,r3,Albert Einstein Medical Center,1,0.0495343
+conch_v15,near,r1,Alberta Health Services,2,0.0521547
+conch_v15,near,r2,Alberta Health Services,2,0.000385574
+conch_v15,near,r3,Alberta Health Services,2,0.0445199
+conch_v15,near,r1,Barretos Cancer Hospital,1,0.0499005
+conch_v15,near,r2,Barretos Cancer Hospital,1,0.00143285
+conch_v15,near,r3,Barretos Cancer Hospital,1,0.0504308
+conch_v15,near,r1,CHI-Penrose Colorado,1,0.0530591
+conch_v15,near,r2,CHI-Penrose Colorado,1,0.00188354
+conch_v15,near,r3,CHI-Penrose Colorado,1,0.0499707
+conch_v15,near,r1,Candler,1,0.0527014
+conch_v15,near,r2,Candler,1,0.00162166
+conch_v15,near,r3,Candler,1,0.0499278
+conch_v15,near,r1,Case Western,1,0.0535749
+conch_v15,near,r2,Case Western,1,-0.00127068
+conch_v15,near,r3,Case Western,1,0.0488734
+conch_v15,near,r1,Cedars Sinai,3,0.0513661
+conch_v15,near,r2,Cedars Sinai,3,0.000324542
+conch_v15,near,r3,Cedars Sinai,3,0.0481166
+conch_v15,near,r1,Christiana Healthcare,5,0.0475698
+conch_v15,near,r2,Christiana Healthcare,5,0.00464452
+conch_v15,near,r3,Christiana Healthcare,5,0.0496844
+conch_v15,near,r1,Columbia University,2,0.0536287
+conch_v15,near,r2,Columbia University,2,0.00115206
+conch_v15,near,r3,Columbia University,2,0.0503787
+conch_v15,near,r1,Duke,5,0.0488886
+conch_v15,near,r2,Duke,5,-0.00172434
+conch_v15,near,r3,Duke,5,0.0499081
+conch_v15,near,r1,Erasmus MC,2,0.0523204
+conch_v15,near,r2,Erasmus MC,2,-8.98208e-05
+conch_v15,near,r3,Erasmus MC,2,0.0454818
+conch_v15,near,r1,Essen,2,0.0531768
+conch_v15,near,r2,Essen,2,0.00103517
+conch_v15,near,r3,Essen,2,0.0497592
+conch_v15,near,r1,Fondazione Besta,1,0.0530145
+conch_v15,near,r2,Fondazione Besta,1,0.000519799
+conch_v15,near,r3,Fondazione Besta,1,0.0498335
+conch_v15,near,r1,Fox Chase Cancer Center,4,0.0507236
+conch_v15,near,r2,Fox Chase Cancer Center,4,-0.00190048
+conch_v15,near,r3,Fox Chase Cancer Center,4,0.0509254
+conch_v15,near,r1,Fred Hutchinson,2,0.0531296
+conch_v15,near,r2,Fred Hutchinson,2,0.00202502
+conch_v15,near,r3,Fred Hutchinson,2,0.0503658
+conch_v15,near,r1,Greater Poland Cancer Center,2,0.052051
+conch_v15,near,r2,Greater Poland Cancer Center,2,-0.000979346
+conch_v15,near,r3,Greater Poland Cancer Center,2,0.0480506
+conch_v15,near,r1,Greenville Health System,1,0.0535506
+conch_v15,near,r2,Greenville Health System,1,0.00164543
+conch_v15,near,r3,Greenville Health System,1,0.0500791
+conch_v15,near,r1,Gundersen Lutheran,1,0.0532702
+conch_v15,near,r2,Gundersen Lutheran,1,0.00163404
+conch_v15,near,r3,Gundersen Lutheran,1,0.0499989
+conch_v15,near,r1,Hartford Hospital,3,0.0530285
+conch_v15,near,r2,Hartford Hospital,3,0.0025265
+conch_v15,near,r3,Hartford Hospital,3,0.0507236
+conch_v15,near,r1,Harvard,2,0.0538162
+conch_v15,near,r2,Harvard,2,0.00292061
+conch_v15,near,r3,Harvard,2,0.0522423
+conch_v15,near,r1,Heidelberg University Hospital,4,0.0575175
+conch_v15,near,r2,Heidelberg University Hospital,4,0.00177222
+conch_v15,near,r3,Heidelberg University Hospital,4,0.0511838
+conch_v15,near,r1,John Wayne Cancer Center,2,0.0524114
+conch_v15,near,r2,John Wayne Cancer Center,2,0.00160595
+conch_v15,near,r3,John Wayne Cancer Center,2,0.0501174
+conch_v15,near,r1,Johns Hopkins,2,0.0526335
+conch_v15,near,r2,Johns Hopkins,2,0.00402004
+conch_v15,near,r3,Johns Hopkins,2,0.0512317
+conch_v15,near,r1,MD Anderson,5,0.0711355
+conch_v15,near,r2,MD Anderson,5,0.0118227
+conch_v15,near,r3,MD Anderson,5,0.0598473
+conch_v15,near,r1,MSKCC,1,0.0500616
+conch_v15,near,r2,MSKCC,1,0.00163075
+conch_v15,near,r3,MSKCC,1,0.0492831
+conch_v15,near,r1,Mary Bird Perkins Cancer Center,5,0.0520707
+conch_v15,near,r2,Mary Bird Perkins Cancer Center,5,0.00142158
+conch_v15,near,r3,Mary Bird Perkins Cancer Center,5,0.0492013
+conch_v15,near,r1,Medical College of Georgia,1,0.0535931
+conch_v15,near,r2,Medical College of Georgia,1,0.0013555
+conch_v15,near,r3,Medical College of Georgia,1,0.0501049
+conch_v15,near,r1,Medical College of Wisconsin,1,0.0501116
+conch_v15,near,r2,Medical College of Wisconsin,1,-0.000114793
+conch_v15,near,r3,Medical College of Wisconsin,1,0.0469869
+conch_v15,near,r1,Moffitt Cancer Center,2,0.0542148
+conch_v15,near,r2,Moffitt Cancer Center,2,0.00192358
+conch_v15,near,r3,Moffitt Cancer Center,2,0.0498296
+conch_v15,near,r1,Montefiore Medical Center,5,0.0515638
+conch_v15,near,r2,Montefiore Medical Center,5,0.00274734
+conch_v15,near,r3,Montefiore Medical Center,5,0.0508622
+conch_v15,near,r1,NIH,5,0.0489038
+conch_v15,near,r2,NIH,5,0.000665848
+conch_v15,near,r3,NIH,5,0.0519398
+conch_v15,near,r1,National Cancer Center Korea,1,0.0531525
+conch_v15,near,r2,National Cancer Center Korea,1,0.00041197
+conch_v15,near,r3,National Cancer Center Korea,1,0.0493307
+conch_v15,near,r1,Norfolk and Norwich Hospital,1,0.0537081
+conch_v15,near,r2,Norfolk and Norwich Hospital,1,0.00146477
+conch_v15,near,r3,Norfolk and Norwich Hospital,1,0.0501813
+conch_v15,near,r1,Ohio State University,4,0.0525552
+conch_v15,near,r2,Ohio State University,4,0.00213023
+conch_v15,near,r3,Ohio State University,4,0.050324
+conch_v15,near,r1,Peter MacCallum Cancer Center,1,0.05292
+conch_v15,near,r2,Peter MacCallum Cancer Center,1,0.00162995
+conch_v15,near,r3,Peter MacCallum Cancer Center,1,0.0498474
+conch_v15,near,r1,Prince Charles Hospital,6,0.0649225
+conch_v15,near,r2,Prince Charles Hospital,6,0.00492843
+conch_v15,near,r3,Prince Charles Hospital,6,0.0528954
+conch_v15,near,r1,Providence Portland Medical Center,2,0.0535689
+conch_v15,near,r2,Providence Portland Medical Center,2,0.00100181
+conch_v15,near,r3,Providence Portland Medical Center,2,0.0483308
+conch_v15,near,r1,Roswell Park,3,0.0583022
+conch_v15,near,r2,Roswell Park,3,0.00527323
+conch_v15,near,r3,Roswell Park,3,0.0462736
+conch_v15,near,r1,Spectrum Health,2,0.0519133
+conch_v15,near,r2,Spectrum Health,2,0.000520922
+conch_v15,near,r3,Spectrum Health,2,0.0489919
+conch_v15,near,r1,St. Joseph's Hospital Arizona,4,0.0539923
+conch_v15,near,r2,St. Joseph's Hospital Arizona,4,0.00150734
+conch_v15,near,r3,St. Joseph's Hospital Arizona,4,0.0483087
+conch_v15,near,r1,St. Joseph's Medical Center (MD),3,0.0542208
+conch_v15,near,r2,St. Joseph's Medical Center (MD),3,0.00113307
+conch_v15,near,r3,St. Joseph's Medical Center (MD),3,0.0519892
+conch_v15,near,r1,Technical University of Munich,2,0.0532835
+conch_v15,near,r2,Technical University of Munich,2,0.00160761
+conch_v15,near,r3,Technical University of Munich,2,0.0503484
+conch_v15,near,r1,Thomas Jefferson University,3,0.0546331
+conch_v15,near,r2,Thomas Jefferson University,3,-0.000588898
+conch_v15,near,r3,Thomas Jefferson University,3,0.0506787
+conch_v15,near,r1,UCSF,5,0.0520219
+conch_v15,near,r2,UCSF,5,-0.00206413
+conch_v15,near,r3,UCSF,5,0.0498805
+conch_v15,near,r1,UNC,4,0.0575535
+conch_v15,near,r2,UNC,4,0.00896587
+conch_v15,near,r3,UNC,4,0.0572291
+conch_v15,near,r1,University Health Network,3,0.060175
+conch_v15,near,r2,University Health Network,3,0.00523446
+conch_v15,near,r3,University Health Network,3,0.0504144
+conch_v15,near,r1,University Hospital Erlangen,2,0.0522521
+conch_v15,near,r2,University Hospital Erlangen,2,0.00162043
+conch_v15,near,r3,University Hospital Erlangen,2,0.0495689
+conch_v15,near,r1,University of Colorado Denver,3,0.0526701
+conch_v15,near,r2,University of Colorado Denver,3,2.94742e-05
+conch_v15,near,r3,University of Colorado Denver,3,0.0496454
+conch_v15,near,r1,University of Florida,2,0.0540592
+conch_v15,near,r2,University of Florida,2,0.000398504
+conch_v15,near,r3,University of Florida,2,0.050243
+conch_v15,near,r1,University of Kansas,3,0.054129
+conch_v15,near,r2,University of Kansas,3,0.000273989
+conch_v15,near,r3,University of Kansas,3,0.0498141
+conch_v15,near,r1,University of Miami,2,0.0540985
+conch_v15,near,r2,University of Miami,2,0.00159706
+conch_v15,near,r3,University of Miami,2,0.0498262
+conch_v15,near,r1,University of Michigan,1,0.0552661
+conch_v15,near,r2,University of Michigan,1,0.000217253
+conch_v15,near,r3,University of Michigan,1,0.0496404
+conch_v15,near,r1,University of New South Wales,3,0.0536446
+conch_v15,near,r2,University of New South Wales,3,-0.00023317
+conch_v15,near,r3,University of New South Wales,3,0.0500172
+conch_v15,near,r1,University of Oklahoma HSC,2,0.0525143
+conch_v15,near,r2,University of Oklahoma HSC,2,0.000703259
+conch_v15,near,r3,University of Oklahoma HSC,2,0.0492213
+conch_v15,near,r1,University of Pittsburgh,1,0.0549247
+conch_v15,near,r2,University of Pittsburgh,1,0.000291655
+conch_v15,near,r3,University of Pittsburgh,1,0.0494446
+conch_v15,near,r1,University of Puerto Rico,2,0.0537163
+conch_v15,near,r2,University of Puerto Rico,2,0.00178413
+conch_v15,near,r3,University of Puerto Rico,2,0.0501608
+conch_v15,near,r1,University of Sao Paulo,3,0.053831
+conch_v15,near,r2,University of Sao Paulo,3,0.00132051
+conch_v15,near,r3,University of Sao Paulo,3,0.0503216
+conch_v15,near,r1,University of Sheffield,1,0.052185
+conch_v15,near,r2,University of Sheffield,1,4.02139e-05
+conch_v15,near,r3,University of Sheffield,1,0.0494667
+conch_v15,near,r1,University of Southern California,1,0.0540303
+conch_v15,near,r2,University of Southern California,1,0.00115572
+conch_v15,near,r3,University of Southern California,1,0.050222
+conch_v15,near,r1,University of Sydney,1,0.0523979
+conch_v15,near,r2,University of Sydney,1,0.00160799
+conch_v15,near,r3,University of Sydney,1,0.0489999
+conch_v15,near,r1,University of Utah,2,0.0536314
+conch_v15,near,r2,University of Utah,2,0.00164646
+conch_v15,near,r3,University of Utah,2,0.0504552
+conch_v15,near,r1,University of Washington,1,0.0535911
+conch_v15,near,r2,University of Washington,1,0.00127658
+conch_v15,near,r3,University of Washington,1,0.0490353
+conch_v15,near,r1,Yale University,3,0.0538218
+conch_v15,near,r2,Yale University,3,0.00278253
+conch_v15,near,r3,Yale University,3,0.0499571
+conch_v15,very_near,r1,Albert Einstein Medical Center,1,0.0485648
+conch_v15,very_near,r2,Albert Einstein Medical Center,1,0.036036
+conch_v15,very_near,r3,Albert Einstein Medical Center,1,0.0194024
+conch_v15,very_near,r1,Alberta Health Services,2,0.0501576
+conch_v15,very_near,r2,Alberta Health Services,2,0.0358305
+conch_v15,very_near,r3,Alberta Health Services,2,0.0202247
+conch_v15,very_near,r1,Barretos Cancer Hospital,1,0.0470592
+conch_v15,very_near,r2,Barretos Cancer Hospital,1,0.0322058
+conch_v15,very_near,r3,Barretos Cancer Hospital,1,0.0150156
+conch_v15,very_near,r1,CHI-Penrose Colorado,1,0.0491406
+conch_v15,very_near,r2,CHI-Penrose Colorado,1,0.036153
+conch_v15,very_near,r3,CHI-Penrose Colorado,1,0.0201903
+conch_v15,very_near,r1,Candler,1,0.0486708
+conch_v15,very_near,r2,Candler,1,0.0366423
+conch_v15,very_near,r3,Candler,1,0.0207102
+conch_v15,very_near,r1,Case Western,1,0.031183
+conch_v15,very_near,r2,Case Western,1,0.0219745
+conch_v15,very_near,r3,Case Western,1,0.0101751
+conch_v15,very_near,r1,Cedars Sinai,3,0.0482681
+conch_v15,very_near,r2,Cedars Sinai,3,0.0319148
+conch_v15,very_near,r3,Cedars Sinai,3,0.0158989
+conch_v15,very_near,r1,Christiana Healthcare,5,0.0538532
+conch_v15,very_near,r2,Christiana Healthcare,5,0.0531782
+conch_v15,very_near,r3,Christiana Healthcare,5,0.0340783
+conch_v15,very_near,r1,Columbia University,2,0.0487939
+conch_v15,very_near,r2,Columbia University,2,0.0361721
+conch_v15,very_near,r3,Columbia University,2,0.0196462
+conch_v15,very_near,r1,Duke,5,0.0567496
+conch_v15,very_near,r2,Duke,5,0.0302596
+conch_v15,very_near,r3,Duke,5,0.0216647
+conch_v15,very_near,r1,Erasmus MC,2,0.0478771
+conch_v15,very_near,r2,Erasmus MC,2,0.0339806
+conch_v15,very_near,r3,Erasmus MC,2,0.0166561
+conch_v15,very_near,r1,Essen,2,0.0487637
+conch_v15,very_near,r2,Essen,2,0.0361902
+conch_v15,very_near,r3,Essen,2,0.0198117
+conch_v15,very_near,r1,Fondazione Besta,1,0.0481
+conch_v15,very_near,r2,Fondazione Besta,1,0.0357016
+conch_v15,very_near,r3,Fondazione Besta,1,0.0194222
+conch_v15,very_near,r1,Fox Chase Cancer Center,4,0.0483504
+conch_v15,very_near,r2,Fox Chase Cancer Center,4,0.0389181
+conch_v15,very_near,r3,Fox Chase Cancer Center,4,0.0234514
+conch_v15,very_near,r1,Fred Hutchinson,2,0.0481733
+conch_v15,very_near,r2,Fred Hutchinson,2,0.0358205
+conch_v15,very_near,r3,Fred Hutchinson,2,0.0196559
+conch_v15,very_near,r1,Greater Poland Cancer Center,2,0.0490091
+conch_v15,very_near,r2,Greater Poland Cancer Center,2,0.0357568
+conch_v15,very_near,r3,Greater Poland Cancer Center,2,0.0180126
+conch_v15,very_near,r1,Greenville Health System,1,0.0487983
+conch_v15,very_near,r2,Greenville Health System,1,0.0362444
+conch_v15,very_near,r3,Greenville Health System,1,0.019867
+conch_v15,very_near,r1,Gundersen Lutheran,1,0.0493079
+conch_v15,very_near,r2,Gundersen Lutheran,1,0.0364147
+conch_v15,very_near,r3,Gundersen Lutheran,1,0.0203374
+conch_v15,very_near,r1,Hartford Hospital,3,0.0497198
+conch_v15,very_near,r2,Hartford Hospital,3,0.0375475
+conch_v15,very_near,r3,Hartford Hospital,3,0.0216609
+conch_v15,very_near,r1,Harvard,2,0.0504611
+conch_v15,very_near,r2,Harvard,2,0.0390705
+conch_v15,very_near,r3,Harvard,2,0.0212979
+conch_v15,very_near,r1,Heidelberg University Hospital,4,0.0457071
+conch_v15,very_near,r2,Heidelberg University Hospital,4,0.0337962
+conch_v15,very_near,r3,Heidelberg University Hospital,4,0.0193285
+conch_v15,very_near,r1,John Wayne Cancer Center,2,0.048152
+conch_v15,very_near,r2,John Wayne Cancer Center,2,0.0360613
+conch_v15,very_near,r3,John Wayne Cancer Center,2,0.0201026
+conch_v15,very_near,r1,Johns Hopkins,2,0.0483685
+conch_v15,very_near,r2,Johns Hopkins,2,0.0388824
+conch_v15,very_near,r3,Johns Hopkins,2,0.0206608
+conch_v15,very_near,r1,MD Anderson,5,0.0175163
+conch_v15,very_near,r2,MD Anderson,5,0.0312549
+conch_v15,very_near,r3,MD Anderson,5,-0.00468778
+conch_v15,very_near,r1,MSKCC,1,0.0555981
+conch_v15,very_near,r2,MSKCC,1,0.0321093
+conch_v15,very_near,r3,MSKCC,1,0.0109653
+conch_v15,very_near,r1,Mary Bird Perkins Cancer Center,5,0.0498133
+conch_v15,very_near,r2,Mary Bird Perkins Cancer Center,5,0.0370269
+conch_v15,very_near,r3,Mary Bird Perkins Cancer Center,5,0.021235
+conch_v15,very_near,r1,Medical College of Georgia,1,0.0486524
+conch_v15,very_near,r2,Medical College of Georgia,1,0.0359617
+conch_v15,very_near,r3,Medical College of Georgia,1,0.019667
+conch_v15,very_near,r1,Medical College of Wisconsin,1,0.0462138
+conch_v15,very_near,r2,Medical College of Wisconsin,1,0.0343731
+conch_v15,very_near,r3,Medical College of Wisconsin,1,0.0161862
+conch_v15,very_near,r1,Moffitt Cancer Center,2,0.0492973
+conch_v15,very_near,r2,Moffitt Cancer Center,2,0.0369347
+conch_v15,very_near,r3,Moffitt Cancer Center,2,0.0208774
+conch_v15,very_near,r1,Montefiore Medical Center,5,0.050641
+conch_v15,very_near,r2,Montefiore Medical Center,5,0.0350183
+conch_v15,very_near,r3,Montefiore Medical Center,5,0.0195028
+conch_v15,very_near,r1,NIH,5,0.0571502
+conch_v15,very_near,r2,NIH,5,0.0348321
+conch_v15,very_near,r3,NIH,5,0.0131311
+conch_v15,very_near,r1,National Cancer Center Korea,1,0.0484932
+conch_v15,very_near,r2,National Cancer Center Korea,1,0.0352114
+conch_v15,very_near,r3,National Cancer Center Korea,1,0.0187858
+conch_v15,very_near,r1,Norfolk and Norwich Hospital,1,0.0490338
+conch_v15,very_near,r2,Norfolk and Norwich Hospital,1,0.0362773
+conch_v15,very_near,r3,Norfolk and Norwich Hospital,1,0.0198058
+conch_v15,very_near,r1,Ohio State University,4,0.0497452
+conch_v15,very_near,r2,Ohio State University,4,0.0374283
+conch_v15,very_near,r3,Ohio State University,4,0.021041
+conch_v15,very_near,r1,Peter MacCallum Cancer Center,1,0.0482451
+conch_v15,very_near,r2,Peter MacCallum Cancer Center,1,0.0358826
+conch_v15,very_near,r3,Peter MacCallum Cancer Center,1,0.0188224
+conch_v15,very_near,r1,Prince Charles Hospital,6,0.0534597
+conch_v15,very_near,r2,Prince Charles Hospital,6,0.0397071
+conch_v15,very_near,r3,Prince Charles Hospital,6,0.0264816
+conch_v15,very_near,r1,Providence Portland Medical Center,2,0.0482929
+conch_v15,very_near,r2,Providence Portland Medical Center,2,0.0354637
+conch_v15,very_near,r3,Providence Portland Medical Center,2,0.0189922
+conch_v15,very_near,r1,Roswell Park,3,0.06012
+conch_v15,very_near,r2,Roswell Park,3,0.0450734
+conch_v15,very_near,r3,Roswell Park,3,0.0274634
+conch_v15,very_near,r1,Spectrum Health,2,0.0495388
+conch_v15,very_near,r2,Spectrum Health,2,0.0365836
+conch_v15,very_near,r3,Spectrum Health,2,0.0190923
+conch_v15,very_near,r1,St. Joseph's Hospital Arizona,4,0.0491902
+conch_v15,very_near,r2,St. Joseph's Hospital Arizona,4,0.0349648
+conch_v15,very_near,r3,St. Joseph's Hospital Arizona,4,0.0181246
+conch_v15,very_near,r1,St. Joseph's Medical Center (MD),3,0.0502774
+conch_v15,very_near,r2,St. Joseph's Medical Center (MD),3,0.0391469
+conch_v15,very_near,r3,St. Joseph's Medical Center (MD),3,0.0213961
+conch_v15,very_near,r1,Technical University of Munich,2,0.0483915
+conch_v15,very_near,r2,Technical University of Munich,2,0.0354816
+conch_v15,very_near,r3,Technical University of Munich,2,0.0195643
+conch_v15,very_near,r1,Thomas Jefferson University,3,0.046175
+conch_v15,very_near,r2,Thomas Jefferson University,3,0.0324724
+conch_v15,very_near,r3,Thomas Jefferson University,3,0.017337
+conch_v15,very_near,r1,UCSF,5,0.0535677
+conch_v15,very_near,r2,UCSF,5,0.0398127
+conch_v15,very_near,r3,UCSF,5,0.0244146
+conch_v15,very_near,r1,UNC,4,0.0398208
+conch_v15,very_near,r2,UNC,4,0.0402522
+conch_v15,very_near,r3,UNC,4,0.022089
+conch_v15,very_near,r1,University Health Network,3,0.0534784
+conch_v15,very_near,r2,University Health Network,3,0.0390605
+conch_v15,very_near,r3,University Health Network,3,0.0240003
+conch_v15,very_near,r1,University Hospital Erlangen,2,0.0500835
+conch_v15,very_near,r2,University Hospital Erlangen,2,0.0360273
+conch_v15,very_near,r3,University Hospital Erlangen,2,0.0199221
+conch_v15,very_near,r1,University of Colorado Denver,3,0.0492353
+conch_v15,very_near,r2,University of Colorado Denver,3,0.0357414
+conch_v15,very_near,r3,University of Colorado Denver,3,0.019603
+conch_v15,very_near,r1,University of Florida,2,0.0474604
+conch_v15,very_near,r2,University of Florida,2,0.0351347
+conch_v15,very_near,r3,University of Florida,2,0.0191597
+conch_v15,very_near,r1,University of Kansas,3,0.0500285
+conch_v15,very_near,r2,University of Kansas,3,0.0371181
+conch_v15,very_near,r3,University of Kansas,3,0.0199877
+conch_v15,very_near,r1,University of Miami,2,0.0501922
+conch_v15,very_near,r2,University of Miami,2,0.0371555
+conch_v15,very_near,r3,University of Miami,2,0.0209182
+conch_v15,very_near,r1,University of Michigan,1,0.0497507
+conch_v15,very_near,r2,University of Michigan,1,0.0362899
+conch_v15,very_near,r3,University of Michigan,1,0.0186636
+conch_v15,very_near,r1,University of New South Wales,3,0.04782
+conch_v15,very_near,r2,University of New South Wales,3,0.0334228
+conch_v15,very_near,r3,University of New South Wales,3,0.0177844
+conch_v15,very_near,r1,University of Oklahoma HSC,2,0.0491197
+conch_v15,very_near,r2,University of Oklahoma HSC,2,0.0353722
+conch_v15,very_near,r3,University of Oklahoma HSC,2,0.0189884
+conch_v15,very_near,r1,University of Pittsburgh,1,0.0520111
+conch_v15,very_near,r2,University of Pittsburgh,1,0.0384103
+conch_v15,very_near,r3,University of Pittsburgh,1,0.0241756
+conch_v15,very_near,r1,University of Puerto Rico,2,0.0491452
+conch_v15,very_near,r2,University of Puerto Rico,2,0.036506
+conch_v15,very_near,r3,University of Puerto Rico,2,0.0200688
+conch_v15,very_near,r1,University of Sao Paulo,3,0.0446613
+conch_v15,very_near,r2,University of Sao Paulo,3,0.0324483
+conch_v15,very_near,r3,University of Sao Paulo,3,0.0187351
+conch_v15,very_near,r1,University of Sheffield,1,0.0477924
+conch_v15,very_near,r2,University of Sheffield,1,0.0353992
+conch_v15,very_near,r3,University of Sheffield,1,0.018546
+conch_v15,very_near,r1,University of Southern California,1,0.0496508
+conch_v15,very_near,r2,University of Southern California,1,0.0351624
+conch_v15,very_near,r3,University of Southern California,1,0.0199739
+conch_v15,very_near,r1,University of Sydney,1,0.0478019
+conch_v15,very_near,r2,University of Sydney,1,0.035445
+conch_v15,very_near,r3,University of Sydney,1,0.0188924
+conch_v15,very_near,r1,University of Utah,2,0.0483487
+conch_v15,very_near,r2,University of Utah,2,0.0359972
+conch_v15,very_near,r3,University of Utah,2,0.0195681
+conch_v15,very_near,r1,University of Washington,1,0.0485763
+conch_v15,very_near,r2,University of Washington,1,0.0359784
+conch_v15,very_near,r3,University of Washington,1,0.0194024
+conch_v15,very_near,r1,Yale University,3,0.0490129
+conch_v15,very_near,r2,Yale University,3,0.0366247
+conch_v15,very_near,r3,Yale University,3,0.0193239
+resnet50,far,r1,Albert Einstein Medical Center,1,0.112934
+resnet50,far,r2,Albert Einstein Medical Center,1,0.122833
+resnet50,far,r3,Albert Einstein Medical Center,1,0.143505
+resnet50,far,r1,Alberta Health Services,2,0.111946
+resnet50,far,r2,Alberta Health Services,2,0.121544
+resnet50,far,r3,Alberta Health Services,2,0.1423
+resnet50,far,r1,Barretos Cancer Hospital,1,0.114091
+resnet50,far,r2,Barretos Cancer Hospital,1,0.122908
+resnet50,far,r3,Barretos Cancer Hospital,1,0.142414
+resnet50,far,r1,CHI-Penrose Colorado,1,0.113728
+resnet50,far,r2,CHI-Penrose Colorado,1,0.123403
+resnet50,far,r3,CHI-Penrose Colorado,1,0.143842
+resnet50,far,r1,Candler,1,0.112288
+resnet50,far,r2,Candler,1,0.122993
+resnet50,far,r3,Candler,1,0.1437
+resnet50,far,r1,Case Western,1,0.125316
+resnet50,far,r2,Case Western,1,0.11924
+resnet50,far,r3,Case Western,1,0.146354
+resnet50,far,r1,Cedars Sinai,3,0.110249
+resnet50,far,r2,Cedars Sinai,3,0.122667
+resnet50,far,r3,Cedars Sinai,3,0.141941
+resnet50,far,r1,Christiana Healthcare,5,0.130449
+resnet50,far,r2,Christiana Healthcare,5,0.11675
+resnet50,far,r3,Christiana Healthcare,5,0.138204
+resnet50,far,r1,Columbia University,2,0.112611
+resnet50,far,r2,Columbia University,2,0.123004
+resnet50,far,r3,Columbia University,2,0.143522
+resnet50,far,r1,Duke,5,0.109925
+resnet50,far,r2,Duke,5,0.125089
+resnet50,far,r3,Duke,5,0.142174
+resnet50,far,r1,Erasmus MC,2,0.111216
+resnet50,far,r2,Erasmus MC,2,0.121153
+resnet50,far,r3,Erasmus MC,2,0.143196
+resnet50,far,r1,Essen,2,0.114844
+resnet50,far,r2,Essen,2,0.122456
+resnet50,far,r3,Essen,2,0.143378
+resnet50,far,r1,Fondazione Besta,1,0.113078
+resnet50,far,r2,Fondazione Besta,1,0.121988
+resnet50,far,r3,Fondazione Besta,1,0.141395
+resnet50,far,r1,Fox Chase Cancer Center,4,0.110774
+resnet50,far,r2,Fox Chase Cancer Center,4,0.126202
+resnet50,far,r3,Fox Chase Cancer Center,4,0.13998
+resnet50,far,r1,Fred Hutchinson,2,0.112531
+resnet50,far,r2,Fred Hutchinson,2,0.122927
+resnet50,far,r3,Fred Hutchinson,2,0.143571
+resnet50,far,r1,Greater Poland Cancer Center,2,0.108243
+resnet50,far,r2,Greater Poland Cancer Center,2,0.123121
+resnet50,far,r3,Greater Poland Cancer Center,2,0.140501
+resnet50,far,r1,Greenville Health System,1,0.11263
+resnet50,far,r2,Greenville Health System,1,0.123182
+resnet50,far,r3,Greenville Health System,1,0.142934
+resnet50,far,r1,Gundersen Lutheran,1,0.112595
+resnet50,far,r2,Gundersen Lutheran,1,0.123301
+resnet50,far,r3,Gundersen Lutheran,1,0.144206
+resnet50,far,r1,Hartford Hospital,3,0.113089
+resnet50,far,r2,Hartford Hospital,3,0.124592
+resnet50,far,r3,Hartford Hospital,3,0.143603
+resnet50,far,r1,Harvard,2,0.112859
+resnet50,far,r2,Harvard,2,0.121119
+resnet50,far,r3,Harvard,2,0.142889
+resnet50,far,r1,Heidelberg University Hospital,4,0.115836
+resnet50,far,r2,Heidelberg University Hospital,4,0.125212
+resnet50,far,r3,Heidelberg University Hospital,4,0.144238
+resnet50,far,r1,John Wayne Cancer Center,2,0.113117
+resnet50,far,r2,John Wayne Cancer Center,2,0.123392
+resnet50,far,r3,John Wayne Cancer Center,2,0.143141
+resnet50,far,r1,Johns Hopkins,2,0.110997
+resnet50,far,r2,Johns Hopkins,2,0.123865
+resnet50,far,r3,Johns Hopkins,2,0.147246
+resnet50,far,r1,MD Anderson,5,0.0960968
+resnet50,far,r2,MD Anderson,5,0.151395
+resnet50,far,r3,MD Anderson,5,0.16036
+resnet50,far,r1,MSKCC,1,0.128319
+resnet50,far,r2,MSKCC,1,0.127713
+resnet50,far,r3,MSKCC,1,0.15484
+resnet50,far,r1,Mary Bird Perkins Cancer Center,5,0.112069
+resnet50,far,r2,Mary Bird Perkins Cancer Center,5,0.122667
+resnet50,far,r3,Mary Bird Perkins Cancer Center,5,0.141512
+resnet50,far,r1,Medical College of Georgia,1,0.113166
+resnet50,far,r2,Medical College of Georgia,1,0.122952
+resnet50,far,r3,Medical College of Georgia,1,0.143503
+resnet50,far,r1,Medical College of Wisconsin,1,0.111133
+resnet50,far,r2,Medical College of Wisconsin,1,0.122582
+resnet50,far,r3,Medical College of Wisconsin,1,0.142236
+resnet50,far,r1,Moffitt Cancer Center,2,0.111073
+resnet50,far,r2,Moffitt Cancer Center,2,0.12225
+resnet50,far,r3,Moffitt Cancer Center,2,0.142732
+resnet50,far,r1,Montefiore Medical Center,5,0.114724
+resnet50,far,r2,Montefiore Medical Center,5,0.123822
+resnet50,far,r3,Montefiore Medical Center,5,0.144671
+resnet50,far,r1,NIH,5,0.116622
+resnet50,far,r2,NIH,5,0.11547
+resnet50,far,r3,NIH,5,0.14281
+resnet50,far,r1,National Cancer Center Korea,1,0.113765
+resnet50,far,r2,National Cancer Center Korea,1,0.122196
+resnet50,far,r3,National Cancer Center Korea,1,0.142983
+resnet50,far,r1,Norfolk and Norwich Hospital,1,0.113753
+resnet50,far,r2,Norfolk and Norwich Hospital,1,0.122751
+resnet50,far,r3,Norfolk and Norwich Hospital,1,0.14382
+resnet50,far,r1,Ohio State University,4,0.113158
+resnet50,far,r2,Ohio State University,4,0.122795
+resnet50,far,r3,Ohio State University,4,0.144218
+resnet50,far,r1,Peter MacCallum Cancer Center,1,0.112432
+resnet50,far,r2,Peter MacCallum Cancer Center,1,0.123064
+resnet50,far,r3,Peter MacCallum Cancer Center,1,0.143371
+resnet50,far,r1,Prince Charles Hospital,6,0.118757
+resnet50,far,r2,Prince Charles Hospital,6,0.12188
+resnet50,far,r3,Prince Charles Hospital,6,0.142535
+resnet50,far,r1,Providence Portland Medical Center,2,0.113343
+resnet50,far,r2,Providence Portland Medical Center,2,0.123191
+resnet50,far,r3,Providence Portland Medical Center,2,0.14391
+resnet50,far,r1,Roswell Park,3,0.114907
+resnet50,far,r2,Roswell Park,3,0.120601
+resnet50,far,r3,Roswell Park,3,0.140675
+resnet50,far,r1,Spectrum Health,2,0.114324
+resnet50,far,r2,Spectrum Health,2,0.124349
+resnet50,far,r3,Spectrum Health,2,0.14626
+resnet50,far,r1,St. Joseph's Hospital Arizona,4,0.112545
+resnet50,far,r2,St. Joseph's Hospital Arizona,4,0.122266
+resnet50,far,r3,St. Joseph's Hospital Arizona,4,0.143409
+resnet50,far,r1,St. Joseph's Medical Center (MD),3,0.11573
+resnet50,far,r2,St. Joseph's Medical Center (MD),3,0.123077
+resnet50,far,r3,St. Joseph's Medical Center (MD),3,0.144372
+resnet50,far,r1,Technical University of Munich,2,0.112628
+resnet50,far,r2,Technical University of Munich,2,0.123391
+resnet50,far,r3,Technical University of Munich,2,0.142661
+resnet50,far,r1,Thomas Jefferson University,3,0.113787
+resnet50,far,r2,Thomas Jefferson University,3,0.122892
+resnet50,far,r3,Thomas Jefferson University,3,0.143213
+resnet50,far,r1,UCSF,5,0.118626
+resnet50,far,r2,UCSF,5,0.12444
+resnet50,far,r3,UCSF,5,0.146143
+resnet50,far,r1,UNC,4,0.0970217
+resnet50,far,r2,UNC,4,0.118092
+resnet50,far,r3,UNC,4,0.143196
+resnet50,far,r1,University Health Network,3,0.111912
+resnet50,far,r2,University Health Network,3,0.124438
+resnet50,far,r3,University Health Network,3,0.143232
+resnet50,far,r1,University Hospital Erlangen,2,0.115973
+resnet50,far,r2,University Hospital Erlangen,2,0.125403
+resnet50,far,r3,University Hospital Erlangen,2,0.146474
+resnet50,far,r1,University of Colorado Denver,3,0.112611
+resnet50,far,r2,University of Colorado Denver,3,0.122855
+resnet50,far,r3,University of Colorado Denver,3,0.143686
+resnet50,far,r1,University of Florida,2,0.114453
+resnet50,far,r2,University of Florida,2,0.123954
+resnet50,far,r3,University of Florida,2,0.144433
+resnet50,far,r1,University of Kansas,3,0.111277
+resnet50,far,r2,University of Kansas,3,0.122443
+resnet50,far,r3,University of Kansas,3,0.143347
+resnet50,far,r1,University of Miami,2,0.112915
+resnet50,far,r2,University of Miami,2,0.122588
+resnet50,far,r3,University of Miami,2,0.143558
+resnet50,far,r1,University of Michigan,1,0.109876
+resnet50,far,r2,University of Michigan,1,0.122637
+resnet50,far,r3,University of Michigan,1,0.142024
+resnet50,far,r1,University of New South Wales,3,0.113157
+resnet50,far,r2,University of New South Wales,3,0.122093
+resnet50,far,r3,University of New South Wales,3,0.143199
+resnet50,far,r1,University of Oklahoma HSC,2,0.113421
+resnet50,far,r2,University of Oklahoma HSC,2,0.123155
+resnet50,far,r3,University of Oklahoma HSC,2,0.143523
+resnet50,far,r1,University of Pittsburgh,1,0.113342
+resnet50,far,r2,University of Pittsburgh,1,0.123186
+resnet50,far,r3,University of Pittsburgh,1,0.145513
+resnet50,far,r1,University of Puerto Rico,2,0.113131
+resnet50,far,r2,University of Puerto Rico,2,0.122775
+resnet50,far,r3,University of Puerto Rico,2,0.143435
+resnet50,far,r1,University of Sao Paulo,3,0.113073
+resnet50,far,r2,University of Sao Paulo,3,0.123472
+resnet50,far,r3,University of Sao Paulo,3,0.144262
+resnet50,far,r1,University of Sheffield,1,0.117014
+resnet50,far,r2,University of Sheffield,1,0.123389
+resnet50,far,r3,University of Sheffield,1,0.142905
+resnet50,far,r1,University of Southern California,1,0.113516
+resnet50,far,r2,University of Southern California,1,0.123406
+resnet50,far,r3,University of Southern California,1,0.144313
+resnet50,far,r1,University of Sydney,1,0.11273
+resnet50,far,r2,University of Sydney,1,0.122504
+resnet50,far,r3,University of Sydney,1,0.145165
+resnet50,far,r1,University of Utah,2,0.114843
+resnet50,far,r2,University of Utah,2,0.122715
+resnet50,far,r3,University of Utah,2,0.143116
+resnet50,far,r1,University of Washington,1,0.113098
+resnet50,far,r2,University of Washington,1,0.122762
+resnet50,far,r3,University of Washington,1,0.143505
+resnet50,far,r1,Yale University,3,0.110599
+resnet50,far,r2,Yale University,3,0.126471
+resnet50,far,r3,Yale University,3,0.145933
+resnet50,near,r1,Albert Einstein Medical Center,1,0.0468229
+resnet50,near,r2,Albert Einstein Medical Center,1,0.00457034
+resnet50,near,r3,Albert Einstein Medical Center,1,0.0872727
+resnet50,near,r1,Alberta Health Services,2,0.0479097
+resnet50,near,r2,Alberta Health Services,2,0.00666406
+resnet50,near,r3,Alberta Health Services,2,0.0880946
+resnet50,near,r1,Barretos Cancer Hospital,1,0.0443312
+resnet50,near,r2,Barretos Cancer Hospital,1,0.00654873
+resnet50,near,r3,Barretos Cancer Hospital,1,0.0859361
+resnet50,near,r1,CHI-Penrose Colorado,1,0.0470741
+resnet50,near,r2,CHI-Penrose Colorado,1,0.00515635
+resnet50,near,r3,CHI-Penrose Colorado,1,0.087069
+resnet50,near,r1,Candler,1,0.0471669
+resnet50,near,r2,Candler,1,0.00600971
+resnet50,near,r3,Candler,1,0.0880596
+resnet50,near,r1,Case Western,1,0.0486749
+resnet50,near,r2,Case Western,1,0.00730053
+resnet50,near,r3,Case Western,1,0.0908442
+resnet50,near,r1,Cedars Sinai,3,0.0415575
+resnet50,near,r2,Cedars Sinai,3,0.00433262
+resnet50,near,r3,Cedars Sinai,3,0.0872097
+resnet50,near,r1,Christiana Healthcare,5,0.0314588
+resnet50,near,r2,Christiana Healthcare,5,0.00329544
+resnet50,near,r3,Christiana Healthcare,5,0.0959673
+resnet50,near,r1,Columbia University,2,0.0486798
+resnet50,near,r2,Columbia University,2,0.00504061
+resnet50,near,r3,Columbia University,2,0.0871638
+resnet50,near,r1,Duke,5,0.0372599
+resnet50,near,r2,Duke,5,0.00709465
+resnet50,near,r3,Duke,5,0.0848421
+resnet50,near,r1,Erasmus MC,2,0.042609
+resnet50,near,r2,Erasmus MC,2,0.00420774
+resnet50,near,r3,Erasmus MC,2,0.0866325
+resnet50,near,r1,Essen,2,0.046265
+resnet50,near,r2,Essen,2,0.00430361
+resnet50,near,r3,Essen,2,0.0873039
+resnet50,near,r1,Fondazione Besta,1,0.0486731
+resnet50,near,r2,Fondazione Besta,1,0.00528654
+resnet50,near,r3,Fondazione Besta,1,0.088565
+resnet50,near,r1,Fox Chase Cancer Center,4,0.0488021
+resnet50,near,r2,Fox Chase Cancer Center,4,-0.00313706
+resnet50,near,r3,Fox Chase Cancer Center,4,0.090093
+resnet50,near,r1,Fred Hutchinson,2,0.0460238
+resnet50,near,r2,Fred Hutchinson,2,0.00368017
+resnet50,near,r3,Fred Hutchinson,2,0.0873922
+resnet50,near,r1,Greater Poland Cancer Center,2,0.0471997
+resnet50,near,r2,Greater Poland Cancer Center,2,0.000987241
+resnet50,near,r3,Greater Poland Cancer Center,2,0.0824615
+resnet50,near,r1,Greenville Health System,1,0.0475785
+resnet50,near,r2,Greenville Health System,1,0.0049235
+resnet50,near,r3,Greenville Health System,1,0.08728
+resnet50,near,r1,Gundersen Lutheran,1,0.0476132
+resnet50,near,r2,Gundersen Lutheran,1,0.00477204
+resnet50,near,r3,Gundersen Lutheran,1,0.0873313
+resnet50,near,r1,Hartford Hospital,3,0.0479745
+resnet50,near,r2,Hartford Hospital,3,0.0049548
+resnet50,near,r3,Hartford Hospital,3,0.0881219
+resnet50,near,r1,Harvard,2,0.0495768
+resnet50,near,r2,Harvard,2,0.00666651
+resnet50,near,r3,Harvard,2,0.0886151
+resnet50,near,r1,Heidelberg University Hospital,4,0.0502165
+resnet50,near,r2,Heidelberg University Hospital,4,0.00753201
+resnet50,near,r3,Heidelberg University Hospital,4,0.0940372
+resnet50,near,r1,John Wayne Cancer Center,2,0.0475608
+resnet50,near,r2,John Wayne Cancer Center,2,0.00458899
+resnet50,near,r3,John Wayne Cancer Center,2,0.0872197
+resnet50,near,r1,Johns Hopkins,2,0.0443684
+resnet50,near,r2,Johns Hopkins,2,0.00825842
+resnet50,near,r3,Johns Hopkins,2,0.0875847
+resnet50,near,r1,MD Anderson,5,0.0845992
+resnet50,near,r2,MD Anderson,5,0.0132215
+resnet50,near,r3,MD Anderson,5,0.0867631
+resnet50,near,r1,MSKCC,1,0.039159
+resnet50,near,r2,MSKCC,1,0.000748558
+resnet50,near,r3,MSKCC,1,0.0865294
+resnet50,near,r1,Mary Bird Perkins Cancer Center,5,0.0481208
+resnet50,near,r2,Mary Bird Perkins Cancer Center,5,0.00602484
+resnet50,near,r3,Mary Bird Perkins Cancer Center,5,0.0862938
+resnet50,near,r1,Medical College of Georgia,1,0.04726
+resnet50,near,r2,Medical College of Georgia,1,0.00500101
+resnet50,near,r3,Medical College of Georgia,1,0.0873541
+resnet50,near,r1,Medical College of Wisconsin,1,0.0452753
+resnet50,near,r2,Medical College of Wisconsin,1,0.00462648
+resnet50,near,r3,Medical College of Wisconsin,1,0.0861992
+resnet50,near,r1,Moffitt Cancer Center,2,0.0488247
+resnet50,near,r2,Moffitt Cancer Center,2,0.00293705
+resnet50,near,r3,Moffitt Cancer Center,2,0.0858532
+resnet50,near,r1,Montefiore Medical Center,5,0.0453951
+resnet50,near,r2,Montefiore Medical Center,5,0.00683968
+resnet50,near,r3,Montefiore Medical Center,5,0.0901273
+resnet50,near,r1,NIH,5,0.0551909
+resnet50,near,r2,NIH,5,0.00576339
+resnet50,near,r3,NIH,5,0.083017
+resnet50,near,r1,National Cancer Center Korea,1,0.0474197
+resnet50,near,r2,National Cancer Center Korea,1,0.00499894
+resnet50,near,r3,National Cancer Center Korea,1,0.0877235
+resnet50,near,r1,Norfolk and Norwich Hospital,1,0.0475092
+resnet50,near,r2,Norfolk and Norwich Hospital,1,0.00488459
+resnet50,near,r3,Norfolk and Norwich Hospital,1,0.0881777
+resnet50,near,r1,Ohio State University,4,0.0454602
+resnet50,near,r2,Ohio State University,4,0.00638004
+resnet50,near,r3,Ohio State University,4,0.0886852
+resnet50,near,r1,Peter MacCallum Cancer Center,1,0.0464717
+resnet50,near,r2,Peter MacCallum Cancer Center,1,0.00470975
+resnet50,near,r3,Peter MacCallum Cancer Center,1,0.0865286
+resnet50,near,r1,Prince Charles Hospital,6,0.0327812
+resnet50,near,r2,Prince Charles Hospital,6,0.0105132
+resnet50,near,r3,Prince Charles Hospital,6,0.0893508
+resnet50,near,r1,Providence Portland Medical Center,2,0.0475058
+resnet50,near,r2,Providence Portland Medical Center,2,0.00524712
+resnet50,near,r3,Providence Portland Medical Center,2,0.0873163
+resnet50,near,r1,Roswell Park,3,0.046421
+resnet50,near,r2,Roswell Park,3,-0.000342284
+resnet50,near,r3,Roswell Park,3,0.0832915
+resnet50,near,r1,Spectrum Health,2,0.0468142
+resnet50,near,r2,Spectrum Health,2,0.00545173
+resnet50,near,r3,Spectrum Health,2,0.0867293
+resnet50,near,r1,St. Joseph's Hospital Arizona,4,0.0458816
+resnet50,near,r2,St. Joseph's Hospital Arizona,4,0.00510314
+resnet50,near,r3,St. Joseph's Hospital Arizona,4,0.0870555
+resnet50,near,r1,St. Joseph's Medical Center (MD),3,0.0457276
+resnet50,near,r2,St. Joseph's Medical Center (MD),3,0.00522211
+resnet50,near,r3,St. Joseph's Medical Center (MD),3,0.0863163
+resnet50,near,r1,Technical University of Munich,2,0.0475063
+resnet50,near,r2,Technical University of Munich,2,0.00434156
+resnet50,near,r3,Technical University of Munich,2,0.0876735
+resnet50,near,r1,Thomas Jefferson University,3,0.047368
+resnet50,near,r2,Thomas Jefferson University,3,0.00451324
+resnet50,near,r3,Thomas Jefferson University,3,0.0887973
+resnet50,near,r1,UCSF,5,0.0477603
+resnet50,near,r2,UCSF,5,0.000299972
+resnet50,near,r3,UCSF,5,0.0843402
+resnet50,near,r1,UNC,4,0.0749017
+resnet50,near,r2,UNC,4,0.00890201
+resnet50,near,r3,UNC,4,0.101044
+resnet50,near,r1,University Health Network,3,0.0457921
+resnet50,near,r2,University Health Network,3,0.00833257
+resnet50,near,r3,University Health Network,3,0.0853683
+resnet50,near,r1,University Hospital Erlangen,2,0.0463758
+resnet50,near,r2,University Hospital Erlangen,2,0.00406261
+resnet50,near,r3,University Hospital Erlangen,2,0.0873088
+resnet50,near,r1,University of Colorado Denver,3,0.0476146
+resnet50,near,r2,University of Colorado Denver,3,0.0043589
+resnet50,near,r3,University of Colorado Denver,3,0.0881674
+resnet50,near,r1,University of Florida,2,0.0482505
+resnet50,near,r2,University of Florida,2,0.00535765
+resnet50,near,r3,University of Florida,2,0.0882339
+resnet50,near,r1,University of Kansas,3,0.0480412
+resnet50,near,r2,University of Kansas,3,0.00674208
+resnet50,near,r3,University of Kansas,3,0.0864115
+resnet50,near,r1,University of Miami,2,0.0473809
+resnet50,near,r2,University of Miami,2,0.00651345
+resnet50,near,r3,University of Miami,2,0.0887173
+resnet50,near,r1,University of Michigan,1,0.0474827
+resnet50,near,r2,University of Michigan,1,0.00612978
+resnet50,near,r3,University of Michigan,1,0.0885505
+resnet50,near,r1,University of New South Wales,3,0.0462064
+resnet50,near,r2,University of New South Wales,3,0.00428857
+resnet50,near,r3,University of New South Wales,3,0.087087
+resnet50,near,r1,University of Oklahoma HSC,2,0.0463453
+resnet50,near,r2,University of Oklahoma HSC,2,0.00479964
+resnet50,near,r3,University of Oklahoma HSC,2,0.0889359
+resnet50,near,r1,University of Pittsburgh,1,0.0463863
+resnet50,near,r2,University of Pittsburgh,1,0.00342225
+resnet50,near,r3,University of Pittsburgh,1,0.0872639
+resnet50,near,r1,University of Puerto Rico,2,0.0474903
+resnet50,near,r2,University of Puerto Rico,2,0.0050089
+resnet50,near,r3,University of Puerto Rico,2,0.0877592
+resnet50,near,r1,University of Sao Paulo,3,0.0484636
+resnet50,near,r2,University of Sao Paulo,3,0.00659268
+resnet50,near,r3,University of Sao Paulo,3,0.088079
+resnet50,near,r1,University of Sheffield,1,0.0457901
+resnet50,near,r2,University of Sheffield,1,0.00480193
+resnet50,near,r3,University of Sheffield,1,0.0867176
+resnet50,near,r1,University of Southern California,1,0.0468724
+resnet50,near,r2,University of Southern California,1,0.00410842
+resnet50,near,r3,University of Southern California,1,0.0878304
+resnet50,near,r1,University of Sydney,1,0.047217
+resnet50,near,r2,University of Sydney,1,0.00425878
+resnet50,near,r3,University of Sydney,1,0.0862533
+resnet50,near,r1,University of Utah,2,0.0486152
+resnet50,near,r2,University of Utah,2,0.0048511
+resnet50,near,r3,University of Utah,2,0.0881654
+resnet50,near,r1,University of Washington,1,0.0474647
+resnet50,near,r2,University of Washington,1,0.00510709
+resnet50,near,r3,University of Washington,1,0.0872251
+resnet50,near,r1,Yale University,3,0.0499971
+resnet50,near,r2,Yale University,3,0.00293064
+resnet50,near,r3,Yale University,3,0.0871704
+resnet50,very_near,r1,Albert Einstein Medical Center,1,0.0558187
+resnet50,very_near,r2,Albert Einstein Medical Center,1,0.0217145
+resnet50,very_near,r3,Albert Einstein Medical Center,1,0.0680146
+resnet50,very_near,r1,Alberta Health Services,2,0.058627
+resnet50,very_near,r2,Alberta Health Services,2,0.0215708
+resnet50,very_near,r3,Alberta Health Services,2,0.0688941
+resnet50,very_near,r1,Barretos Cancer Hospital,1,0.0564134
+resnet50,very_near,r2,Barretos Cancer Hospital,1,0.0204458
+resnet50,very_near,r3,Barretos Cancer Hospital,1,0.0676418
+resnet50,very_near,r1,CHI-Penrose Colorado,1,0.0554144
+resnet50,very_near,r2,CHI-Penrose Colorado,1,0.0213487
+resnet50,very_near,r3,CHI-Penrose Colorado,1,0.0683852
+resnet50,very_near,r1,Candler,1,0.0560252
+resnet50,very_near,r2,Candler,1,0.0217784
+resnet50,very_near,r3,Candler,1,0.0689627
+resnet50,very_near,r1,Case Western,1,0.0472682
+resnet50,very_near,r2,Case Western,1,0.0141118
+resnet50,very_near,r3,Case Western,1,0.0570135
+resnet50,very_near,r1,Cedars Sinai,3,0.0538425
+resnet50,very_near,r2,Cedars Sinai,3,0.0254316
+resnet50,very_near,r3,Cedars Sinai,3,0.0673241
+resnet50,very_near,r1,Christiana Healthcare,5,0.0703871
+resnet50,very_near,r2,Christiana Healthcare,5,0.0285838
+resnet50,very_near,r3,Christiana Healthcare,5,0.074585
+resnet50,very_near,r1,Columbia University,2,0.055486
+resnet50,very_near,r2,Columbia University,2,0.0218648
+resnet50,very_near,r3,Columbia University,2,0.0680139
+resnet50,very_near,r1,Duke,5,0.0598983
+resnet50,very_near,r2,Duke,5,0.02175
+resnet50,very_near,r3,Duke,5,0.0635664
+resnet50,very_near,r1,Erasmus MC,2,0.0532808
+resnet50,very_near,r2,Erasmus MC,2,0.0223874
+resnet50,very_near,r3,Erasmus MC,2,0.06724
+resnet50,very_near,r1,Essen,2,0.0552328
+resnet50,very_near,r2,Essen,2,0.0216897
+resnet50,very_near,r3,Essen,2,0.0679419
+resnet50,very_near,r1,Fondazione Besta,1,0.055748
+resnet50,very_near,r2,Fondazione Besta,1,0.0217219
+resnet50,very_near,r3,Fondazione Besta,1,0.0668562
+resnet50,very_near,r1,Fox Chase Cancer Center,4,0.0594757
+resnet50,very_near,r2,Fox Chase Cancer Center,4,0.0218305
+resnet50,very_near,r3,Fox Chase Cancer Center,4,0.0690688
+resnet50,very_near,r1,Fred Hutchinson,2,0.0553241
+resnet50,very_near,r2,Fred Hutchinson,2,0.0213207
+resnet50,very_near,r3,Fred Hutchinson,2,0.068018
+resnet50,very_near,r1,Greater Poland Cancer Center,2,0.0544081
+resnet50,very_near,r2,Greater Poland Cancer Center,2,0.0222094
+resnet50,very_near,r3,Greater Poland Cancer Center,2,0.0671467
+resnet50,very_near,r1,Greenville Health System,1,0.0563915
+resnet50,very_near,r2,Greenville Health System,1,0.0218858
+resnet50,very_near,r3,Greenville Health System,1,0.0680262
+resnet50,very_near,r1,Gundersen Lutheran,1,0.0555919
+resnet50,very_near,r2,Gundersen Lutheran,1,0.0223872
+resnet50,very_near,r3,Gundersen Lutheran,1,0.067957
+resnet50,very_near,r1,Hartford Hospital,3,0.0568369
+resnet50,very_near,r2,Hartford Hospital,3,0.0227391
+resnet50,very_near,r3,Hartford Hospital,3,0.0691941
+resnet50,very_near,r1,Harvard,2,0.0586582
+resnet50,very_near,r2,Harvard,2,0.0239934
+resnet50,very_near,r3,Harvard,2,0.0688005
+resnet50,very_near,r1,Heidelberg University Hospital,4,0.0616124
+resnet50,very_near,r2,Heidelberg University Hospital,4,0.016371
+resnet50,very_near,r3,Heidelberg University Hospital,4,0.0659375
+resnet50,very_near,r1,John Wayne Cancer Center,2,0.0562729
+resnet50,very_near,r2,John Wayne Cancer Center,2,0.021943
+resnet50,very_near,r3,John Wayne Cancer Center,2,0.0682164
+resnet50,very_near,r1,Johns Hopkins,2,0.0531809
+resnet50,very_near,r2,Johns Hopkins,2,0.0254548
+resnet50,very_near,r3,Johns Hopkins,2,0.0723092
+resnet50,very_near,r1,MD Anderson,5,0.0236141
+resnet50,very_near,r2,MD Anderson,5,0.0295882
+resnet50,very_near,r3,MD Anderson,5,0.0658609
+resnet50,very_near,r1,MSKCC,1,0.0461619
+resnet50,very_near,r2,MSKCC,1,0.0258371
+resnet50,very_near,r3,MSKCC,1,0.0716762
+resnet50,very_near,r1,Mary Bird Perkins Cancer Center,5,0.0553195
+resnet50,very_near,r2,Mary Bird Perkins Cancer Center,5,0.0203671
+resnet50,very_near,r3,Mary Bird Perkins Cancer Center,5,0.0687302
+resnet50,very_near,r1,Medical College of Georgia,1,0.0559711
+resnet50,very_near,r2,Medical College of Georgia,1,0.0218869
+resnet50,very_near,r3,Medical College of Georgia,1,0.0682377
+resnet50,very_near,r1,Medical College of Wisconsin,1,0.0549312
+resnet50,very_near,r2,Medical College of Wisconsin,1,0.0228675
+resnet50,very_near,r3,Medical College of Wisconsin,1,0.0680487
+resnet50,very_near,r1,Moffitt Cancer Center,2,0.0565435
+resnet50,very_near,r2,Moffitt Cancer Center,2,0.0218728
+resnet50,very_near,r3,Moffitt Cancer Center,2,0.0688645
+resnet50,very_near,r1,Montefiore Medical Center,5,0.0575574
+resnet50,very_near,r2,Montefiore Medical Center,5,0.0227326
+resnet50,very_near,r3,Montefiore Medical Center,5,0.0697159
+resnet50,very_near,r1,NIH,5,0.0511758
+resnet50,very_near,r2,NIH,5,0.0156513
+resnet50,very_near,r3,NIH,5,0.0662556
+resnet50,very_near,r1,National Cancer Center Korea,1,0.0567556
+resnet50,very_near,r2,National Cancer Center Korea,1,0.0212585
+resnet50,very_near,r3,National Cancer Center Korea,1,0.067374
+resnet50,very_near,r1,Norfolk and Norwich Hospital,1,0.0565572
+resnet50,very_near,r2,Norfolk and Norwich Hospital,1,0.0217682
+resnet50,very_near,r3,Norfolk and Norwich Hospital,1,0.0685843
+resnet50,very_near,r1,Ohio State University,4,0.0560514
+resnet50,very_near,r2,Ohio State University,4,0.0223144
+resnet50,very_near,r3,Ohio State University,4,0.0693895
+resnet50,very_near,r1,Peter MacCallum Cancer Center,1,0.0553786
+resnet50,very_near,r2,Peter MacCallum Cancer Center,1,0.0216863
+resnet50,very_near,r3,Peter MacCallum Cancer Center,1,0.0680056
+resnet50,very_near,r1,Prince Charles Hospital,6,0.0583425
+resnet50,very_near,r2,Prince Charles Hospital,6,0.0232527
+resnet50,very_near,r3,Prince Charles Hospital,6,0.0647647
+resnet50,very_near,r1,Providence Portland Medical Center,2,0.0559968
+resnet50,very_near,r2,Providence Portland Medical Center,2,0.021283
+resnet50,very_near,r3,Providence Portland Medical Center,2,0.0685282
+resnet50,very_near,r1,Roswell Park,3,0.0558832
+resnet50,very_near,r2,Roswell Park,3,0.0279064
+resnet50,very_near,r3,Roswell Park,3,0.0776262
+resnet50,very_near,r1,Spectrum Health,2,0.0557829
+resnet50,very_near,r2,Spectrum Health,2,0.0223189
+resnet50,very_near,r3,Spectrum Health,2,0.0691023
+resnet50,very_near,r1,St. Joseph's Hospital Arizona,4,0.0552737
+resnet50,very_near,r2,St. Joseph's Hospital Arizona,4,0.0222482
+resnet50,very_near,r3,St. Joseph's Hospital Arizona,4,0.0676556
+resnet50,very_near,r1,St. Joseph's Medical Center (MD),3,0.0563028
+resnet50,very_near,r2,St. Joseph's Medical Center (MD),3,0.0238787
+resnet50,very_near,r3,St. Joseph's Medical Center (MD),3,0.069835
+resnet50,very_near,r1,Technical University of Munich,2,0.0554927
+resnet50,very_near,r2,Technical University of Munich,2,0.0221274
+resnet50,very_near,r3,Technical University of Munich,2,0.0671423
+resnet50,very_near,r1,Thomas Jefferson University,3,0.0571642
+resnet50,very_near,r2,Thomas Jefferson University,3,0.0208108
+resnet50,very_near,r3,Thomas Jefferson University,3,0.0669243
+resnet50,very_near,r1,UCSF,5,0.0629799
+resnet50,very_near,r2,UCSF,5,0.0221078
+resnet50,very_near,r3,UCSF,5,0.072431
+resnet50,very_near,r1,UNC,4,0.0586597
+resnet50,very_near,r2,UNC,4,0.0176824
+resnet50,very_near,r3,UNC,4,0.0651274
+resnet50,very_near,r1,University Health Network,3,0.0541302
+resnet50,very_near,r2,University Health Network,3,0.0226145
+resnet50,very_near,r3,University Health Network,3,0.0678616
+resnet50,very_near,r1,University Hospital Erlangen,2,0.0573112
+resnet50,very_near,r2,University Hospital Erlangen,2,0.0227287
+resnet50,very_near,r3,University Hospital Erlangen,2,0.0698722
+resnet50,very_near,r1,University of Colorado Denver,3,0.0554758
+resnet50,very_near,r2,University of Colorado Denver,3,0.0214397
+resnet50,very_near,r3,University of Colorado Denver,3,0.0686165
+resnet50,very_near,r1,University of Florida,2,0.0556726
+resnet50,very_near,r2,University of Florida,2,0.0203419
+resnet50,very_near,r3,University of Florida,2,0.0672704
+resnet50,very_near,r1,University of Kansas,3,0.055278
+resnet50,very_near,r2,University of Kansas,3,0.0213079
+resnet50,very_near,r3,University of Kansas,3,0.0681051
+resnet50,very_near,r1,University of Miami,2,0.0553801
+resnet50,very_near,r2,University of Miami,2,0.0235693
+resnet50,very_near,r3,University of Miami,2,0.0697498
+resnet50,very_near,r1,University of Michigan,1,0.0558691
+resnet50,very_near,r2,University of Michigan,1,0.0208465
+resnet50,very_near,r3,University of Michigan,1,0.0684124
+resnet50,very_near,r1,University of New South Wales,3,0.057244
+resnet50,very_near,r2,University of New South Wales,3,0.0219151
+resnet50,very_near,r3,University of New South Wales,3,0.0677541
+resnet50,very_near,r1,University of Oklahoma HSC,2,0.0560811
+resnet50,very_near,r2,University of Oklahoma HSC,2,0.0218579
+resnet50,very_near,r3,University of Oklahoma HSC,2,0.0680257
+resnet50,very_near,r1,University of Pittsburgh,1,0.0594283
+resnet50,very_near,r2,University of Pittsburgh,1,0.0206952
+resnet50,very_near,r3,University of Pittsburgh,1,0.0707319
+resnet50,very_near,r1,University of Puerto Rico,2,0.0562321
+resnet50,very_near,r2,University of Puerto Rico,2,0.0223018
+resnet50,very_near,r3,University of Puerto Rico,2,0.0680402
+resnet50,very_near,r1,University of Sao Paulo,3,0.055276
+resnet50,very_near,r2,University of Sao Paulo,3,0.0216938
+resnet50,very_near,r3,University of Sao Paulo,3,0.0675808
+resnet50,very_near,r1,University of Sheffield,1,0.0549546
+resnet50,very_near,r2,University of Sheffield,1,0.0210546
+resnet50,very_near,r3,University of Sheffield,1,0.0673367
+resnet50,very_near,r1,University of Southern California,1,0.0561817
+resnet50,very_near,r2,University of Southern California,1,0.0218431
+resnet50,very_near,r3,University of Southern California,1,0.0676852
+resnet50,very_near,r1,University of Sydney,1,0.0568124
+resnet50,very_near,r2,University of Sydney,1,0.0216437
+resnet50,very_near,r3,University of Sydney,1,0.0679636
+resnet50,very_near,r1,University of Utah,2,0.0570947
+resnet50,very_near,r2,University of Utah,2,0.0220287
+resnet50,very_near,r3,University of Utah,2,0.0676252
+resnet50,very_near,r1,University of Washington,1,0.0559224
+resnet50,very_near,r2,University of Washington,1,0.021749
+resnet50,very_near,r3,University of Washington,1,0.0681989
+resnet50,very_near,r1,Yale University,3,0.0598335
+resnet50,very_near,r2,Yale University,3,0.0209713
+resnet50,very_near,r3,Yale University,3,0.0691867
+uni2_h,far,r1,Albert Einstein Medical Center,1,0.0527979
+uni2_h,far,r2,Albert Einstein Medical Center,1,0.0973592
+uni2_h,far,r3,Albert Einstein Medical Center,1,0.0885042
+uni2_h,far,r1,Alberta Health Services,2,0.05287
+uni2_h,far,r2,Alberta Health Services,2,0.0982694
+uni2_h,far,r3,Alberta Health Services,2,0.0889102
+uni2_h,far,r1,Barretos Cancer Hospital,1,0.0522319
+uni2_h,far,r2,Barretos Cancer Hospital,1,0.0962399
+uni2_h,far,r3,Barretos Cancer Hospital,1,0.0871309
+uni2_h,far,r1,CHI-Penrose Colorado,1,0.0528757
+uni2_h,far,r2,CHI-Penrose Colorado,1,0.0975722
+uni2_h,far,r3,CHI-Penrose Colorado,1,0.0881223
+uni2_h,far,r1,Candler,1,0.0527658
+uni2_h,far,r2,Candler,1,0.0974881
+uni2_h,far,r3,Candler,1,0.0890516
+uni2_h,far,r1,Case Western,1,0.0542393
+uni2_h,far,r2,Case Western,1,0.101473
+uni2_h,far,r3,Case Western,1,0.0895508
+uni2_h,far,r1,Cedars Sinai,3,0.0526525
+uni2_h,far,r2,Cedars Sinai,3,0.0971163
+uni2_h,far,r3,Cedars Sinai,3,0.0895081
+uni2_h,far,r1,Christiana Healthcare,5,0.050301
+uni2_h,far,r2,Christiana Healthcare,5,0.0916414
+uni2_h,far,r3,Christiana Healthcare,5,0.0829282
+uni2_h,far,r1,Columbia University,2,0.052777
+uni2_h,far,r2,Columbia University,2,0.0976494
+uni2_h,far,r3,Columbia University,2,0.089271
+uni2_h,far,r1,Duke,5,0.0522653
+uni2_h,far,r2,Duke,5,0.100328
+uni2_h,far,r3,Duke,5,0.0933835
+uni2_h,far,r1,Erasmus MC,2,0.0517775
+uni2_h,far,r2,Erasmus MC,2,0.0966131
+uni2_h,far,r3,Erasmus MC,2,0.0861208
+uni2_h,far,r1,Essen,2,0.0540985
+uni2_h,far,r2,Essen,2,0.097741
+uni2_h,far,r3,Essen,2,0.089535
+uni2_h,far,r1,Fondazione Besta,1,0.0541596
+uni2_h,far,r2,Fondazione Besta,1,0.100419
+uni2_h,far,r3,Fondazione Besta,1,0.0897549
+uni2_h,far,r1,Fox Chase Cancer Center,4,0.0517668
+uni2_h,far,r2,Fox Chase Cancer Center,4,0.0952663
+uni2_h,far,r3,Fox Chase Cancer Center,4,0.0829647
+uni2_h,far,r1,Fred Hutchinson,2,0.0529383
+uni2_h,far,r2,Fred Hutchinson,2,0.0979161
+uni2_h,far,r3,Fred Hutchinson,2,0.0895865
+uni2_h,far,r1,Greater Poland Cancer Center,2,0.0505447
+uni2_h,far,r2,Greater Poland Cancer Center,2,0.0952029
+uni2_h,far,r3,Greater Poland Cancer Center,2,0.0879298
+uni2_h,far,r1,Greenville Health System,1,0.0530858
+uni2_h,far,r2,Greenville Health System,1,0.0980317
+uni2_h,far,r3,Greenville Health System,1,0.0891774
+uni2_h,far,r1,Gundersen Lutheran,1,0.0530647
+uni2_h,far,r2,Gundersen Lutheran,1,0.0970858
+uni2_h,far,r3,Gundersen Lutheran,1,0.0892388
+uni2_h,far,r1,Hartford Hospital,3,0.0527729
+uni2_h,far,r2,Hartford Hospital,3,0.0965568
+uni2_h,far,r3,Hartford Hospital,3,0.0896126
+uni2_h,far,r1,Harvard,2,0.0525025
+uni2_h,far,r2,Harvard,2,0.0964831
+uni2_h,far,r3,Harvard,2,0.0884786
+uni2_h,far,r1,Heidelberg University Hospital,4,0.0549312
+uni2_h,far,r2,Heidelberg University Hospital,4,0.099456
+uni2_h,far,r3,Heidelberg University Hospital,4,0.0916777
+uni2_h,far,r1,John Wayne Cancer Center,2,0.0530791
+uni2_h,far,r2,John Wayne Cancer Center,2,0.0979256
+uni2_h,far,r3,John Wayne Cancer Center,2,0.0897393
+uni2_h,far,r1,Johns Hopkins,2,0.0540314
+uni2_h,far,r2,Johns Hopkins,2,0.100139
+uni2_h,far,r3,Johns Hopkins,2,0.0910669
+uni2_h,far,r1,MD Anderson,5,0.0498589
+uni2_h,far,r2,MD Anderson,5,0.101869
+uni2_h,far,r3,MD Anderson,5,0.0854334
+uni2_h,far,r1,MSKCC,1,0.0580821
+uni2_h,far,r2,MSKCC,1,0.114816
+uni2_h,far,r3,MSKCC,1,0.0967561
+uni2_h,far,r1,Mary Bird Perkins Cancer Center,5,0.0535208
+uni2_h,far,r2,Mary Bird Perkins Cancer Center,5,0.0974386
+uni2_h,far,r3,Mary Bird Perkins Cancer Center,5,0.0881017
+uni2_h,far,r1,Medical College of Georgia,1,0.0529157
+uni2_h,far,r2,Medical College of Georgia,1,0.0971412
+uni2_h,far,r3,Medical College of Georgia,1,0.0888652
+uni2_h,far,r1,Medical College of Wisconsin,1,0.0532427
+uni2_h,far,r2,Medical College of Wisconsin,1,0.09647
+uni2_h,far,r3,Medical College of Wisconsin,1,0.0878604
+uni2_h,far,r1,Moffitt Cancer Center,2,0.0535859
+uni2_h,far,r2,Moffitt Cancer Center,2,0.0980646
+uni2_h,far,r3,Moffitt Cancer Center,2,0.0896275
+uni2_h,far,r1,Montefiore Medical Center,5,0.0532577
+uni2_h,far,r2,Montefiore Medical Center,5,0.0972171
+uni2_h,far,r3,Montefiore Medical Center,5,0.0891163
+uni2_h,far,r1,NIH,5,0.0518256
+uni2_h,far,r2,NIH,5,0.0903495
+uni2_h,far,r3,NIH,5,0.0788369
+uni2_h,far,r1,National Cancer Center Korea,1,0.0525599
+uni2_h,far,r2,National Cancer Center Korea,1,0.0966133
+uni2_h,far,r3,National Cancer Center Korea,1,0.0885146
+uni2_h,far,r1,Norfolk and Norwich Hospital,1,0.0529315
+uni2_h,far,r2,Norfolk and Norwich Hospital,1,0.0975765
+uni2_h,far,r3,Norfolk and Norwich Hospital,1,0.0891671
+uni2_h,far,r1,Ohio State University,4,0.0528149
+uni2_h,far,r2,Ohio State University,4,0.0984094
+uni2_h,far,r3,Ohio State University,4,0.0900273
+uni2_h,far,r1,Peter MacCallum Cancer Center,1,0.053236
+uni2_h,far,r2,Peter MacCallum Cancer Center,1,0.0969414
+uni2_h,far,r3,Peter MacCallum Cancer Center,1,0.0884519
+uni2_h,far,r1,Prince Charles Hospital,6,0.0513863
+uni2_h,far,r2,Prince Charles Hospital,6,0.0863268
+uni2_h,far,r3,Prince Charles Hospital,6,0.0855488
+uni2_h,far,r1,Providence Portland Medical Center,2,0.0519525
+uni2_h,far,r2,Providence Portland Medical Center,2,0.0971532
+uni2_h,far,r3,Providence Portland Medical Center,2,0.0889789
+uni2_h,far,r1,Roswell Park,3,0.0546217
+uni2_h,far,r2,Roswell Park,3,0.0991797
+uni2_h,far,r3,Roswell Park,3,0.090967
+uni2_h,far,r1,Spectrum Health,2,0.051507
+uni2_h,far,r2,Spectrum Health,2,0.0960428
+uni2_h,far,r3,Spectrum Health,2,0.0868691
+uni2_h,far,r1,St. Joseph's Hospital Arizona,4,0.0530593
+uni2_h,far,r2,St. Joseph's Hospital Arizona,4,0.0977394
+uni2_h,far,r3,St. Joseph's Hospital Arizona,4,0.0889291
+uni2_h,far,r1,St. Joseph's Medical Center (MD),3,0.0537287
+uni2_h,far,r2,St. Joseph's Medical Center (MD),3,0.0979411
+uni2_h,far,r3,St. Joseph's Medical Center (MD),3,0.0904472
+uni2_h,far,r1,Technical University of Munich,2,0.0523486
+uni2_h,far,r2,Technical University of Munich,2,0.0973921
+uni2_h,far,r3,Technical University of Munich,2,0.088895
+uni2_h,far,r1,Thomas Jefferson University,3,0.0534481
+uni2_h,far,r2,Thomas Jefferson University,3,0.0975697
+uni2_h,far,r3,Thomas Jefferson University,3,0.0894951
+uni2_h,far,r1,UCSF,5,0.0568681
+uni2_h,far,r2,UCSF,5,0.104118
+uni2_h,far,r3,UCSF,5,0.0965296
+uni2_h,far,r1,UNC,4,0.0510976
+uni2_h,far,r2,UNC,4,0.0714068
+uni2_h,far,r3,UNC,4,0.0810647
+uni2_h,far,r1,University Health Network,3,0.0556096
+uni2_h,far,r2,University Health Network,3,0.102924
+uni2_h,far,r3,University Health Network,3,0.0928919
+uni2_h,far,r1,University Hospital Erlangen,2,0.054579
+uni2_h,far,r2,University Hospital Erlangen,2,0.0978426
+uni2_h,far,r3,University Hospital Erlangen,2,0.0887713
+uni2_h,far,r1,University of Colorado Denver,3,0.0532476
+uni2_h,far,r2,University of Colorado Denver,3,0.0979755
+uni2_h,far,r3,University of Colorado Denver,3,0.0895196
+uni2_h,far,r1,University of Florida,2,0.0530003
+uni2_h,far,r2,University of Florida,2,0.0979756
+uni2_h,far,r3,University of Florida,2,0.089849
+uni2_h,far,r1,University of Kansas,3,0.0535265
+uni2_h,far,r2,University of Kansas,3,0.0997045
+uni2_h,far,r3,University of Kansas,3,0.0905951
+uni2_h,far,r1,University of Miami,2,0.0534025
+uni2_h,far,r2,University of Miami,2,0.0976221
+uni2_h,far,r3,University of Miami,2,0.0888663
+uni2_h,far,r1,University of Michigan,1,0.0523009
+uni2_h,far,r2,University of Michigan,1,0.0949991
+uni2_h,far,r3,University of Michigan,1,0.0847531
+uni2_h,far,r1,University of New South Wales,3,0.0535219
+uni2_h,far,r2,University of New South Wales,3,0.0985314
+uni2_h,far,r3,University of New South Wales,3,0.0901202
+uni2_h,far,r1,University of Oklahoma HSC,2,0.0521726
+uni2_h,far,r2,University of Oklahoma HSC,2,0.0963276
+uni2_h,far,r3,University of Oklahoma HSC,2,0.0893136
+uni2_h,far,r1,University of Pittsburgh,1,0.051344
+uni2_h,far,r2,University of Pittsburgh,1,0.0984807
+uni2_h,far,r3,University of Pittsburgh,1,0.0902071
+uni2_h,far,r1,University of Puerto Rico,2,0.0527891
+uni2_h,far,r2,University of Puerto Rico,2,0.0971912
+uni2_h,far,r3,University of Puerto Rico,2,0.0893429
+uni2_h,far,r1,University of Sao Paulo,3,0.0542796
+uni2_h,far,r2,University of Sao Paulo,3,0.0996842
+uni2_h,far,r3,University of Sao Paulo,3,0.0904325
+uni2_h,far,r1,University of Sheffield,1,0.0537586
+uni2_h,far,r2,University of Sheffield,1,0.10007
+uni2_h,far,r3,University of Sheffield,1,0.0904595
+uni2_h,far,r1,University of Southern California,1,0.0525165
+uni2_h,far,r2,University of Southern California,1,0.0965846
+uni2_h,far,r3,University of Southern California,1,0.0894578
+uni2_h,far,r1,University of Sydney,1,0.0513418
+uni2_h,far,r2,University of Sydney,1,0.10007
+uni2_h,far,r3,University of Sydney,1,0.0906906
+uni2_h,far,r1,University of Utah,2,0.0532119
+uni2_h,far,r2,University of Utah,2,0.0984294
+uni2_h,far,r3,University of Utah,2,0.0902263
+uni2_h,far,r1,University of Washington,1,0.0530092
+uni2_h,far,r2,University of Washington,1,0.097547
+uni2_h,far,r3,University of Washington,1,0.089138
+uni2_h,far,r1,Yale University,3,0.0517303
+uni2_h,far,r2,Yale University,3,0.0963441
+uni2_h,far,r3,Yale University,3,0.0901235
+uni2_h,near,r1,Albert Einstein Medical Center,1,0.0367607
+uni2_h,near,r2,Albert Einstein Medical Center,1,-0.00500201
+uni2_h,near,r3,Albert Einstein Medical Center,1,0.0530647
+uni2_h,near,r1,Alberta Health Services,2,0.0411325
+uni2_h,near,r2,Alberta Health Services,2,-0.00419164
+uni2_h,near,r3,Alberta Health Services,2,0.0535093
+uni2_h,near,r1,Barretos Cancer Hospital,1,0.037706
+uni2_h,near,r2,Barretos Cancer Hospital,1,-0.00533858
+uni2_h,near,r3,Barretos Cancer Hospital,1,0.0537497
+uni2_h,near,r1,CHI-Penrose Colorado,1,0.0373023
+uni2_h,near,r2,CHI-Penrose Colorado,1,-0.00485816
+uni2_h,near,r3,CHI-Penrose Colorado,1,0.0538343
+uni2_h,near,r1,Candler,1,0.0370825
+uni2_h,near,r2,Candler,1,-0.00576353
+uni2_h,near,r3,Candler,1,0.0530072
+uni2_h,near,r1,Case Western,1,0.0375141
+uni2_h,near,r2,Case Western,1,-0.00440504
+uni2_h,near,r3,Case Western,1,0.0543925
+uni2_h,near,r1,Cedars Sinai,3,0.0365509
+uni2_h,near,r2,Cedars Sinai,3,-0.00507207
+uni2_h,near,r3,Cedars Sinai,3,0.051956
+uni2_h,near,r1,Christiana Healthcare,5,0.029376
+uni2_h,near,r2,Christiana Healthcare,5,-0.00463445
+uni2_h,near,r3,Christiana Healthcare,5,0.0509976
+uni2_h,near,r1,Columbia University,2,0.0378847
+uni2_h,near,r2,Columbia University,2,-0.00476392
+uni2_h,near,r3,Columbia University,2,0.0535413
+uni2_h,near,r1,Duke,5,0.0274684
+uni2_h,near,r2,Duke,5,-0.0108753
+uni2_h,near,r3,Duke,5,0.050787
+uni2_h,near,r1,Erasmus MC,2,0.0325979
+uni2_h,near,r2,Erasmus MC,2,-0.00601105
+uni2_h,near,r3,Erasmus MC,2,0.0508024
+uni2_h,near,r1,Essen,2,0.0364457
+uni2_h,near,r2,Essen,2,-0.00534704
+uni2_h,near,r3,Essen,2,0.0539293
+uni2_h,near,r1,Fondazione Besta,1,0.0359755
+uni2_h,near,r2,Fondazione Besta,1,-0.00475444
+uni2_h,near,r3,Fondazione Besta,1,0.0539176
+uni2_h,near,r1,Fox Chase Cancer Center,4,0.0377662
+uni2_h,near,r2,Fox Chase Cancer Center,4,-0.00975584
+uni2_h,near,r3,Fox Chase Cancer Center,4,0.0527533
+uni2_h,near,r1,Fred Hutchinson,2,0.036635
+uni2_h,near,r2,Fred Hutchinson,2,-0.00499106
+uni2_h,near,r3,Fred Hutchinson,2,0.0538984
+uni2_h,near,r1,Greater Poland Cancer Center,2,0.0317587
+uni2_h,near,r2,Greater Poland Cancer Center,2,-0.00971755
+uni2_h,near,r3,Greater Poland Cancer Center,2,0.0507163
+uni2_h,near,r1,Greenville Health System,1,0.0372949
+uni2_h,near,r2,Greenville Health System,1,-0.00500177
+uni2_h,near,r3,Greenville Health System,1,0.0536867
+uni2_h,near,r1,Gundersen Lutheran,1,0.0372907
+uni2_h,near,r2,Gundersen Lutheran,1,-0.0049464
+uni2_h,near,r3,Gundersen Lutheran,1,0.0537239
+uni2_h,near,r1,Hartford Hospital,3,0.0374968
+uni2_h,near,r2,Hartford Hospital,3,-0.0039547
+uni2_h,near,r3,Hartford Hospital,3,0.0548236
+uni2_h,near,r1,Harvard,2,0.0364188
+uni2_h,near,r2,Harvard,2,-0.00333841
+uni2_h,near,r3,Harvard,2,0.0547215
+uni2_h,near,r1,Heidelberg University Hospital,4,0.0379102
+uni2_h,near,r2,Heidelberg University Hospital,4,-0.00357058
+uni2_h,near,r3,Heidelberg University Hospital,4,0.0557062
+uni2_h,near,r1,John Wayne Cancer Center,2,0.0366968
+uni2_h,near,r2,John Wayne Cancer Center,2,-0.00485222
+uni2_h,near,r3,John Wayne Cancer Center,2,0.0538258
+uni2_h,near,r1,Johns Hopkins,2,0.0392998
+uni2_h,near,r2,Johns Hopkins,2,-0.00215211
+uni2_h,near,r3,Johns Hopkins,2,0.0563459
+uni2_h,near,r1,MD Anderson,5,0.0477478
+uni2_h,near,r2,MD Anderson,5,0.0192462
+uni2_h,near,r3,MD Anderson,5,0.0738441
+uni2_h,near,r1,MSKCC,1,0.0334041
+uni2_h,near,r2,MSKCC,1,-0.00324954
+uni2_h,near,r3,MSKCC,1,0.0538619
+uni2_h,near,r1,Mary Bird Perkins Cancer Center,5,0.036369
+uni2_h,near,r2,Mary Bird Perkins Cancer Center,5,-0.00597549
+uni2_h,near,r3,Mary Bird Perkins Cancer Center,5,0.053535
+uni2_h,near,r1,Medical College of Georgia,1,0.0372206
+uni2_h,near,r2,Medical College of Georgia,1,-0.00512377
+uni2_h,near,r3,Medical College of Georgia,1,0.0539354
+uni2_h,near,r1,Medical College of Wisconsin,1,0.0369374
+uni2_h,near,r2,Medical College of Wisconsin,1,-0.00618876
+uni2_h,near,r3,Medical College of Wisconsin,1,0.0525142
+uni2_h,near,r1,Moffitt Cancer Center,2,0.0367418
+uni2_h,near,r2,Moffitt Cancer Center,2,-0.0033109
+uni2_h,near,r3,Moffitt Cancer Center,2,0.0552731
+uni2_h,near,r1,Montefiore Medical Center,5,0.0389749
+uni2_h,near,r2,Montefiore Medical Center,5,-0.00552688
+uni2_h,near,r3,Montefiore Medical Center,5,0.0531906
+uni2_h,near,r1,NIH,5,0.0474757
+uni2_h,near,r2,NIH,5,-0.00685369
+uni2_h,near,r3,NIH,5,0.0547043
+uni2_h,near,r1,National Cancer Center Korea,1,0.0361553
+uni2_h,near,r2,National Cancer Center Korea,1,-0.00590964
+uni2_h,near,r3,National Cancer Center Korea,1,0.0532949
+uni2_h,near,r1,Norfolk and Norwich Hospital,1,0.0370012
+uni2_h,near,r2,Norfolk and Norwich Hospital,1,-0.00497655
+uni2_h,near,r3,Norfolk and Norwich Hospital,1,0.0538073
+uni2_h,near,r1,Ohio State University,4,0.037182
+uni2_h,near,r2,Ohio State University,4,-0.00471455
+uni2_h,near,r3,Ohio State University,4,0.0537085
+uni2_h,near,r1,Peter MacCallum Cancer Center,1,0.037351
+uni2_h,near,r2,Peter MacCallum Cancer Center,1,-0.00492004
+uni2_h,near,r3,Peter MacCallum Cancer Center,1,0.0522758
+uni2_h,near,r1,Prince Charles Hospital,6,0.0475137
+uni2_h,near,r2,Prince Charles Hospital,6,0.0016228
+uni2_h,near,r3,Prince Charles Hospital,6,0.0575145
+uni2_h,near,r1,Providence Portland Medical Center,2,0.0386525
+uni2_h,near,r2,Providence Portland Medical Center,2,-0.00391556
+uni2_h,near,r3,Providence Portland Medical Center,2,0.0534376
+uni2_h,near,r1,Roswell Park,3,0.0325069
+uni2_h,near,r2,Roswell Park,3,-0.007109
+uni2_h,near,r3,Roswell Park,3,0.053091
+uni2_h,near,r1,Spectrum Health,2,0.0368826
+uni2_h,near,r2,Spectrum Health,2,-0.00512988
+uni2_h,near,r3,Spectrum Health,2,0.0539008
+uni2_h,near,r1,St. Joseph's Hospital Arizona,4,0.0372471
+uni2_h,near,r2,St. Joseph's Hospital Arizona,4,-0.00530841
+uni2_h,near,r3,St. Joseph's Hospital Arizona,4,0.0520725
+uni2_h,near,r1,St. Joseph's Medical Center (MD),3,0.0386065
+uni2_h,near,r2,St. Joseph's Medical Center (MD),3,-0.00451553
+uni2_h,near,r3,St. Joseph's Medical Center (MD),3,0.0538849
+uni2_h,near,r1,Technical University of Munich,2,0.0371439
+uni2_h,near,r2,Technical University of Munich,2,-0.0050812
+uni2_h,near,r3,Technical University of Munich,2,0.0540608
+uni2_h,near,r1,Thomas Jefferson University,3,0.0372924
+uni2_h,near,r2,Thomas Jefferson University,3,-0.00607911
+uni2_h,near,r3,Thomas Jefferson University,3,0.0534764
+uni2_h,near,r1,UCSF,5,0.0313571
+uni2_h,near,r2,UCSF,5,-0.00823522
+uni2_h,near,r3,UCSF,5,0.0513092
+uni2_h,near,r1,UNC,4,0.0473229
+uni2_h,near,r2,UNC,4,-0.00598936
+uni2_h,near,r3,UNC,4,0.0588562
+uni2_h,near,r1,University Health Network,3,0.0398571
+uni2_h,near,r2,University Health Network,3,-0.00702637
+uni2_h,near,r3,University Health Network,3,0.0480279
+uni2_h,near,r1,University Hospital Erlangen,2,0.0371041
+uni2_h,near,r2,University Hospital Erlangen,2,-0.00487634
+uni2_h,near,r3,University Hospital Erlangen,2,0.0528854
+uni2_h,near,r1,University of Colorado Denver,3,0.0370683
+uni2_h,near,r2,University of Colorado Denver,3,-0.00558973
+uni2_h,near,r3,University of Colorado Denver,3,0.0534582
+uni2_h,near,r1,University of Florida,2,0.0369943
+uni2_h,near,r2,University of Florida,2,-0.00477957
+uni2_h,near,r3,University of Florida,2,0.054026
+uni2_h,near,r1,University of Kansas,3,0.0386981
+uni2_h,near,r2,University of Kansas,3,-0.00424852
+uni2_h,near,r3,University of Kansas,3,0.0548371
+uni2_h,near,r1,University of Miami,2,0.0358802
+uni2_h,near,r2,University of Miami,2,-0.00668663
+uni2_h,near,r3,University of Miami,2,0.0519409
+uni2_h,near,r1,University of Michigan,1,0.0356299
+uni2_h,near,r2,University of Michigan,1,-0.0076057
+uni2_h,near,r3,University of Michigan,1,0.0531774
+uni2_h,near,r1,University of New South Wales,3,0.0364026
+uni2_h,near,r2,University of New South Wales,3,-0.00469875
+uni2_h,near,r3,University of New South Wales,3,0.0538945
+uni2_h,near,r1,University of Oklahoma HSC,2,0.0365663
+uni2_h,near,r2,University of Oklahoma HSC,2,-0.00534916
+uni2_h,near,r3,University of Oklahoma HSC,2,0.0534431
+uni2_h,near,r1,University of Pittsburgh,1,0.0365102
+uni2_h,near,r2,University of Pittsburgh,1,-0.00518934
+uni2_h,near,r3,University of Pittsburgh,1,0.0525457
+uni2_h,near,r1,University of Puerto Rico,2,0.0374058
+uni2_h,near,r2,University of Puerto Rico,2,-0.00486793
+uni2_h,near,r3,University of Puerto Rico,2,0.053756
+uni2_h,near,r1,University of Sao Paulo,3,0.0387946
+uni2_h,near,r2,University of Sao Paulo,3,-0.00399398
+uni2_h,near,r3,University of Sao Paulo,3,0.0539101
+uni2_h,near,r1,University of Sheffield,1,0.0353924
+uni2_h,near,r2,University of Sheffield,1,-0.00569056
+uni2_h,near,r3,University of Sheffield,1,0.0521445
+uni2_h,near,r1,University of Southern California,1,0.0362612
+uni2_h,near,r2,University of Southern California,1,-0.00574163
+uni2_h,near,r3,University of Southern California,1,0.0534244
+uni2_h,near,r1,University of Sydney,1,0.0365834
+uni2_h,near,r2,University of Sydney,1,-0.00614146
+uni2_h,near,r3,University of Sydney,1,0.052503
+uni2_h,near,r1,University of Utah,2,0.0373847
+uni2_h,near,r2,University of Utah,2,-0.00485247
+uni2_h,near,r3,University of Utah,2,0.0539667
+uni2_h,near,r1,University of Washington,1,0.0373506
+uni2_h,near,r2,University of Washington,1,-0.00523714
+uni2_h,near,r3,University of Washington,1,0.0535392
+uni2_h,near,r1,Yale University,3,0.0373882
+uni2_h,near,r2,Yale University,3,-0.006003
+uni2_h,near,r3,Yale University,3,0.0536515
+uni2_h,very_near,r1,Albert Einstein Medical Center,1,0.0499727
+uni2_h,very_near,r2,Albert Einstein Medical Center,1,0.100843
+uni2_h,very_near,r3,Albert Einstein Medical Center,1,0.0740759
+uni2_h,very_near,r1,Alberta Health Services,2,0.0512309
+uni2_h,very_near,r2,Alberta Health Services,2,0.102548
+uni2_h,very_near,r3,Alberta Health Services,2,0.0749309
+uni2_h,very_near,r1,Barretos Cancer Hospital,1,0.0482467
+uni2_h,very_near,r2,Barretos Cancer Hospital,1,0.0994116
+uni2_h,very_near,r3,Barretos Cancer Hospital,1,0.0703053
+uni2_h,very_near,r1,CHI-Penrose Colorado,1,0.050206
+uni2_h,very_near,r2,CHI-Penrose Colorado,1,0.10065
+uni2_h,very_near,r3,CHI-Penrose Colorado,1,0.073905
+uni2_h,very_near,r1,Candler,1,0.0502517
+uni2_h,very_near,r2,Candler,1,0.101054
+uni2_h,very_near,r3,Candler,1,0.0749384
+uni2_h,very_near,r1,Case Western,1,0.052033
+uni2_h,very_near,r2,Case Western,1,0.0927661
+uni2_h,very_near,r3,Case Western,1,0.0625761
+uni2_h,very_near,r1,Cedars Sinai,3,0.0540745
+uni2_h,very_near,r2,Cedars Sinai,3,0.0993861
+uni2_h,very_near,r3,Cedars Sinai,3,0.071916
+uni2_h,very_near,r1,Christiana Healthcare,5,0.044526
+uni2_h,very_near,r2,Christiana Healthcare,5,0.116604
+uni2_h,very_near,r3,Christiana Healthcare,5,0.0829955
+uni2_h,very_near,r1,Columbia University,2,0.0498488
+uni2_h,very_near,r2,Columbia University,2,0.101094
+uni2_h,very_near,r3,Columbia University,2,0.0748055
+uni2_h,very_near,r1,Duke,5,0.0568825
+uni2_h,very_near,r2,Duke,5,0.0989187
+uni2_h,very_near,r3,Duke,5,0.0728351
+uni2_h,very_near,r1,Erasmus MC,2,0.0471498
+uni2_h,very_near,r2,Erasmus MC,2,0.0982231
+uni2_h,very_near,r3,Erasmus MC,2,0.0706557
+uni2_h,very_near,r1,Essen,2,0.0497395
+uni2_h,very_near,r2,Essen,2,0.101088
+uni2_h,very_near,r3,Essen,2,0.0744548
+uni2_h,very_near,r1,Fondazione Besta,1,0.0511803
+uni2_h,very_near,r2,Fondazione Besta,1,0.101212
+uni2_h,very_near,r3,Fondazione Besta,1,0.0737956
+uni2_h,very_near,r1,Fox Chase Cancer Center,4,0.0525198
+uni2_h,very_near,r2,Fox Chase Cancer Center,4,0.107357
+uni2_h,very_near,r3,Fox Chase Cancer Center,4,0.0774983
+uni2_h,very_near,r1,Fred Hutchinson,2,0.0498688
+uni2_h,very_near,r2,Fred Hutchinson,2,0.100866
+uni2_h,very_near,r3,Fred Hutchinson,2,0.0744214
+uni2_h,very_near,r1,Greater Poland Cancer Center,2,0.0466071
+uni2_h,very_near,r2,Greater Poland Cancer Center,2,0.0986476
+uni2_h,very_near,r3,Greater Poland Cancer Center,2,0.0723585
+uni2_h,very_near,r1,Greenville Health System,1,0.0504935
+uni2_h,very_near,r2,Greenville Health System,1,0.101082
+uni2_h,very_near,r3,Greenville Health System,1,0.0745759
+uni2_h,very_near,r1,Gundersen Lutheran,1,0.0507461
+uni2_h,very_near,r2,Gundersen Lutheran,1,0.10148
+uni2_h,very_near,r3,Gundersen Lutheran,1,0.074813
+uni2_h,very_near,r1,Hartford Hospital,3,0.0512912
+uni2_h,very_near,r2,Hartford Hospital,3,0.100914
+uni2_h,very_near,r3,Hartford Hospital,3,0.075062
+uni2_h,very_near,r1,Harvard,2,0.0496894
+uni2_h,very_near,r2,Harvard,2,0.104766
+uni2_h,very_near,r3,Harvard,2,0.0785331
+uni2_h,very_near,r1,Heidelberg University Hospital,4,0.0536523
+uni2_h,very_near,r2,Heidelberg University Hospital,4,0.101327
+uni2_h,very_near,r3,Heidelberg University Hospital,4,0.0700965
+uni2_h,very_near,r1,John Wayne Cancer Center,2,0.0499695
+uni2_h,very_near,r2,John Wayne Cancer Center,2,0.100999
+uni2_h,very_near,r3,John Wayne Cancer Center,2,0.0747987
+uni2_h,very_near,r1,Johns Hopkins,2,0.0521751
+uni2_h,very_near,r2,Johns Hopkins,2,0.105899
+uni2_h,very_near,r3,Johns Hopkins,2,0.0774598
+uni2_h,very_near,r1,MD Anderson,5,0.0457255
+uni2_h,very_near,r2,MD Anderson,5,0.0846573
+uni2_h,very_near,r3,MD Anderson,5,0.0647005
+uni2_h,very_near,r1,MSKCC,1,0.0489693
+uni2_h,very_near,r2,MSKCC,1,0.101409
+uni2_h,very_near,r3,MSKCC,1,0.0779547
+uni2_h,very_near,r1,Mary Bird Perkins Cancer Center,5,0.051679
+uni2_h,very_near,r2,Mary Bird Perkins Cancer Center,5,0.101993
+uni2_h,very_near,r3,Mary Bird Perkins Cancer Center,5,0.0750264
+uni2_h,very_near,r1,Medical College of Georgia,1,0.0501169
+uni2_h,very_near,r2,Medical College of Georgia,1,0.100755
+uni2_h,very_near,r3,Medical College of Georgia,1,0.0742127
+uni2_h,very_near,r1,Medical College of Wisconsin,1,0.0503624
+uni2_h,very_near,r2,Medical College of Wisconsin,1,0.0980732
+uni2_h,very_near,r3,Medical College of Wisconsin,1,0.0706337
+uni2_h,very_near,r1,Moffitt Cancer Center,2,0.0509612
+uni2_h,very_near,r2,Moffitt Cancer Center,2,0.101296
+uni2_h,very_near,r3,Moffitt Cancer Center,2,0.075589
+uni2_h,very_near,r1,Montefiore Medical Center,5,0.0500262
+uni2_h,very_near,r2,Montefiore Medical Center,5,0.0992611
+uni2_h,very_near,r3,Montefiore Medical Center,5,0.0738746
+uni2_h,very_near,r1,NIH,5,0.035742
+uni2_h,very_near,r2,NIH,5,0.0886269
+uni2_h,very_near,r3,NIH,5,0.0827528
+uni2_h,very_near,r1,National Cancer Center Korea,1,0.0493301
+uni2_h,very_near,r2,National Cancer Center Korea,1,0.0998759
+uni2_h,very_near,r3,National Cancer Center Korea,1,0.0734395
+uni2_h,very_near,r1,Norfolk and Norwich Hospital,1,0.0501824
+uni2_h,very_near,r2,Norfolk and Norwich Hospital,1,0.100922
+uni2_h,very_near,r3,Norfolk and Norwich Hospital,1,0.0745628
+uni2_h,very_near,r1,Ohio State University,4,0.0507123
+uni2_h,very_near,r2,Ohio State University,4,0.101816
+uni2_h,very_near,r3,Ohio State University,4,0.0752126
+uni2_h,very_near,r1,Peter MacCallum Cancer Center,1,0.0506096
+uni2_h,very_near,r2,Peter MacCallum Cancer Center,1,0.100383
+uni2_h,very_near,r3,Peter MacCallum Cancer Center,1,0.0737544
+uni2_h,very_near,r1,Prince Charles Hospital,6,0.0571545
+uni2_h,very_near,r2,Prince Charles Hospital,6,0.111037
+uni2_h,very_near,r3,Prince Charles Hospital,6,0.0757543
+uni2_h,very_near,r1,Providence Portland Medical Center,2,0.0490987
+uni2_h,very_near,r2,Providence Portland Medical Center,2,0.100372
+uni2_h,very_near,r3,Providence Portland Medical Center,2,0.074075
+uni2_h,very_near,r1,Roswell Park,3,0.0495177
+uni2_h,very_near,r2,Roswell Park,3,0.103139
+uni2_h,very_near,r3,Roswell Park,3,0.0754472
+uni2_h,very_near,r1,Spectrum Health,2,0.0504217
+uni2_h,very_near,r2,Spectrum Health,2,0.100708
+uni2_h,very_near,r3,Spectrum Health,2,0.0748607
+uni2_h,very_near,r1,St. Joseph's Hospital Arizona,4,0.0501053
+uni2_h,very_near,r2,St. Joseph's Hospital Arizona,4,0.100226
+uni2_h,very_near,r3,St. Joseph's Hospital Arizona,4,0.0730004
+uni2_h,very_near,r1,St. Joseph's Medical Center (MD),3,0.0521871
+uni2_h,very_near,r2,St. Joseph's Medical Center (MD),3,0.10462
+uni2_h,very_near,r3,St. Joseph's Medical Center (MD),3,0.0765709
+uni2_h,very_near,r1,Technical University of Munich,2,0.049418
+uni2_h,very_near,r2,Technical University of Munich,2,0.100506
+uni2_h,very_near,r3,Technical University of Munich,2,0.0741697
+uni2_h,very_near,r1,Thomas Jefferson University,3,0.0510179
+uni2_h,very_near,r2,Thomas Jefferson University,3,0.0991251
+uni2_h,very_near,r3,Thomas Jefferson University,3,0.0712035
+uni2_h,very_near,r1,UCSF,5,0.0641074
+uni2_h,very_near,r2,UCSF,5,0.109892
+uni2_h,very_near,r3,UCSF,5,0.0779322
+uni2_h,very_near,r1,UNC,4,0.0313818
+uni2_h,very_near,r2,UNC,4,0.0859203
+uni2_h,very_near,r3,UNC,4,0.0780052
+uni2_h,very_near,r1,University Health Network,3,0.0523448
+uni2_h,very_near,r2,University Health Network,3,0.10229
+uni2_h,very_near,r3,University Health Network,3,0.0770183
+uni2_h,very_near,r1,University Hospital Erlangen,2,0.0517978
+uni2_h,very_near,r2,University Hospital Erlangen,2,0.100867
+uni2_h,very_near,r3,University Hospital Erlangen,2,0.0750793
+uni2_h,very_near,r1,University of Colorado Denver,3,0.0508166
+uni2_h,very_near,r2,University of Colorado Denver,3,0.101296
+uni2_h,very_near,r3,University of Colorado Denver,3,0.0749755
+uni2_h,very_near,r1,University of Florida,2,0.0498877
+uni2_h,very_near,r2,University of Florida,2,0.0998313
+uni2_h,very_near,r3,University of Florida,2,0.0735735
+uni2_h,very_near,r1,University of Kansas,3,0.0507085
+uni2_h,very_near,r2,University of Kansas,3,0.101801
+uni2_h,very_near,r3,University of Kansas,3,0.0743788
+uni2_h,very_near,r1,University of Miami,2,0.0508219
+uni2_h,very_near,r2,University of Miami,2,0.101459
+uni2_h,very_near,r3,University of Miami,2,0.0755989
+uni2_h,very_near,r1,University of Michigan,1,0.0490116
+uni2_h,very_near,r2,University of Michigan,1,0.10098
+uni2_h,very_near,r3,University of Michigan,1,0.0737229
+uni2_h,very_near,r1,University of New South Wales,3,0.0513203
+uni2_h,very_near,r2,University of New South Wales,3,0.0995423
+uni2_h,very_near,r3,University of New South Wales,3,0.0722558
+uni2_h,very_near,r1,University of Oklahoma HSC,2,0.0490537
+uni2_h,very_near,r2,University of Oklahoma HSC,2,0.100191
+uni2_h,very_near,r3,University of Oklahoma HSC,2,0.0733359
+uni2_h,very_near,r1,University of Pittsburgh,1,0.0504264
+uni2_h,very_near,r2,University of Pittsburgh,1,0.102891
+uni2_h,very_near,r3,University of Pittsburgh,1,0.0784649
+uni2_h,very_near,r1,University of Puerto Rico,2,0.0506278
+uni2_h,very_near,r2,University of Puerto Rico,2,0.10116
+uni2_h,very_near,r3,University of Puerto Rico,2,0.0746092
+uni2_h,very_near,r1,University of Sao Paulo,3,0.0524151
+uni2_h,very_near,r2,University of Sao Paulo,3,0.098916
+uni2_h,very_near,r3,University of Sao Paulo,3,0.073028
+uni2_h,very_near,r1,University of Sheffield,1,0.0485577
+uni2_h,very_near,r2,University of Sheffield,1,0.100202
+uni2_h,very_near,r3,University of Sheffield,1,0.0725175
+uni2_h,very_near,r1,University of Southern California,1,0.0493772
+uni2_h,very_near,r2,University of Southern California,1,0.0997256
+uni2_h,very_near,r3,University of Southern California,1,0.0733152
+uni2_h,very_near,r1,University of Sydney,1,0.0496472
+uni2_h,very_near,r2,University of Sydney,1,0.0998462
+uni2_h,very_near,r3,University of Sydney,1,0.0737316
+uni2_h,very_near,r1,University of Utah,2,0.0504767
+uni2_h,very_near,r2,University of Utah,2,0.100643
+uni2_h,very_near,r3,University of Utah,2,0.0745493
+uni2_h,very_near,r1,University of Washington,1,0.0503068
+uni2_h,very_near,r2,University of Washington,1,0.100935
+uni2_h,very_near,r3,University of Washington,1,0.0743582
+uni2_h,very_near,r1,Yale University,3,0.0507238
+uni2_h,very_near,r2,Yale University,3,0.100793
+uni2_h,very_near,r3,Yale University,3,0.074551
+virchow2,far,r1,Albert Einstein Medical Center,1,0.0388133
+virchow2,far,r2,Albert Einstein Medical Center,1,0.0614438
+virchow2,far,r3,Albert Einstein Medical Center,1,0.0260302
+virchow2,far,r1,Alberta Health Services,2,0.0384034
+virchow2,far,r2,Alberta Health Services,2,0.0618085
+virchow2,far,r3,Alberta Health Services,2,0.0263636
+virchow2,far,r1,Barretos Cancer Hospital,1,0.0381955
+virchow2,far,r2,Barretos Cancer Hospital,1,0.0600046
+virchow2,far,r3,Barretos Cancer Hospital,1,0.0243382
+virchow2,far,r1,CHI-Penrose Colorado,1,0.0390438
+virchow2,far,r2,CHI-Penrose Colorado,1,0.0623584
+virchow2,far,r3,CHI-Penrose Colorado,1,0.0266644
+virchow2,far,r1,Candler,1,0.0389598
+virchow2,far,r2,Candler,1,0.0627274
+virchow2,far,r3,Candler,1,0.0263953
+virchow2,far,r1,Case Western,1,0.0436471
+virchow2,far,r2,Case Western,1,0.0665212
+virchow2,far,r3,Case Western,1,0.0252679
+virchow2,far,r1,Cedars Sinai,3,0.0371183
+virchow2,far,r2,Cedars Sinai,3,0.0636297
+virchow2,far,r3,Cedars Sinai,3,0.0271732
+virchow2,far,r1,Christiana Healthcare,5,0.0409413
+virchow2,far,r2,Christiana Healthcare,5,0.0524001
+virchow2,far,r3,Christiana Healthcare,5,0.0249135
+virchow2,far,r1,Columbia University,2,0.0386112
+virchow2,far,r2,Columbia University,2,0.0617134
+virchow2,far,r3,Columbia University,2,0.0264526
+virchow2,far,r1,Duke,5,0.0405931
+virchow2,far,r2,Duke,5,0.0635952
+virchow2,far,r3,Duke,5,0.0284123
+virchow2,far,r1,Erasmus MC,2,0.0372564
+virchow2,far,r2,Erasmus MC,2,0.0592469
+virchow2,far,r3,Erasmus MC,2,0.0246804
+virchow2,far,r1,Essen,2,0.0394997
+virchow2,far,r2,Essen,2,0.0632672
+virchow2,far,r3,Essen,2,0.0277568
+virchow2,far,r1,Fondazione Besta,1,0.039324
+virchow2,far,r2,Fondazione Besta,1,0.0616362
+virchow2,far,r3,Fondazione Besta,1,0.024151
+virchow2,far,r1,Fox Chase Cancer Center,4,0.0400736
+virchow2,far,r2,Fox Chase Cancer Center,4,0.0555189
+virchow2,far,r3,Fox Chase Cancer Center,4,0.0220992
+virchow2,far,r1,Fred Hutchinson,2,0.0389838
+virchow2,far,r2,Fred Hutchinson,2,0.0628338
+virchow2,far,r3,Fred Hutchinson,2,0.0264702
+virchow2,far,r1,Greater Poland Cancer Center,2,0.035752
+virchow2,far,r2,Greater Poland Cancer Center,2,0.0586001
+virchow2,far,r3,Greater Poland Cancer Center,2,0.0220869
+virchow2,far,r1,Greenville Health System,1,0.039089
+virchow2,far,r2,Greenville Health System,1,0.062079
+virchow2,far,r3,Greenville Health System,1,0.0264915
+virchow2,far,r1,Gundersen Lutheran,1,0.0390349
+virchow2,far,r2,Gundersen Lutheran,1,0.0617716
+virchow2,far,r3,Gundersen Lutheran,1,0.0266299
+virchow2,far,r1,Hartford Hospital,3,0.0389071
+virchow2,far,r2,Hartford Hospital,3,0.0627519
+virchow2,far,r3,Hartford Hospital,3,0.0259572
+virchow2,far,r1,Harvard,2,0.0403453
+virchow2,far,r2,Harvard,2,0.0620399
+virchow2,far,r3,Harvard,2,0.0249862
+virchow2,far,r1,Heidelberg University Hospital,4,0.0404985
+virchow2,far,r2,Heidelberg University Hospital,4,0.0633701
+virchow2,far,r3,Heidelberg University Hospital,4,0.0330562
+virchow2,far,r1,John Wayne Cancer Center,2,0.0387904
+virchow2,far,r2,John Wayne Cancer Center,2,0.0623103
+virchow2,far,r3,John Wayne Cancer Center,2,0.0263542
+virchow2,far,r1,Johns Hopkins,2,0.0385769
+virchow2,far,r2,Johns Hopkins,2,0.0644067
+virchow2,far,r3,Johns Hopkins,2,0.0275984
+virchow2,far,r1,MD Anderson,5,0.0281346
+virchow2,far,r2,MD Anderson,5,0.0616731
+virchow2,far,r3,MD Anderson,5,0.0328189
+virchow2,far,r1,MSKCC,1,0.038866
+virchow2,far,r2,MSKCC,1,0.0757945
+virchow2,far,r3,MSKCC,1,0.0350498
+virchow2,far,r1,Mary Bird Perkins Cancer Center,5,0.0397183
+virchow2,far,r2,Mary Bird Perkins Cancer Center,5,0.0620925
+virchow2,far,r3,Mary Bird Perkins Cancer Center,5,0.0251583
+virchow2,far,r1,Medical College of Georgia,1,0.0388183
+virchow2,far,r2,Medical College of Georgia,1,0.061887
+virchow2,far,r3,Medical College of Georgia,1,0.0261876
+virchow2,far,r1,Medical College of Wisconsin,1,0.0374134
+virchow2,far,r2,Medical College of Wisconsin,1,0.0617283
+virchow2,far,r3,Medical College of Wisconsin,1,0.0248049
+virchow2,far,r1,Moffitt Cancer Center,2,0.0387235
+virchow2,far,r2,Moffitt Cancer Center,2,0.061956
+virchow2,far,r3,Moffitt Cancer Center,2,0.0248455
+virchow2,far,r1,Montefiore Medical Center,5,0.03959
+virchow2,far,r2,Montefiore Medical Center,5,0.0608781
+virchow2,far,r3,Montefiore Medical Center,5,0.0257003
+virchow2,far,r1,NIH,5,0.0471368
+virchow2,far,r2,NIH,5,0.0527402
+virchow2,far,r3,NIH,5,0.0150601
+virchow2,far,r1,National Cancer Center Korea,1,0.0388627
+virchow2,far,r2,National Cancer Center Korea,1,0.0611533
+virchow2,far,r3,National Cancer Center Korea,1,0.0257177
+virchow2,far,r1,Norfolk and Norwich Hospital,1,0.0390428
+virchow2,far,r2,Norfolk and Norwich Hospital,1,0.0615719
+virchow2,far,r3,Norfolk and Norwich Hospital,1,0.0260021
+virchow2,far,r1,Ohio State University,4,0.037844
+virchow2,far,r2,Ohio State University,4,0.0615168
+virchow2,far,r3,Ohio State University,4,0.0267558
+virchow2,far,r1,Peter MacCallum Cancer Center,1,0.0387585
+virchow2,far,r2,Peter MacCallum Cancer Center,1,0.0612694
+virchow2,far,r3,Peter MacCallum Cancer Center,1,0.0251764
+virchow2,far,r1,Prince Charles Hospital,6,0.0399389
+virchow2,far,r2,Prince Charles Hospital,6,0.0516803
+virchow2,far,r3,Prince Charles Hospital,6,0.0225356
+virchow2,far,r1,Providence Portland Medical Center,2,0.0382893
+virchow2,far,r2,Providence Portland Medical Center,2,0.0619318
+virchow2,far,r3,Providence Portland Medical Center,2,0.0261967
+virchow2,far,r1,Roswell Park,3,0.0356641
+virchow2,far,r2,Roswell Park,3,0.0702065
+virchow2,far,r3,Roswell Park,3,0.0289207
+virchow2,far,r1,Spectrum Health,2,0.0398022
+virchow2,far,r2,Spectrum Health,2,0.0601953
+virchow2,far,r3,Spectrum Health,2,0.0210481
+virchow2,far,r1,St. Joseph's Hospital Arizona,4,0.0382298
+virchow2,far,r2,St. Joseph's Hospital Arizona,4,0.0620412
+virchow2,far,r3,St. Joseph's Hospital Arizona,4,0.0264425
+virchow2,far,r1,St. Joseph's Medical Center (MD),3,0.0391533
+virchow2,far,r2,St. Joseph's Medical Center (MD),3,0.0634742
+virchow2,far,r3,St. Joseph's Medical Center (MD),3,0.0278063
+virchow2,far,r1,Technical University of Munich,2,0.0381915
+virchow2,far,r2,Technical University of Munich,2,0.0614936
+virchow2,far,r3,Technical University of Munich,2,0.0256309
+virchow2,far,r1,Thomas Jefferson University,3,0.0394958
+virchow2,far,r2,Thomas Jefferson University,3,0.0619393
+virchow2,far,r3,Thomas Jefferson University,3,0.0276461
+virchow2,far,r1,UCSF,5,0.0411188
+virchow2,far,r2,UCSF,5,0.0659735
+virchow2,far,r3,UCSF,5,0.0307269
+virchow2,far,r1,UNC,4,0.0436191
+virchow2,far,r2,UNC,4,0.0542801
+virchow2,far,r3,UNC,4,0.0220767
+virchow2,far,r1,University Health Network,3,0.0387668
+virchow2,far,r2,University Health Network,3,0.0700201
+virchow2,far,r3,University Health Network,3,0.0304436
+virchow2,far,r1,University Hospital Erlangen,2,0.0404117
+virchow2,far,r2,University Hospital Erlangen,2,0.0622452
+virchow2,far,r3,University Hospital Erlangen,2,0.0252668
+virchow2,far,r1,University of Colorado Denver,3,0.0390266
+virchow2,far,r2,University of Colorado Denver,3,0.0625844
+virchow2,far,r3,University of Colorado Denver,3,0.0267632
+virchow2,far,r1,University of Florida,2,0.039185
+virchow2,far,r2,University of Florida,2,0.0624375
+virchow2,far,r3,University of Florida,2,0.0267549
+virchow2,far,r1,University of Kansas,3,0.0395633
+virchow2,far,r2,University of Kansas,3,0.0640836
+virchow2,far,r3,University of Kansas,3,0.026964
+virchow2,far,r1,University of Miami,2,0.0387436
+virchow2,far,r2,University of Miami,2,0.0612147
+virchow2,far,r3,University of Miami,2,0.0263491
+virchow2,far,r1,University of Michigan,1,0.0386384
+virchow2,far,r2,University of Michigan,1,0.0598822
+virchow2,far,r3,University of Michigan,1,0.0226096
+virchow2,far,r1,University of New South Wales,3,0.0391561
+virchow2,far,r2,University of New South Wales,3,0.0623036
+virchow2,far,r3,University of New South Wales,3,0.0263011
+virchow2,far,r1,University of Oklahoma HSC,2,0.0386945
+virchow2,far,r2,University of Oklahoma HSC,2,0.0624527
+virchow2,far,r3,University of Oklahoma HSC,2,0.0264952
+virchow2,far,r1,University of Pittsburgh,1,0.037239
+virchow2,far,r2,University of Pittsburgh,1,0.0649368
+virchow2,far,r3,University of Pittsburgh,1,0.0280177
+virchow2,far,r1,University of Puerto Rico,2,0.0380226
+virchow2,far,r2,University of Puerto Rico,2,0.0624318
+virchow2,far,r3,University of Puerto Rico,2,0.0267881
+virchow2,far,r1,University of Sao Paulo,3,0.0395592
+virchow2,far,r2,University of Sao Paulo,3,0.0617138
+virchow2,far,r3,University of Sao Paulo,3,0.0275725
+virchow2,far,r1,University of Sheffield,1,0.0375229
+virchow2,far,r2,University of Sheffield,1,0.0625219
+virchow2,far,r3,University of Sheffield,1,0.02675
+virchow2,far,r1,University of Southern California,1,0.0386555
+virchow2,far,r2,University of Southern California,1,0.0601391
+virchow2,far,r3,University of Southern California,1,0.0258252
+virchow2,far,r1,University of Sydney,1,0.0350539
+virchow2,far,r2,University of Sydney,1,0.065377
+virchow2,far,r3,University of Sydney,1,0.0309168
+virchow2,far,r1,University of Utah,2,0.0392414
+virchow2,far,r2,University of Utah,2,0.0628729
+virchow2,far,r3,University of Utah,2,0.0274492
+virchow2,far,r1,University of Washington,1,0.0388485
+virchow2,far,r2,University of Washington,1,0.0616785
+virchow2,far,r3,University of Washington,1,0.0263412
+virchow2,far,r1,Yale University,3,0.035623
+virchow2,far,r2,Yale University,3,0.0626552
+virchow2,far,r3,Yale University,3,0.0277602
+virchow2,near,r1,Albert Einstein Medical Center,1,-0.0284996
+virchow2,near,r2,Albert Einstein Medical Center,1,-0.0246713
+virchow2,near,r3,Albert Einstein Medical Center,1,0.0322228
+virchow2,near,r1,Alberta Health Services,2,-0.0271274
+virchow2,near,r2,Alberta Health Services,2,-0.0202517
+virchow2,near,r3,Alberta Health Services,2,0.0334073
+virchow2,near,r1,Barretos Cancer Hospital,1,-0.031096
+virchow2,near,r2,Barretos Cancer Hospital,1,-0.0244322
+virchow2,near,r3,Barretos Cancer Hospital,1,0.0330454
+virchow2,near,r1,CHI-Penrose Colorado,1,-0.028633
+virchow2,near,r2,CHI-Penrose Colorado,1,-0.0243265
+virchow2,near,r3,CHI-Penrose Colorado,1,0.0328037
+virchow2,near,r1,Candler,1,-0.0289929
+virchow2,near,r2,Candler,1,-0.0254529
+virchow2,near,r3,Candler,1,0.0327575
+virchow2,near,r1,Case Western,1,-0.0268819
+virchow2,near,r2,Case Western,1,-0.0264194
+virchow2,near,r3,Case Western,1,0.0308801
+virchow2,near,r1,Cedars Sinai,3,-0.0320578
+virchow2,near,r2,Cedars Sinai,3,-0.0241204
+virchow2,near,r3,Cedars Sinai,3,0.0332963
+virchow2,near,r1,Christiana Healthcare,5,-0.0377472
+virchow2,near,r2,Christiana Healthcare,5,-0.0270507
+virchow2,near,r3,Christiana Healthcare,5,0.0378137
+virchow2,near,r1,Columbia University,2,-0.0278061
+virchow2,near,r2,Columbia University,2,-0.0247408
+virchow2,near,r3,Columbia University,2,0.0325141
+virchow2,near,r1,Duke,5,-0.0303458
+virchow2,near,r2,Duke,5,-0.0283753
+virchow2,near,r3,Duke,5,0.0294143
+virchow2,near,r1,Erasmus MC,2,-0.0305256
+virchow2,near,r2,Erasmus MC,2,-0.0266331
+virchow2,near,r3,Erasmus MC,2,0.0301741
+virchow2,near,r1,Essen,2,-0.0285566
+virchow2,near,r2,Essen,2,-0.0245687
+virchow2,near,r3,Essen,2,0.0325485
+virchow2,near,r1,Fondazione Besta,1,-0.0281267
+virchow2,near,r2,Fondazione Besta,1,-0.0243666
+virchow2,near,r3,Fondazione Besta,1,0.0332489
+virchow2,near,r1,Fox Chase Cancer Center,4,-0.0365938
+virchow2,near,r2,Fox Chase Cancer Center,4,-0.0265561
+virchow2,near,r3,Fox Chase Cancer Center,4,0.0341471
+virchow2,near,r1,Fred Hutchinson,2,-0.0283541
+virchow2,near,r2,Fred Hutchinson,2,-0.0238463
+virchow2,near,r3,Fred Hutchinson,2,0.0327705
+virchow2,near,r1,Greater Poland Cancer Center,2,-0.0318187
+virchow2,near,r2,Greater Poland Cancer Center,2,-0.0272684
+virchow2,near,r3,Greater Poland Cancer Center,2,0.029012
+virchow2,near,r1,Greenville Health System,1,-0.0284053
+virchow2,near,r2,Greenville Health System,1,-0.0245102
+virchow2,near,r3,Greenville Health System,1,0.0329113
+virchow2,near,r1,Gundersen Lutheran,1,-0.0283969
+virchow2,near,r2,Gundersen Lutheran,1,-0.0244901
+virchow2,near,r3,Gundersen Lutheran,1,0.0329141
+virchow2,near,r1,Hartford Hospital,3,-0.027337
+virchow2,near,r2,Hartford Hospital,3,-0.02351
+virchow2,near,r3,Hartford Hospital,3,0.0339625
+virchow2,near,r1,Harvard,2,-0.0292524
+virchow2,near,r2,Harvard,2,-0.0240353
+virchow2,near,r3,Harvard,2,0.0336565
+virchow2,near,r1,Heidelberg University Hospital,4,-0.0248355
+virchow2,near,r2,Heidelberg University Hospital,4,-0.0266959
+virchow2,near,r3,Heidelberg University Hospital,4,0.0336832
+virchow2,near,r1,John Wayne Cancer Center,2,-0.0284185
+virchow2,near,r2,John Wayne Cancer Center,2,-0.0245536
+virchow2,near,r3,John Wayne Cancer Center,2,0.0327659
+virchow2,near,r1,Johns Hopkins,2,-0.0271212
+virchow2,near,r2,Johns Hopkins,2,-0.0205358
+virchow2,near,r3,Johns Hopkins,2,0.0359735
+virchow2,near,r1,MD Anderson,5,0.00777729
+virchow2,near,r2,MD Anderson,5,-0.0187919
+virchow2,near,r3,MD Anderson,5,0.0355911
+virchow2,near,r1,MSKCC,1,-0.0312006
+virchow2,near,r2,MSKCC,1,-0.0233988
+virchow2,near,r3,MSKCC,1,0.0298035
+virchow2,near,r1,Mary Bird Perkins Cancer Center,5,-0.0297601
+virchow2,near,r2,Mary Bird Perkins Cancer Center,5,-0.024947
+virchow2,near,r3,Mary Bird Perkins Cancer Center,5,0.0330089
+virchow2,near,r1,Medical College of Georgia,1,-0.0283157
+virchow2,near,r2,Medical College of Georgia,1,-0.0245696
+virchow2,near,r3,Medical College of Georgia,1,0.0329917
+virchow2,near,r1,Medical College of Wisconsin,1,-0.0312366
+virchow2,near,r2,Medical College of Wisconsin,1,-0.026993
+virchow2,near,r3,Medical College of Wisconsin,1,0.0298956
+virchow2,near,r1,Moffitt Cancer Center,2,-0.0275409
+virchow2,near,r2,Moffitt Cancer Center,2,-0.0227925
+virchow2,near,r3,Moffitt Cancer Center,2,0.0336527
+virchow2,near,r1,Montefiore Medical Center,5,-0.030539
+virchow2,near,r2,Montefiore Medical Center,5,-0.0240663
+virchow2,near,r3,Montefiore Medical Center,5,0.0332913
+virchow2,near,r1,NIH,5,-0.0233432
+virchow2,near,r2,NIH,5,-0.0245158
+virchow2,near,r3,NIH,5,0.0363482
+virchow2,near,r1,National Cancer Center Korea,1,-0.0285477
+virchow2,near,r2,National Cancer Center Korea,1,-0.0253712
+virchow2,near,r3,National Cancer Center Korea,1,0.0324263
+virchow2,near,r1,Norfolk and Norwich Hospital,1,-0.0282765
+virchow2,near,r2,Norfolk and Norwich Hospital,1,-0.0249384
+virchow2,near,r3,Norfolk and Norwich Hospital,1,0.0325101
+virchow2,near,r1,Ohio State University,4,-0.0307511
+virchow2,near,r2,Ohio State University,4,-0.0248735
+virchow2,near,r3,Ohio State University,4,0.0323877
+virchow2,near,r1,Peter MacCallum Cancer Center,1,-0.0289927
+virchow2,near,r2,Peter MacCallum Cancer Center,1,-0.0262905
+virchow2,near,r3,Peter MacCallum Cancer Center,1,0.0324493
+virchow2,near,r1,Prince Charles Hospital,6,-0.0250332
+virchow2,near,r2,Prince Charles Hospital,6,-0.0221406
+virchow2,near,r3,Prince Charles Hospital,6,0.0313851
+virchow2,near,r1,Providence Portland Medical Center,2,-0.0281719
+virchow2,near,r2,Providence Portland Medical Center,2,-0.0241647
+virchow2,near,r3,Providence Portland Medical Center,2,0.0324978
+virchow2,near,r1,Roswell Park,3,-0.026979
+virchow2,near,r2,Roswell Park,3,-0.0192078
+virchow2,near,r3,Roswell Park,3,0.0354434
+virchow2,near,r1,Spectrum Health,2,-0.02953
+virchow2,near,r2,Spectrum Health,2,-0.0248781
+virchow2,near,r3,Spectrum Health,2,0.0327586
+virchow2,near,r1,St. Joseph's Hospital Arizona,4,-0.0293707
+virchow2,near,r2,St. Joseph's Hospital Arizona,4,-0.0258989
+virchow2,near,r3,St. Joseph's Hospital Arizona,4,0.0302183
+virchow2,near,r1,St. Joseph's Medical Center (MD),3,-0.025884
+virchow2,near,r2,St. Joseph's Medical Center (MD),3,-0.0227823
+virchow2,near,r3,St. Joseph's Medical Center (MD),3,0.0340407
+virchow2,near,r1,Technical University of Munich,2,-0.028286
+virchow2,near,r2,Technical University of Munich,2,-0.0248295
+virchow2,near,r3,Technical University of Munich,2,0.0330055
+virchow2,near,r1,Thomas Jefferson University,3,-0.0270713
+virchow2,near,r2,Thomas Jefferson University,3,-0.025079
+virchow2,near,r3,Thomas Jefferson University,3,0.0332482
+virchow2,near,r1,UCSF,5,-0.0270932
+virchow2,near,r2,UCSF,5,-0.0296351
+virchow2,near,r3,UCSF,5,0.0307072
+virchow2,near,r1,UNC,4,-0.0214755
+virchow2,near,r2,UNC,4,-0.0217699
+virchow2,near,r3,UNC,4,0.0390186
+virchow2,near,r1,University Health Network,3,-0.0274075
+virchow2,near,r2,University Health Network,3,-0.0239063
+virchow2,near,r3,University Health Network,3,0.0288266
+virchow2,near,r1,University Hospital Erlangen,2,-0.0294138
+virchow2,near,r2,University Hospital Erlangen,2,-0.0252249
+virchow2,near,r3,University Hospital Erlangen,2,0.0326295
+virchow2,near,r1,University of Colorado Denver,3,-0.0281791
+virchow2,near,r2,University of Colorado Denver,3,-0.0254065
+virchow2,near,r3,University of Colorado Denver,3,0.0322625
+virchow2,near,r1,University of Florida,2,-0.0276506
+virchow2,near,r2,University of Florida,2,-0.0252828
+virchow2,near,r3,University of Florida,2,0.0331643
+virchow2,near,r1,University of Kansas,3,-0.0269499
+virchow2,near,r2,University of Kansas,3,-0.0244451
+virchow2,near,r3,University of Kansas,3,0.0313453
+virchow2,near,r1,University of Miami,2,-0.0285792
+virchow2,near,r2,University of Miami,2,-0.0262654
+virchow2,near,r3,University of Miami,2,0.0332808
+virchow2,near,r1,University of Michigan,1,-0.0298232
+virchow2,near,r2,University of Michigan,1,-0.0245851
+virchow2,near,r3,University of Michigan,1,0.0330806
+virchow2,near,r1,University of New South Wales,3,-0.0280103
+virchow2,near,r2,University of New South Wales,3,-0.0251953
+virchow2,near,r3,University of New South Wales,3,0.0329689
+virchow2,near,r1,University of Oklahoma HSC,2,-0.028223
+virchow2,near,r2,University of Oklahoma HSC,2,-0.0242557
+virchow2,near,r3,University of Oklahoma HSC,2,0.0331472
+virchow2,near,r1,University of Pittsburgh,1,-0.0293854
+virchow2,near,r2,University of Pittsburgh,1,-0.0244738
+virchow2,near,r3,University of Pittsburgh,1,0.0340757
+virchow2,near,r1,University of Puerto Rico,2,-0.0280529
+virchow2,near,r2,University of Puerto Rico,2,-0.0243951
+virchow2,near,r3,University of Puerto Rico,2,0.0329929
+virchow2,near,r1,University of Sao Paulo,3,-0.027729
+virchow2,near,r2,University of Sao Paulo,3,-0.0243443
+virchow2,near,r3,University of Sao Paulo,3,0.0316055
+virchow2,near,r1,University of Sheffield,1,-0.0284244
+virchow2,near,r2,University of Sheffield,1,-0.0247627
+virchow2,near,r3,University of Sheffield,1,0.0323289
+virchow2,near,r1,University of Southern California,1,-0.0289711
+virchow2,near,r2,University of Southern California,1,-0.0254708
+virchow2,near,r3,University of Southern California,1,0.0318994
+virchow2,near,r1,University of Sydney,1,-0.0282699
+virchow2,near,r2,University of Sydney,1,-0.0245448
+virchow2,near,r3,University of Sydney,1,0.0319007
+virchow2,near,r1,University of Utah,2,-0.028027
+virchow2,near,r2,University of Utah,2,-0.024064
+virchow2,near,r3,University of Utah,2,0.0334406
+virchow2,near,r1,University of Washington,1,-0.0283342
+virchow2,near,r2,University of Washington,1,-0.0243839
+virchow2,near,r3,University of Washington,1,0.0327764
+virchow2,near,r1,Yale University,3,-0.0286067
+virchow2,near,r2,Yale University,3,-0.0243326
+virchow2,near,r3,Yale University,3,0.0335768
+virchow2,very_near,r1,Albert Einstein Medical Center,1,0.0287322
+virchow2,very_near,r2,Albert Einstein Medical Center,1,0.069994
+virchow2,very_near,r3,Albert Einstein Medical Center,1,0.0253467
+virchow2,very_near,r1,Alberta Health Services,2,0.0305342
+virchow2,very_near,r2,Alberta Health Services,2,0.0691775
+virchow2,very_near,r3,Alberta Health Services,2,0.0252057
+virchow2,very_near,r1,Barretos Cancer Hospital,1,0.0276302
+virchow2,very_near,r2,Barretos Cancer Hospital,1,0.0670213
+virchow2,very_near,r3,Barretos Cancer Hospital,1,0.0223615
+virchow2,very_near,r1,CHI-Penrose Colorado,1,0.0287923
+virchow2,very_near,r2,CHI-Penrose Colorado,1,0.0699082
+virchow2,very_near,r3,CHI-Penrose Colorado,1,0.0251259
+virchow2,very_near,r1,Candler,1,0.0279713
+virchow2,very_near,r2,Candler,1,0.0702098
+virchow2,very_near,r3,Candler,1,0.0264586
+virchow2,very_near,r1,Case Western,1,0.0116901
+virchow2,very_near,r2,Case Western,1,0.057783
+virchow2,very_near,r3,Case Western,1,0.0144736
+virchow2,very_near,r1,Cedars Sinai,3,0.0261868
+virchow2,very_near,r2,Cedars Sinai,3,0.0678809
+virchow2,very_near,r3,Cedars Sinai,3,0.0253482
+virchow2,very_near,r1,Christiana Healthcare,5,0.0349771
+virchow2,very_near,r2,Christiana Healthcare,5,0.0794993
+virchow2,very_near,r3,Christiana Healthcare,5,0.0389948
+virchow2,very_near,r1,Columbia University,2,0.0284552
+virchow2,very_near,r2,Columbia University,2,0.0695104
+virchow2,very_near,r3,Columbia University,2,0.0256571
+virchow2,very_near,r1,Duke,5,0.0261846
+virchow2,very_near,r2,Duke,5,0.0681314
+virchow2,very_near,r3,Duke,5,0.0245072
+virchow2,very_near,r1,Erasmus MC,2,0.0272538
+virchow2,very_near,r2,Erasmus MC,2,0.0679047
+virchow2,very_near,r3,Erasmus MC,2,0.0223902
+virchow2,very_near,r1,Essen,2,0.0287474
+virchow2,very_near,r2,Essen,2,0.0703338
+virchow2,very_near,r3,Essen,2,0.0254398
+virchow2,very_near,r1,Fondazione Besta,1,0.0291351
+virchow2,very_near,r2,Fondazione Besta,1,0.0695752
+virchow2,very_near,r3,Fondazione Besta,1,0.0253977
+virchow2,very_near,r1,Fox Chase Cancer Center,4,0.026662
+virchow2,very_near,r2,Fox Chase Cancer Center,4,0.0731023
+virchow2,very_near,r3,Fox Chase Cancer Center,4,0.0307022
+virchow2,very_near,r1,Fred Hutchinson,2,0.0288822
+virchow2,very_near,r2,Fred Hutchinson,2,0.0698815
+virchow2,very_near,r3,Fred Hutchinson,2,0.0258063
+virchow2,very_near,r1,Greater Poland Cancer Center,2,0.0258403
+virchow2,very_near,r2,Greater Poland Cancer Center,2,0.0666854
+virchow2,very_near,r3,Greater Poland Cancer Center,2,0.022873
+virchow2,very_near,r1,Greenville Health System,1,0.0287736
+virchow2,very_near,r2,Greenville Health System,1,0.0702454
+virchow2,very_near,r3,Greenville Health System,1,0.0258183
+virchow2,very_near,r1,Gundersen Lutheran,1,0.0296158
+virchow2,very_near,r2,Gundersen Lutheran,1,0.0704316
+virchow2,very_near,r3,Gundersen Lutheran,1,0.0252776
+virchow2,very_near,r1,Hartford Hospital,3,0.0300129
+virchow2,very_near,r2,Hartford Hospital,3,0.0717829
+virchow2,very_near,r3,Hartford Hospital,3,0.0265547
+virchow2,very_near,r1,Harvard,2,0.0357771
+virchow2,very_near,r2,Harvard,2,0.0738573
+virchow2,very_near,r3,Harvard,2,0.028777
+virchow2,very_near,r1,Heidelberg University Hospital,4,0.0230686
+virchow2,very_near,r2,Heidelberg University Hospital,4,0.068406
+virchow2,very_near,r3,Heidelberg University Hospital,4,0.0240078
+virchow2,very_near,r1,John Wayne Cancer Center,2,0.0287614
+virchow2,very_near,r2,John Wayne Cancer Center,2,0.0701449
+virchow2,very_near,r3,John Wayne Cancer Center,2,0.0256518
+virchow2,very_near,r1,Johns Hopkins,2,0.0287207
+virchow2,very_near,r2,Johns Hopkins,2,0.0735618
+virchow2,very_near,r3,Johns Hopkins,2,0.027121
+virchow2,very_near,r1,MD Anderson,5,0.0169448
+virchow2,very_near,r2,MD Anderson,5,0.0658566
+virchow2,very_near,r3,MD Anderson,5,0.024299
+virchow2,very_near,r1,MSKCC,1,0.0302943
+virchow2,very_near,r2,MSKCC,1,0.0720478
+virchow2,very_near,r3,MSKCC,1,0.022893
+virchow2,very_near,r1,Mary Bird Perkins Cancer Center,5,0.0304954
+virchow2,very_near,r2,Mary Bird Perkins Cancer Center,5,0.0716022
+virchow2,very_near,r3,Mary Bird Perkins Cancer Center,5,0.0266865
+virchow2,very_near,r1,Medical College of Georgia,1,0.0287487
+virchow2,very_near,r2,Medical College of Georgia,1,0.069945
+virchow2,very_near,r3,Medical College of Georgia,1,0.0255215
+virchow2,very_near,r1,Medical College of Wisconsin,1,0.0269828
+virchow2,very_near,r2,Medical College of Wisconsin,1,0.0682328
+virchow2,very_near,r3,Medical College of Wisconsin,1,0.0218893
+virchow2,very_near,r1,Moffitt Cancer Center,2,0.0294034
+virchow2,very_near,r2,Moffitt Cancer Center,2,0.0714965
+virchow2,very_near,r3,Moffitt Cancer Center,2,0.0263764
+virchow2,very_near,r1,Montefiore Medical Center,5,0.0299336
+virchow2,very_near,r2,Montefiore Medical Center,5,0.0682973
+virchow2,very_near,r3,Montefiore Medical Center,5,0.0241457
+virchow2,very_near,r1,NIH,5,0.0503035
+virchow2,very_near,r2,NIH,5,0.0631401
+virchow2,very_near,r3,NIH,5,0.0238949
+virchow2,very_near,r1,National Cancer Center Korea,1,0.0286676
+virchow2,very_near,r2,National Cancer Center Korea,1,0.0690885
+virchow2,very_near,r3,National Cancer Center Korea,1,0.0246133
+virchow2,very_near,r1,Norfolk and Norwich Hospital,1,0.0291402
+virchow2,very_near,r2,Norfolk and Norwich Hospital,1,0.0698538
+virchow2,very_near,r3,Norfolk and Norwich Hospital,1,0.0253387
+virchow2,very_near,r1,Ohio State University,4,0.0290611
+virchow2,very_near,r2,Ohio State University,4,0.0709936
+virchow2,very_near,r3,Ohio State University,4,0.0260496
+virchow2,very_near,r1,Peter MacCallum Cancer Center,1,0.028239
+virchow2,very_near,r2,Peter MacCallum Cancer Center,1,0.0692689
+virchow2,very_near,r3,Peter MacCallum Cancer Center,1,0.0246046
+virchow2,very_near,r1,Prince Charles Hospital,6,0.0358828
+virchow2,very_near,r2,Prince Charles Hospital,6,0.078243
+virchow2,very_near,r3,Prince Charles Hospital,6,0.0253862
+virchow2,very_near,r1,Providence Portland Medical Center,2,0.0283823
+virchow2,very_near,r2,Providence Portland Medical Center,2,0.0696098
+virchow2,very_near,r3,Providence Portland Medical Center,2,0.0251654
+virchow2,very_near,r1,Roswell Park,3,0.0302677
+virchow2,very_near,r2,Roswell Park,3,0.0770305
+virchow2,very_near,r3,Roswell Park,3,0.03066
+virchow2,very_near,r1,Spectrum Health,2,0.0292293
+virchow2,very_near,r2,Spectrum Health,2,0.0699266
+virchow2,very_near,r3,Spectrum Health,2,0.0252128
+virchow2,very_near,r1,St. Joseph's Hospital Arizona,4,0.0280467
+virchow2,very_near,r2,St. Joseph's Hospital Arizona,4,0.0692222
+virchow2,very_near,r3,St. Joseph's Hospital Arizona,4,0.0240937
+virchow2,very_near,r1,St. Joseph's Medical Center (MD),3,0.0316725
+virchow2,very_near,r2,St. Joseph's Medical Center (MD),3,0.0732588
+virchow2,very_near,r3,St. Joseph's Medical Center (MD),3,0.0268697
+virchow2,very_near,r1,Technical University of Munich,2,0.0278138
+virchow2,very_near,r2,Technical University of Munich,2,0.0691778
+virchow2,very_near,r3,Technical University of Munich,2,0.0246659
+virchow2,very_near,r1,Thomas Jefferson University,3,0.0254063
+virchow2,very_near,r2,Thomas Jefferson University,3,0.0673408
+virchow2,very_near,r3,Thomas Jefferson University,3,0.022856
+virchow2,very_near,r1,UCSF,5,0.0311798
+virchow2,very_near,r2,UCSF,5,0.0788125
+virchow2,very_near,r3,UCSF,5,0.0266238
+virchow2,very_near,r1,UNC,4,0.0389039
+virchow2,very_near,r2,UNC,4,0.067258
+virchow2,very_near,r3,UNC,4,0.0363084
+virchow2,very_near,r1,University Health Network,3,0.0279882
+virchow2,very_near,r2,University Health Network,3,0.0707609
+virchow2,very_near,r3,University Health Network,3,0.0264251
+virchow2,very_near,r1,University Hospital Erlangen,2,0.030037
+virchow2,very_near,r2,University Hospital Erlangen,2,0.0709733
+virchow2,very_near,r3,University Hospital Erlangen,2,0.0262532
+virchow2,very_near,r1,University of Colorado Denver,3,0.0290443
+virchow2,very_near,r2,University of Colorado Denver,3,0.0704475
+virchow2,very_near,r3,University of Colorado Denver,3,0.0261876
+virchow2,very_near,r1,University of Florida,2,0.0276872
+virchow2,very_near,r2,University of Florida,2,0.0693821
+virchow2,very_near,r3,University of Florida,2,0.0250176
+virchow2,very_near,r1,University of Kansas,3,0.029239
+virchow2,very_near,r2,University of Kansas,3,0.0703075
+virchow2,very_near,r3,University of Kansas,3,0.0254109
+virchow2,very_near,r1,University of Miami,2,0.0292193
+virchow2,very_near,r2,University of Miami,2,0.0712877
+virchow2,very_near,r3,University of Miami,2,0.0263073
+virchow2,very_near,r1,University of Michigan,1,0.0277267
+virchow2,very_near,r2,University of Michigan,1,0.0706522
+virchow2,very_near,r3,University of Michigan,1,0.0238723
+virchow2,very_near,r1,University of New South Wales,3,0.0269758
+virchow2,very_near,r2,University of New South Wales,3,0.068993
+virchow2,very_near,r3,University of New South Wales,3,0.0246355
+virchow2,very_near,r1,University of Oklahoma HSC,2,0.0284711
+virchow2,very_near,r2,University of Oklahoma HSC,2,0.0694575
+virchow2,very_near,r3,University of Oklahoma HSC,2,0.024517
+virchow2,very_near,r1,University of Pittsburgh,1,0.0273179
+virchow2,very_near,r2,University of Pittsburgh,1,0.0713636
+virchow2,very_near,r3,University of Pittsburgh,1,0.0313483
+virchow2,very_near,r1,University of Puerto Rico,2,0.029314
+virchow2,very_near,r2,University of Puerto Rico,2,0.0702478
+virchow2,very_near,r3,University of Puerto Rico,2,0.0260336
+virchow2,very_near,r1,University of Sao Paulo,3,0.0233075
+virchow2,very_near,r2,University of Sao Paulo,3,0.0679958
+virchow2,very_near,r3,University of Sao Paulo,3,0.0238549
+virchow2,very_near,r1,University of Sheffield,1,0.0287699
+virchow2,very_near,r2,University of Sheffield,1,0.0698014
+virchow2,very_near,r3,University of Sheffield,1,0.0254336
+virchow2,very_near,r1,University of Southern California,1,0.028211
+virchow2,very_near,r2,University of Southern California,1,0.0682472
+virchow2,very_near,r3,University of Southern California,1,0.0242811
+virchow2,very_near,r1,University of Sydney,1,0.0289734
+virchow2,very_near,r2,University of Sydney,1,0.0689854
+virchow2,very_near,r3,University of Sydney,1,0.0246958
+virchow2,very_near,r1,University of Utah,2,0.0285708
+virchow2,very_near,r2,University of Utah,2,0.0701336
+virchow2,very_near,r3,University of Utah,2,0.026099
+virchow2,very_near,r1,University of Washington,1,0.0288014
+virchow2,very_near,r2,University of Washington,1,0.0700055
+virchow2,very_near,r3,University of Washington,1,0.0254676
+virchow2,very_near,r1,Yale University,3,0.0295565
+virchow2,very_near,r2,Yale University,3,0.0699401
+virchow2,very_near,r3,Yale University,3,0.0260449

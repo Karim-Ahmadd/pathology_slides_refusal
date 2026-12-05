@@ -1,0 +1,4 @@
+family,role,encoder,level,candidate,reference,better_seen,better_unseen,better
+confirmatory,primary,titan,far,ctrl_r1r3,r1,False,False,False
+confirmatory,primary,titan,near,ctrl_r1r3,r1,False,False,False
+confirmatory,primary,titan,very_near,ctrl_r1r3,r1,False,False,False

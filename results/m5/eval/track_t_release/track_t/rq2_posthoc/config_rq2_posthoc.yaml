@@ -1,0 +1,21 @@
+title: 'M5 (TITAN, Track T; set track_t_release): RQ2 hospital-cluster bootstrap and
+  sensitivity'
+seen: results/m5/eval/track_t_release/track_t/seen
+unseen: results/m5/eval/track_t_release/track_t/unseen
+scores:
+- r1
+- r2
+- r3
+rules:
+- risk_controlled
+alphas:
+- 0.05
+- 0.1
+- 0.2
+min_seeds: 3
+bootstrap:
+  n_boot: 1000
+  patient_seed: 2026
+  hospital_seed: 2027
+leave_out_hospital: MD Anderson
+out_dir: results/m5/eval/track_t_release/track_t/rq2_posthoc

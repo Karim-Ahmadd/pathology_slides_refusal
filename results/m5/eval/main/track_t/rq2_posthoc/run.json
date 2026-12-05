@@ -1,0 +1,10 @@
+{
+  "run_id": "m5/eval/main/track_t/rq2_posthoc",
+  "git_commit": "a7abf61a4d317580682b7c0eff3cc650a5b953a4",
+  "git_dirty": false,
+  "code_sha256": "a738219c235141add0927f096e8d6c7c75c0749377f732faf45b32c6d03de766",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-12-05T01:46:07+00:00",
+  "host": "96f420717421",
+  "python": "3.11.10"
+}

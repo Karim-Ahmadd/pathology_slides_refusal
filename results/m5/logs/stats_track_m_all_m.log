@@ -1,0 +1,295 @@
+  bootstrap conch_v15 far_seed500
+  bootstrap conch_v15 far_seed501
+  bootstrap conch_v15 far_seed502
+  bootstrap conch_v15 far_seed503
+  bootstrap conch_v15 far_seed504
+  bootstrap conch_v15 far_seed505
+  bootstrap conch_v15 far_seed506
+  bootstrap conch_v15 far_seed507
+  bootstrap conch_v15 far_seed508
+  bootstrap conch_v15 far_seed509
+  bootstrap conch_v15 near_seed500
+  bootstrap conch_v15 near_seed501
+  bootstrap conch_v15 near_seed502
+  bootstrap conch_v15 near_seed503
+  bootstrap conch_v15 near_seed504
+  bootstrap conch_v15 near_seed505
+  bootstrap conch_v15 near_seed506
+  bootstrap conch_v15 near_seed507
+  bootstrap conch_v15 near_seed508
+  bootstrap conch_v15 near_seed509
+  bootstrap conch_v15 very_near_seed500
+  bootstrap conch_v15 very_near_seed501
+  bootstrap conch_v15 very_near_seed502
+  bootstrap conch_v15 very_near_seed503
+  bootstrap conch_v15 very_near_seed504
+  bootstrap conch_v15 very_near_seed505
+  bootstrap conch_v15 very_near_seed506
+  bootstrap conch_v15 very_near_seed507
+  bootstrap conch_v15 very_near_seed508
+  bootstrap conch_v15 very_near_seed509
+  bootstrap resnet50 far_seed500
+  bootstrap resnet50 far_seed501
+  bootstrap resnet50 far_seed502
+  bootstrap resnet50 far_seed503
+  bootstrap resnet50 far_seed504
+  bootstrap resnet50 far_seed505
+  bootstrap resnet50 far_seed506
+  bootstrap resnet50 far_seed507
+  bootstrap resnet50 far_seed508
+  bootstrap resnet50 far_seed509
+  bootstrap resnet50 near_seed500
+  bootstrap resnet50 near_seed501
+  bootstrap resnet50 near_seed502
+  bootstrap resnet50 near_seed503
+  bootstrap resnet50 near_seed504
+  bootstrap resnet50 near_seed505
+  bootstrap resnet50 near_seed506
+  bootstrap resnet50 near_seed507
+  bootstrap resnet50 near_seed508
+  bootstrap resnet50 near_seed509
+  bootstrap resnet50 very_near_seed500
+  bootstrap resnet50 very_near_seed501
+  bootstrap resnet50 very_near_seed502
+  bootstrap resnet50 very_near_seed503
+  bootstrap resnet50 very_near_seed504
+  bootstrap resnet50 very_near_seed505
+  bootstrap resnet50 very_near_seed506
+  bootstrap resnet50 very_near_seed507
+  bootstrap resnet50 very_near_seed508
+  bootstrap resnet50 very_near_seed509
+  bootstrap uni2_h far_seed500
+  bootstrap uni2_h far_seed501
+  bootstrap uni2_h far_seed502
+  bootstrap uni2_h far_seed503
+  bootstrap uni2_h far_seed504
+  bootstrap uni2_h far_seed505
+  bootstrap uni2_h far_seed506
+  bootstrap uni2_h far_seed507
+  bootstrap uni2_h far_seed508
+  bootstrap uni2_h far_seed509
+  bootstrap uni2_h near_seed500
+  bootstrap uni2_h near_seed501
+  bootstrap uni2_h near_seed502
+  bootstrap uni2_h near_seed503
+  bootstrap uni2_h near_seed504
+  bootstrap uni2_h near_seed505
+  bootstrap uni2_h near_seed506
+  bootstrap uni2_h near_seed507
+  bootstrap uni2_h near_seed508
+  bootstrap uni2_h near_seed509
+  bootstrap uni2_h very_near_seed500
+  bootstrap uni2_h very_near_seed501
+  bootstrap uni2_h very_near_seed502
+  bootstrap uni2_h very_near_seed503
+  bootstrap uni2_h very_near_seed504
+  bootstrap uni2_h very_near_seed505
+  bootstrap uni2_h very_near_seed506
+  bootstrap uni2_h very_near_seed507
+  bootstrap uni2_h very_near_seed508
+  bootstrap uni2_h very_near_seed509
+  bootstrap virchow2 far_seed500
+  bootstrap virchow2 far_seed501
+  bootstrap virchow2 far_seed502
+  bootstrap virchow2 far_seed503
+  bootstrap virchow2 far_seed504
+  bootstrap virchow2 far_seed505
+  bootstrap virchow2 far_seed506
+  bootstrap virchow2 far_seed507
+  bootstrap virchow2 far_seed508
+  bootstrap virchow2 far_seed509
+  bootstrap virchow2 near_seed500
+  bootstrap virchow2 near_seed501
+  bootstrap virchow2 near_seed502
+  bootstrap virchow2 near_seed503
+  bootstrap virchow2 near_seed504
+  bootstrap virchow2 near_seed505
+  bootstrap virchow2 near_seed506
+  bootstrap virchow2 near_seed507
+  bootstrap virchow2 near_seed508
+  bootstrap virchow2 near_seed509
+  bootstrap virchow2 very_near_seed500
+  bootstrap virchow2 very_near_seed501
+  bootstrap virchow2 very_near_seed502
+  bootstrap virchow2 very_near_seed503
+  bootstrap virchow2 very_near_seed504
+  bootstrap virchow2 very_near_seed505
+  bootstrap virchow2 very_near_seed506
+  bootstrap virchow2 very_near_seed507
+  bootstrap virchow2 very_near_seed508
+  bootstrap virchow2 very_near_seed509
+wrote results/m5/eval/track_m_all/track_m/seen/summary.md (3576 rows; 0 plausibility flags)
+  bootstrap conch_v15 far_seed500
+  bootstrap conch_v15 far_seed501
+  bootstrap conch_v15 far_seed502
+  bootstrap conch_v15 far_seed503
+  bootstrap conch_v15 far_seed504
+  bootstrap conch_v15 far_seed505
+  bootstrap conch_v15 far_seed506
+  bootstrap conch_v15 far_seed507
+  bootstrap conch_v15 far_seed508
+  bootstrap conch_v15 far_seed509
+  bootstrap conch_v15 near_seed500
+  bootstrap conch_v15 near_seed501
+  bootstrap conch_v15 near_seed502
+  bootstrap conch_v15 near_seed503
+  bootstrap conch_v15 near_seed504
+  bootstrap conch_v15 near_seed505
+  bootstrap conch_v15 near_seed506
+  bootstrap conch_v15 near_seed507
+  bootstrap conch_v15 near_seed508
+  bootstrap conch_v15 near_seed509
+  bootstrap conch_v15 very_near_seed500
+  bootstrap conch_v15 very_near_seed501
+  bootstrap conch_v15 very_near_seed502
+  bootstrap conch_v15 very_near_seed503
+  bootstrap conch_v15 very_near_seed504
+  bootstrap conch_v15 very_near_seed505
+  bootstrap conch_v15 very_near_seed506
+  bootstrap conch_v15 very_near_seed507
+  bootstrap conch_v15 very_near_seed508
+  bootstrap conch_v15 very_near_seed509
+  bootstrap resnet50 far_seed500
+  bootstrap resnet50 far_seed501
+  bootstrap resnet50 far_seed502
+  bootstrap resnet50 far_seed503
+  bootstrap resnet50 far_seed504
+  bootstrap resnet50 far_seed505
+  bootstrap resnet50 far_seed506
+  bootstrap resnet50 far_seed507
+  bootstrap resnet50 far_seed508
+  bootstrap resnet50 far_seed509
+  bootstrap resnet50 near_seed500
+  bootstrap resnet50 near_seed501
+  bootstrap resnet50 near_seed502
+  bootstrap resnet50 near_seed503
+  bootstrap resnet50 near_seed504
+  bootstrap resnet50 near_seed505
+  bootstrap resnet50 near_seed506
+  bootstrap resnet50 near_seed507
+  bootstrap resnet50 near_seed508
+  bootstrap resnet50 near_seed509
+  bootstrap resnet50 very_near_seed500
+  bootstrap resnet50 very_near_seed501
+  bootstrap resnet50 very_near_seed502
+  bootstrap resnet50 very_near_seed503
+  bootstrap resnet50 very_near_seed504
+  bootstrap resnet50 very_near_seed505
+  bootstrap resnet50 very_near_seed506
+  bootstrap resnet50 very_near_seed507
+  bootstrap resnet50 very_near_seed508
+  bootstrap resnet50 very_near_seed509
+  bootstrap uni2_h far_seed500
+  bootstrap uni2_h far_seed501
+  bootstrap uni2_h far_seed502
+  bootstrap uni2_h far_seed503
+  bootstrap uni2_h far_seed504
+  bootstrap uni2_h far_seed505
+  bootstrap uni2_h far_seed506
+  bootstrap uni2_h far_seed507
+  bootstrap uni2_h far_seed508
+  bootstrap uni2_h far_seed509
+  bootstrap uni2_h near_seed500
+  bootstrap uni2_h near_seed501
+  bootstrap uni2_h near_seed502
+  bootstrap uni2_h near_seed503
+  bootstrap uni2_h near_seed504
+  bootstrap uni2_h near_seed505
+  bootstrap uni2_h near_seed506
+  bootstrap uni2_h near_seed507
+  bootstrap uni2_h near_seed508
+  bootstrap uni2_h near_seed509
+  bootstrap uni2_h very_near_seed500
+  bootstrap uni2_h very_near_seed501
+  bootstrap uni2_h very_near_seed502
+  bootstrap uni2_h very_near_seed503
+  bootstrap uni2_h very_near_seed504
+  bootstrap uni2_h very_near_seed505
+  bootstrap uni2_h very_near_seed506
+  bootstrap uni2_h very_near_seed507
+  bootstrap uni2_h very_near_seed508
+  bootstrap uni2_h very_near_seed509
+  bootstrap virchow2 far_seed500
+  bootstrap virchow2 far_seed501
+  bootstrap virchow2 far_seed502
+  bootstrap virchow2 far_seed503
+  bootstrap virchow2 far_seed504
+  bootstrap virchow2 far_seed505
+  bootstrap virchow2 far_seed506
+  bootstrap virchow2 far_seed507
+  bootstrap virchow2 far_seed508
+  bootstrap virchow2 far_seed509
+  bootstrap virchow2 near_seed500
+  bootstrap virchow2 near_seed501
+  bootstrap virchow2 near_seed502
+  bootstrap virchow2 near_seed503
+  bootstrap virchow2 near_seed504
+  bootstrap virchow2 near_seed505
+  bootstrap virchow2 near_seed506
+  bootstrap virchow2 near_seed507
+  bootstrap virchow2 near_seed508
+  bootstrap virchow2 near_seed509
+  bootstrap virchow2 very_near_seed500
+  bootstrap virchow2 very_near_seed501
+  bootstrap virchow2 very_near_seed502
+  bootstrap virchow2 very_near_seed503
+  bootstrap virchow2 very_near_seed504
+  bootstrap virchow2 very_near_seed505
+  bootstrap virchow2 very_near_seed506
+  bootstrap virchow2 very_near_seed507
+  bootstrap virchow2 very_near_seed508
+  bootstrap virchow2 very_near_seed509
+wrote results/m5/eval/track_m_all/track_m/unseen/summary.md (3576 rows; 0 plausibility flags)
+  m5 conch_v15 far: 1000 replicates
+  m5 conch_v15 near: 1000 replicates
+  m5 conch_v15 very_near: 1000 replicates
+  m5 resnet50 far: 1000 replicates
+  m5 resnet50 near: 1000 replicates
+  m5 resnet50 very_near: 1000 replicates
+  m5 uni2_h far: 1000 replicates
+  m5 uni2_h near: 1000 replicates
+  m5 uni2_h very_near: 1000 replicates
+  m5 virchow2 far: 1000 replicates
+  m5 virchow2 near: 1000 replicates
+  m5 virchow2 very_near: 1000 replicates
+wrote results/m5/eval/track_m_all/track_m/rq2
+  conch_v15 far: 1000 replicates
+  conch_v15 near: 1000 replicates
+  conch_v15 very_near: 1000 replicates
+  resnet50 far: 1000 replicates
+  resnet50 near: 1000 replicates
+  resnet50 very_near: 1000 replicates
+  uni2_h far: 1000 replicates
+  uni2_h near: 1000 replicates
+  uni2_h very_near: 1000 replicates
+  virchow2 far: 1000 replicates
+  virchow2 near: 1000 replicates
+  virchow2 very_near: 1000 replicates
+wrote results/m5/eval/track_m_all/track_m/rq2_posthoc
+conch_v15 seen far
+conch_v15 seen near
+conch_v15 seen very_near
+conch_v15 unseen far
+conch_v15 unseen near
+conch_v15 unseen very_near
+resnet50 seen far
+resnet50 seen near
+resnet50 seen very_near
+resnet50 unseen far
+resnet50 unseen near
+resnet50 unseen very_near
+uni2_h seen far
+uni2_h seen near
+uni2_h seen very_near
+uni2_h unseen far
+uni2_h unseen near
+uni2_h unseen very_near
+virchow2 seen far
+virchow2 seen near
+virchow2 seen very_near
+virchow2 unseen far
+virchow2 unseen near
+virchow2 unseen very_near
+b_cmc_vs_primary: 8 of 12 encoder × level × candidate cells 'better'
+c_cmc_vs_lcs: 2 of 12 encoder × level × candidate cells 'better'
+confirmatory: 9 of 36 encoder × level × candidate cells 'better'

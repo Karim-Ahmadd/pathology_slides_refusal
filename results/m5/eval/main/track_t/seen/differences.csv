@@ -1,0 +1,94 @@
+level,comparison,metric,a,b,mean_diff,ci_low,ci_high,encoder
+far,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.266037,-0.299321,-0.23008,titan
+far,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.253104,-0.283882,-0.223426,titan
+far,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.855792,0.754536,0.899933,titan
+far,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.725963,0.638588,0.794427,titan
+far,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.395176,0.331787,0.513004,titan
+far,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.682635,0.650603,0.817705,titan
+far,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.443809,0.365988,0.488789,titan
+far,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.815356,0.686822,0.854349,titan
+far,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0550888,0.030688,0.0789819,titan
+far,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.124062,0.095732,0.146825,titan
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.329924,0.298849,0.359342,titan
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.278783,0.249864,0.308022,titan
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,-0.103669,-0.12872,-0.0792624,titan
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0.189987,0.168266,0.211497,titan
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.16701,0.143813,0.188804,titan
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.136102,-0.161462,-0.110772,titan
+far,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0375,-0.0450881,-0.0309761,titan
+far,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.129772,-0.143851,-0.116113,titan
+far,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.455389,-0.48517,-0.423768,titan
+far,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0.138856,0.115887,0.158803,titan
+far,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.138347,0.110954,0.165924,titan
+far,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.163252,-0.199676,-0.126362,titan
+far,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0.0363715,0.0214986,0.0508005,titan
+far,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0.0531348,0.0306833,0.0754205,titan
+far,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.286521,-0.319214,-0.251185,titan
+far,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,-0.0375,-0.0450881,-0.0309761,titan
+far,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,-0.0807154,-0.0942139,-0.0660517,titan
+far,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.357826,-0.390962,-0.322803,titan
+far,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0375,-0.0450881,-0.0309761,titan
+far,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0807154,-0.0942139,-0.0660517,titan
+far,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.462716,-0.497326,-0.427596,titan
+near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.240849,-0.27222,-0.208293,titan
+near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.194432,-0.218357,-0.169637,titan
+near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.567951,0.47293,0.652141,titan
+near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.475354,0.401444,0.565253,titan
+near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.352366,0.295595,0.455358,titan
+near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.589208,0.558959,0.697597,titan
+near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.426676,0.357568,0.476702,titan
+near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.759683,0.711955,0.809534,titan
+near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.107227,0.0877306,0.126565,titan
+near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.14788,0.129197,0.161598,titan
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.139985,0.120091,0.15919,titan
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.0744442,0.0522936,0.0959817,titan
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,-0.0482593,-0.0723626,-0.0248064,titan
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0395816,-0.0582065,-0.0227438,titan
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.00965216,-0.00724868,0.0268271,titan
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0941348,-0.117671,-0.0712977,titan
+near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,-0.112733,-0.127751,-0.0976713,titan
+near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.162612,-0.180419,-0.145421,titan
+near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.213492,-0.232888,-0.195637,titan
+near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,-0.098768,-0.122757,-0.0762627,titan
+near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,-0.14585,-0.174296,-0.119217,titan
+near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.23945,-0.270431,-0.208368,titan
+near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,-0.207402,-0.231642,-0.18579,titan
+near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.247544,-0.275148,-0.219696,titan
+near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.333793,-0.362659,-0.301253,titan
+near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,-0.207402,-0.231642,-0.18579,titan
+near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,-0.341935,-0.370483,-0.314746,titan
+near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.390714,-0.420205,-0.357497,titan
+near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.207402,-0.231642,-0.18579,titan
+near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.341935,-0.370483,-0.314746,titan
+near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.534561,-0.56699,-0.501902,titan
+very_near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.164798,-0.201295,-0.128609,titan
+very_near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.224225,-0.256182,-0.190178,titan
+very_near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.205236,0.12302,0.257466,titan
+very_near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.19797,0.134798,0.266122,titan
+very_near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.0688616,0.00812344,0.108437,titan
+very_near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.0888698,0.0753122,0.149539,titan
+very_near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.051722,-0.0028479,0.146588,titan
+very_near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.193087,0.153014,0.286933,titan
+very_near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0936718,0.06317,0.12271,titan
+very_near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.167218,0.138373,0.188615,titan
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.00663265,0.00330176,0.0103102,titan
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.0201094,0.00719798,0.0333755,titan
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0741169,-0.0875091,-0.0595933,titan
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.299972,-0.329061,-0.274559,titan
+very_near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0741169,-0.0875091,-0.0595933,titan
+very_near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.320818,-0.351038,-0.293705,titan
+very_near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,-0.0634026,-0.0772491,-0.0486346,titan
+very_near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.244005,-0.27568,-0.214072,titan
+very_near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0741169,-0.0875091,-0.0595933,titan
+very_near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.325409,-0.356917,-0.296807,titan
+very_near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,-0.0741169,-0.0875091,-0.0595933,titan
+very_near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.334593,-0.365996,-0.306321,titan
+very_near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,titan
+very_near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0741169,-0.0875091,-0.0595933,titan
+very_near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.334593,-0.365996,-0.306321,titan

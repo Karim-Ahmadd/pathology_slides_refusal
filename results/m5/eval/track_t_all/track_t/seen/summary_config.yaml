@@ -1,0 +1,31 @@
+config:
+  unit: patient
+  k: 5
+  scores:
+  - r1
+  - r2
+  - r3
+  - ctrl_r1r3
+  thresholds:
+    grid_points: 100
+    alphas:
+    - 0.05
+    - 0.1
+    - 0.2
+    delta: 0.05
+    min_coverage_start: 0.1
+    main_rules:
+    - handset
+    - risk_controlled
+    sensitivity_rules: []
+  fpir:
+  - 0.01
+  - 0.05
+  tpr_for_fpr: 0.95
+  bootstrap:
+    n_boot: 1000
+    seed: 2026
+  title: 'M5 (TITAN, Track T; set track_t_all): Stage 1, seen-site test'
+  out_dir: results/m5/eval/track_t_all/track_t/seen
+encoders:
+- titan

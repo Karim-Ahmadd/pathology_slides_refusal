@@ -1,0 +1,568 @@
+encoder,level,score,left_out_hospital,splits_with_hospital,delta_auroc
+titan,far,r1,Albert Einstein Medical Center,1,-0.00382548
+titan,far,r2,Albert Einstein Medical Center,1,-0.0316299
+titan,far,r3,Albert Einstein Medical Center,1,-0.0156099
+titan,far,r1,Alberta Health Services,2,-0.00365243
+titan,far,r2,Alberta Health Services,2,-0.0298992
+titan,far,r3,Alberta Health Services,2,-0.0162318
+titan,far,r1,Barretos Cancer Hospital,1,-0.00377314
+titan,far,r2,Barretos Cancer Hospital,1,-0.0362901
+titan,far,r3,Barretos Cancer Hospital,1,-0.0216577
+titan,far,r1,CHI-Penrose Colorado,1,-0.00377439
+titan,far,r2,CHI-Penrose Colorado,1,-0.031549
+titan,far,r3,CHI-Penrose Colorado,1,-0.0157115
+titan,far,r1,Candler,1,-0.00379826
+titan,far,r2,Candler,1,-0.0316587
+titan,far,r3,Candler,1,-0.0156482
+titan,far,r1,Case Western,1,-0.00340723
+titan,far,r2,Case Western,1,-0.0281857
+titan,far,r3,Case Western,1,-0.0116471
+titan,far,r1,Cedars Sinai,3,-0.00364963
+titan,far,r2,Cedars Sinai,3,-0.0304935
+titan,far,r3,Cedars Sinai,3,-0.0141644
+titan,far,r1,Christiana Healthcare,5,-0.00314051
+titan,far,r2,Christiana Healthcare,5,-0.0385913
+titan,far,r3,Christiana Healthcare,5,-0.0152185
+titan,far,r1,Columbia University,2,-0.00379967
+titan,far,r2,Columbia University,2,-0.0313247
+titan,far,r3,Columbia University,2,-0.0154371
+titan,far,r1,Duke,5,-0.00389974
+titan,far,r2,Duke,5,-0.0316771
+titan,far,r3,Duke,5,-0.013031
+titan,far,r1,Erasmus MC,2,-0.00390668
+titan,far,r2,Erasmus MC,2,-0.0359978
+titan,far,r3,Erasmus MC,2,-0.0177684
+titan,far,r1,Essen,2,-0.00377115
+titan,far,r2,Essen,2,-0.0314996
+titan,far,r3,Essen,2,-0.0155527
+titan,far,r1,Fondazione Besta,1,-0.00364565
+titan,far,r2,Fondazione Besta,1,-0.0309069
+titan,far,r3,Fondazione Besta,1,-0.0149047
+titan,far,r1,Fox Chase Cancer Center,4,-0.00408357
+titan,far,r2,Fox Chase Cancer Center,4,-0.0371002
+titan,far,r3,Fox Chase Cancer Center,4,-0.0187023
+titan,far,r1,Fred Hutchinson,2,-0.00376369
+titan,far,r2,Fred Hutchinson,2,-0.0315968
+titan,far,r3,Fred Hutchinson,2,-0.0155649
+titan,far,r1,Greater Poland Cancer Center,2,-0.00540194
+titan,far,r2,Greater Poland Cancer Center,2,-0.0365505
+titan,far,r3,Greater Poland Cancer Center,2,-0.018792
+titan,far,r1,Greenville Health System,1,-0.00380982
+titan,far,r2,Greenville Health System,1,-0.0315501
+titan,far,r3,Greenville Health System,1,-0.0155463
+titan,far,r1,Gundersen Lutheran,1,-0.00379934
+titan,far,r2,Gundersen Lutheran,1,-0.0318489
+titan,far,r3,Gundersen Lutheran,1,-0.0160777
+titan,far,r1,Hartford Hospital,3,-0.00377962
+titan,far,r2,Hartford Hospital,3,-0.0304017
+titan,far,r3,Hartford Hospital,3,-0.0149459
+titan,far,r1,Harvard,2,-0.0039527
+titan,far,r2,Harvard,2,-0.0333213
+titan,far,r3,Harvard,2,-0.0171401
+titan,far,r1,Heidelberg University Hospital,4,-0.00409961
+titan,far,r2,Heidelberg University Hospital,4,-0.0330134
+titan,far,r3,Heidelberg University Hospital,4,-0.0147358
+titan,far,r1,John Wayne Cancer Center,2,-0.00384342
+titan,far,r2,John Wayne Cancer Center,2,-0.0317154
+titan,far,r3,John Wayne Cancer Center,2,-0.0160104
+titan,far,r1,Johns Hopkins,2,-0.00367119
+titan,far,r2,Johns Hopkins,2,-0.0290884
+titan,far,r3,Johns Hopkins,2,-0.0143299
+titan,far,r1,MD Anderson,5,-0.00187272
+titan,far,r2,MD Anderson,5,-0.00986778
+titan,far,r3,MD Anderson,5,-0.013272
+titan,far,r1,MSKCC,1,-0.00337366
+titan,far,r2,MSKCC,1,-0.0211425
+titan,far,r3,MSKCC,1,-0.0114664
+titan,far,r1,Mary Bird Perkins Cancer Center,5,-0.00393795
+titan,far,r2,Mary Bird Perkins Cancer Center,5,-0.0321187
+titan,far,r3,Mary Bird Perkins Cancer Center,5,-0.0161069
+titan,far,r1,Medical College of Georgia,1,-0.00382053
+titan,far,r2,Medical College of Georgia,1,-0.0320204
+titan,far,r3,Medical College of Georgia,1,-0.015852
+titan,far,r1,Medical College of Wisconsin,1,-0.00384736
+titan,far,r2,Medical College of Wisconsin,1,-0.0341787
+titan,far,r3,Medical College of Wisconsin,1,-0.0187216
+titan,far,r1,Moffitt Cancer Center,2,-0.00374315
+titan,far,r2,Moffitt Cancer Center,2,-0.030906
+titan,far,r3,Moffitt Cancer Center,2,-0.0155757
+titan,far,r1,Montefiore Medical Center,5,-0.0037502
+titan,far,r2,Montefiore Medical Center,5,-0.0303984
+titan,far,r3,Montefiore Medical Center,5,-0.0147411
+titan,far,r1,NIH,5,-0.00364466
+titan,far,r2,NIH,5,-0.0377271
+titan,far,r3,NIH,5,-0.0177007
+titan,far,r1,National Cancer Center Korea,1,-0.00382914
+titan,far,r2,National Cancer Center Korea,1,-0.032617
+titan,far,r3,National Cancer Center Korea,1,-0.0168588
+titan,far,r1,Norfolk and Norwich Hospital,1,-0.00379881
+titan,far,r2,Norfolk and Norwich Hospital,1,-0.0314706
+titan,far,r3,Norfolk and Norwich Hospital,1,-0.0155073
+titan,far,r1,Ohio State University,4,-0.00385139
+titan,far,r2,Ohio State University,4,-0.0312481
+titan,far,r3,Ohio State University,4,-0.015783
+titan,far,r1,Peter MacCallum Cancer Center,1,-0.00375817
+titan,far,r2,Peter MacCallum Cancer Center,1,-0.0325655
+titan,far,r3,Peter MacCallum Cancer Center,1,-0.0161162
+titan,far,r1,Prince Charles Hospital,6,-0.00310402
+titan,far,r2,Prince Charles Hospital,6,-0.0241971
+titan,far,r3,Prince Charles Hospital,6,-0.00997355
+titan,far,r1,Providence Portland Medical Center,2,-0.00379344
+titan,far,r2,Providence Portland Medical Center,2,-0.0321915
+titan,far,r3,Providence Portland Medical Center,2,-0.0160507
+titan,far,r1,Roswell Park,3,-0.00371215
+titan,far,r2,Roswell Park,3,-0.0300372
+titan,far,r3,Roswell Park,3,-0.0182451
+titan,far,r1,Spectrum Health,2,-0.00388669
+titan,far,r2,Spectrum Health,2,-0.0316382
+titan,far,r3,Spectrum Health,2,-0.0151666
+titan,far,r1,St. Joseph's Hospital Arizona,4,-0.00410247
+titan,far,r2,St. Joseph's Hospital Arizona,4,-0.0310249
+titan,far,r3,St. Joseph's Hospital Arizona,4,-0.0152158
+titan,far,r1,St. Joseph's Medical Center (MD),3,-0.00372353
+titan,far,r2,St. Joseph's Medical Center (MD),3,-0.029318
+titan,far,r3,St. Joseph's Medical Center (MD),3,-0.0147465
+titan,far,r1,Technical University of Munich,2,-0.00380222
+titan,far,r2,Technical University of Munich,2,-0.0312833
+titan,far,r3,Technical University of Munich,2,-0.015437
+titan,far,r1,Thomas Jefferson University,3,-0.00369409
+titan,far,r2,Thomas Jefferson University,3,-0.0313826
+titan,far,r3,Thomas Jefferson University,3,-0.0150659
+titan,far,r1,UCSF,5,-0.00554833
+titan,far,r2,UCSF,5,-0.031937
+titan,far,r3,UCSF,5,-0.0111839
+titan,far,r1,UNC,4,-0.00416569
+titan,far,r2,UNC,4,-0.0449657
+titan,far,r3,UNC,4,-0.0234667
+titan,far,r1,University Health Network,3,-0.00407358
+titan,far,r2,University Health Network,3,-0.0286888
+titan,far,r3,University Health Network,3,-0.014729
+titan,far,r1,University Hospital Erlangen,2,-0.00371794
+titan,far,r2,University Hospital Erlangen,2,-0.0318657
+titan,far,r3,University Hospital Erlangen,2,-0.0150972
+titan,far,r1,University of Colorado Denver,3,-0.00378917
+titan,far,r2,University of Colorado Denver,3,-0.0314536
+titan,far,r3,University of Colorado Denver,3,-0.0153847
+titan,far,r1,University of Florida,2,-0.00380234
+titan,far,r2,University of Florida,2,-0.0326095
+titan,far,r3,University of Florida,2,-0.0156486
+titan,far,r1,University of Kansas,3,-0.00375139
+titan,far,r2,University of Kansas,3,-0.0304827
+titan,far,r3,University of Kansas,3,-0.0140703
+titan,far,r1,University of Miami,2,-0.00374981
+titan,far,r2,University of Miami,2,-0.0299344
+titan,far,r3,University of Miami,2,-0.0144309
+titan,far,r1,University of Michigan,1,-0.0038403
+titan,far,r2,University of Michigan,1,-0.0359941
+titan,far,r3,University of Michigan,1,-0.0183927
+titan,far,r1,University of New South Wales,3,-0.00374305
+titan,far,r2,University of New South Wales,3,-0.0329125
+titan,far,r3,University of New South Wales,3,-0.0160975
+titan,far,r1,University of Oklahoma HSC,2,-0.00380202
+titan,far,r2,University of Oklahoma HSC,2,-0.0328648
+titan,far,r3,University of Oklahoma HSC,2,-0.0162418
+titan,far,r1,University of Pittsburgh,1,-0.00432392
+titan,far,r2,University of Pittsburgh,1,-0.0282071
+titan,far,r3,University of Pittsburgh,1,-0.0156062
+titan,far,r1,University of Puerto Rico,2,-0.00378291
+titan,far,r2,University of Puerto Rico,2,-0.0314885
+titan,far,r3,University of Puerto Rico,2,-0.0152712
+titan,far,r1,University of Sao Paulo,3,-0.00380708
+titan,far,r2,University of Sao Paulo,3,-0.032873
+titan,far,r3,University of Sao Paulo,3,-0.0161788
+titan,far,r1,University of Sheffield,1,-0.0038575
+titan,far,r2,University of Sheffield,1,-0.0304789
+titan,far,r3,University of Sheffield,1,-0.0154975
+titan,far,r1,University of Southern California,1,-0.00375225
+titan,far,r2,University of Southern California,1,-0.0320668
+titan,far,r3,University of Southern California,1,-0.0151716
+titan,far,r1,University of Sydney,1,-0.00348376
+titan,far,r2,University of Sydney,1,-0.0300786
+titan,far,r3,University of Sydney,1,-0.0134769
+titan,far,r1,University of Utah,2,-0.00375728
+titan,far,r2,University of Utah,2,-0.0310969
+titan,far,r3,University of Utah,2,-0.0156539
+titan,far,r1,University of Washington,1,-0.00382548
+titan,far,r2,University of Washington,1,-0.0322519
+titan,far,r3,University of Washington,1,-0.015698
+titan,far,r1,Yale University,3,-0.00370315
+titan,far,r2,Yale University,3,-0.0320767
+titan,far,r3,Yale University,3,-0.0150343
+titan,near,r1,Albert Einstein Medical Center,1,0.0308186
+titan,near,r2,Albert Einstein Medical Center,1,-0.0191653
+titan,near,r3,Albert Einstein Medical Center,1,-0.0252796
+titan,near,r1,Alberta Health Services,2,0.0332781
+titan,near,r2,Alberta Health Services,2,-0.0205197
+titan,near,r3,Alberta Health Services,2,-0.0285106
+titan,near,r1,Barretos Cancer Hospital,1,0.028687
+titan,near,r2,Barretos Cancer Hospital,1,-0.0208027
+titan,near,r3,Barretos Cancer Hospital,1,-0.0238595
+titan,near,r1,CHI-Penrose Colorado,1,0.0308686
+titan,near,r2,CHI-Penrose Colorado,1,-0.0191729
+titan,near,r3,CHI-Penrose Colorado,1,-0.0252298
+titan,near,r1,Candler,1,0.0308656
+titan,near,r2,Candler,1,-0.0189271
+titan,near,r3,Candler,1,-0.0249628
+titan,near,r1,Case Western,1,0.0286353
+titan,near,r2,Case Western,1,-0.0220081
+titan,near,r3,Case Western,1,-0.0270594
+titan,near,r1,Cedars Sinai,3,0.0314517
+titan,near,r2,Cedars Sinai,3,-0.0154532
+titan,near,r3,Cedars Sinai,3,-0.0220068
+titan,near,r1,Christiana Healthcare,5,0.0262287
+titan,near,r2,Christiana Healthcare,5,-0.0329007
+titan,near,r3,Christiana Healthcare,5,-0.0232834
+titan,near,r1,Columbia University,2,0.0310417
+titan,near,r2,Columbia University,2,-0.0194094
+titan,near,r3,Columbia University,2,-0.0254576
+titan,near,r1,Duke,5,0.0271053
+titan,near,r2,Duke,5,-0.0185882
+titan,near,r3,Duke,5,-0.0251932
+titan,near,r1,Erasmus MC,2,0.0297447
+titan,near,r2,Erasmus MC,2,-0.020156
+titan,near,r3,Erasmus MC,2,-0.0270591
+titan,near,r1,Essen,2,0.030296
+titan,near,r2,Essen,2,-0.0192055
+titan,near,r3,Essen,2,-0.0258428
+titan,near,r1,Fondazione Besta,1,0.0312339
+titan,near,r2,Fondazione Besta,1,-0.0197139
+titan,near,r3,Fondazione Besta,1,-0.0252589
+titan,near,r1,Fox Chase Cancer Center,4,0.0320886
+titan,near,r2,Fox Chase Cancer Center,4,-0.0156476
+titan,near,r3,Fox Chase Cancer Center,4,-0.0224639
+titan,near,r1,Fred Hutchinson,2,0.0311874
+titan,near,r2,Fred Hutchinson,2,-0.0189562
+titan,near,r3,Fred Hutchinson,2,-0.0252825
+titan,near,r1,Greater Poland Cancer Center,2,0.0263663
+titan,near,r2,Greater Poland Cancer Center,2,-0.0255278
+titan,near,r3,Greater Poland Cancer Center,2,-0.0321479
+titan,near,r1,Greenville Health System,1,0.0307936
+titan,near,r2,Greenville Health System,1,-0.0191113
+titan,near,r3,Greenville Health System,1,-0.0252501
+titan,near,r1,Gundersen Lutheran,1,0.0309094
+titan,near,r2,Gundersen Lutheran,1,-0.0193882
+titan,near,r3,Gundersen Lutheran,1,-0.025655
+titan,near,r1,Hartford Hospital,3,0.0300997
+titan,near,r2,Hartford Hospital,3,-0.0172793
+titan,near,r3,Hartford Hospital,3,-0.0244086
+titan,near,r1,Harvard,2,0.0315201
+titan,near,r2,Harvard,2,-0.0221025
+titan,near,r3,Harvard,2,-0.0251719
+titan,near,r1,Heidelberg University Hospital,4,0.0327755
+titan,near,r2,Heidelberg University Hospital,4,-0.0225285
+titan,near,r3,Heidelberg University Hospital,4,-0.0275105
+titan,near,r1,John Wayne Cancer Center,2,0.0301513
+titan,near,r2,John Wayne Cancer Center,2,-0.0198752
+titan,near,r3,John Wayne Cancer Center,2,-0.0255031
+titan,near,r1,Johns Hopkins,2,0.0323488
+titan,near,r2,Johns Hopkins,2,-0.0167826
+titan,near,r3,Johns Hopkins,2,-0.023501
+titan,near,r1,MD Anderson,5,0.0366069
+titan,near,r2,MD Anderson,5,-0.0173055
+titan,near,r3,MD Anderson,5,-0.0305604
+titan,near,r1,MSKCC,1,0.0311805
+titan,near,r2,MSKCC,1,-0.0157529
+titan,near,r3,MSKCC,1,-0.0256535
+titan,near,r1,Mary Bird Perkins Cancer Center,5,0.0309831
+titan,near,r2,Mary Bird Perkins Cancer Center,5,-0.0201447
+titan,near,r3,Mary Bird Perkins Cancer Center,5,-0.0251807
+titan,near,r1,Medical College of Georgia,1,0.0306678
+titan,near,r2,Medical College of Georgia,1,-0.0191942
+titan,near,r3,Medical College of Georgia,1,-0.0252336
+titan,near,r1,Medical College of Wisconsin,1,0.030369
+titan,near,r2,Medical College of Wisconsin,1,-0.0211856
+titan,near,r3,Medical College of Wisconsin,1,-0.0302846
+titan,near,r1,Moffitt Cancer Center,2,0.0314198
+titan,near,r2,Moffitt Cancer Center,2,-0.0185945
+titan,near,r3,Moffitt Cancer Center,2,-0.0244382
+titan,near,r1,Montefiore Medical Center,5,0.0309294
+titan,near,r2,Montefiore Medical Center,5,-0.0170471
+titan,near,r3,Montefiore Medical Center,5,-0.0238954
+titan,near,r1,NIH,5,0.0369997
+titan,near,r2,NIH,5,-0.024782
+titan,near,r3,NIH,5,-0.0203809
+titan,near,r1,National Cancer Center Korea,1,0.0306472
+titan,near,r2,National Cancer Center Korea,1,-0.0199329
+titan,near,r3,National Cancer Center Korea,1,-0.0263606
+titan,near,r1,Norfolk and Norwich Hospital,1,0.0309485
+titan,near,r2,Norfolk and Norwich Hospital,1,-0.0189559
+titan,near,r3,Norfolk and Norwich Hospital,1,-0.0251903
+titan,near,r1,Ohio State University,4,0.0308002
+titan,near,r2,Ohio State University,4,-0.0178989
+titan,near,r3,Ohio State University,4,-0.0245813
+titan,near,r1,Peter MacCallum Cancer Center,1,0.0307392
+titan,near,r2,Peter MacCallum Cancer Center,1,-0.0199363
+titan,near,r3,Peter MacCallum Cancer Center,1,-0.0256141
+titan,near,r1,Prince Charles Hospital,6,0.0377
+titan,near,r2,Prince Charles Hospital,6,-0.0090035
+titan,near,r3,Prince Charles Hospital,6,-0.0184962
+titan,near,r1,Providence Portland Medical Center,2,0.0304557
+titan,near,r2,Providence Portland Medical Center,2,-0.018932
+titan,near,r3,Providence Portland Medical Center,2,-0.024999
+titan,near,r1,Roswell Park,3,0.0306818
+titan,near,r2,Roswell Park,3,-0.0123458
+titan,near,r3,Roswell Park,3,-0.0223254
+titan,near,r1,Spectrum Health,2,0.0305852
+titan,near,r2,Spectrum Health,2,-0.0192346
+titan,near,r3,Spectrum Health,2,-0.0253164
+titan,near,r1,St. Joseph's Hospital Arizona,4,0.0292396
+titan,near,r2,St. Joseph's Hospital Arizona,4,-0.0207136
+titan,near,r3,St. Joseph's Hospital Arizona,4,-0.027715
+titan,near,r1,St. Joseph's Medical Center (MD),3,0.0316932
+titan,near,r2,St. Joseph's Medical Center (MD),3,-0.0172718
+titan,near,r3,St. Joseph's Medical Center (MD),3,-0.0254986
+titan,near,r1,Technical University of Munich,2,0.0310055
+titan,near,r2,Technical University of Munich,2,-0.0196707
+titan,near,r3,Technical University of Munich,2,-0.0248852
+titan,near,r1,Thomas Jefferson University,3,0.0313094
+titan,near,r2,Thomas Jefferson University,3,-0.0194158
+titan,near,r3,Thomas Jefferson University,3,-0.0249492
+titan,near,r1,UCSF,5,0.0305325
+titan,near,r2,UCSF,5,-0.0198454
+titan,near,r3,UCSF,5,-0.0258476
+titan,near,r1,UNC,4,0.0304998
+titan,near,r2,UNC,4,-0.019927
+titan,near,r3,UNC,4,-0.0234757
+titan,near,r1,University Health Network,3,0.0272631
+titan,near,r2,University Health Network,3,-0.0154415
+titan,near,r3,University Health Network,3,-0.0265295
+titan,near,r1,University Hospital Erlangen,2,0.0310345
+titan,near,r2,University Hospital Erlangen,2,-0.0186365
+titan,near,r3,University Hospital Erlangen,2,-0.0247819
+titan,near,r1,University of Colorado Denver,3,0.0306331
+titan,near,r2,University of Colorado Denver,3,-0.0202316
+titan,near,r3,University of Colorado Denver,3,-0.0263685
+titan,near,r1,University of Florida,2,0.0310105
+titan,near,r2,University of Florida,2,-0.0203665
+titan,near,r3,University of Florida,2,-0.0256025
+titan,near,r1,University of Kansas,3,0.031382
+titan,near,r2,University of Kansas,3,-0.0187187
+titan,near,r3,University of Kansas,3,-0.0249589
+titan,near,r1,University of Miami,2,0.0310623
+titan,near,r2,University of Miami,2,-0.0183477
+titan,near,r3,University of Miami,2,-0.0248348
+titan,near,r1,University of Michigan,1,0.0306644
+titan,near,r2,University of Michigan,1,-0.0264199
+titan,near,r3,University of Michigan,1,-0.029951
+titan,near,r1,University of New South Wales,3,0.0311864
+titan,near,r2,University of New South Wales,3,-0.020884
+titan,near,r3,University of New South Wales,3,-0.0259876
+titan,near,r1,University of Oklahoma HSC,2,0.0304791
+titan,near,r2,University of Oklahoma HSC,2,-0.0191583
+titan,near,r3,University of Oklahoma HSC,2,-0.0259048
+titan,near,r1,University of Pittsburgh,1,0.0319928
+titan,near,r2,University of Pittsburgh,1,-0.0152023
+titan,near,r3,University of Pittsburgh,1,-0.0232339
+titan,near,r1,University of Puerto Rico,2,0.0309463
+titan,near,r2,University of Puerto Rico,2,-0.0190202
+titan,near,r3,University of Puerto Rico,2,-0.0252395
+titan,near,r1,University of Sao Paulo,3,0.0311343
+titan,near,r2,University of Sao Paulo,3,-0.0214499
+titan,near,r3,University of Sao Paulo,3,-0.0285155
+titan,near,r1,University of Sheffield,1,0.0307313
+titan,near,r2,University of Sheffield,1,-0.0189191
+titan,near,r3,University of Sheffield,1,-0.0250473
+titan,near,r1,University of Southern California,1,0.0311211
+titan,near,r2,University of Southern California,1,-0.0183397
+titan,near,r3,University of Southern California,1,-0.0251335
+titan,near,r1,University of Sydney,1,0.0307006
+titan,near,r2,University of Sydney,1,-0.01816
+titan,near,r3,University of Sydney,1,-0.0248671
+titan,near,r1,University of Utah,2,0.031163
+titan,near,r2,University of Utah,2,-0.0190326
+titan,near,r3,University of Utah,2,-0.0249933
+titan,near,r1,University of Washington,1,0.0306044
+titan,near,r2,University of Washington,1,-0.0188649
+titan,near,r3,University of Washington,1,-0.0250957
+titan,near,r1,Yale University,3,0.030057
+titan,near,r2,Yale University,3,-0.0175719
+titan,near,r3,Yale University,3,-0.0245321
+titan,very_near,r1,Albert Einstein Medical Center,1,-0.010817
+titan,very_near,r2,Albert Einstein Medical Center,1,0.0297451
+titan,very_near,r3,Albert Einstein Medical Center,1,0.00441614
+titan,very_near,r1,Alberta Health Services,2,-0.00621343
+titan,very_near,r2,Alberta Health Services,2,0.0313823
+titan,very_near,r3,Alberta Health Services,2,0.00604146
+titan,very_near,r1,Barretos Cancer Hospital,1,-0.0137248
+titan,very_near,r2,Barretos Cancer Hospital,1,0.0238116
+titan,very_near,r3,Barretos Cancer Hospital,1,-0.00127408
+titan,very_near,r1,CHI-Penrose Colorado,1,-0.0102315
+titan,very_near,r2,CHI-Penrose Colorado,1,0.0299274
+titan,very_near,r3,CHI-Penrose Colorado,1,0.00427048
+titan,very_near,r1,Candler,1,-0.0116461
+titan,very_near,r2,Candler,1,0.0305972
+titan,very_near,r3,Candler,1,0.0051474
+titan,very_near,r1,Case Western,1,-0.0112655
+titan,very_near,r2,Case Western,1,0.018352
+titan,very_near,r3,Case Western,1,0.00158204
+titan,very_near,r1,Cedars Sinai,3,-0.00711424
+titan,very_near,r2,Cedars Sinai,3,0.024017
+titan,very_near,r3,Cedars Sinai,3,0.00442724
+titan,very_near,r1,Christiana Healthcare,5,-0.00452305
+titan,very_near,r2,Christiana Healthcare,5,0.0459262
+titan,very_near,r3,Christiana Healthcare,5,0.0220601
+titan,very_near,r1,Columbia University,2,-0.0105986
+titan,very_near,r2,Columbia University,2,0.0300564
+titan,very_near,r3,Columbia University,2,0.00452585
+titan,very_near,r1,Duke,5,-0.00920422
+titan,very_near,r2,Duke,5,0.0212162
+titan,very_near,r3,Duke,5,0.00345583
+titan,very_near,r1,Erasmus MC,2,-0.0131541
+titan,very_near,r2,Erasmus MC,2,0.0257249
+titan,very_near,r3,Erasmus MC,2,0.00227556
+titan,very_near,r1,Essen,2,-0.0115537
+titan,very_near,r2,Essen,2,0.0299702
+titan,very_near,r3,Essen,2,0.00387249
+titan,very_near,r1,Fondazione Besta,1,-0.0107662
+titan,very_near,r2,Fondazione Besta,1,0.0296968
+titan,very_near,r3,Fondazione Besta,1,0.00412107
+titan,very_near,r1,Fox Chase Cancer Center,4,-0.0132477
+titan,very_near,r2,Fox Chase Cancer Center,4,0.0302786
+titan,very_near,r3,Fox Chase Cancer Center,4,0.00745626
+titan,very_near,r1,Fred Hutchinson,2,-0.00974772
+titan,very_near,r2,Fred Hutchinson,2,0.0291126
+titan,very_near,r3,Fred Hutchinson,2,0.00421359
+titan,very_near,r1,Greater Poland Cancer Center,2,-0.0169748
+titan,very_near,r2,Greater Poland Cancer Center,2,0.0295559
+titan,very_near,r3,Greater Poland Cancer Center,2,0.0024931
+titan,very_near,r1,Greenville Health System,1,-0.0107588
+titan,very_near,r2,Greenville Health System,1,0.0299592
+titan,very_near,r3,Greenville Health System,1,0.00442717
+titan,very_near,r1,Gundersen Lutheran,1,-0.0113657
+titan,very_near,r2,Gundersen Lutheran,1,0.0294053
+titan,very_near,r3,Gundersen Lutheran,1,0.00417877
+titan,very_near,r1,Hartford Hospital,3,-0.00901567
+titan,very_near,r2,Hartford Hospital,3,0.0304981
+titan,very_near,r3,Hartford Hospital,3,0.00470671
+titan,very_near,r1,Harvard,2,-0.012192
+titan,very_near,r2,Harvard,2,0.0347314
+titan,very_near,r3,Harvard,2,0.00520336
+titan,very_near,r1,Heidelberg University Hospital,4,-0.0120556
+titan,very_near,r2,Heidelberg University Hospital,4,0.026856
+titan,very_near,r3,Heidelberg University Hospital,4,0.00522365
+titan,very_near,r1,John Wayne Cancer Center,2,-0.0115543
+titan,very_near,r2,John Wayne Cancer Center,2,0.0296719
+titan,very_near,r3,John Wayne Cancer Center,2,0.00449596
+titan,very_near,r1,Johns Hopkins,2,-0.00756502
+titan,very_near,r2,Johns Hopkins,2,0.0349264
+titan,very_near,r3,Johns Hopkins,2,0.00598737
+titan,very_near,r1,MD Anderson,5,-0.0246153
+titan,very_near,r2,MD Anderson,5,0.0149696
+titan,very_near,r3,MD Anderson,5,-0.0129224
+titan,very_near,r1,MSKCC,1,-0.00647277
+titan,very_near,r2,MSKCC,1,0.028288
+titan,very_near,r3,MSKCC,1,-0.00494225
+titan,very_near,r1,Mary Bird Perkins Cancer Center,5,-0.00990132
+titan,very_near,r2,Mary Bird Perkins Cancer Center,5,0.0313892
+titan,very_near,r3,Mary Bird Perkins Cancer Center,5,0.00644659
+titan,very_near,r1,Medical College of Georgia,1,-0.0107206
+titan,very_near,r2,Medical College of Georgia,1,0.0296189
+titan,very_near,r3,Medical College of Georgia,1,0.00415889
+titan,very_near,r1,Medical College of Wisconsin,1,-0.0121205
+titan,very_near,r2,Medical College of Wisconsin,1,0.0251868
+titan,very_near,r3,Medical College of Wisconsin,1,-0.00040509
+titan,very_near,r1,Moffitt Cancer Center,2,-0.0101488
+titan,very_near,r2,Moffitt Cancer Center,2,0.0302501
+titan,very_near,r3,Moffitt Cancer Center,2,0.00450965
+titan,very_near,r1,Montefiore Medical Center,5,-0.00922312
+titan,very_near,r2,Montefiore Medical Center,5,0.0287656
+titan,very_near,r3,Montefiore Medical Center,5,0.00501419
+titan,very_near,r1,NIH,5,-0.0117137
+titan,very_near,r2,NIH,5,0.0364571
+titan,very_near,r3,NIH,5,-0.00985468
+titan,very_near,r1,National Cancer Center Korea,1,-0.0111168
+titan,very_near,r2,National Cancer Center Korea,1,0.0285091
+titan,very_near,r3,National Cancer Center Korea,1,0.00331453
+titan,very_near,r1,Norfolk and Norwich Hospital,1,-0.0108503
+titan,very_near,r2,Norfolk and Norwich Hospital,1,0.0302497
+titan,very_near,r3,Norfolk and Norwich Hospital,1,0.00448509
+titan,very_near,r1,Ohio State University,4,-0.0118851
+titan,very_near,r2,Ohio State University,4,0.0295603
+titan,very_near,r3,Ohio State University,4,0.00381697
+titan,very_near,r1,Peter MacCallum Cancer Center,1,-0.0109581
+titan,very_near,r2,Peter MacCallum Cancer Center,1,0.0289919
+titan,very_near,r3,Peter MacCallum Cancer Center,1,0.00357916
+titan,very_near,r1,Prince Charles Hospital,6,-0.00333026
+titan,very_near,r2,Prince Charles Hospital,6,0.0424207
+titan,very_near,r3,Prince Charles Hospital,6,0.0222583
+titan,very_near,r1,Providence Portland Medical Center,2,-0.0107095
+titan,very_near,r2,Providence Portland Medical Center,2,0.0291133
+titan,very_near,r3,Providence Portland Medical Center,2,0.00392037
+titan,very_near,r1,Roswell Park,3,-0.0101267
+titan,very_near,r2,Roswell Park,3,0.0422125
+titan,very_near,r3,Roswell Park,3,0.00526668
+titan,very_near,r1,Spectrum Health,2,-0.0115875
+titan,very_near,r2,Spectrum Health,2,0.0289201
+titan,very_near,r3,Spectrum Health,2,0.00337644
+titan,very_near,r1,St. Joseph's Hospital Arizona,4,-0.0122782
+titan,very_near,r2,St. Joseph's Hospital Arizona,4,0.0280834
+titan,very_near,r3,St. Joseph's Hospital Arizona,4,0.00261889
+titan,very_near,r1,St. Joseph's Medical Center (MD),3,-0.00837204
+titan,very_near,r2,St. Joseph's Medical Center (MD),3,0.0338955
+titan,very_near,r3,St. Joseph's Medical Center (MD),3,0.00881131
+titan,very_near,r1,Technical University of Munich,2,-0.0105737
+titan,very_near,r2,Technical University of Munich,2,0.0301213
+titan,very_near,r3,Technical University of Munich,2,0.00460013
+titan,very_near,r1,Thomas Jefferson University,3,-0.0119478
+titan,very_near,r2,Thomas Jefferson University,3,0.0262299
+titan,very_near,r3,Thomas Jefferson University,3,0.0028693
+titan,very_near,r1,UCSF,5,-0.00472411
+titan,very_near,r2,UCSF,5,0.0325414
+titan,very_near,r3,UCSF,5,0.00468412
+titan,very_near,r1,UNC,4,-0.0104508
+titan,very_near,r2,UNC,4,0.0371281
+titan,very_near,r3,UNC,4,0.00166644
+titan,very_near,r1,University Health Network,3,-0.0124222
+titan,very_near,r2,University Health Network,3,0.0257089
+titan,very_near,r3,University Health Network,3,0.00561134
+titan,very_near,r1,University Hospital Erlangen,2,-0.00927324
+titan,very_near,r2,University Hospital Erlangen,2,0.0310876
+titan,very_near,r3,University Hospital Erlangen,2,0.00458891
+titan,very_near,r1,University of Colorado Denver,3,-0.010084
+titan,very_near,r2,University of Colorado Denver,3,0.0294285
+titan,very_near,r3,University of Colorado Denver,3,0.00455612
+titan,very_near,r1,University of Florida,2,-0.0112986
+titan,very_near,r2,University of Florida,2,0.02837
+titan,very_near,r3,University of Florida,2,0.00389136
+titan,very_near,r1,University of Kansas,3,-0.0107332
+titan,very_near,r2,University of Kansas,3,0.0303609
+titan,very_near,r3,University of Kansas,3,0.00466873
+titan,very_near,r1,University of Miami,2,-0.010477
+titan,very_near,r2,University of Miami,2,0.0310705
+titan,very_near,r3,University of Miami,2,0.00481042
+titan,very_near,r1,University of Michigan,1,-0.0126719
+titan,very_near,r2,University of Michigan,1,0.0273243
+titan,very_near,r3,University of Michigan,1,0.003587
+titan,very_near,r1,University of New South Wales,3,-0.0115817
+titan,very_near,r2,University of New South Wales,3,0.0259787
+titan,very_near,r3,University of New South Wales,3,0.00317324
+titan,very_near,r1,University of Oklahoma HSC,2,-0.0109401
+titan,very_near,r2,University of Oklahoma HSC,2,0.0287089
+titan,very_near,r3,University of Oklahoma HSC,2,0.00372311
+titan,very_near,r1,University of Pittsburgh,1,-0.00836504
+titan,very_near,r2,University of Pittsburgh,1,0.0334316
+titan,very_near,r3,University of Pittsburgh,1,0.00589047
+titan,very_near,r1,University of Puerto Rico,2,-0.0103121
+titan,very_near,r2,University of Puerto Rico,2,0.0304292
+titan,very_near,r3,University of Puerto Rico,2,0.00449341
+titan,very_near,r1,University of Sao Paulo,3,-0.0121251
+titan,very_near,r2,University of Sao Paulo,3,0.0248152
+titan,very_near,r3,University of Sao Paulo,3,0.00343903
+titan,very_near,r1,University of Sheffield,1,-0.0108833
+titan,very_near,r2,University of Sheffield,1,0.0297394
+titan,very_near,r3,University of Sheffield,1,0.00455056
+titan,very_near,r1,University of Southern California,1,-0.0102997
+titan,very_near,r2,University of Southern California,1,0.0287171
+titan,very_near,r3,University of Southern California,1,0.00458019
+titan,very_near,r1,University of Sydney,1,-0.0112611
+titan,very_near,r2,University of Sydney,1,0.0307225
+titan,very_near,r3,University of Sydney,1,0.00467457
+titan,very_near,r1,University of Utah,2,-0.0101743
+titan,very_near,r2,University of Utah,2,0.0304276
+titan,very_near,r3,University of Utah,2,0.00449259
+titan,very_near,r1,University of Washington,1,-0.0108055
+titan,very_near,r2,University of Washington,1,0.0295378
+titan,very_near,r3,University of Washington,1,0.00409932
+titan,very_near,r1,Yale University,3,-0.013595
+titan,very_near,r2,Yale University,3,0.0305624
+titan,very_near,r3,Yale University,3,0.00517759

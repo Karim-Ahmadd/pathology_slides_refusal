@@ -1,0 +1,589 @@
+level,comparison,metric,a,b,mean_diff,ci_low,ci_high,encoder
+far,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.278439,-0.314713,-0.239846,conch_v15
+far,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.120791,-0.153352,-0.0895372,conch_v15
+far,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.491404,0.387701,0.574038,conch_v15
+far,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.455832,0.365146,0.541723,conch_v15
+far,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.244151,0.188293,0.359766,conch_v15
+far,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.290173,0.198087,0.407844,conch_v15
+far,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.338659,0.278018,0.404728,conch_v15
+far,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.30247,0.18764,0.403287,conch_v15
+far,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.13592,0.110056,0.159439,conch_v15
+far,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.0910629,0.0707728,0.106577,conch_v15
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.194758,0.172208,0.219879,conch_v15
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.125517,0.104676,0.147863,conch_v15
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.114651,0.0916543,0.138139,conch_v15
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,-0.00855824,-0.0210016,0.00316152,conch_v15
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0538883,-0.0725352,-0.0357223,conch_v15
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00624739,-0.0273821,0.0159624,conch_v15
+far,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.125558,0.108999,0.14262,conch_v15
+far,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.116563,0.097424,0.137069,conch_v15
+far,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.120703,0.10007,0.142938,conch_v15
+far,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0347717,-0.0440706,-0.0255525,conch_v15
+far,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0504186,-0.0660385,-0.0339011,conch_v15
+far,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0098229,-0.0292389,0.0107864,conch_v15
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.155504,0.134162,0.177326,conch_v15
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.104242,0.0849796,0.125805,conch_v15
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.0736872,0.0537832,0.0938774,conch_v15
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0158849,-0.0243812,-0.00775859,conch_v15
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.123632,-0.142663,-0.104127,conch_v15
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0123097,-0.0315819,0.00868012,conch_v15
+far,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.162321,-0.184017,-0.141438,conch_v15
+far,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.163074,-0.18207,-0.143764,conch_v15
+far,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,-0.201816,-0.227602,-0.177397,conch_v15
+far,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.263619,-0.293892,-0.231941,conch_v15
+far,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.222758,-0.249231,-0.197357,conch_v15
+far,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.35538,-0.387425,-0.323482,conch_v15
+far,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,-0.00848058,-0.0227994,0.00590839,conch_v15
+far,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,-0.0879324,-0.112739,-0.0655203,conch_v15
+far,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.105113,-0.132502,-0.0768214,conch_v15
+far,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.172554,-0.197577,-0.147421,conch_v15
+far,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.219599,-0.247328,-0.19042,conch_v15
+far,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,-0.140499,-0.164266,-0.116073,conch_v15
+far,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,-0.150452,-0.176533,-0.120326,conch_v15
+far,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0586847,-0.0696737,-0.0479488,conch_v15
+far,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.222758,-0.249231,-0.197357,conch_v15
+far,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.274449,-0.303939,-0.243705,conch_v15
+near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.142654,-0.177711,-0.109945,conch_v15
+near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.0221615,-0.0464216,0.00159009,conch_v15
+near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.274024,0.159387,0.364214,conch_v15
+near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.281224,0.098828,0.364984,conch_v15
+near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.223786,0.149216,0.302961,conch_v15
+near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.432979,0.228774,0.472495,conch_v15
+near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.245677,0.156682,0.307333,conch_v15
+near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.0692578,0.0265612,0.245134,conch_v15
+near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0516884,0.0299001,0.0746229,conch_v15
+near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.0481353,0.0306054,0.0631243,conch_v15
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.215596,0.192344,0.241262,conch_v15
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.15885,0.137675,0.181652,conch_v15
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.108432,0.0830901,0.132957,conch_v15
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0.0347205,0.0204432,0.0499178,conch_v15
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.0656117,0.0468703,0.0845759,conch_v15
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.037834,0.0153784,0.0616501,conch_v15
+near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.204048,0.180975,0.227328,conch_v15
+near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.153922,0.134702,0.174978,conch_v15
+near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.105564,0.0865952,0.124734,conch_v15
+near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,6.22269e-05,-0.010919,0.0108268,conch_v15
+near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00634699,-0.0220109,0.00928491,conch_v15
+near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.0358067,0.0201286,0.0528373,conch_v15
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.186635,0.164495,0.210137,conch_v15
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.131184,0.111064,0.151681,conch_v15
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.0619656,0.0426963,0.0808886,conch_v15
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0180156,-0.0283905,-0.0071057,conch_v15
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.00677658,-0.0108058,0.0251063,conch_v15
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.0151249,-0.00260246,0.0346292,conch_v15
+near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0888853,-0.102861,-0.0756048,conch_v15
+near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.199688,-0.223584,-0.177683,conch_v15
+near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.183343,-0.203766,-0.164029,conch_v15
+near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,-0.0888853,-0.102861,-0.0756048,conch_v15
+near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,-0.0837624,-0.109379,-0.0587116,conch_v15
+near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.131285,-0.163493,-0.0996294,conch_v15
+near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0888853,-0.102861,-0.0756048,conch_v15
+near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.183879,-0.209999,-0.159354,conch_v15
+near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.275441,-0.307978,-0.24364,conch_v15
+near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,-0.010374,-0.0227659,0.00243143,conch_v15
+near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.0267458,0.00348938,0.0485259,conch_v15
+near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.0577975,-0.0852594,-0.0307473,conch_v15
+near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0888853,-0.102861,-0.0756048,conch_v15
+near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.140495,-0.164434,-0.119684,conch_v15
+near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.101861,-0.128384,-0.0760231,conch_v15
+near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0.0567573,0.0422035,0.0730792,conch_v15
+near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0.0692051,0.0486533,0.0899048,conch_v15
+near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.0527633,0.0238416,0.0816017,conch_v15
+near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,-0.0888853,-0.102861,-0.0756048,conch_v15
+near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.114312,-0.135796,-0.094,conch_v15
+near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0480632,-0.0746972,-0.0219845,conch_v15
+very_near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.132108,-0.162962,-0.101837,conch_v15
+very_near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.126961,-0.162305,-0.0956889,conch_v15
+very_near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.0884597,0.0384687,0.138061,conch_v15
+very_near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.135459,0.0880869,0.182555,conch_v15
+very_near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.000969166,-0.0184807,0.0339555,conch_v15
+very_near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.041413,0.032279,0.097505,conch_v15
+very_near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.0375934,-0.00132656,0.0751154,conch_v15
+very_near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.133676,0.0976796,0.186479,conch_v15
+very_near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0698114,0.0485084,0.0897765,conch_v15
+very_near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.0806234,0.0564618,0.105246,conch_v15
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.00357143,0,0.00721765,conch_v15
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.0283442,0.0141052,0.0425787,conch_v15
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.0309465,0.0231717,0.0389884,conch_v15
+very_near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.0165558,0.00558923,0.0278949,conch_v15
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0698471,-0.0832198,-0.0565158,conch_v15
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,-0.00364556,-0.0100333,0.0020934,conch_v15
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.0453987,-0.0581388,-0.0317683,conch_v15
+very_near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+very_near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,conch_v15
+very_near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00867347,-0.0128056,-0.00508333,conch_v15
+very_near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0831124,-0.0972232,-0.068267,conch_v15
+far,r2 vs r1,auroc,auroc|r2||,auroc|r1||,0.0382703,-0.00600872,0.0897454,resnet50
+far,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.102393,0.0584253,0.146918,resnet50
+far,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,-0.0188735,-0.0753727,0.0165896,resnet50
+far,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.0212581,-0.0391404,0.0656008,resnet50
+far,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,-0.0449315,-0.0706715,-0.00735574,resnet50
+far,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,-0.0216166,-0.0526692,0.0283569,resnet50
+far,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,-0.0325464,-0.0735997,0.0130492,resnet50
+far,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,-0.00732977,-0.0874128,0.0402624,resnet50
+far,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.0582203,-0.0875633,-0.0239342,resnet50
+far,r3 vs r1,aurc,aurc|r3||,aurc|r1||,-0.0656013,-0.0964947,-0.0368789,resnet50
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.0232432,0.0170327,0.0296326,resnet50
+far,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.139711,0.122722,0.158446,resnet50
+far,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.256364,0.232321,0.283278,resnet50
+far,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.0441796,0.0351134,0.0544474,resnet50
+far,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.140527,0.123747,0.157389,resnet50
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.0117347,0.00727163,0.0163476,resnet50
+far,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.0124324,0.00833218,0.0172622,resnet50
+far,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.0290871,0.0216064,0.0360136,resnet50
+far,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+far,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+far,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.0445404,-0.0875078,-0.00247119,resnet50
+near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.0411473,-0.00105468,0.0825413,resnet50
+near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.0269684,-0.0423163,0.0851249,resnet50
+near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.0560537,-0.0159178,0.124601,resnet50
+near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.0874305,0.0256873,0.129363,resnet50
+near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.0168767,-0.0564497,0.0601516,resnet50
+near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.0593658,-0.00255963,0.12366,resnet50
+near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,-0.0350262,-0.105231,0.0373146,resnet50
+near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0151711,-0.0187436,0.0479771,resnet50
+near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,-0.0116596,-0.0425175,0.0132579,resnet50
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.0199029,0.0148511,0.0259617,resnet50
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.0584357,0.0489812,0.0701467,resnet50
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.225829,0.203658,0.252588,resnet50
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.0255958,0.0189922,0.033041,resnet50
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.0253115,0.0178355,0.0337109,resnet50
+near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.176756,0.155745,0.199201,resnet50
+near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.24629,0.221105,0.274625,resnet50
+near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.319575,0.293623,0.347693,resnet50
+near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.161182,0.139832,0.184569,resnet50
+near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.252337,0.226637,0.280877,resnet50
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.103094,0.0881242,0.118921,resnet50
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.0172249,0.0125567,0.0222731,resnet50
+near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.11828,0.101679,0.136048,resnet50
+near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.0983254,0.0838385,0.114001,resnet50
+near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.00852273,-0.0132078,-0.0047619,resnet50
+very_near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,0.006974,-0.0308432,0.0465642,resnet50
+very_near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.0678307,0.0301009,0.109295,resnet50
+very_near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,-0.00733667,-0.0404701,0.0280831,resnet50
+very_near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.0419417,-0.00223562,0.0742742,resnet50
+very_near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.0144362,-0.00361493,0.0446172,resnet50
+very_near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.0223167,0.0133986,0.0568967,resnet50
+very_near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.0333253,-0.00612563,0.0607647,resnet50
+very_near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.0755947,0.0460591,0.104156,resnet50
+very_near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.00570665,-0.0418906,0.0238099,resnet50
+very_near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,-0.0336759,-0.0683981,-0.00665924,resnet50
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+very_near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,resnet50
+very_near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,resnet50
+very_near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,resnet50
+far,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.164544,-0.190786,-0.137611,uni2_h
+far,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.101208,-0.126978,-0.0761107,uni2_h
+far,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.529415,0.398616,0.583526,uni2_h
+far,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.550123,0.452594,0.627417,uni2_h
+far,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.0246857,-0.00550114,0.214877,uni2_h
+far,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.177659,0.0695665,0.331228,uni2_h
+far,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.221102,0.131999,0.270358,uni2_h
+far,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.20769,0.0830142,0.293051,uni2_h
+far,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.00632124,-0.0170169,0.0279333,uni2_h
+far,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.0175774,-0.00444636,0.0387941,uni2_h
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.108402,0.0947362,0.12322,uni2_h
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.215236,0.191901,0.240525,uni2_h
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.205053,0.182406,0.227139,uni2_h
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.00684681,-0.00546377,0.01934,uni2_h
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.0799709,0.0624551,0.0978873,uni2_h
+far,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.0959758,0.082,0.1108,uni2_h
+far,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.209338,0.185906,0.234482,uni2_h
+far,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.206979,0.18597,0.229572,uni2_h
+far,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.0161871,0.00631888,0.0266377,uni2_h
+far,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.0834347,0.0676426,0.100777,uni2_h
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.0742279,0.0630526,0.0866558,uni2_h
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.205412,0.183314,0.230552,uni2_h
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.174401,0.153234,0.194857,uni2_h
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.00986751,-0.00133448,0.0218153,uni2_h
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.0669479,0.0511809,0.0833689,uni2_h
+far,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0400189,-0.0504608,-0.030354,uni2_h
+far,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.193105,-0.217004,-0.17141,uni2_h
+far,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0.0264151,0.0196285,0.0333333,uni2_h
+far,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.113816,0.0943932,0.133707,uni2_h
+far,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.0888778,0.0640465,0.111719,uni2_h
+far,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.00237933,-0.0120023,0.00706415,uni2_h
+far,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0549567,-0.0775142,-0.0349179,uni2_h
+far,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0.0795199,0.0683494,0.0910116,uni2_h
+far,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.157443,0.13557,0.181111,uni2_h
+far,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.125099,0.0978998,0.152097,uni2_h
+far,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0400189,-0.0504608,-0.030354,uni2_h
+far,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.038994,0.0133029,0.0647812,uni2_h
+far,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0.0210811,0.0150531,0.0274286,uni2_h
+far,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0.0577624,0.0440101,0.0720438,uni2_h
+far,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.120308,0.0951574,0.144212,uni2_h
+far,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+far,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0400189,-0.0504608,-0.030354,uni2_h
+far,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0794884,-0.102984,-0.059771,uni2_h
+near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.0691457,-0.0993592,-0.039369,uni2_h
+near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.0512391,0.0244847,0.0803512,uni2_h
+near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.0591514,-0.0595716,0.1816,uni2_h
+near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.0541844,-0.172001,0.181507,uni2_h
+near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.109365,0.0463896,0.172959,uni2_h
+near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.271281,-0.00870275,0.305396,uni2_h
+near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.140677,0.0680219,0.197926,uni2_h
+near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,-0.017832,-0.111437,0.121118,uni2_h
+near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,0.0125934,-0.00537131,0.0306246,uni2_h
+near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.00138844,-0.0185038,0.0176948,uni2_h
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.242189,0.216786,0.267756,uni2_h
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.278713,0.251794,0.304202,uni2_h
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.15024,0.12529,0.177376,uni2_h
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0.0226744,0.0166667,0.02948,uni2_h
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.0465042,0.0307624,0.0612916,uni2_h
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.0764117,0.0524232,0.100812,uni2_h
+near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.270633,0.243619,0.300032,uni2_h
+near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.250649,0.226261,0.275652,uni2_h
+near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.149749,0.129186,0.172412,uni2_h
+near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0.0699205,0.0586597,0.0816586,uni2_h
+near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.0705594,0.0561831,0.0856041,uni2_h
+near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.0676831,0.0472752,0.0896712,uni2_h
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.221919,0.197279,0.24693,uni2_h
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.253398,0.229601,0.278182,uni2_h
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.140532,0.116686,0.163514,uni2_h
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0.0427617,0.0341399,0.0519826,uni2_h
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.0485902,0.0345524,0.0634251,uni2_h
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.0663835,0.0454039,0.0887468,uni2_h
+near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.081319,-0.0953864,-0.069293,uni2_h
+near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.245606,-0.26941,-0.22036,uni2_h
+near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.078234,0.0572067,0.0998242,uni2_h
+near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,-0.0681837,-0.0951791,-0.0411101,uni2_h
+near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0496549,-0.061819,-0.0380032,uni2_h
+near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.169711,-0.197097,-0.143159,uni2_h
+near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0.0861131,0.0742175,0.0991969,uni2_h
+near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.195056,0.16684,0.220996,uni2_h
+near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.0923909,0.0587517,0.124895,uni2_h
+near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,-0.081319,-0.0953864,-0.069293,uni2_h
+near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0277422,-0.0595637,-0.00015732,uni2_h
+near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0.053157,0.0441733,0.063161,uni2_h
+near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0.03214,0.0160299,0.0494227,uni2_h
+near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,-0.0793978,-0.105623,-0.050879,uni2_h
+near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0355424,-0.0497113,-0.0225298,uni2_h
+near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.198849,-0.224901,-0.172568,uni2_h
+very_near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.0577827,-0.0846538,-0.0316017,uni2_h
+very_near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.0365854,-0.0725445,0.000694268,uni2_h
+very_near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.0350162,-0.0124615,0.0833048,uni2_h
+very_near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.0950724,0.0537943,0.142565,uni2_h
+very_near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,-0.0252467,-0.0575085,-0.00678506,uni2_h
+very_near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.0324323,0.0229949,0.0555138,uni2_h
+very_near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,-0.050244,-0.0861948,0.00322764,uni2_h
+very_near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.0673679,0.0478577,0.128533,uni2_h
+very_near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.0101539,-0.0301204,0.0126621,uni2_h
+very_near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.00635872,-0.022422,0.0380201,uni2_h
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.022449,0.0160287,0.0295844,uni2_h
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.117629,0.100295,0.13858,uni2_h
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.00969388,0.00564892,0.0139547,uni2_h
+very_near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.0117241,0.00232583,0.0211039,uni2_h
+very_near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,-0.021673,-0.0297432,-0.0142648,uni2_h
+very_near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+very_near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,uni2_h
+very_near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,uni2_h
+very_near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0313669,-0.0393954,-0.0237675,uni2_h
+far,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.19601,-0.235187,-0.156889,virchow2
+far,r3 vs r1,auroc,auroc|r3||,auroc|r1||,-0.169837,-0.20759,-0.131684,virchow2
+far,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.436434,0.334723,0.53909,virchow2
+far,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.507664,0.417698,0.60902,virchow2
+far,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,0.0206389,-0.030748,0.154959,virchow2
+far,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.132211,0.122024,0.286828,virchow2
+far,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,0.178186,0.0856726,0.266152,virchow2
+far,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.400779,0.293607,0.483991,virchow2
+far,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.00487527,-0.0373597,0.0281528,virchow2
+far,r3 vs r1,aurc,aurc|r3||,aurc|r1||,0.0381881,0.00427602,0.0700615,virchow2
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.0980274,0.0855684,0.112274,virchow2
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.307136,0.279338,0.337488,virchow2
+far,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.432434,0.400926,0.463993,virchow2
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.114452,0.0987794,0.13097,virchow2
+far,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.310736,0.283113,0.341953,virchow2
+far,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.12435,0.108641,0.141741,virchow2
+far,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.262044,0.237444,0.289326,virchow2
+far,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.366058,0.337397,0.396228,virchow2
+far,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0.0167568,0.0117988,0.0221607,virchow2
+far,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.110414,0.0945396,0.125846,virchow2
+far,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.214504,0.191126,0.241274,virchow2
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.0798666,0.0687742,0.0937395,virchow2
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.244229,0.218458,0.269728,virchow2
+far,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.377674,0.345746,0.406258,virchow2
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.0620072,0.0490668,0.075332,virchow2
+far,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.229083,0.204361,0.252942,virchow2
+far,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+far,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.0340931,-0.042877,-0.0260079,virchow2
+far,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0.049139,0.0403265,0.0589318,virchow2
+far,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.138128,0.118545,0.159332,virchow2
+far,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.230628,0.204271,0.258463,virchow2
+far,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0.0202247,0.0145346,0.0264391,virchow2
+far,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0.0490769,0.0389947,0.0605431,virchow2
+far,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,0.0926557,0.0747175,0.113126,virchow2
+far,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0.0320755,0.0252782,0.0393553,virchow2
+far,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.0320755,0.0252782,0.0393553,virchow2
+far,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.131009,0.113431,0.15131,virchow2
+far,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+far,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.0427116,0.0307921,0.054883,virchow2
+far,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0.079577,0.0672174,0.0938735,virchow2
+far,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.275456,0.24799,0.303412,virchow2
+far,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+far,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+far,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,0.0588938,0.0451295,0.0743518,virchow2
+near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.0514297,-0.0910433,-0.0165581,virchow2
+near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.0789166,0.0453475,0.11078,virchow2
+near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.217341,0.139746,0.285902,virchow2
+near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.172153,0.0685693,0.268833,virchow2
+near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,-0.0722338,-0.138267,0.0180553,virchow2
+near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,-0.0156044,-0.159026,0.119374,virchow2
+near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,-0.028696,-0.102187,0.0484575,virchow2
+near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,-0.195033,-0.250122,-0.0228621,virchow2
+near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.0370331,-0.0645385,-0.00901705,virchow2
+near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,-0.0453351,-0.0717734,-0.0238679,virchow2
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0.275278,0.249323,0.306106,virchow2
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0.305589,0.279174,0.33544,virchow2
+near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0.312353,0.28491,0.340376,virchow2
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0.067,0.0563351,0.0789827,virchow2
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0.0883696,0.0723587,0.105561,virchow2
+near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0.259946,0.233794,0.289336,virchow2
+near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0.297046,0.270742,0.327719,virchow2
+near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0.315274,0.287408,0.348085,virchow2
+near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0.313371,0.284317,0.345545,virchow2
+near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0.0458308,0.0375225,0.0541766,virchow2
+near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0.222268,0.197836,0.251292,virchow2
+near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0.261571,0.231708,0.295828,virchow2
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0.178444,0.158373,0.201027,virchow2
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0.251242,0.226187,0.278856,virchow2
+near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0.282695,0.258422,0.310702,virchow2
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.017028,0.00588126,0.0290108,virchow2
+near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.16427,0.142001,0.189224,virchow2
+near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,-0.0470861,-0.058432,-0.0369475,virchow2
+near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,-0.111591,-0.130504,-0.0951177,virchow2
+near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0.0582122,0.0479651,0.0702455,virchow2
+near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0.139391,0.116168,0.165849,virchow2
+near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.146813,0.117888,0.177336,virchow2
+near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0.00598338,-0.00830434,0.0210155,virchow2
+near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,0.0578629,0.0301834,0.0871377,virchow2
+near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0.153808,0.135446,0.174273,virchow2
+near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0.22012,0.194495,0.250653,virchow2
+near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0.212325,0.18296,0.244088,virchow2
+near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0.0811534,0.0642455,0.0993924,virchow2
+near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0.142413,0.113301,0.174887,virchow2
+near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0.108784,0.0940647,0.124162,virchow2
+near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0.142523,0.124069,0.164052,virchow2
+near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0.19335,0.17077,0.219383,virchow2
+near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0.0203488,0.0143711,0.0262203,virchow2
+near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0.0211784,0.00744703,0.0348091,virchow2
+near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,0.0728775,0.0517728,0.097026,virchow2
+very_near,r2 vs r1,auroc,auroc|r2||,auroc|r1||,-0.0280355,-0.0606133,0.000507293,virchow2
+very_near,r3 vs r1,auroc,auroc|r3||,auroc|r1||,0.000435256,-0.0350786,0.0347901,virchow2
+very_near,r2 vs r1,fpr_at_95tpr,fpr_at_95tpr|r2||,fpr_at_95tpr|r1||,0.129068,0.068726,0.170386,virchow2
+very_near,r3 vs r1,fpr_at_95tpr,fpr_at_95tpr|r3||,fpr_at_95tpr|r1||,0.166091,0.112806,0.213524,virchow2
+very_near,r2 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r2||,fnir_at_fpir_0.01|r1||,-0.00145367,-0.0508874,0.0134319,virchow2
+very_near,r3 vs r1,fnir_at_fpir_0.01,fnir_at_fpir_0.01|r3||,fnir_at_fpir_0.01|r1||,0.023026,0.016557,0.0444559,virchow2
+very_near,r2 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r2||,fnir_at_fpir_0.05|r1||,-0.0678026,-0.0998192,-0.0157048,virchow2
+very_near,r3 vs r1,fnir_at_fpir_0.05,fnir_at_fpir_0.05|r3||,fnir_at_fpir_0.05|r1||,0.0517592,0.037727,0.0788476,virchow2
+very_near,r2 vs r1,aurc,aurc|r2||,aurc|r1||,-0.0312994,-0.0579066,-0.00449782,virchow2
+very_near,r3 vs r1,aurc,aurc|r3||,aurc|r1||,-0.0291192,-0.0526929,-0.00401233,virchow2
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,c_r1r3_lcs/handset vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|handset|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|c_r1r3_lcs|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|c_r1r3_lcs|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,c_r1r3_lcs/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|c_r1r3_lcs|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,cmc/handset vs r1/handset (alpha 0.05),coverage,coverage|cmc|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,cmc/handset vs r1/handset (alpha 0.1),coverage,coverage|cmc|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,cmc/handset vs r1/handset (alpha 0.2),coverage,coverage|cmc|handset|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|cmc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|cmc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,cmc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|cmc|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,ctrl_r1r3/handset vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|handset|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|ctrl_r1r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|ctrl_r1r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,ctrl_r1r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|ctrl_r1r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,r1/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r1|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,r1/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r1|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,r1/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r1|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,r2/handset vs r1/handset (alpha 0.05),coverage,coverage|r2|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,r2/handset vs r1/handset (alpha 0.1),coverage,coverage|r2|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,r2/handset vs r1/handset (alpha 0.2),coverage,coverage|r2|handset|0.2,coverage|r1|handset|0.2,0.0445537,0.0349536,0.0549726,virchow2
+very_near,r2/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r2|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,r2/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r2|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,r2/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r2|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,r3/handset vs r1/handset (alpha 0.05),coverage,coverage|r3|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,r3/handset vs r1/handset (alpha 0.1),coverage,coverage|r3|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,r3/handset vs r1/handset (alpha 0.2),coverage,coverage|r3|handset|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,r3/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|r3|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,r3/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|r3|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,r3/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|r3|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,tc/handset vs r1/handset (alpha 0.05),coverage,coverage|tc|handset|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,tc/handset vs r1/handset (alpha 0.1),coverage,coverage|tc|handset|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,tc/handset vs r1/handset (alpha 0.2),coverage,coverage|tc|handset|0.2,coverage|r1|handset|0.2,0,0,0,virchow2
+very_near,tc/risk_controlled vs r1/handset (alpha 0.05),coverage,coverage|tc|risk_controlled|0.05,coverage|r1|handset|0.05,0,0,0,virchow2
+very_near,tc/risk_controlled vs r1/handset (alpha 0.1),coverage,coverage|tc|risk_controlled|0.1,coverage|r1|handset|0.1,0,0,0,virchow2
+very_near,tc/risk_controlled vs r1/handset (alpha 0.2),coverage,coverage|tc|risk_controlled|0.2,coverage|r1|handset|0.2,0,0,0,virchow2

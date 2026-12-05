@@ -1,0 +1,37 @@
+config:
+  unit: patient
+  k: 5
+  scores:
+  - r1
+  - r2
+  - r3
+  - tc
+  - ctrl_r1r3
+  - c_r1r3_lcs
+  - cmc
+  thresholds:
+    grid_points: 100
+    alphas:
+    - 0.05
+    - 0.1
+    - 0.2
+    delta: 0.05
+    min_coverage_start: 0.1
+    main_rules:
+    - handset
+    - risk_controlled
+    sensitivity_rules: []
+  fpir:
+  - 0.01
+  - 0.05
+  tpr_for_fpr: 0.95
+  bootstrap:
+    n_boot: 1000
+    seed: 2026
+  title: 'M5 (TCGA mosaics, Track M; set track_m_all): unseen-site (Group B) test'
+  out_dir: results/m5/eval/track_m_all/track_m/unseen
+encoders:
+- conch_v15
+- resnet50
+- uni2_h
+- virchow2
