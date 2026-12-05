@@ -14,8 +14,10 @@ Stage 2 (RQ2), per track × encoder × level × score (r1-r3), read from the com
   and scripts/rq2_stage2.py (nothing recomputed):
   ΔAUROC with the hospital-cluster CI (primary, v2.6) and the diagnosis-standardised ΔAUROC (v2.5; unseen queries
   reweighted to the seen-site diagnosis mix of the same split); the unseen risk at the frozen risk-controlled thresholds,
-  raw (hospital-cluster CI) and standardised to the seen-site no-match share (patient-bootstrap CI, rq2_stage2), with
-  the verdicts (CI above 0 / above α; risk part only with >= rq2_min_seeds certified seeds).
+  raw (hospital-cluster CI) and standardised to the seen-site no-match share (rq2_stage2), with the verdicts (CI above
+  0 / above α; risk part only with >= rq2_min_seeds certified seeds). Both standardised CIs are patient bootstraps, so
+  they are also compared with the unweighted patient-bootstrap verdict (verdict_raw_patient): a change against that
+  one is due to the standardisation, a change against the cluster verdict may also be the narrower bootstrap.
 Writes <eval_dir>/main/left_out_sensitivity/{stage1_risk_per_split.csv.gz, stage1_risk.csv, stage1_rq1_rule.csv,
 stage2.csv, summary.json}.
 
@@ -149,16 +151,21 @@ def stage2_rows(run: dict, track: str) -> list[dict]:
     d = Path(run["eval_dir"]) / "main" / f"track_{track}"
     s = pd.read_csv(d / "rq2_posthoc" / "sensitivity.csv")
     f = pd.read_csv(d / "rq2" / "frozen_thresholds.csv")
+    p = pd.read_csv(d / "rq2" / "delta_auroc.csv")
     rows = []
     da = s[s.metric == "delta_auroc"]
     for (enc, lv, sc), g in da.groupby(["encoder", "level", "score"], sort=False):
         c = g[g.variant == "cluster_bootstrap"].iloc[0]
         z = g[g.variant == "diagnosis_standardised"].iloc[0]
+        u = p[(p.encoder == enc) & (p.level == lv) & (p.score == sc)].iloc[0]
+        # the diagnosis-standardised CI is a patient bootstrap (rq2_posthoc): compared like for like with the
+        # unweighted patient-bootstrap CI of rq2_stage2 (verdict_raw_patient); verdict_raw = hospital-cluster (primary)
         rows.append({"track": track, "encoder": enc, "level": lv, "score": sc, "part": "auroc", "alpha": np.nan,
                      "raw": c.value, "raw_ci_low": c.ci_low, "raw_ci_high": c.ci_high,
+                     "raw_patient_ci_low": u.ci_low, "raw_patient_ci_high": u.ci_high,
                      "standardised": z.value, "std_ci_low": z.ci_low, "std_ci_high": z.ci_high,
-                     "seeds_certified": np.nan,
-                     "verdict_raw": bool(c.ci_low > 0), "verdict_standardised": bool(z.ci_low > 0)})
+                     "seeds_certified": np.nan, "verdict_raw": bool(c.ci_low > 0),
+                     "verdict_raw_patient": bool(u.ci_low > 0), "verdict_standardised": bool(z.ci_low > 0)})
     rk = s[(s.variant == "cluster_bootstrap") & (s.metric == "risk_unseen")]
     for r in rk.itertuples():
         q = f[(f.encoder == r.encoder) & (f.level == r.level) & (f.score == r.score) & (f.rule == RULE)
@@ -168,9 +175,11 @@ def stage2_rows(run: dict, track: str) -> list[dict]:
         few = r.seeds_certified < run["rq2_min_seeds"]
         rows.append({"track": track, "encoder": r.encoder, "level": r.level, "score": r.score, "part": "risk",
                      "alpha": r.alpha, "raw": r.value, "raw_ci_low": r.ci_low, "raw_ci_high": r.ci_high,
+                     "raw_patient_ci_low": q.risk_unseen_ci_low, "raw_patient_ci_high": q.risk_unseen_ci_high,
                      "standardised": q.risk_std_unseen, "std_ci_low": q.risk_std_unseen_ci_low,
                      "std_ci_high": q.risk_std_unseen_ci_high, "seeds_certified": r.seeds_certified,
                      "verdict_raw": None if few else bool(r.ci_low > r.alpha),
+                     "verdict_raw_patient": None if few else bool(q.risk_unseen_ci_low > r.alpha),
                      "verdict_standardised": None if few else bool(q.risk_std_unseen_ci_low > r.alpha)})
     return rows
 
@@ -201,11 +210,14 @@ def main(argv: list[str] | None = None) -> int:
     rr.to_csv(out / "stage1_rq1_rule.csv", **kw)
     s2.to_csv(out / "stage2.csv", **kw)
     chg = s2[s2.verdict_raw.notna() & (s2.verdict_raw != s2.verdict_standardised)]
+    chg_p = s2[s2.verdict_raw.notna() & (s2.verdict_raw_patient != s2.verdict_standardised)]
     rchg = rr[rr.verdict_raw != rr.verdict_standardised]
     write_json(out / "summary.json", {
         "commit": commit,
         "stage2_verdict_changes": chg[["track", "encoder", "level", "score", "part", "alpha", "verdict_raw",
                                        "verdict_standardised"]].to_dict("records"),
+        "stage2_verdict_changes_vs_patient_ci": chg_p[["track", "encoder", "level", "score", "part", "alpha",
+                                                       "verdict_raw_patient", "verdict_standardised"]].to_dict("records"),
         "rq1_rule_verdict_changes": rchg[["track", "encoder", "level", "score", "alpha", "verdict_raw",
                                           "verdict_standardised"]].to_dict("records"),
         "rq1_rule_met_raw": int(rr.verdict_raw.eq("yes").sum()),
