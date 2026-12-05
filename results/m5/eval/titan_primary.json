@@ -1,0 +1,27 @@
+{
+ "rule": "lowest mean patient-level Stage 1 AURC over far/near/very_near among r1, r2, r3 (\u00a75 v2.4)",
+ "mean_aurc": {
+  "r1": 0.260544,
+  "r2": 0.345873,
+  "r3": 0.40693
+ },
+ "mean_aurc_per_level": {
+  "r1": {
+   "far": 0.236467,
+   "near": 0.224864,
+   "very_near": 0.3203
+  },
+  "r2": {
+   "far": 0.291556,
+   "near": 0.332091,
+   "very_near": 0.413972
+  },
+  "r3": {
+   "far": 0.360529,
+   "near": 0.372744,
+   "very_near": 0.487518
+  }
+ },
+ "primary_score": "r1",
+ "commit": "5bff390b5c2698b44df0764073af5c7037bceb0c"
+}
