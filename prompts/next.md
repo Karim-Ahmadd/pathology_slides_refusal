@@ -128,3 +128,14 @@ Phase 3 reviewed: 20.1 h, about $5.9; instance 63685005 destroyed and verified; 
    - Re-check the §8 / v2.17 Group B rules on the 1,243 (≥ 60 no-match per Group B set; network rule); if a seed cannot be drawn, stop and ask.
 2. **Track T agreement (descriptive, v2.18):** report median and range by feature source (release / own) and list the slides below 0.90 (24) with their patch counts; most have small tissue areas. No exclusion based on agreement.
 3. **Everything else as §17 / v2.17 / v2.18.** Phase 4 runs on the laptop CPU from the copied features; no further rental. Then the figures (`fig_m5.py`, `table_m5.py`), the report `reports/M5_tcga_slides.md` (with the compute record) and the reviewer subagent, as already instructed.
+
+---
+
+## PI decisions after the M5 split stop (Dec 2026) — methodology v2.19
+Good stop: the feasibility diagnostic is exactly what I needed. Decisions (methodology v2.19, §17 "Amendment (v2.19)"):
+
+1. Commit methodology v2.19 on its own first: "M5: methodology v2.19 (split rules for the M5 cohort)".
+2. **Seen-site rule:** drop the "every Group A hospital keeps a non-held-out patient" condition. Per split, a calibration / seen-site test patient is kept only if its hospital has ≥ 1 archive patient in that split; others are left out of calibration and seen-site test. Report how many patients per split and level. Make it an option of `refusal.splits` (off by default) and assert that the v2.3 PathoROB splits still regenerate byte-identically.
+3. **Group B share:** with (2) on, run the feasibility diagnostic for shares 0.15, 0.20, 0.25, 0.30 (≥ 60 Group B no-match kept; network rule kept; same seeds and attempt limits). Take the **first** share for which all 30 seed × level splits are drawable, use it for all levels, and commit `split_feasibility` for every share tried plus the chosen value in `configs/m5_run.yaml` **before** drawing the final splits. If 0.30 fails, stop and ask.
+4. Then draw the splits (seeds 500–509), commit them on their own ("M5 splits drawn (v2.19)"), and continue Phase 4 exactly as instructed. No score, threshold or result before the splits are committed.
+5. In the report: the infeasibility finding, the two rule changes, the share chosen, and per split the numbers of archive, calibration, seen-site test, Group B and Group B no-match patients and the left-out patients from (2).
