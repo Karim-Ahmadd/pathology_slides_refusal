@@ -62,3 +62,6 @@ Set,Track,Family,Encoder,Level,Candidate vs reference,Better at seen sites,Bette
 "main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,far,ctrl r₁+r₃ vs r₁,no,no,no
 "main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,near,ctrl r₁+r₃ vs r₁,no,no,no
 "main, both tracks (1,243 patients)",Track T (TITAN),confirmatory,TITAN,very_near,ctrl r₁+r₃ vs r₁,no,no,no
+"main, both tracks (1,243 patients)","Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,far,r₁+r₃+LCS vs r₁,no,no,no
+"main, both tracks (1,243 patients)","Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,near,r₁+r₃+LCS vs r₁,no,no,no
+"main, both tracks (1,243 patients)","Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,very_near,r₁+r₃+LCS vs r₁,no,no,no

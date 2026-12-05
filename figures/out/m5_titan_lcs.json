@@ -1,0 +1,15 @@
+{
+  "name": "m5_titan_lcs",
+  "script": "figures/table_m5.py",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
+  "code_dirty": false,
+  "inputs": {
+    "configs/m5_run.yaml": "5430838beb10dc957f757882e8cbd98233acfbe7cd34bed9a72c13f227f51112",
+    "results/m5/eval/main/track_tl/decision/comparisons.csv": "933763bc9c67fa34eadb97d564a7bcafed07780c216178d233b8b80ab4d128b3"
+  },
+  "outputs": [
+    "figures/out/m5_titan_lcs.csv",
+    "figures/out/m5_titan_lcs.md",
+    "figures/out/m5_titan_lcs.tex"
+  ]
+}

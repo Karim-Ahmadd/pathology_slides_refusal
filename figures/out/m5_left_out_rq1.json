@@ -1,0 +1,14 @@
+{
+  "name": "m5_left_out_rq1",
+  "script": "figures/table_m5.py",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
+  "code_dirty": false,
+  "inputs": {
+    "results/m5/eval/main/left_out_sensitivity/stage1_rq1_rule.csv": "8f05af22e76656297fc123eb896e7bac81b63d03b6d4f9d8179b1ddaed2a1c01"
+  },
+  "outputs": [
+    "figures/out/m5_left_out_rq1.csv",
+    "figures/out/m5_left_out_rq1.md",
+    "figures/out/m5_left_out_rq1.tex"
+  ]
+}

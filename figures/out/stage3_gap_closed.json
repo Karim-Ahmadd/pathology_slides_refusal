@@ -1,7 +1,7 @@
 {
   "name": "stage3_gap_closed",
   "script": "figures/fig_stage3.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/rq3/decisions.csv": "16d51f023cd30e5e89ce83baf843236d6889aa0228f0b7d1e039b327a6c44e56"

@@ -1,7 +1,7 @@
 {
   "name": "stage1_tile_comparisons",
   "script": "figures/tables_stage1.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
   "code_dirty": false,
   "inputs": {
     "results/m2_stage1/differences.csv": "436177c5ddf6fffd0074a7df542128b6e7538467bd6b57c4be2170d29fd0dcfa",

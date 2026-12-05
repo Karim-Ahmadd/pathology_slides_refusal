@@ -1,0 +1,10 @@
+{
+  "run_id": "eval/main/track_tl/unseen/titan",
+  "git_commit": "2977b34bfa4c6a8a75b10d6147d3e4f57adf551e",
+  "git_dirty": false,
+  "code_sha256": "617170aaabc63f5695eabc97e0016c365e114444dc18f6027a51308a3c4a24a4",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-12-05T09:37:08+00:00",
+  "host": "ac232aaa80b3",
+  "python": "3.11.10"
+}

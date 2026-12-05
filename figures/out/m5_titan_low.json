@@ -1,10 +1,10 @@
 {
   "name": "m5_titan_low",
   "script": "figures/table_m5.py",
-  "git_commit": "8bf5f4289dfa1f63a35e5c945c0d8f6c24aabc35",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
   "code_dirty": false,
   "inputs": {
-    "configs/m5_run.yaml": "fb9f495c0385e690f5410a7ae9c6b82e5fac84e2aa7bf6459bb516a9788b5477",
+    "configs/m5_run.yaml": "5430838beb10dc957f757882e8cbd98233acfbe7cd34bed9a72c13f227f51112",
     "results/m5/remote/63685005/track_t/titan_slides.csv": "4fac25281f447dedb68f6630966329bcfca6ee9b80a3661df58c65d8ed4eb5cd"
   },
   "outputs": [

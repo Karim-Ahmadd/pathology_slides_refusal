@@ -1,0 +1,253 @@
+{
+  "commit": "6dbed95e9816e0850ba66bfc6803a794a7bafbdd",
+  "stage2_verdict_changes": [
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "far",
+      "score": "r2",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "far",
+      "score": "r3",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "uni2_h",
+      "level": "near",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "uni2_h",
+      "level": "very_near",
+      "score": "r2",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "far",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "far",
+      "score": "r2",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "far",
+      "score": "r3",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "near",
+      "score": "r3",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw": false,
+      "verdict_standardised": true
+    }
+  ],
+  "stage2_verdict_changes_vs_patient_ci": [
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "very_near",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": true,
+      "verdict_standardised": false
+    },
+    {
+      "track": "m",
+      "encoder": "resnet50",
+      "level": "very_near",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": true,
+      "verdict_standardised": false
+    },
+    {
+      "track": "m",
+      "encoder": "resnet50",
+      "level": "very_near",
+      "score": "r3",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": true,
+      "verdict_standardised": false
+    },
+    {
+      "track": "m",
+      "encoder": "uni2_h",
+      "level": "near",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "uni2_h",
+      "level": "very_near",
+      "score": "r1",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": true,
+      "verdict_standardised": false
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "far",
+      "score": "r3",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": false,
+      "verdict_standardised": true
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "very_near",
+      "score": "r2",
+      "part": "auroc",
+      "alpha": NaN,
+      "verdict_raw_patient": true,
+      "verdict_standardised": false
+    }
+  ],
+  "rq1_rule_verdict_changes": [
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "far",
+      "score": "r2",
+      "alpha": 0.2,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "far",
+      "score": "r3",
+      "alpha": 0.1,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "near",
+      "score": "r1",
+      "alpha": 0.2,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "conch_v15",
+      "level": "near",
+      "score": "r3",
+      "alpha": 0.1,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "uni2_h",
+      "level": "near",
+      "score": "r3",
+      "alpha": 0.2,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "far",
+      "score": "r2",
+      "alpha": 0.2,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "m",
+      "encoder": "virchow2",
+      "level": "near",
+      "score": "r3",
+      "alpha": 0.1,
+      "verdict_raw": "no (tie with HS)",
+      "verdict_standardised": "yes"
+    },
+    {
+      "track": "t",
+      "encoder": "titan",
+      "level": "far",
+      "score": "r1",
+      "alpha": 0.2,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "t",
+      "encoder": "titan",
+      "level": "near",
+      "score": "r1",
+      "alpha": 0.1,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    },
+    {
+      "track": "t",
+      "encoder": "titan",
+      "level": "near",
+      "score": "r2",
+      "alpha": 0.1,
+      "verdict_raw": "yes",
+      "verdict_standardised": "no"
+    }
+  ],
+  "rq1_rule_met_raw": 20,
+  "rq1_rule_met_standardised": 12,
+  "nomatch_share_seen_mean": 0.4837,
+  "nomatch_share_pre_rule_mean": 0.5218
+}

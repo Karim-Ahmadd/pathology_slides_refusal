@@ -1,7 +1,7 @@
 {
   "name": "stage2_risk_vs_alpha",
   "script": "figures/fig_stage2.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/conch_v15/split_metrics.csv": "c5201be3e8ad6fd4ad97083205eae76b1293ca67fc8ae3635efbe6e4c57cb17e",

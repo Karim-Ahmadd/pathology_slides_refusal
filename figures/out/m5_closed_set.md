@@ -10,4 +10,4 @@ M5 (TCGA whole slides, independent patients). Seeds 500-509; main analysis set =
 | M5 Track T (TITAN): TITAN | 0.899 | 0.916 | M5 seen-site test, match queries (diagnoses in the archive); top-1 = nearest patient's diagnosis, top-5 = majority vote of the 5 nearest; mean over levels and seeds |
 | Lei 2026 (reported): titan | 0.689 |  | reported value, different setting (60 diagnoses) |
 | Lei 2026 (reported): mosaic_conch | 0.656 |  | reported value, different setting (60 diagnoses) |
-| Alfasly 2025 (reported): Yottixel-UNI |  |  | ≈ 44% (as stated in methodology §11); reported value, different setting |
+| Alfasly 2025 (reported): Yottixel-UNI | 0.44 |  | reported value, 117 subtypes, 23 organs (different setting) |

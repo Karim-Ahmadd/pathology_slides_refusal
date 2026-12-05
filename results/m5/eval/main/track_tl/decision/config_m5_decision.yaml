@@ -1,0 +1,56 @@
+decision:
+  metric: aurc
+  certified_rule: risk_controlled
+  certified_alpha: 0.1
+  test_level: 0.05
+  ci_level: 0.95
+  families:
+    m:
+    - name: confirmatory
+      role: primary
+      candidates:
+      - tc
+      - ctrl_r1r3
+      - c_r1r3_lcs
+      reference: primary
+    - name: b_cmc_vs_primary
+      role: secondary
+      candidates:
+      - cmc
+      reference: primary
+    - name: c_cmc_vs_lcs
+      role: secondary
+      candidates:
+      - cmc
+      reference: c_r1r3_lcs
+    t:
+    - name: confirmatory
+      role: primary
+      candidates:
+      - ctrl_r1r3
+      reference: primary
+    tl:
+    - name: titan_lcs_extension
+      role: extension
+      candidates:
+      - c_r1r3_lcs
+      reference: primary
+  report_scores:
+    m:
+    - tc
+    - ctrl_r1r3
+    - c_r1r3_lcs
+    - cmc
+    t:
+    - ctrl_r1r3
+    tl:
+    - ctrl_r1r3
+    - c_r1r3_lcs
+bootstrap:
+  n_boot: 1000
+  patient_seed: 2026
+  hospital_seed: 2027
+primary_scores:
+  titan: r1
+set: main
+track: tl

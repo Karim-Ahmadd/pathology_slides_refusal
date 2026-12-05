@@ -1,0 +1,7 @@
+Track,Family,Encoder,Level,Site,Candidate − reference,ΔAURC [CI],Seeds lower,Wilcoxon p (raw / Holm),Bootstrap p (raw / Holm),Certified α=0.1 cand. / ref.,AURC part,Certified part,Better at site
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,far,seen,r₁+r₃+LCS − r₁,"-0.010 [-0.027, 0.008]",6/10,0.160,0.292,8 / 0,no,yes,no
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,near,seen,r₁+r₃+LCS − r₁,"-0.000 [-0.009, 0.007]",5/10,1.000,0.943,10 / 6,no,yes,no
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,very_near,seen,r₁+r₃+LCS − r₁,"0.022 [0.009, 0.034]",0/10,0.002 *,0.002 *,0 / 0,no,no,no
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,far,unseen,r₁+r₃+LCS − r₁,"0.008 [-0.028, 0.027]",4/10,0.432,0.651,8 / 0,no,yes,no
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,near,unseen,r₁+r₃+LCS − r₁,"-0.003 [-0.021, 0.009]",6/10,0.770,0.623,10 / 6,no,yes,no
+"Track T (TITAN), layer-consensus extension","TITAN layer consensus (pre-specified extension, not a confirmation)",TITAN,very_near,unseen,r₁+r₃+LCS − r₁,"0.033 [0.005, 0.054]",0/10,0.002 *,0.026 *,0 / 0,no,no,no

@@ -1,7 +1,7 @@
 {
   "name": "m3_h6",
   "script": "figures/fig_m3_encoders.py",
-  "git_commit": "24c865fde21d012623c0bb840d1818af5a48d7f9",
+  "git_commit": "7e2a7e868d6c96628924934dbd42da303f7510fa",
   "code_dirty": false,
   "inputs": {
     "configs/pathorob_robustness.yaml": "ca763c97dfd1671ff4a38d4f7a2e9fc93d682914441139fdb1f1884e74abeada",

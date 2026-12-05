@@ -1,0 +1,4 @@
+family,role,encoder,level,candidate,reference,better_seen,better_unseen,better
+titan_lcs_extension,extension,titan,far,c_r1r3_lcs,r1,False,False,False
+titan_lcs_extension,extension,titan,near,c_r1r3_lcs,r1,False,False,False
+titan_lcs_extension,extension,titan,very_near,c_r1r3_lcs,r1,False,False,False
