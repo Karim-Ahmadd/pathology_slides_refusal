@@ -4,7 +4,8 @@ The v2.19 seen-site rule leaves out Group A patients whose hospital has no archi
 patients in M5), which lowers the no-match share of the seen-site queries. This supplement analysis asks whether that
 case-mix shift drives any RQ2 or Stage 1 conclusion, with the study's existing standardisations only:
 
-Stage 1 (seen sites), per track × encoder × level × score × α, risk-controlled rule (§6):
+Stage 1 (seen sites), per track × encoder × level × score × α, hand-set and risk-controlled rules (§6), and the RQ1
+rule part (§13 v2.4, figures/table_rq1.py counting and verdict) with the standardised risk in place of the raw one:
   the seen-site test risk at the frozen thresholds, raw and prevalence-standardised (``rq2_stage2.standardised_risk``,
   v2.5: same FPIR, match answer rate and wrong-vote rate) to the no-match share the seen-site test would have had
   without the v2.19 rule (the left-out no-match patients shared between calibration and test with the design's no-match
@@ -15,7 +16,8 @@ Stage 2 (RQ2), per track × encoder × level × score (r1-r3), read from the com
   reweighted to the seen-site diagnosis mix of the same split); the unseen risk at the frozen risk-controlled thresholds,
   raw (hospital-cluster CI) and standardised to the seen-site no-match share (patient-bootstrap CI, rq2_stage2), with
   the verdicts (CI above 0 / above α; risk part only with >= rq2_min_seeds certified seeds).
-Writes <eval_dir>/main/left_out_sensitivity/{stage1_risk.csv, stage2.csv, summary.json}.
+Writes <eval_dir>/main/left_out_sensitivity/{stage1_risk_per_split.csv.gz, stage1_risk.csv, stage1_rq1_rule.csv,
+stage2.csv, summary.json}.
 
     python scripts/m5_left_out_sensitivity.py
 """
@@ -38,8 +40,13 @@ from refusal.stage1 import taus_from_thresholds
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rq2_stage2 import split_values, standardised_risk  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures"))
+import table_rq1 as rq1  # noqa: E402  (the study's RQ1 rule-part counting and verdict)
+
 TRACKS = ("m", "t")
+LEVELS = ("far", "near", "very_near")
 RULE = "risk_controlled"
+RULES = ("handset", "risk_controlled")
 
 
 def pre_rule_nomatch_share(split: pd.DataFrame, test_share: float) -> float:
@@ -64,35 +71,78 @@ def stage1_rows(run: dict, track: str, splits: dict[str, pd.DataFrame], test_sha
             taus = taus_from_thresholds(t)
             cert = {(r.score, r.rule, float(r.alpha)): bool(r.certified) for r in t.itertuples()}
             pi_now, pi_pre = float(q.is_nomatch.mean()), pre_rule_nomatch_share(split, test_share)
-            v = split_values(q, np.arange(len(q)), taus, scores, [RULE], alphas, [])
+            v = split_values(q, np.arange(len(q)), taus, scores, list(RULES), alphas, [])
             nm = q.is_nomatch.to_numpy(bool)
             for s in scores:
                 x = q[s].to_numpy(float)
-                for a in alphas:
-                    ans = x >= taus[(s, RULE, float(a))]
-                    am = ans[~nm]
-                    wrong = v[("wrong_vote_rate", s, RULE, a)]
-                    fpir = v[("fpir", s, RULE, a)]
-                    rows.append({"track": track, "encoder": enc, "split": name, "level": name.rsplit("_seed", 1)[0],
-                                 "score": s, "alpha": a, "certified": cert[(s, RULE, float(a))],
-                                 "nomatch_share_seen": pi_now, "nomatch_share_pre_rule": pi_pre,
-                                 "answered": int(ans.sum()), "risk": v[("risk", s, RULE, a)],
-                                 "risk_std_pre_rule": standardised_risk(pi_pre, fpir, am.mean() if am.size else 0.0,
-                                                                        wrong if np.isfinite(wrong) else 0.0)})
+                for rule in RULES:
+                    for a in alphas:
+                        ans = x >= taus[(s, rule, float(a))]
+                        am = ans[~nm]
+                        wrong = v[("wrong_vote_rate", s, rule, a)]
+                        fpir = v[("fpir", s, rule, a)]
+                        rows.append({"track": track, "encoder": enc, "split": name,
+                                     "level": name.rsplit("_seed", 1)[0], "score": s, "rule": rule, "alpha": a,
+                                     "certified": cert[(s, rule, float(a))],
+                                     "nomatch_share_seen": pi_now, "nomatch_share_pre_rule": pi_pre,
+                                     "answered": int(ans.sum()), "risk": v[("risk", s, rule, a)],
+                                     "risk_std_pre_rule": standardised_risk(
+                                         pi_pre, fpir, am.mean() if am.size else 0.0,
+                                         wrong if np.isfinite(wrong) else 0.0)})
     return rows
 
 
+KEYS = ["track", "encoder", "level", "score", "rule", "alpha"]
+
+
 def stage1_summary(per_split: pd.DataFrame) -> pd.DataFrame:
+    """Per cell, over the seeds whose threshold is certified and answers (figures/table_rq1.py ``_seed_counts``)."""
     c = per_split[per_split.certified & (per_split.answered > 0)]
-    g = c.groupby(["track", "encoder", "level", "score", "alpha"], sort=False)
+    g = c.groupby(KEYS, sort=False)
     out = g.agg(certified_answering_seeds=("split", "size"), risk_mean=("risk", "mean"),
                 risk_std_pre_rule_mean=("risk_std_pre_rule", "mean"),
                 nomatch_share_seen=("nomatch_share_seen", "mean"),
                 nomatch_share_pre_rule=("nomatch_share_pre_rule", "mean")).reset_index()
     over = c.assign(raw=c.risk > c.alpha, std=c.risk_std_pre_rule > c.alpha).groupby(
-        ["track", "encoder", "level", "score", "alpha"], sort=False)[["raw", "std"]].sum().reset_index()
+        KEYS, sort=False)[["raw", "std"]].sum().reset_index()
     out = out.merge(over.rename(columns={"raw": "seeds_risk_gt_alpha", "std": "seeds_risk_std_gt_alpha"}))
     return out
+
+
+def rq1_rule(run: dict, s1: pd.DataFrame) -> pd.DataFrame:
+    """RQ1 rule part (§13 v2.4, ``table_rq1.rule_verdict``) per track × encoder × level × r1-r3 × α, with the seen-site
+    test risk raw and standardised to the pre-rule no-match share. The raw counts are asserted equal to the study's
+    counting on the committed split_metrics / thresholds (``table_rq1._seed_counts``)."""
+    delta = run["thresholds"]["delta"]
+    rows = []
+    for track in TRACKS:
+        d = Path(run["eval_dir"]) / "main" / f"track_{track}" / "seen"
+        for enc in run[f"track_{track}"]["encoders"]:
+            sm = pd.read_csv(d / enc / "split_metrics.csv", dtype={"score": str, "rule": str, "alpha": str})
+            thr = pd.read_csv(d / enc / "thresholds.csv")
+            for lv in LEVELS:
+                for sc in ("r1", "r2", "r3"):
+                    for a in run["thresholds"]["alphas"]:
+                        cnt = {}
+                        for rule in RULES:
+                            x = s1[(s1.track == track) & (s1.encoder == enc) & (s1.level == lv) & (s1.score == sc)
+                                   & (s1.rule == rule) & np.isclose(s1.alpha, a)]
+                            n = int(x.certified_answering_seeds.sum())
+                            k, k_std = int(x.seeds_risk_gt_alpha.sum()), int(x.seeds_risk_std_gt_alpha.sum())
+                            assert (n, k) == rq1._seed_counts(sm, thr, lv, sc, rule, float(a)), (track, enc, lv, sc, a)
+                            cnt[rule] = (n, k, k_std)
+                        (n_rc, k_rc, ks_rc), (n_hs, k_hs, ks_hs) = cnt["risk_controlled"], cnt["handset"]
+
+                        def verdict(k_r, k_h):
+                            if n_rc == 0:
+                                return "not certifiable"
+                            return rq1.rule_verdict(1 - k_r / n_rc, 1 - k_h / n_hs if n_hs else float("nan"), n_hs,
+                                                    delta)
+                        rows.append({"track": track, "encoder": enc, "level": lv, "score": sc, "alpha": a,
+                                     "rc_seeds": n_rc, "rc_risk_gt_alpha": k_rc, "rc_risk_std_gt_alpha": ks_rc,
+                                     "hs_seeds": n_hs, "hs_risk_gt_alpha": k_hs, "hs_risk_std_gt_alpha": ks_hs,
+                                     "verdict_raw": verdict(k_rc, k_hs), "verdict_standardised": verdict(ks_rc, ks_hs)})
+    return pd.DataFrame(rows)
 
 
 def stage2_rows(run: dict, track: str) -> list[dict]:
@@ -147,18 +197,24 @@ def main(argv: list[str] | None = None) -> int:
     kw = dict(index=False, lineterminator="\n")
     per.to_csv(out / "stage1_risk_per_split.csv.gz", **kw)
     s1.to_csv(out / "stage1_risk.csv", **kw)
+    rr = rq1_rule(run, s1)
+    rr.to_csv(out / "stage1_rq1_rule.csv", **kw)
     s2.to_csv(out / "stage2.csv", **kw)
     chg = s2[s2.verdict_raw.notna() & (s2.verdict_raw != s2.verdict_standardised)]
-    s1_chg = s1[(s1.seeds_risk_gt_alpha > 0) != (s1.seeds_risk_std_gt_alpha > 0)]
+    rchg = rr[rr.verdict_raw != rr.verdict_standardised]
     write_json(out / "summary.json", {
         "commit": commit,
         "stage2_verdict_changes": chg[["track", "encoder", "level", "score", "part", "alpha", "verdict_raw",
                                        "verdict_standardised"]].to_dict("records"),
-        "stage1_cells_where_any_certified_seed_exceeds_alpha_changes": int(len(s1_chg)),
+        "rq1_rule_verdict_changes": rchg[["track", "encoder", "level", "score", "alpha", "verdict_raw",
+                                          "verdict_standardised"]].to_dict("records"),
+        "rq1_rule_met_raw": int(rr.verdict_raw.eq("yes").sum()),
+        "rq1_rule_met_standardised": int(rr.verdict_standardised.eq("yes").sum()),
         "nomatch_share_seen_mean": round(float(per.drop_duplicates(["track", "split"]).nomatch_share_seen.mean()), 4),
         "nomatch_share_pre_rule_mean": round(float(per.drop_duplicates(["track", "split"])
                                                    .nomatch_share_pre_rule.mean()), 4)})
-    print(f"stage 2 verdict changes: {len(chg)}; stage 1 cells changing: {len(s1_chg)}")
+    print(f"stage 2 verdict changes: {len(chg)}; RQ1 rule-part verdict changes: {len(rchg)} "
+          f"(met {int(rr.verdict_raw.eq('yes').sum())} raw, {int(rr.verdict_standardised.eq('yes').sum())} std)")
     return 0
 
 
