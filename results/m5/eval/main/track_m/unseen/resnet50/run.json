@@ -1,0 +1,10 @@
+{
+  "run_id": "eval/main/track_m/unseen/resnet50",
+  "git_commit": "e105fd77070c1a65ab288bd3c4c02dae1eef391f",
+  "git_dirty": false,
+  "code_sha256": "675d3a4ec9a735ebbfe0942de3d6fab0e4e0ae6119774a3ab753df99b3f650ef",
+  "image_git_commit": "116cc98630c87d575c38f43cc026a28a0a076673",
+  "started_utc": "2026-12-05T01:21:10+00:00",
+  "host": "ffc36c467d9b",
+  "python": "3.11.10"
+}

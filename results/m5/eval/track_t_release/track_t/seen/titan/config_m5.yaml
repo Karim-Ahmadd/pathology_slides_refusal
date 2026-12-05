@@ -1,0 +1,27 @@
+encoders:
+- titan
+scores:
+- r1
+- r2
+- r3
+- ctrl_r1r3
+k: 5
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules: []
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+primary_scores:
+  titan: r1
+similarity_block_patients: 32

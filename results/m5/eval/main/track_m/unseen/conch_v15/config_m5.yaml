@@ -1,0 +1,53 @@
+encoders:
+- conch_v15
+- resnet50
+- uni2_h
+- virchow2
+scores:
+- r1
+- r2
+- r3
+- tc
+- ctrl_r1r3
+- c_r1r3_lcs
+- cmc
+k: 5
+thresholds:
+  grid_points: 100
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.2
+  delta: 0.05
+  min_coverage_start: 0.1
+  main_rules:
+  - handset
+  - risk_controlled
+  sensitivity_rules: []
+fpir:
+- 0.01
+- 0.05
+tpr_for_fpr: 0.95
+primary_scores:
+  conch_v15: r1
+  resnet50: r3
+  uni2_h: r1
+  virchow2: r3
+similarity_block_patients: 32
+layer_names:
+  conch_v15:
+  - block8
+  - block12
+  - block18
+  resnet50:
+  - layer1
+  - layer2
+  - layer4
+  uni2_h:
+  - block8
+  - block12
+  - block18
+  virchow2:
+  - block11
+  - block16
+  - block24

@@ -1,0 +1,14 @@
+{
+  "encoders": {
+    "titan": {
+      "encoder": "titan",
+      "patients": 1243,
+      "dim": 768
+    }
+  },
+  "set": "main",
+  "patients": 1243,
+  "splits": 30,
+  "commit": "e105fd77070c1a65ab288bd3c4c02dae1eef391f",
+  "seconds_total": 7.7
+}
