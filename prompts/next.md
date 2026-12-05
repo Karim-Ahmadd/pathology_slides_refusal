@@ -139,3 +139,16 @@ Good stop: the feasibility diagnostic is exactly what I needed. Decisions (metho
 3. **Group B share:** with (2) on, run the feasibility diagnostic for shares 0.15, 0.20, 0.25, 0.30 (≥ 60 Group B no-match kept; network rule kept; same seeds and attempt limits). Take the **first** share for which all 30 seed × level splits are drawable, use it for all levels, and commit `split_feasibility` for every share tried plus the chosen value in `configs/m5_run.yaml` **before** drawing the final splits. If 0.30 fails, stop and ask.
 4. Then draw the splits (seeds 500–509), commit them on their own ("M5 splits drawn (v2.19)"), and continue Phase 4 exactly as instructed. No score, threshold or result before the splits are committed.
 5. In the report: the infeasibility finding, the two rule changes, the share chosen, and per split the numbers of archive, calibration, seen-site test, Group B and Group B no-match patients and the left-out patients from (2).
+
+---
+
+## PI review of the M5 report (Dec 2026) — methodology v2.20
+Very good report: clear stops, honest incidents, pre-registration order intact. Answers to the open questions:
+
+1. **TITAN layer consensus:** blocks 1, 2, 3 (Python `round`, half to even; keeps all three below the final block); pooling exactly as the vault ViT layers: final norm, then concat(CLS, mean of tissue tokens). Commit methodology v2.20 on its own first, then run the extension, figure (g) and its table row, labelled "pre-specified extension, not a confirmation". No other pooling or block 4.
+2. **Left-out patients:** add the supplement sensitivity in v2.20 (the study's diagnosis-standardised ΔAUROC and prevalence-standardised risk on M5, per level), and one sentence on whether any RQ2 / confirmatory conclusion changes.
+3. **Alfasly 2025:** our literature notes record ≈ 44% as **top-1 macro-F1** (Yottixel-UNI, 117 subtypes, 23 organs). Add it to figure (h) and the table as "reported value, 117 subtypes (different setting)", next to Lei 2026. I will check the number against the paper's table before the paper is written; keep a `# verify` note in the config, not in the figure.
+4. **Guard override:** accepted this time (within the caps, documented, and it saved a re-download), but it must not happen again without asking me. Add to CLAUDE.md under Cost control: "Never edit the guard's state, limits or status files to keep a machine alive; if the guard would destroy a machine you want to keep, stop and ask the PI first." Also: the 19:27 "running normally" message was wrong — in future, check the stall alarm before reporting status.
+5. **ResNet-50:** a sentence in the main text plus its rows in the supplement is enough. It is the non-pathology baseline; PathoROB showed the same pattern.
+
+Then: regenerate figures/tables (`make figures`), add the extension and sensitivity to the report as an addendum (do not rewrite the earlier sections), run the reviewer subagent, commit, push, stop.
