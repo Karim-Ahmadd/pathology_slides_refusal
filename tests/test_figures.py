@@ -50,3 +50,29 @@ def test_figure_scripts_hard_code_no_numbers(name):
                "7.0", "2.8", "3.0", "3.2", "4.6", "0.7", "0.36", "0.45", "0.22", "1.1", "2.0", "7.2", "2.9", "0.8", "2.3"}   # α levels and layout constants only
     found = set(re.findall(r"(?<![\w.])\d+\.\d+(?:e-?\d+)?", src)) - allowed
     assert not found, f"{name}: literal decimals {found}"
+
+
+# fig_presentation: every other decimal was checked by hand to be layout only (positions, font sizes, figure sizes,
+# axis limits, bar widths) or the α level 0.10; a new decimal fails the test and must be checked the same way.
+PRESENTATION_LAYOUT = {"0.004", "0.005", "0.01", "0.006", "0.012", "0.04", "0.10", "0.115", "0.24", "0.25", "0.27", "0.34",
+                       "0.46", "0.48", "0.66", "0.70", "0.80", "0.92", "0.96", "0.99", "1.02", "1.2", "1.3", "1.6",
+                       "10.5", "2.2", "3.4", "3.55", "3.6", "3.8", "3.9", "7.5", "8.4", "8.5", "8.8", "9.5"}
+
+
+def test_presentation_figures_hard_code_no_numbers():
+    import re
+    src = (Path(figlib.__file__).parent / "fig_presentation.py").read_text(encoding="utf-8")
+    allowed = {"0.0", "1.0", "0.1", "0.2", "0.5", "0.36", "0.22", "0.8", "7.0", "0.9", "0.45"} | PRESENTATION_LAYOUT
+    found = set(re.findall(r"(?<![\w.])\d+\.\d+(?:e-?\d+)?", src)) - allowed
+    assert not found, f"fig_presentation: literal decimals {found}"
+
+
+def test_method_schematics_read_no_data():
+    """fig_method draws schematics only: no input file, no result path, no count or percentage beyond α levels."""
+    import re
+    src = (Path(figlib.__file__).parent / "fig_method.py").read_text(encoding="utf-8")
+    assert "results" not in src.replace("result is", "") and "read_csv" not in src
+    assert all(c.endswith(", [])") for c in re.findall(r"save_figure\([^)]*\)", src))
+    pct = set(re.findall(r"(\d+)\s*%", src))
+    assert pct <= {"5", "10", "20", "95"}, pct              # α levels and the 1 − δ confidence only
+    assert not re.findall(r"\d,\d{3}", src)                 # no cohort counts
