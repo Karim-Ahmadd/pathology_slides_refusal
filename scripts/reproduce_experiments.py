@@ -1,0 +1,255 @@
+"""Replication level 2 (M6): rerun the experiments from embeddings and compare them with the committed results.
+
+Every step reruns the study's own script unchanged, but writes into repro/ (git-ignored) instead of results/, so the
+committed results are never touched. Then every regenerated file (per-query tables, thresholds, split metrics) is
+compared with its committed counterpart: same rows, same columns, text equal, numbers equal within --rtol / --atol.
+
+Steps (per encoder; all CPU, from cached embeddings under features/):
+  stage1       Stage 1, patient level, v2.3 splits        run_stage1_patient.py  configs/m2b_stage1.yaml
+  stage1_tile  Stage 1, single tile, v2.2 splits          run_stage1.py          configs/m2_stage1.yaml
+  stage2       Stage 2, unseen sites                       run_stage2_patient.py  configs/m4a_stage2.yaml
+  stage2_4x4   Stage 2, PathoROB TCGA 4x4 design           run_stage2_patient.py  configs/m4a_tcga4x4.yaml
+  stage3       Stage 3, every repair                        run_stage3_patient.py  configs/m4b_stage3.yaml
+  m7_dev       M7 development (seeds 100-109)               run_m7.py              configs/m7_dev.yaml
+  m7_eval      M7 evaluation (seeds 200-209)                run_m7.py              configs/m7_scores.yaml
+  vault        vault evaluation (seeds 400-409)             run_vault.py           configs/vault_scores.yaml (*)
+  m5           M5 Phase 4 Track M, main set (seeds 500-509) run_m5.py --track m    configs/m5_run.yaml (*)
+
+(*) these scripts run all their encoders together. For a subset (e.g. ResNet-50 only, the released embeddings) a
+derived config with the subset and the repro/ output folder is written to repro/configs/; the multi-model score CMC
+(cmc, cmc_soft4) then needs all four encoders and is left out of the comparison. Every other score is per encoder.
+
+The statistics downstream of the per-query files (summaries, bootstraps, decisions) are deterministic functions of
+those files; level 1 (make reproduce-figures) regenerates every table from them.
+
+    python scripts/reproduce_experiments.py --encoders resnet50                    # every step, every split
+    python scripts/reproduce_experiments.py --encoders conch_v15 --levels far --steps stage1 stage2 stage3
+    python scripts/reproduce_experiments.py --compare-only --encoders resnet50     # compare an earlier rerun
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+REPRO = Path("repro")
+ALL_ENCODERS = ["conch_v15", "resnet50", "uni2_h", "virchow2"]
+TOGETHER = {"vault", "m5"}                       # steps whose script runs all its encoders in one process
+STEPS = {   # name -> (script, config, committed results root, out-dir flag or derived-config key, supports --splits)
+    "stage1": ("run_stage1_patient.py", "configs/m2b_stage1.yaml", "results/m2b_stage1", "--out-dir", True),
+    "stage1_tile": ("run_stage1.py", "configs/m2_stage1.yaml", "results/m2_stage1", "--out-dir", True),
+    "stage2": ("run_stage2_patient.py", "configs/m4a_stage2.yaml", "results/m4a_stage2", "--out-dir", True),
+    "stage2_4x4": ("run_stage2_patient.py", "configs/m4a_tcga4x4.yaml", "results/m4a_tcga4x4", "--out-dir", True),
+    "stage3": ("run_stage3_patient.py", "configs/m4b_stage3.yaml", "results/m4b_stage3", "--out-dir", True),
+    "m7_dev": ("run_m7.py", "configs/m7_dev.yaml", "results/m7/dev", "--out-dir", True),
+    "m7_eval": ("run_m7.py", "configs/m7_scores.yaml", "results/m7/eval", "--out-dir", True),
+    "vault": ("run_vault.py", "configs/vault_scores.yaml", "results/vault/eval", "out_dir", False),
+    "m5": ("run_m5.py", "configs/m5_run.yaml", "results/m5/eval/main/track_m", "eval_dir", False),
+}
+SKIP_FILES = {"run.json", "inputs.json", "similarity.json"}       # run metadata: times, commit, host
+MULTI_MODEL = ("cmc",)                                            # needs all four encoders
+
+
+def repro_root(step: str) -> Path:
+    return REPRO / STEPS[step][2].removeprefix("results/")
+
+
+def split_names(cfg: dict, levels: list[str] | None) -> list[str] | None:
+    if not levels:
+        return None
+    lv = [x for x in cfg.get("levels", []) if x in levels]
+    return [f"{x}_seed{s}" for x in lv for s in cfg["seeds"]]
+
+
+def derived_config(step: str, encoders: list[str]) -> Path:
+    """Copy of the step's config with the encoder subset and the repro/ output folder (vault, m5)."""
+    script, config, _, key, _ = STEPS[step]
+    cfg = yaml.safe_load((ROOT / config).read_text(encoding="utf-8"))
+    if step == "vault":
+        cfg["encoders"] = [e for e in cfg["encoders"] if e in encoders]
+        cfg["layer_files_sha256"] = {e: v for e, v in cfg["layer_files_sha256"].items() if e in encoders}
+        cfg["out_dir"] = repro_root(step).as_posix()
+    else:
+        cfg["track_m"]["encoders"] = [e for e in cfg["track_m"]["encoders"] if e in encoders]
+        cfg["eval_dir"] = (REPRO / "m5" / "eval").as_posix()
+    out = ROOT / REPRO / "configs" / Path(config).name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"# derived by scripts/reproduce_experiments.py from {config} (encoders {encoders})\n"
+                   + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return out.relative_to(ROOT)
+
+
+def run_step(step: str, encoders: list[str], levels: list[str] | None) -> list[dict]:
+    script, config, _, flag, has_splits = STEPS[step]
+    cfg = yaml.safe_load((ROOT / config).read_text(encoding="utf-8"))
+    names = split_names(cfg, levels)
+    if levels and not has_splits:
+        print(f"[{step}] runs every split (no level filter in {script}); skipped with --levels", flush=True)
+        return []
+    if levels and not names:
+        print(f"[{step}] no split of levels {levels} in {config}; skipped", flush=True)
+        return []
+    out = repro_root(step)
+    if step in TOGETHER:
+        subset = [e for e in cfg.get("encoders", cfg.get("track_m", {}).get("encoders", [])) if e in encoders]
+        assert not (ROOT / out / "seen").exists(), f"{out} holds an earlier rerun: delete it to rerun"
+        cmds = [[sys.executable, f"scripts/{script}", "--config", derived_config(step, subset).as_posix()]
+                + (["--set", "main", "--track", "m"] if step == "m5" else [])]
+    else:
+        cmds = [[sys.executable, f"scripts/{script}", "--config", config, "--encoder", e, flag, out.as_posix()]
+                + (["--splits", *names] if names else []) for e in encoders]
+    log = []
+    for c in cmds:
+        t0 = time.time()
+        print(f"[{step}] {' '.join(c[1:])}", flush=True)
+        subprocess.run(c, cwd=ROOT, check=True)
+        log.append({"step": step, "command": " ".join(c[1:]), "seconds": round(time.time() - t0, 1)})
+    return log
+
+
+# --- comparison ----------------------------------------------------------------------------------------------------
+def _drop_multi_model(df: pd.DataFrame) -> pd.DataFrame:
+    df = df[[c for c in df.columns if not any(m in c for m in MULTI_MODEL)]]
+    if "score" in df.columns:
+        df = df[~df["score"].astype(str).str.contains("|".join(MULTI_MODEL))]
+    return df.reset_index(drop=True)
+
+
+def compare_frames(new: pd.DataFrame, old: pd.DataFrame, rtol: float, atol: float) -> tuple[bool, str]:
+    if list(new.columns) != list(old.columns):
+        return False, f"columns differ: only new {sorted(set(new.columns) - set(old.columns))}, " \
+                      f"only committed {sorted(set(old.columns) - set(new.columns))}"
+    if len(new) != len(old):
+        return False, f"rows {len(new)} vs committed {len(old)}"
+    worst = 0.0
+    for c in new.columns:
+        a, b = new[c], old[c]
+        if pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b):
+            x, y = a.to_numpy(float), b.to_numpy(float)
+            same_nan = np.isnan(x) == np.isnan(y)
+            ok = same_nan & (np.isnan(x) | np.isclose(x, y, rtol=rtol, atol=atol))
+            if not ok.all():
+                i = int(np.argmin(ok))
+                return False, f"column {c}: row {i} {x[i]!r} vs committed {y[i]!r} ({int((~ok).sum())} rows differ)"
+            d = np.abs(x - y)[np.isfinite(x) & np.isfinite(y)]
+            worst = max(worst, float(d.max()) if d.size else 0.0)
+        elif not (a.astype(str).fillna("") == b.astype(str).fillna("")).all():
+            i = int(np.argmin((a.astype(str) == b.astype(str)).to_numpy()))
+            return False, f"column {c}: row {i} {a.iloc[i]!r} vs committed {b.iloc[i]!r}"
+    return True, f"max |diff| {worst:.2e}"
+
+
+def compare_tree(new_root: Path, old_root: Path, rtol: float, atol: float, multi_model: bool) -> list[dict]:
+    rows = []
+    for f in sorted((ROOT / new_root).rglob("*")):
+        if not f.is_file() or f.name in SKIP_FILES or f.suffix in {".yaml", ".log"} or f.name.startswith("config_"):
+            continue
+        rel = f.relative_to(ROOT / new_root)
+        old = ROOT / old_root / rel
+        row = {"file": (new_root / rel).as_posix(), "committed": (old_root / rel).as_posix()}
+        if not old.is_file():
+            rows.append(row | {"ok": False, "detail": "no committed counterpart"})
+            continue
+        if f.suffix == ".json":
+            a, b = json.loads(f.read_text(encoding="utf-8")), json.loads(old.read_text(encoding="utf-8"))
+            ok, detail = _compare_json(a, b, rtol, atol)
+            rows.append(row | {"ok": ok, "detail": detail})
+            continue
+        new, com = pd.read_csv(f, low_memory=False), pd.read_csv(old, low_memory=False)
+        if "split" in new.columns and "split" in com.columns:       # a level subset: the committed rows of those splits
+            com = com[com["split"].isin(set(new["split"]))].reset_index(drop=True)
+        if not multi_model:
+            new, com = _drop_multi_model(new), _drop_multi_model(com)
+        ok, detail = compare_frames(new, com, rtol, atol)
+        rows.append(row | {"ok": ok, "detail": detail})
+    return rows
+
+
+def _compare_json(a, b, rtol, atol, path="") -> tuple[bool, str]:
+    skip = {"seconds", "time", "timestamp", "started", "finished", "git_commit", "git_dirty", "image_git_commit",
+            "host", "hostname", "elapsed"}
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            if any(s in k for s in skip):
+                continue
+            if k not in a or k not in b:
+                return False, f"{path}/{k} missing on one side"
+            ok, d = _compare_json(a[k], b[k], rtol, atol, f"{path}/{k}")
+            if not ok:
+                return ok, d
+        return True, "equal"
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+        return (bool(np.isclose(a, b, rtol=rtol, atol=atol)) or (a != a and b != b)), f"{path}: {a} vs {b}"
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            ok, d = _compare_json(x, y, rtol, atol, f"{path}[{i}]")
+            if not ok:
+                return ok, d
+        return True, "equal"
+    return a == b, f"{path}: {a!r} vs {b!r}"
+
+
+def committed_roots(step: str, encoders: list[str]) -> list[tuple[Path, Path]]:
+    """(rerun folder, committed folder) pairs of one step, per encoder (and site / repair)."""
+    new, old = repro_root(step), Path(STEPS[step][2])
+    pairs = []
+    if step in ("vault", "m5"):
+        pairs += [(new / s / e, old / s / e) for s in ("seen", "unseen") for e in encoders]
+    elif step == "stage2_4x4":
+        pairs += [(new / d / e, old / d / e) for d in ("seen", "unseen", "unseen_gpcc_jhu") for e in encoders]
+    elif step == "stage3":
+        for d in sorted(p.name for p in (ROOT / new).iterdir() if p.is_dir()) if (ROOT / new).is_dir() else []:
+            pairs += [(new / d / e, old / d / e) for e in encoders if (ROOT / new / d / e).is_dir()]
+    else:
+        pairs += [(new / e, old / e) for e in encoders]
+    return [(n, o) for n, o in pairs if (ROOT / n).is_dir()]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--encoders", nargs="+", default=["resnet50"], choices=ALL_ENCODERS)
+    ap.add_argument("--steps", nargs="+", default=list(STEPS), choices=list(STEPS))
+    ap.add_argument("--levels", nargs="+", help="only these levels (far near very_near); steps without a split "
+                                               "filter are skipped")
+    ap.add_argument("--rtol", type=float, default=1e-6)
+    ap.add_argument("--atol", type=float, default=1e-9)
+    ap.add_argument("--compare-only", action="store_true")
+    args = ap.parse_args(argv)
+    t0 = time.time()
+    log: list[dict] = []
+    if not args.compare_only:
+        for step in args.steps:
+            log += run_step(step, args.encoders, args.levels)
+    multi_model = set(args.encoders) == set(ALL_ENCODERS)
+    rows = []
+    for step in args.steps:
+        for new, old in committed_roots(step, args.encoders):
+            rows += [r | {"step": step} for r in compare_tree(new, old, args.rtol, args.atol, multi_model)]
+    rep = pd.DataFrame(rows, columns=["step", "file", "committed", "ok", "detail"])
+    out = ROOT / REPRO / "comparison.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rep.to_csv(out, index=False, lineterminator="\n")
+    summary = {"encoders": args.encoders, "steps": args.steps, "levels": args.levels, "rtol": args.rtol,
+               "atol": args.atol, "cmc_compared": multi_model, "files": len(rep), "failed": int((~rep.ok).sum()),
+               "minutes": round((time.time() - t0) / 60, 1), "runs": log}
+    (ROOT / REPRO / "comparison.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    for step, g in rep.groupby("step", sort=False):
+        print(f"{step:12s} {int(g.ok.sum())}/{len(g)} files equal within tolerance")
+    for r in rep[~rep.ok].itertuples():
+        print(f"FAIL {r.file}: {r.detail}")
+    ok = len(rep) > 0 and bool(rep.ok.all())
+    print(f"{'PASS' if ok else 'FAIL'}: {int(rep.ok.sum())}/{len(rep)} files ({out.relative_to(ROOT).as_posix()})")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -32,7 +32,8 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
-        m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures
+        m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures \
+        reproduce-figures verify-figures reproduce-experiments release release-unpack
 
 dirs:
 	@mkdir -p data weights features results
@@ -311,3 +312,26 @@ benchmark: dirs
 # Refresh requirements.lock.txt (name==version for every package in the image, usable with pip -c)
 lock:
 	docker run --rm $(IMAGE) pip list --format=freeze > requirements.lock.txt
+
+# --- M6 replication (REPRODUCE.md "Quick start") ----------------------------------------------------------------------
+# Level 1: rebuild every figure / table from the committed results, then compare with the committed versions (PASS/FAIL)
+reproduce-figures: figures verify-figures
+verify-figures: dirs
+	$(RUN) $(IMAGE) python scripts/verify_figures.py
+
+# Level 2: rerun the experiments from embeddings into repro/ (git-ignored) and compare with the committed results.
+# ENCODERS: those whose embeddings are under features/ (resnet50 from the release; gated ones after re-extraction);
+# LEVELS (optional, e.g. far) limits the split-wise steps; STEPS (optional) a subset (scripts/reproduce_experiments.py).
+ENCODERS ?= resnet50
+LEVELS   ?=
+STEPS    ?=
+reproduce-experiments: dirs
+	$(RUN) $(IMAGE) python scripts/reproduce_experiments.py --encoders $(ENCODERS) \
+	    $(if $(LEVELS),--levels $(LEVELS),) $(if $(STEPS),--steps $(STEPS),)
+
+# Release archive (ResNet-50 embeddings) -> release/ (git-ignored; uploaded by hand, never by a script), and its unpacking
+RELEASE_DIR ?= release
+release: dirs
+	$(RUN) $(IMAGE) python scripts/make_release.py build --out $(RELEASE_DIR)
+release-unpack: dirs
+	$(RUN) $(IMAGE) python scripts/make_release.py unpack --from $(RELEASE_DIR)

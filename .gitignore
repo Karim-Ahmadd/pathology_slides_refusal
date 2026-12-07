@@ -35,3 +35,7 @@ __pycache__/
 .secrets/
 # cloud run state and logs (instance ids, known_hosts, guard logs)
 cloud/state/
+
+# M6 replication: release package (built locally, uploaded by the PI), replication reruns, anonymised copy
+/release/
+/repro/
