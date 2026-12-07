@@ -1,0 +1,14 @@
+{
+  "name": "pres_rq2",
+  "script": "figures/fig_presentation.py",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "code_dirty": false,
+  "inputs": {
+    "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
+    "results/m4a_stage2/rq2_posthoc/sensitivity.csv": "48732864ad3beceeb3ff0d5c9f4431ee428c7cf4094ae38e46efd0c933536ed8"
+  },
+  "outputs": [
+    "figures/out/pres_rq2.pdf",
+    "figures/out/pres_rq2.png"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "paper_numbers_meta",
   "script": "figures/paper_numbers.py",
-  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
   "code_dirty": false,
   "inputs": {
     "configs/m4a_posthoc.yaml": "2407aac800451a7a99e0136c38e7daeda7db13c5a7f56952815780b4b59dea2f",

@@ -1,0 +1,14 @@
+{
+  "name": "pres_vault",
+  "script": "figures/fig_presentation.py",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "code_dirty": false,
+  "inputs": {
+    "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
+    "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
+  },
+  "outputs": [
+    "figures/out/pres_vault.pdf",
+    "figures/out/pres_vault.png"
+  ]
+}

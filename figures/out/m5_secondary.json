@@ -1,7 +1,7 @@
 {
   "name": "m5_secondary",
   "script": "figures/table_m5.py",
-  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/decision/comparisons.csv": "2aa397e1a6481eecbf6fba0ac38fdf263f99cce7933f9fb0a7921d6eb0f52c89"

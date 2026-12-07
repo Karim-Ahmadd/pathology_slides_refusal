@@ -1,7 +1,7 @@
 {
   "name": "oracle_centring",
   "script": "figures/fig_oracle_centring.py",
-  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
   "code_dirty": false,
   "inputs": {
     "results/m4b_stage3/rq3/repair_metrics.csv": "0109a237e7ac95ff80d71abeca058a5cf38a684470ed0134b13cba68af523e83",

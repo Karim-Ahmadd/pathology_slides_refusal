@@ -1,0 +1,17 @@
+{
+  "name": "pres_m5",
+  "script": "figures/fig_presentation.py",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "code_dirty": false,
+  "inputs": {
+    "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
+    "results/m5/eval/main/track_m/decision/scores.csv": "9d8a39c0cea1f16f6b35a22979f9d13c51db7f0188021db3ae39fe6da43eee69",
+    "results/m5/eval/main/track_t/decision/scores.csv": "97a428e0b889d11667dfe371f8d64c73ec7c404fc26b9021f0c1d445da183f8a",
+    "results/m5/eval/main/track_tl/decision/scores.csv": "7c989f879c759d4f957582ac5d3e9db0e33f39cccf08bee2e26fab6e8bc439c5",
+    "results/m5/eval/titan_primary.json": "32c9e623004d3410ca2bbae2fc042aabe4e4633e4b47b77475938b69f3263017"
+  },
+  "outputs": [
+    "figures/out/pres_m5.pdf",
+    "figures/out/pres_m5.png"
+  ]
+}

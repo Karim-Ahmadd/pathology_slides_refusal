@@ -1,0 +1,11 @@
+{
+  "name": "schematic_combined",
+  "script": "figures/fig_method.py",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "code_dirty": false,
+  "inputs": {},
+  "outputs": [
+    "figures/out/schematic_combined.pdf",
+    "figures/out/schematic_combined.png"
+  ]
+}

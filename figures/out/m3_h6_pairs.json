@@ -1,7 +1,7 @@
 {
   "name": "m3_h6_pairs",
   "script": "figures/fig_m3_encoders.py",
-  "git_commit": "e9a604d5b5a6232b44fab4ae6503ea0080e9e976",
+  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
   "code_dirty": false,
   "inputs": {
     "results/m3_h6_pairs/pairs.csv": "1019d10a560c9f377fd99bc90deb5ad0efde65d4601b96b088379d45b0d4539b"
