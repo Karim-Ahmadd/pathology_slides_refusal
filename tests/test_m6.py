@@ -113,9 +113,21 @@ def test_anonymiser_replaces_commit_hashes_full_and_short(tmp_path):
     assert sum(x.startswith("run.json") for x in hits) == 4               # one hit per distinct form (full, short, ...)
 
 
+def test_anonymiser_spares_decimals_and_strict_leftover_check(tmp_path):
+    h = anon.CommitHashes(["7911150400000000000000000000000000000000"])
+    text = "auroc 0.79111504 and 7911150.5; commit `7911150`\n"
+    out, n = h.replace(text)
+    assert n == 1 and "0.79111504" in out and "7911150.5" in out and "`anonymised-commit`" in out
+    assert h.find_strict(out.encode()) == []                      # decimals are not hashes for the check either
+    # the stricter check also catches hashes glued to letters, which the replacement rule leaves alone
+    assert h.find_strict(b"describe g7911150 and x79111504_") == ["7911150", "79111504"]
+    assert h.find_strict(("a" * 7 + "0" * 57).encode()) == []     # a SHA-256 digest is not checked by its prefix
+
+
 def test_anonymiser_flags_emails_and_github_owners(tmp_path):
-    (tmp_path / "a.md").write_text("mail me: someone@uni.edu; see https://github.com/someowner/repo and "
-                                   "https://github.com/mahmoodlab/TRIDENT; noreply@anthropic.com\n", encoding="utf-8")
+    at, gh = "@", "github" + ".com/"          # assembled at run time, so this file itself passes the leftover search
+    (tmp_path / "a.md").write_text(f"mail me: someone{at}uni.edu; see https://{gh}someowner/repo and "
+                                   f"https://{gh}mahmoodlab/TRIDENT; noreply@anthropic.com\n", encoding="utf-8")
     hits = anon.leftovers(tmp_path, {})
     assert len(hits) == 2 and any("github.com/someowner" in x for x in hits) and any("***@uni.edu" in x for x in hits)
 
@@ -131,12 +143,16 @@ def test_demographics_describe_hand_computed(tmp_path):
     clin = dem.clinical_table(csv, 365.25)
     part = pd.DataFrame({"patient_id": ["P1", "P2", "P3", "P4"], "hospital": ["H1", "H1", "H2", "H2"],
                          "label": ["d1", "d2", "d2", "d2"]})
-    s = dem.describe(part, clin)
+    s = dem.describe(part, clin, min_cell=1)
     assert s["n_patients"] == 4 and s["n_without_gdc_record"] == 1
     assert s["age_median"] == 60.0 and s["age_q1"] == 50.0 and s["age_q3"] == 70.0
     assert s["n_female"] == 1 and s["n_male"] == 1 and s["pct_female"] == 50.0
     assert s["n_missing_age"] == 1 and s["n_missing_sex"] == 2
     assert s["n_hospitals"] == 2 and s["n_diagnoses"] == 2
+    assert s["suppressed_small_cell"] is False
+    small = dem.describe(part.iloc[:3], clin, min_cell=10)                 # n = 3 < 10: no age / sex values
+    assert small["suppressed_small_cell"] is True and small["n_patients"] == 3 and small["n_hospitals"] == 2
+    assert all(pd.isna(small[k]) for k in dem.SUPPRESSED)
 
 
 def test_replication_index_is_current():

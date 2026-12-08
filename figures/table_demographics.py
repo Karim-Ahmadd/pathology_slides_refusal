@@ -27,7 +27,9 @@ def label(r: pd.Series) -> str:
     if r.partition == "study":
         return f"{LEVELS[r.level]}, seed {int(float(r.seed))}: {ROLES[r.role]}"
     if r.partition == "vault":
-        return "Vault (all patients in the vault splits)"
+        same = str(r.get("same_patients_as_cohort", "")).lower() == "true"
+        return ("Vault: same patients as the cohort, new splits (seeds 400–409)" if same
+                else "Vault (all patients in the vault splits, seeds 400–409)")
     if r.partition == "m5":
         return "M5 analysis set (GDC whole slides)"
     raise ValueError(r.partition)

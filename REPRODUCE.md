@@ -20,7 +20,7 @@ the packages installed must equal `requirements.lock.txt`: `docker run --rm path
 
 | Level | What it checks | Prerequisites | Command | Runtime and hardware | Downloads | Expected |
 |---|---|---|---|---|---|---|
-| **1** Figures and tables | every figure, table and paper number regenerates from the committed result files | the image | `make reproduce-figures` | ~8 min, CPU (figures 6.0 min, journal figures 1.2 min, check 0.5 min) | none | `PASS: 649/649 committed files reproduced`: figures, tables, journal EPS and `paper_numbers*.json` **byte-identical** (475 files), 174 sidecars identical except the commit that ran them |
+| **1** Figures and tables | every figure, table and paper number regenerates from the committed result files | the image | `make reproduce-figures` | ~8 min, CPU (figures 6.0 min, journal figures 1.2 min, check 0.5 min) | none | `PASS: 653/653 committed files reproduced` (M6b; 649 at M6): figures, tables, journal EPS and `paper_numbers*.json` **byte-identical** (478 files), 175 sidecars identical except the commit that ran them |
 | **2** Experiments from embeddings | every per-query table, threshold and split metric regenerates from the embeddings | the release archive in `release/`, PathoROB data | `make release-unpack`<br>`make download-pathorob`<br>`make reproduce-experiments ENCODERS=resnet50` | unpack 1.5 min; ResNet-50, all 10 steps: ~70 min, CPU (Stages 1–3 ~57 min, M7 ~7 min, vault + M5 ~6 min; measured in three runs) | release archive 1.5 GB (Zenodo, **DOI pending: not yet uploaded**; until then re-extract ResNet-50: `make extract-full ENCODER=resnet50` ~1.5 min, `make reinhard-encode REINHARD_ENCODERS=resnet50` ~8 min, `make vault-layers M7_ENCODERS=resnet50`; the `m5` step needs the M5 cloud run); PathoROB 1.9 GB (Hugging Face, checksums pinned) | `PASS: N/N files` (`repro/comparison.csv`); numbers equal within rtol 1e-6 (measured: 704/704 files, largest absolute difference 0, i.e. bit-identical) |
 | **2** Statistics | the bootstrap CIs, Wilcoxon / Holm tests and decision rules regenerate from the per-query files: Stage 1 summary, M7 decision, vault decision | the image, a clean tree | `make reproduce-statistics` | 3.4 min, CPU | none | `PASS: 11/11 files` (measured: largest absolute difference 0). The other statistics scripts write only into `results/`: rerun `make stage2-patient` (its RQ2 line), `make stage2-posthoc`, `make h6-pairs`, `make cluster-pooled`, `make m5-stats` in a clean clone and compare with `git diff` |
 | **2** for a gated encoder | the same for CONCHv1.5, UNI2-h or Virchow2 | Hugging Face access, re-extracted embeddings (below) | `make reproduce-experiments ENCODERS=conch_v15` (optionally `LEVELS=far STEPS="stage1 stage2 stage3 m7_dev m7_eval"`) | CONCHv1.5, far level, 5 steps: 8.7 min (146/146 files, largest absolute difference 0) | weights 1.2–2.7 GB per encoder | as above |
@@ -62,7 +62,9 @@ PASS lines).
 
 **Release and review.** The author uploads the release archive to Zenodo; the DOI is added after acceptance. During
 double-blind review, reviewers receive only the anonymised copy (`make anonymous-copy`), not the repository or the
-Zenodo record. Licences: code MIT (`LICENSE`); TCGA-derived data files CC-BY-NC-SA-4.0.
+Zenodo record. Licences: code MIT (`LICENSE`); TCGA-derived data files CC-BY-NC-SA-4.0. Before uploading, rerun
+`make release` so that the documents in `release/` (README, Zenodo metadata, `MANIFEST.sha256`) carry the current
+text of `docs/release/` (the copies built at M6 predate the M6b licence and upload wording).
 
 ## Prerequisites
 

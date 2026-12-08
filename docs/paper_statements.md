@@ -32,12 +32,14 @@ The code is available at `[repository URL]` (release `[tag]`, archived at `[soft
 own terms — TCGA-derived data files (split files, per-query results, embeddings) CC-BY-NC-SA-4.0; TRIDENT and the
 gated weights CC-BY-NC-ND-4.0.
 
-**Review and release:** during double-blind review, reviewers receive only an anonymised copy of the code
-(`make anonymous-copy`: names, institution, repository URL and git commit hashes removed). The author uploads the
-data archive to Zenodo; the repository URL and the DOI are added after acceptance. Everything runs in a Docker image with pinned
+Everything runs in a Docker image with pinned
 versions (base image by digest, every Python package pinned). `REPRODUCE.md` describes three replication levels:
 (1) regenerating every figure and table from the released result files, (2) rerunning the experiments from
 embeddings, and (3) re-extracting a feature sample to check the embeddings.
+
+**Review and release:** during double-blind review, reviewers receive only an anonymised copy of the code
+(`make anonymous-copy`: names, institution, repository name and URL, and git commit hashes removed). The author
+uploads the data archive to Zenodo; the repository URL and the DOI are added after acceptance.
 
 ## Use of AI tools (for the Methods section)
 
@@ -70,20 +72,20 @@ The following safeguards applied to all AI-generated code and results:
   project-setup commits by the author is marked as co-authored by the agent.
 
 Claude also assisted with planning and with drafting text (reports, documentation and parts of this manuscript). The
-author checked all content and takes responsibility for it. No AI tool was used to generate or edit images of results.
+author checked all content and takes responsibility for it. All figures were produced by plotting scripts from the committed result files; no generative image model was used and no figure was edited by hand.
 
 ### Checked against the repository (M6b)
 | Sentence | Evidence in the repository |
 |---|---|
-| Code written and run by Claude Code, model Claude Opus 5.5 | every agent commit ends with `Co-Authored-By: Claude Opus 5.5` (161 of 164 commits at M6; `git log`) |
+| Code written and run by Claude Code, model Claude Opus 5.5 | all commits except the first three end with `Co-Authored-By: Claude Opus 5.5` (161 of 164 at M6; `git log`) |
 | Organised in milestones; instructions; implement, test, report, stop | `docs/milestones.md`; `prompts/next.md` and its git history; `reports/M0`–`M7`, `V1` |
-| Pre-registered methodology with dated, versioned amendments; post hoc labelled | `docs/methodology.md` change log (v2.1 … v2.20) and its "Amendment" blocks |
-| Reviewer agent after every milestone (tools: reading, search, shell) | `.claude/agents/methodology-reviewer.md`; a reviewer section in every milestone report |
+| Pre-registered methodology with dated, versioned amendments; post hoc labelled | `docs/methodology.md` "Version history" (v1, v2, v2.1 … v2.20) and its "Amendment" blocks |
+| Reviewer agent after every milestone (tools: reading, search, shell) | `.claude/agents/methodology-reviewer.md` (kept in the anonymised copy); a reviewer section in all 12 milestone reports |
 | Unit tests on hand-computed examples; split assertions | `tests/` (`make test`); `src/refusal/splits.py` |
 | Replication checks | `REPRODUCE.md`; `reports/M6_replication.md`; `results/m6_level2/` |
 | Every run records config and commit | `results/<run_id>/run.json` and `config_*.yaml` |
 | Agent commits marked as co-authored | `git log`: only the first three commits (author's project kit) lack the line |
-| No AI-generated or edited images of results | every figure has a sidecar (`figures/out/*.json`) naming the generating script and input checksums |
+| Figures produced by plotting scripts; no generative image model; no hand editing | every figure has a sidecar (`figures/out/*.json`) naming its script and input checksums; level 1 regenerates all of them byte-identically (`PASS 653/653`, `REPRODUCE.md`) |
 
 ### Items to confirm (cannot be verified from the repository)
 - that the author reviewed **each** report before the next milestone, assisted by Claude in a separate chat (the

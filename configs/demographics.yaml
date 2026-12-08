@@ -5,6 +5,7 @@ run_id: demographics
 clinical_csv: data/clinical/gdc_clinical.csv
 clinical_info: data/clinical/download.json
 days_per_year: 365.25          # age fallback: -days_to_birth / 365.25 when age_at_index is missing
+min_cell: 10                   # partitions with fewer patients: age / sex statistics suppressed (NA, flagged)
 
 # every split set: folder with <level>_seed<k>.csv files (long table: every level x seed x role, plus "all")
 split_sets:

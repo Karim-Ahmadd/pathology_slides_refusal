@@ -21,7 +21,8 @@ and no e-mail address or GitHub URL (other than the third-party ones allowed bel
 hashes. File checksums recorded inside the copy (sidecars, run records) refer to the original files, not to the
 edited copies.
 
-Not anonymised: the repository's own name.
+The repository name is replaced by [repository]. Kept from .claude/: only the methodology reviewer agent definition
+(.claude/agents/methodology-reviewer.md; no identifying text), so reviewers can check the AI-use statement.
 
     python scripts/make_anonymous_copy.py [--out release/anonymous]
 """
@@ -42,6 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GIT = ["git", "-c", "safe.directory=*"]
 DROP_DIRS = (".claude/",)
+KEEP_FILES = (".claude/agents/methodology-reviewer.md",)     # cited in the AI-use statement
 # longest first; each maps to its placeholder (already public in the repository's CLAUDE.md)
 PUBLIC_IDENTIFIERS = {
     "Dr. Mohamad Watfa": "[supervisor]", "Mohamad Watfa": "[supervisor]", "Watfa": "[supervisor]",
@@ -52,8 +54,13 @@ PUBLIC_IDENTIFIERS = {
 AUTHOR_LINE = re.compile(r"^\s*(Co-Authored-By|Signed-off-by|Author):.*$\n?", re.IGNORECASE | re.MULTILINE)
 SHORT_TOKENS_WORD_ONLY = {"LAU"}            # replaced only as whole words (CLAUDE.md contains "LAU" as a substring)
 HASH_PLACEHOLDER = "anonymised-commit"
-HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{7,40}(?![0-9A-Za-z])")
-HEX_TOKEN_B = re.compile(rb"(?<![0-9A-Za-z])[0-9a-fA-F]{7,40}(?![0-9A-Za-z])")
+# whole tokens; never the digits of a decimal number (after "." or before ".<digit>": e.g. 0.7911150455 is a float,
+# although commit 7911150... starts with the same digits)
+HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z.])[0-9a-fA-F]{7,40}(?![0-9A-Za-z]|\.\d)")
+HEX_TOKEN_B = re.compile(rb"(?<![0-9A-Za-z.])[0-9a-fA-F]{7,40}(?![0-9A-Za-z]|\.\d)")
+# leftover search, stricter and independent of the replacement rule: every maximal hex run that starts after a
+# non-hex character (a letter g-z, "_", punctuation; not ".") is checked, so "g1a2b3c4" or "x0123456" are caught too
+HEX_RUN_B = re.compile(rb"(?<![0-9A-Fa-f.])[0-9a-fA-F]{7,}+(?!\.\d)")    # possessive: a decimal stays whole
 EMAIL_B = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 GITHUB_B = re.compile(rb"github\.com[/:]([A-Za-z0-9_.-]+)", re.IGNORECASE)
 # third-party GitHub owners cited in the docs (model code, benchmarks, tools); any other owner fails the check
@@ -85,7 +92,18 @@ class CommitHashes:
         return HEX_TOKEN.sub(sub, text), n
 
     def find(self, blob: bytes) -> list[str]:
+        """Whole tokens that are commit hashes (the replacement rule)."""
         return [m.group(0).decode() for m in HEX_TOKEN_B.finditer(blob) if self.is_commit(m.group(0).decode())]
+
+    def find_strict(self, blob: bytes) -> list[str]:
+        """Hex runs that start with the first 7 characters of a commit, whatever follows them (the leftover check).
+        Runs longer than 40 characters (SHA-256 digests) count only when they start with a full commit hash."""
+        out = []
+        for m in HEX_RUN_B.finditer(blob):
+            run = m.group(0).decode().lower()
+            if run[:7] in self.prefixes and (len(run) <= 40 or any(run.startswith(h) for h in self.full)):
+                out.append(run[:40])
+        return out
 
 
 def commit_hashes() -> CommitHashes:
@@ -124,6 +142,8 @@ def identities() -> dict[str, str]:
         rep.setdefault(f"https://github.com/{m.group(1)}/{m.group(2)}.git", "[repository URL]")
         rep.setdefault(f"https://github.com/{m.group(1)}/{m.group(2)}", "[repository URL]")
         rep.setdefault(m.group(1), "[anonymous]")
+        if len(m.group(2)) >= 8:                              # the repository name (searchable on GitHub)
+            rep.setdefault(m.group(2), "[repository]")
     home = Path.home().name
     if home and home not in {"root", "tmp", "workspace"} and len(home) >= 4:
         rep.setdefault(home, "[user]")
@@ -179,12 +199,12 @@ def leftovers(folder: Path, rep: dict[str, str], hashes: CommitHashes | None = N
     hits = []
     for f in sorted(p for p in folder.rglob("*") if p.is_file()):
         rel = f.relative_to(folder).as_posix()
-        if any(rel.startswith(d) for d in DROP_DIRS):
+        if any(rel.startswith(d) for d in DROP_DIRS) and rel not in KEEP_FILES:
             hits.append(f"{rel}: dropped folder present")
         raw = searchable(f)
         for b in raw:
             if hashes is not None:
-                hits += [f"{rel}: commit hash {h[:7]}…" for h in sorted(set(hashes.find(b)))]
+                hits += [f"{rel}: commit hash {h[:7]}…" for h in sorted(set(hashes.find_strict(b)))]
             if is_text(b):
                 hits += [f"{rel}: {mask(c)}" for c in sorted(set(foreign_contacts(b)))]
         blobs = [b.lower() for b in raw]
@@ -216,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     n_files = n_text = 0
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         for m in tar.getmembers():
-            if not m.isfile() or any(m.name.startswith(d) for d in DROP_DIRS):
+            if not m.isfile() or (any(m.name.startswith(d) for d in DROP_DIRS) and m.name not in KEEP_FILES):
                 continue
             data = tar.extractfile(m).read()
             dst = out / m.name
