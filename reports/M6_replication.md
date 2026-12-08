@@ -216,3 +216,140 @@ manuscript section and source; item titles taken from the published update, Teja
 - **Docs:** `REPRODUCE.md` (quick start), `docs/release/`, `docs/replication_index.md`, `docs/paper_statements.md`,
   `docs/claim_checklist.md`, `data/MANIFEST.yaml` (release archives, font).
 - **Tests:** `tests/test_figures.py`, `tests/test_m6.py`.
+
+## PI decisions (on the open questions above; recorded at M6b)
+1. Code licence: **MIT** (done in M6b, Fix 1).
+2. Journal figures: keep the 8 for now; the final list is decided when the paper is written (Fig. 3 may get a
+   dedicated paper figure; Fig. 5 is a candidate for the supplement or a compact version). Nothing changed.
+3. Vault guard: **accepted** — the replication rerun at HEAD with the recorded frozen-code diff. The guard is unchanged.
+4. Commit hashes in the anonymised copy: **strip them** (done in M6b, Fix 2).
+5. CLAIM item 36: **add demographics** (done in M6b, Fix 4).
+6. Statements: ethics, competing interests and funding stay **[to confirm]**; the author fills them in. AI-use
+   statement rewritten (M6b, Fix 3).
+7. `pres_rq2`: kept as is (talk figure; the video is already recorded).
+8. Remaining statistics: the documented in-place rerun is enough; no `repro/` option.
+9. M5 archive licence: CC-BY-NC-SA-4.0 for consistency, **[to confirm with the supervisor]** (written so in
+   `docs/release/`).
+10. Release upload: by the author to Zenodo; the DOI is added after acceptance. During double-blind review, reviewers
+    get the anonymised copy only (stated in `docs/paper_statements.md` and the `REPRODUCE.md` quick start).
+
+## M6b — review fixes before writing the paper
+
+Commits: `7db0aea` (code), `d690d67` (results), review fixes `41672ea`, `06e65ca`, `76503f2` and results `73f60b9`,
+then this report.
+
+**No result changed.** `git diff --stat dba7ed1 HEAD -- results/ figures/out/` lists only the new
+`results/demographics/` and `figures/out/table_demographics.*`. A full regeneration at `76503f2` (`figures/make_all.py`,
+`figures/make_journal.py`, `scripts/verify_figures.py`; the same result at `d690d67`) printed
+`PASS: 653/653 committed files reproduced (478 outputs byte-identical, 175 sidecars with identical inputs)`
+(M6: 649 = 475 + 174; the 4 new files are the demographics table and its sidecar). `paper_numbers.json`, every
+table, figure, journal EPS/TIFF and per-query file is byte-identical. The regenerated sidecars (new commit field
+only) were not committed.
+
+**Fix 1 — licence.** `LICENSE` (MIT, 2026, Karim Ahmad; the name is now also in `README.md`). README, 
+`docs/paper_statements.md` and `docs/release/` state: code MIT; TCGA-derived data files CC-BY-NC-SA-4.0; M5 archive
+CC-BY-NC-SA-4.0 [to confirm with the supervisor]. The anonymiser replaces the name in `LICENSE`
+(`Copyright (c) 2026 [author]`).
+
+**Fix 2 — commit hashes in the anonymised copy.** `scripts/make_anonymous_copy.py` replaces every hex token of
+7–40 characters that is a prefix of a commit in `git rev-list --all` (whole tokens, case-insensitive) with
+`anonymised-commit`, in text files and inside gzip files (recompressed with a fixed timestamp). Digits after a `.` or
+before `.<digit>` are never replaced (four commits start with seven digits, and per-query values such as `0.79111504…`
+must not change). A binary file holding a hash would be dropped if it is a provenance record and fail the build
+otherwise (none occurred). The leftover search is stricter than the replacement: it flags every hex run that starts
+with a commit's first 7 characters, also when glued to a letter (`g1a2b3c4`), and adds a check for e-mail addresses
+and GitHub owners other than the third-party ones (PathoROB, TRIDENT, torchvision; the two no-reply addresses named in
+the script's own rules). The repository name is replaced by `[repository]`; `.claude/agents/methodology-reviewer.md` is
+kept in the copy (cited in the AI-use statement; no identifying text). The real repository keeps its hashes; the copy
+is not pushed or uploaded. Result at `76503f2`:
+```
+replaced   748 x  git commit hashes (170 commits, full and short forms) -> 'anonymised-commit'; files touched by kind:
+  code/config 1, document (.md) 13, figure/table sidecar (.json) 175, other (.json) 10, result/table file (.csv) 1,
+  result/table file (.json) 24, run record (run.json / config copy) 206
+PASS: 17 identifying strings searched (case-insensitive, also inside gzip files); 0 left in release/anonymous
+PASS: commit hashes (length >= 7, 170 commits of git rev-list --all): 0 left
+```
+The one code/config file is `configs/vault_scores.yaml` (its pre-registered `code_commit`); the vault guard needs the
+git history anyway, so it cannot run in the copy. Checksums recorded inside the copy refer to the original files.
+
+**Fix 3 — AI-use statement.** `docs/paper_statements.md`: placement line (Methods, "Use of AI tools"); the PI's
+sentence on report review (author assisted by Claude in a separate chat; supervisor's role [to confirm]); the
+provenance sentence now says "every commit after the three initial project-setup commits by the author" (161 of 164
+commits at M6 carry the co-author line; the first three are the author's project kit). A table links every sentence to
+its evidence in the repository, and "Items to confirm" lists what the repository cannot show: that each report was
+reviewed with Claude in a separate chat, the supervisor's role, whether the milestone instructions were drafted with
+AI help, that Claude drafted parts of the manuscript, and the author's responsibility declaration. After the review,
+"No AI tool was used to generate or edit images of results" (literally false: an AI agent wrote the plotting scripts)
+became "All figures were produced by plotting scripts from the committed result files; no generative image model was
+used and no figure was edited by hand" (evidence: sidecars and the byte-identical level 1 regeneration). The
+"Review and release" paragraph now has its own place after the replication sentence.
+
+**Fix 4 — demographics (CLAIM item 36).**
+- `scripts/download_clinical.py` (`make download-clinical`, `make verify-clinical` = `--verify-only`): GDC `/cases`
+  for 3,282 patients (3,281 in the committed split files, plus 1 listed only in the M5 patient list); GDC Data
+  Release 46.0, downloaded 2026-12-08 (UTC); 0.27 MB; git-ignored `data/clinical/gdc_clinical.csv`, SHA-256 and date in `data/MANIFEST.yaml`.
+  **Every patient has a GDC record (0 missing).**
+- `scripts/demographics.py` (`configs/demographics.yaml`, `make demographics`) writes aggregates only to
+  `results/demographics/` (`partitions_long.csv`: every split set × level × seed × role; `paper_partitions.csv`;
+  run record). `figures/table_demographics.py` reads only `paper_partitions.csv`
+  → `figures/out/table_demographics.{csv,md,tex,json}`. Descriptive only, no test. No patient is dropped anywhere.
+- **Small-cell suppression:** a partition with fewer than 10 patients gets no age or sex statistics (NA,
+  `suppressed_small_cell` = True), because the patient IDs are in the committed split files. This affects 8 cells of
+  the long table (M5 very-near "left out" partitions, n = 1–8); no paper row. All other cells were unchanged by it.
+- `docs/claim_checklist.md` item 36 → "Yes"; replication index and quick start updated (level 2 row, < 1 min).
+
+| Partition | Patients (range over seeds) | Age, median [IQR] | Female, % | Missing age / sex | Hospitals | Diagnoses |
+|---|---|---|---|---|---|---|
+| PathoROB-TCGA cohort (all study patients) | 2,022 | 61 [51–70] | 49.4 | 0 / 0 | 23 | 21 |
+| far, seed 0: archive | 707 (707–813) | 61 [53–70] | 52.3 | 0 / 0 | 17 | 14 |
+| far, seed 0: calibration | 515 (442–515) | 60 [50–71] | 44.9 | 0 / 0 | 17 | 21 |
+| far, seed 0: seen-site test | 486 (417–486) | 61 [52–70] | 46.7 | 0 / 0 | 17 | 21 |
+| far, seed 0: unseen-site test (Group B) | 314 (309–406) | 61 [50–69] | 54.1 | 0 / 0 | 6 | 15 |
+| near, seed 0: archive | 784 (694–816) | 62 [51–71] | 51.5 | 0 / 0 | 17 | 15 |
+| near, seed 0: calibration | 476 (451–504) | 60 [52–69] | 44.5 | 0 / 0 | 17 | 21 |
+| near, seed 0: seen-site test | 448 (429–479) | 60 [51–70] | 47.3 | 0 / 0 | 17 | 21 |
+| near, seed 0: unseen-site test (Group B) | 314 (309–406) | 61 [50–69] | 54.1 | 0 / 0 | 6 | 15 |
+| very near, seed 0: archive | 817 (749–834) | 61 [52–70] | 51.7 | 0 / 0 | 17 | 16 |
+| very near, seed 0: calibration | 458 (426–482) | 61 [51–70] | 45.4 | 0 / 0 | 17 | 21 |
+| very near, seed 0: seen-site test | 433 (400–458) | 60 [51–70] | 45.7 | 0 / 0 | 17 | 21 |
+| very near, seed 0: unseen-site test (Group B) | 314 (309–406) | 61 [50–69] | 54.1 | 0 / 0 | 6 | 15 |
+| Vault: same patients as the cohort, new splits (seeds 400–409) | 2,022 | 61 [51–70] | 49.4 | 0 / 0 | 23 | 21 |
+| M5 analysis set (GDC whole slides) | 1,243 | 60 [50–70] | 45.2 | 12 / 1 | 94 | 21 |
+
+(copied from `figures/out/table_demographics.md`.)
+
+**Deviations (M6b).**
+- **Sex field:** the prompt names `gender`; the GDC data dictionary replaced it by `sex_at_birth`, and Data Release
+  46.0 returns `gender` empty for all 3,282 patients. Sex is taken from `sex_at_birth`, else `gender` (both fetched).
+- **Role rows show one representative split (seed 0)**, because each patient's role changes with the seed. The
+  patient-count range over the 10 seeds is in brackets; every seed and role (and the v2.2, 4×4, M7 and M5 split
+  sets) is in `results/demographics/partitions_long.csv`.
+- **README.md** did not contain the author's name; it now has an author line (the same name as in `CLAUDE.md`) so
+  that `LICENSE` matches it.
+
+**Reviewer (methodology-reviewer subagent).** It confirmed no result changed (only the new demographics files in
+`results/` and `figures/out/`; `paper_numbers.json` unchanged); its own search of `release/anonymous/` (text, gzip,
+decompressed PDF streams, hex runs at any offset) found 0 commit hashes and 0 identifying strings; it recomputed 3
+study rows and the M5 row from the clinical file and a split file (exact match). Findings and what was done:
+- *Blocking:* `make anonymous-copy` failed because a test held a fake e-mail address and GitHub owner → the test
+  builds them at run time (the rebuilt copy then also caught a real commit prefix in a new test and comment; fixed).
+- *Blocking:* the long table had cells of 1–6 patients whose age and sex could be read back → small-cell
+  suppression (n < 10).
+- Decimals could be rewritten if a float's digits matched a commit → decimals are excluded; the leftover search is
+  now stricter than (independent of) the replacement rule.
+- Repository name kept in the copy → replaced by `[repository]`. Reviewer agent definition dropped from the copy →
+  kept.
+- AI statement: the "no AI tool ... images" sentence, circular evidence wording, "Version history" name, paragraph
+  order → reworded as above. MANIFEST "3,282 in the split files" → 3,281 + 1. The vault row → labelled as the
+  cohort's patients (computed in `scripts/demographics.py`). Messages of `scripts/demographics.py` → clarified.
+- The release documents built at M6 (`release/README.md`, Zenodo metadata) predate the M6b wording → the quick start
+  says to rerun `make release` before uploading (not rerun now: the archive is unchanged and nothing is uploaded).
+- Not done (suggestions): over-seed ranges of age and % female in the table (they are in `partitions_long.csv`); a
+  note that the unseen-site test is the same set at all three levels within a seed.
+
+**Checks (final).** `make test`: 224 passed. Level 1 at `76503f2`: PASS 653/653. Journal figures: the committed EPS files are
+byte-identical (part of the 653; the TIFFs are git-ignored). Anonymised copy at `76503f2`: both PASS lines above. `make verify-clinical`: PASS.
+
+**Items still to confirm (author / supervisor).** Ethics statement, competing interests, funding; the supervisor's
+role in the AI-use statement and the other "Items to confirm" there; the M5 archive licence; whether the paper table
+should show seed 0 or seed-averaged role rows; the small-cell threshold (10 used).
