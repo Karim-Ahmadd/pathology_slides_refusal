@@ -15,10 +15,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace
-COPY requirements.txt /tmp/requirements.txt
+COPY requirements.txt requirements.lock.txt /tmp/
 # `pip check` always flags the base image's conda-installed ninja ("not supported on this
 # platform"); ignore only that line and fail on any other dependency conflict.
-RUN pip install -r /tmp/requirements.txt \
+# M6: the lock constrains the transitive dependencies too (a no-cache rebuild had drifted to cloudpickle 3.1.3).
+RUN pip install -r /tmp/requirements.txt -c /tmp/requirements.lock.txt \
  && { pip check | grep -v "^ninja .* is not supported on this platform" || true; } > /tmp/pipcheck.txt \
  && if [ -s /tmp/pipcheck.txt ]; then cat /tmp/pipcheck.txt; exit 1; fi \
  && pip freeze > /opt/requirements.lock.txt
@@ -29,6 +30,14 @@ COPY requirements-nodeps.txt /tmp/requirements-nodeps.txt
 RUN pip install einops==0.8.0 \
  && pip install --no-deps -r /tmp/requirements-nodeps.txt \
  && pip list --format=freeze > /opt/requirements.lock.txt
+
+# M6 journal figures (figures/style_journal.mplstyle): Liberation Sans, metric-compatible with Arial (SIL OFL).
+# A separate late layer so the analysis layers above stay unchanged; the installed version is recorded in each
+# journal figure's sidecar (font file SHA-256).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fonts-liberation \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg-query -W fonts-liberation > /opt/fonts-liberation.version
 
 # Code is baked in for self-contained runs (vast.ai); `make` mounts the repo over it.
 COPY . /workspace

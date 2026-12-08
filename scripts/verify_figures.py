@@ -34,7 +34,7 @@ def committed_bytes(path: str, ref: str) -> bytes:
 
 
 def is_sidecar(path: str, data: bytes) -> bool:
-    if not path.endswith(".json") or Path(path).name.startswith("paper_numbers"):
+    if not path.endswith(".json"):
         return False
     try:
         meta = json.loads(data)

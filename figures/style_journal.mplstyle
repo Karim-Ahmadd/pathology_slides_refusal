@@ -1,0 +1,16 @@
+# Journal figures (M6; Journal of Imaging Informatics in Medicine, Springer): applied on top of style.mplstyle by
+# figures/make_journal.py. Arial-compatible lettering (Liberation Sans, installed in the Docker image; DejaVu Sans only
+# as per-glyph fallback for symbols Liberation Sans lacks), text >= 7 pt (also enforced per text object), EPS with
+# embedded TrueType fonts, TIFF at 600 dpi. Widths (84 or 174 mm) are set per figure in figures/journal_figures.yaml.
+font.family: Liberation Sans, DejaVu Sans
+font.size: 8
+axes.titlesize: 8
+axes.labelsize: 8
+legend.fontsize: 7
+xtick.labelsize: 7
+ytick.labelsize: 7
+ps.fonttype: 42
+pdf.fonttype: 42
+savefig.dpi: 600
+savefig.bbox: tight
+savefig.pad_inches: 0.02

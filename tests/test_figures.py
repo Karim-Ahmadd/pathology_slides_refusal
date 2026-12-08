@@ -76,3 +76,22 @@ def test_method_schematics_read_no_data():
     pct = set(re.findall(r"(\d+)\s*%", src))
     assert pct <= {"5", "10", "20", "95"}, pct              # α levels and the 1 − δ confidence only
     assert not re.findall(r"\d,\d{3}", src)                 # no cohort counts
+
+
+def test_journal_contrast_and_minimum_size():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import make_journal as mj
+    assert abs(mj.contrast_vs_white((0, 0, 0)) - 21.0) < 1e-9
+    assert abs(mj.contrast_vs_white((1, 1, 1)) - 1.0) < 1e-9
+    fig, ax = plt.subplots()
+    t_small = ax.text(0, 0, "small", fontsize=5, color="#000000")
+    t_grey = ax.text(0, 0, "grey", fontsize=9, color="#9A9A9A")       # contrast ~2.8:1
+    t_white = ax.text(0, 0, "on fill", fontsize=9, color="white")
+    fix = mj.enforce_text(fig)
+    from matplotlib.colors import to_rgb
+    assert t_small.get_fontsize() == 7 and fix["texts_raised_to_7pt"] >= 1
+    assert mj.contrast_vs_white(to_rgb(t_grey.get_color())) >= 4.5
+    assert to_rgb(t_white.get_color()) == (1.0, 1.0, 1.0)
+    plt.close(fig)

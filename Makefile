@@ -1,7 +1,7 @@
 # All targets run inside the Docker image. Works from Linux, WSL2 and Git Bash.
 # Large folders are mounted as volumes; override e.g. `make shell FEATURES_DIR=/mnt/big/features`.
 
-IMAGE        ?= pathorefusal:0.3.0
+IMAGE        ?= pathorefusal:0.3.1
 DATA_DIR     ?= $(REPO)/data
 WEIGHTS_DIR  ?= $(REPO)/weights
 FEATURES_DIR ?= $(REPO)/features
@@ -33,7 +33,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
         m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures \
-        reproduce-figures verify-figures reproduce-experiments release release-unpack
+        reproduce-figures verify-figures reproduce-experiments release release-unpack figures-journal anonymous-copy
 
 dirs:
 	@mkdir -p data weights features results
@@ -335,3 +335,11 @@ release: dirs
 	$(RUN) $(IMAGE) python scripts/make_release.py build --out $(RELEASE_DIR)
 release-unpack: dirs
 	$(RUN) $(IMAGE) python scripts/make_release.py unpack --from $(RELEASE_DIR)
+
+# Journal figures (EPS + 600-dpi TIFF, Liberation Sans, 84/174 mm) -> figures/out/journal/ (needs `make figures` first)
+figures-journal: dirs
+	$(RUN) $(IMAGE) python figures/make_journal.py
+
+# Anonymised copy for double-blind review -> release/anonymous/ (git-ignored; never pushed or uploaded)
+anonymous-copy: dirs
+	$(RUN) $(IMAGE) python scripts/make_anonymous_copy.py
