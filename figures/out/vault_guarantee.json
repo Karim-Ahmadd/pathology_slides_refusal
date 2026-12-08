@@ -1,7 +1,7 @@
 {
   "name": "vault_guarantee",
   "script": "figures/table_vault.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",

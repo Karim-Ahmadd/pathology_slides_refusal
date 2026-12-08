@@ -1,7 +1,7 @@
 {
   "name": "m7_scores",
   "script": "figures/table_m7.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "configs/m7_scores.yaml": "fd77a83d515fad61bf877d954e4bca751865480eacc9f0871027dfe1b97619e6",

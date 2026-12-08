@@ -1,0 +1,48 @@
+{
+  "encoders": [
+    "conch_v15"
+  ],
+  "steps": [
+    "stage1",
+    "stage2",
+    "stage3",
+    "m7_dev",
+    "m7_eval"
+  ],
+  "levels": [
+    "far"
+  ],
+  "rtol": 1e-06,
+  "atol": 1e-09,
+  "cmc_compared": false,
+  "files": 146,
+  "failed": 0,
+  "minutes": 8.6,
+  "runs": [
+    {
+      "step": "stage1",
+      "command": "scripts/run_stage1_patient.py --config configs/m2b_stage1.yaml --encoder conch_v15 --out-dir repro/m2b_stage1 --splits far_seed0 far_seed1 far_seed2 far_seed3 far_seed4 far_seed5 far_seed6 far_seed7 far_seed8 far_seed9",
+      "seconds": 63.8
+    },
+    {
+      "step": "stage2",
+      "command": "scripts/run_stage2_patient.py --config configs/m4a_stage2.yaml --encoder conch_v15 --out-dir repro/m4a_stage2 --splits far_seed0 far_seed1 far_seed2 far_seed3 far_seed4 far_seed5 far_seed6 far_seed7 far_seed8 far_seed9",
+      "seconds": 64.5
+    },
+    {
+      "step": "stage3",
+      "command": "scripts/run_stage3_patient.py --config configs/m4b_stage3.yaml --encoder conch_v15 --out-dir repro/m4b_stage3 --splits far_seed0 far_seed1 far_seed2 far_seed3 far_seed4 far_seed5 far_seed6 far_seed7 far_seed8 far_seed9",
+      "seconds": 200.5
+    },
+    {
+      "step": "m7_dev",
+      "command": "scripts/run_m7.py --config configs/m7_dev.yaml --encoder conch_v15 --out-dir repro/m7/dev --splits far_seed100 far_seed101 far_seed102 far_seed103 far_seed104 far_seed105 far_seed106 far_seed107 far_seed108 far_seed109",
+      "seconds": 91.9
+    },
+    {
+      "step": "m7_eval",
+      "command": "scripts/run_m7.py --config configs/m7_scores.yaml --encoder conch_v15 --out-dir repro/m7/eval --splits far_seed200 far_seed201 far_seed202 far_seed203 far_seed204 far_seed205 far_seed206 far_seed207 far_seed208 far_seed209",
+      "seconds": 92.6
+    }
+  ]
+}

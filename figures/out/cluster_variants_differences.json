@@ -1,7 +1,7 @@
 {
   "name": "cluster_variants_differences",
   "script": "figures/table_cluster_variants.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "results/cluster_pooled/h6_pairs.csv": "cf3a4693e641773259878fb4f60a362e6545626dfa7d7b56c1d17ae2dcfc2f0c",

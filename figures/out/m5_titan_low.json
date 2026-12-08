@@ -1,7 +1,7 @@
 {
   "name": "m5_titan_low",
   "script": "figures/table_m5.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "configs/m5_run.yaml": "5430838beb10dc957f757882e8cbd98233acfbe7cd34bed9a72c13f227f51112",

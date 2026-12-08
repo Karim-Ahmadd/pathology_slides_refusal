@@ -1,7 +1,7 @@
 {
   "name": "stage3_primary",
   "script": "figures/tables_stage3.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "figures/out/primary_score.json": "c463501dc0c5326b39763c775d5209019727e92d6c4e26dd99f0c24ffbcd7324",

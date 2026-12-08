@@ -1,7 +1,7 @@
 {
   "name": "m7_risk_coverage_seen",
   "script": "figures/table_m7.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "results/m7/eval/seen/conch_v15/per_query/far_seed200.csv.gz": "e60b8bd2810ee2666d289cfaa13d6c709bca3978022d7906410258bb52519d5a",

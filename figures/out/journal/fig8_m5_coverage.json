@@ -4,7 +4,7 @@
   "source_figure": "m5_fig_coverage",
   "script": "figures/fig_m5.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/seen/summary.csv": "e7dfd8b9b9f2dce2a3db68594b800ee793d9da57de8f0a0da04eb0c40107980d",

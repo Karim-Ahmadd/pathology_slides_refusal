@@ -1,0 +1,41 @@
+{
+  "encoders": [
+    "resnet50"
+  ],
+  "steps": [
+    "stage1",
+    "stage1_v22",
+    "stage1_tile",
+    "stage2",
+    "stage2_4x4",
+    "stage3",
+    "m7_dev",
+    "m7_eval",
+    "vault",
+    "m5"
+  ],
+  "levels": null,
+  "rtol": 1e-06,
+  "atol": 1e-09,
+  "cmc_compared": false,
+  "files": 11,
+  "failed": 0,
+  "minutes": 3.3,
+  "runs": [
+    {
+      "step": "stats:stage1_summary",
+      "command": "scripts/summarise_stage1.py --config configs/m2b_stage1.yaml --out-dir repro/stats/stage1_summary",
+      "seconds": 139.9
+    },
+    {
+      "step": "stats:m7_decision",
+      "command": "scripts/m7_decide.py --config configs/m7_scores.yaml --out-dir repro/stats/m7_decision",
+      "seconds": 18.2
+    },
+    {
+      "step": "stats:vault_decision",
+      "command": "scripts/vault_decide.py --config configs/vault_scores.yaml --out-dir repro/stats/vault_decision",
+      "seconds": 11.3
+    }
+  ]
+}

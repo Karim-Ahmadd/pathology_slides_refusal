@@ -1,0 +1,10 @@
+name: conch_v15
+arch: conch_v15
+hf_repo: MahmoodLab/conchv1_5
+revision: 3e5766a5d1500d53c73c03005e24c30c1f27be13
+weights_sha256: 0c2588cef394daab46cbd5b64a556bf1d5d032262492d81d0e0d19c3118a5520
+model_code: trident@bdeeb74b7eaad8d48bda232bde7de66cae980918
+input_size: 448
+interpolation: bilinear
+dtype: float16
+batch_size: 8

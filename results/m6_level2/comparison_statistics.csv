@@ -1,0 +1,12 @@
+step,file,committed,ok,detail
+stats:stage1_summary,repro/stats/stage1_summary/summary.csv,results/m2b_stage1/summary.csv,True,max |diff| 0.00e+00
+stats:stage1_summary,repro/stats/stage1_summary/differences.csv,results/m2b_stage1/differences.csv,True,max |diff| 0.00e+00
+stats:stage1_summary,repro/stats/stage1_summary/wilcoxon.csv,results/m2b_stage1/wilcoxon.csv,True,max |diff| 0.00e+00
+stats:stage1_summary,repro/stats/stage1_summary/summary.md,results/m2b_stage1/summary.md,True,text equal
+stats:stage1_summary,repro/stats/stage1_summary/plausibility.json,results/m2b_stage1/plausibility.json,True,equal
+stats:m7_decision,repro/stats/m7_decision/decision/scores.csv,results/m7/eval/decision/scores.csv,True,max |diff| 0.00e+00
+stats:m7_decision,repro/stats/m7_decision/decision/comparisons.csv,results/m7/eval/decision/comparisons.csv,True,max |diff| 0.00e+00
+stats:m7_decision,repro/stats/m7_decision/decision/decisions.csv,results/m7/eval/decision/decisions.csv,True,max |diff| 0.00e+00
+stats:vault_decision,repro/stats/vault_decision/decision/scores.csv,results/vault/eval/decision/scores.csv,True,max |diff| 0.00e+00
+stats:vault_decision,repro/stats/vault_decision/decision/comparisons.csv,results/vault/eval/decision/comparisons.csv,True,max |diff| 0.00e+00
+stats:vault_decision,repro/stats/vault_decision/decision/decisions.csv,results/vault/eval/decision/decisions.csv,True,max |diff| 0.00e+00

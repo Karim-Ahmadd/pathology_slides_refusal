@@ -1,0 +1,10 @@
+{
+  "run_id": "m6_check_conch_v15_n300",
+  "git_commit": "af8a19c4060efc402a2122b8de41ff692b7f7796",
+  "git_dirty": false,
+  "code_sha256": "3ce35c62b294fbffe64fb46fb6984ea1bb92283562e57341de60e7f8b6419caa",
+  "image_git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "started_utc": "2026-12-08T02:31:32+00:00",
+  "host": "457672215ff8",
+  "python": "3.11.10"
+}

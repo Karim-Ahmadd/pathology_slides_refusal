@@ -1,7 +1,7 @@
 {
   "name": "vault_risk_coverage_seen",
   "script": "figures/table_vault.py",
-  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
   "code_dirty": false,
   "inputs": {
     "results/vault/eval/seen/conch_v15/per_query/far_seed400.csv.gz": "bf55b49f886aaa1a375c5e540200206429aa0a1f42726b1e9b5553d6dd0e5c17",
