@@ -46,7 +46,7 @@ training are answered with that in mind.
 | 33 | Testing on external data | Yes | Results: Stage 2, M5 | unseen hospitals (Group B) and independent TCGA patients (M5) |
 | 34 | Clinical trial registration | Not applicable | — | not a clinical trial; the analysis plan was pre-registered in the repository's methodology (commit-dated amendments) |
 | 35 | Numbers of patients or examinations included and excluded | Yes | Results: Data; Fig. (cohort) | `figures/out/data_*`, `m5_cohort`, M5 exclusions table |
-| 36 | Demographic and clinical characteristics of cases in each partition | Partly | Results: Data | diagnosis and hospital per partition (`data_hospital_diagnosis`, `m5_splits`); demographics are not used **[decide whether to add age/sex from TCGA clinical data]** |
+| 36 | Demographic and clinical characteristics of cases in each partition | Yes | Results: Data | `figures/out/table_demographics` (from `results/demographics/paper_partitions.csv`; every seed in `partitions_long.csv`): n patients, age median [IQR], % female, missing age / sex, hospitals and diagnoses per partition (cohort; archive / calibration / seen-site / unseen-site test per level; vault; M5 analysis set), TCGA clinical data from the GDC (Data Release 46.0), descriptive only; also `data_hospital_diagnosis`, `m5_splits` |
 | 37 | Performance metrics and measures of statistical uncertainty | Yes | Results | every table with 95% CIs (`figures/out/`) |
 | 38 | Estimates of diagnostic performance and their precision | Yes | Results | AUROC with CIs; certified risk with Clopper–Pearson bounds |
 | 39 | Failure analysis of incorrect results | Yes | Results; Supplement | guarantee failures (pooled check), unseen-site degradation, repairs that fail (RQ3) |

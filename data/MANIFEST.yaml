@@ -301,3 +301,13 @@ sources:
   local_path: /usr/share/fonts/truetype/liberation/ (inside the Docker image only)
   access: open
   notes: metric-compatible with Arial; apt packages are not version-pinned by the Ubuntu archive
+- name: gdc-clinical-split-patients
+  dataset: TCGA clinical data (sex_at_birth / gender, age_at_index, days_to_birth, project) of the 3,282 patients in the committed split files (M6b, CLAIM item 36)
+  url: https://api.gdc.cancer.gov/cases (POST, filter submitter_id in the split patients; scripts/download_clinical.py)
+  version_or_revision: 'GDC Data Release 46.0 (August 10, 2026), API 8.5.0; downloaded 2026-12-08 (UTC)'
+  licence: 'GDC open access (NIH Genomic Data Sharing policy; no registration); only aggregates are committed (results/demographics/)'
+  size_bytes: 268574
+  sha256: 7121f908f21c77106358affcf1f1a4a7a4b815a2f81f0c4e72bb04389f1f9ef0
+  local_path: data/clinical/gdc_clinical.csv (git-ignored)
+  access: open
+  notes: 'the GDC updates clinical records between data releases, so a later download may not match this checksum (make verify-clinical checks the local file); 0 of 3,282 patients without a GDC record; sex from sex_at_birth (the GDC replaced gender), age from age_at_index, else -days_to_birth/365.25'

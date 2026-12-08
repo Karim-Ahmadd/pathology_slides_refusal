@@ -16,7 +16,9 @@
 - **Licence:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA-4.0). The
   PathoROB-derived archives must use it (PathoROB distributes its TCGA tiles under CC-BY-NC-SA-4.0); the M5 archive
   comes from GDC open-access slides directly and is released under the same licence for consistency
-  **[PI to confirm]**
+  **[to confirm with the supervisor]**. The code (separate repository) is under the MIT licence.
+- **Upload:** by the author, after acceptance; the DOI is then added to the paper and the repository. During
+  double-blind review, reviewers get the anonymised code copy only (`make anonymous-copy`), not this record.
 - **Keywords:** computational pathology; content-based image retrieval; selective prediction; risk control;
   conformal risk control; domain shift; foundation models; TCGA; PathoROB; reproducibility
 - **Related identifiers:**

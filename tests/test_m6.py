@@ -95,6 +95,50 @@ def test_anonymiser_replaces_and_finds_leftovers(tmp_path):
     assert hits == ["left.csv.gz: Jane Example"]
 
 
+def test_anonymiser_replaces_commit_hashes_full_and_short(tmp_path):
+    full = "0123456789abcdef0123456789abcdef01234567"
+    h = anon.CommitHashes([full, "fedcba9876543210fedcba9876543210fedcba98"])
+    text = (f'{{"git_commit": "{full}"}}\ncommit 0123456 and 0123456789ab, upper 0123456789ABCDEF\n'
+            "not ours: 0123457 bdeeb74 / too short 012345 / inside a word x0123456 or 0123456z\n")
+    out, n = h.replace(text)
+    assert n == 4
+    assert out.count(anon.HASH_PLACEHOLDER) == 4
+    assert "0123457" in out and "bdeeb74" in out and "012345 " in out          # other hex tokens untouched
+    assert "x0123456" in out and "0123456z" in out                             # whole tokens only
+    assert h.find(out.encode()) == []
+    (tmp_path / "run.json").write_text(text, encoding="utf-8")
+    (tmp_path / "r.csv.gz").write_bytes(gzip.compress(b"commit\nfedcba9\n"))
+    hits = anon.leftovers(tmp_path, {}, h)
+    assert [x for x in hits if x.startswith("r.csv.gz")] == ["r.csv.gz: commit hash fedcba9…"]   # inside gzip
+    assert sum(x.startswith("run.json") for x in hits) == 4               # one hit per distinct form (full, short, ...)
+
+
+def test_anonymiser_flags_emails_and_github_owners(tmp_path):
+    (tmp_path / "a.md").write_text("mail me: someone@uni.edu; see https://github.com/someowner/repo and "
+                                   "https://github.com/mahmoodlab/TRIDENT; noreply@anthropic.com\n", encoding="utf-8")
+    hits = anon.leftovers(tmp_path, {})
+    assert len(hits) == 2 and any("github.com/someowner" in x for x in hits) and any("***@uni.edu" in x for x in hits)
+
+
+def test_demographics_describe_hand_computed(tmp_path):
+    dem = _load("demographics")
+    csv = tmp_path / "c.csv"
+    csv.write_text("patient_id,gdc_record,case_id,project,sex_at_birth,gender,age_at_index,days_to_birth\n"
+                   "P1,True,a,X,female,,40,\n"
+                   "P2,True,b,X,,male,,-21915\n"          # sex from gender; age 21915/365.25 = 60.0
+                   "P3,True,c,X,unknown,,80,\n"           # sex missing
+                   "P4,False,,,,,,\n", encoding="utf-8")  # no GDC record: counted, not dropped
+    clin = dem.clinical_table(csv, 365.25)
+    part = pd.DataFrame({"patient_id": ["P1", "P2", "P3", "P4"], "hospital": ["H1", "H1", "H2", "H2"],
+                         "label": ["d1", "d2", "d2", "d2"]})
+    s = dem.describe(part, clin)
+    assert s["n_patients"] == 4 and s["n_without_gdc_record"] == 1
+    assert s["age_median"] == 60.0 and s["age_q1"] == 50.0 and s["age_q3"] == 70.0
+    assert s["n_female"] == 1 and s["n_male"] == 1 and s["pct_female"] == 50.0
+    assert s["n_missing_age"] == 1 and s["n_missing_sex"] == 2
+    assert s["n_hospitals"] == 2 and s["n_diagnoses"] == 2
+
+
 def test_replication_index_is_current():
     text, n = idx.render()
     assert n > 0

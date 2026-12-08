@@ -63,7 +63,11 @@ the experiment results then agree within the tolerances in `REPRODUCE.md`.
 
 All files in this archive are derived from TCGA images (through PathoROB, Kömen et al. 2026, and the GDC) and are shared
 under **CC-BY-NC-SA-4.0**. Please cite PathoROB and acknowledge The Cancer Genome Atlas. The ResNet-50 ImageNet weights
-are BSD-3-Clause (torchvision). The code repository has its own licence.
+are BSD-3-Clause (torchvision). The M5 archive comes from GDC open-access slides directly (not through PathoROB) and
+is released under CC-BY-NC-SA-4.0 as well, for consistency **[to confirm with the supervisor]**.
+
+The **code** repository is under the **MIT licence** (its `LICENSE` file); the MIT licence covers the code only, not
+these TCGA-derived data files.
 
 ## Code
 

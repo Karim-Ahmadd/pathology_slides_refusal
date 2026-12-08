@@ -1,0 +1,28 @@
+# M6b descriptive demographics per partition (CLAIM 2024 item 36). scripts/demographics.py.
+# Descriptive only: no significance test. Reads the git-ignored GDC clinical file (scripts/download_clinical.py)
+# and the committed split files; writes aggregates only (no per-patient clinical value) to results/demographics/.
+run_id: demographics
+clinical_csv: data/clinical/gdc_clinical.csv
+clinical_info: data/clinical/download.json
+days_per_year: 365.25          # age fallback: -days_to_birth / 365.25 when age_at_index is missing
+
+# every split set: folder with <level>_seed<k>.csv files (long table: every level x seed x role, plus "all")
+split_sets:
+  study_v23: results/splits_v23          # main study, Stages 1-3 (seeds 0-9)
+  study_v22: results/splits              # M2 tile track / same-split check (v2.2)
+  tcga4x4: results/splits_4x4            # M4a TCGA 4x4 supplement
+  m7_dev: results/m7/splits_dev          # post-study score development (seeds 100-109)
+  m7_eval: results/m7/splits_eval        # post-study score evaluation (seeds 200-209)
+  vault: results/vault/splits            # vault (seeds 400-409)
+  m5_main: results/m5/splits/main        # M5 confirmation, main set (1,243 patients)
+
+# paper table: one row per partition used in the paper
+paper:
+  study_set: study_v23
+  study_levels: [far, near, very_near]
+  study_roles: [archive, calibration, test_seen, test_unseen]
+  representative_seed: 0       # roles change with the seed; rows show this seed, the long table every seed
+  vault_set: vault             # one row: every patient in the vault split files
+  m5_patients: results/m5/analysis/patients.csv
+  m5_flag: in_main             # the 1,243-patient analysis set (both tracks)
+  m5_expected: 1243

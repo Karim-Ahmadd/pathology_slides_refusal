@@ -26,6 +26,7 @@ the packages installed must equal `requirements.lock.txt`: `docker run --rm path
 | **2** for a gated encoder | the same for CONCHv1.5, UNI2-h or Virchow2 | Hugging Face access, re-extracted embeddings (below) | `make reproduce-experiments ENCODERS=conch_v15` (optionally `LEVELS=far STEPS="stage1 stage2 stage3 m7_dev m7_eval"`) | CONCHv1.5, far level, 5 steps: 8.7 min (146/146 files, largest absolute difference 0) | weights 1.2–2.7 GB per encoder | as above |
 | **3** Feature check | re-extracted embeddings equal the released / original ones | NVIDIA GPU; for gated encoders, access + weights | `make check-sample ENCODER=resnet50`<br>`make check-sample ENCODER=conch_v15` | 300 tiles each: ResNet-50 17 s, CONCHv1.5 7 min, RTX 3050 Ti | PathoROB tiles (as level 2); weights | `results/m6_check_<encoder>_n300/check.json`: `passed: true`, min cosine ≥ 0.999 (measured 0.99999988 and 0.99999976) |
 | **3** TITAN | TITAN slide embeddings from the official demo patch features | CPU; TITAN access | "Track T code check" in the M5 section | ~10 min, CPU | TITAN weights, demo features | min cosine ≥ 0.99999 vs `TCGA_TITAN_features.pkl` (measured 0.9999993) |
+| **2** Demographics (M6b) | the demographics table (CLAIM item 36) regenerates from TCGA clinical data | the image, internet | `make download-clinical`<br>`make demographics`<br>then `git diff results/demographics/` | < 1 min, CPU | GDC clinical data, 0.27 MB (open access, no token) | download prints `PASS` against `data/MANIFEST.yaml` (GDC Data Release 46.0); `partitions_long.csv` and `paper_partitions.csv` unchanged. A later GDC release can change the file checksum; the download prints the release |
 | M5 from raw slides (optional) | the whole M5 pipeline including feature extraction | vast.ai account, GDC access (open) | M5 section and `cloud/README.md` | rented GPU (V100 32 GB): 20.1 h, about $6; ~1.3 TB of slides streamed, never stored | slides from the GDC | M5 Phase 3/4 tables in the M5 section |
 
 **Level 2 notes.**
@@ -56,7 +57,12 @@ script → input files → the level 2 step that regenerates its inputs).
 
 **Other M6 targets:** `make release` (builds the archive from local embeddings; `docs/release/`), `make
 figures-journal` (EPS + 600-dpi TIFF in `figures/out/journal/`), `make anonymous-copy` (double-blind copy in
-`release/anonymous/`; never pushed).
+`release/anonymous/`; never pushed; names, institution, repository URL and git commit hashes removed, ends with two
+PASS lines).
+
+**Release and review.** The author uploads the release archive to Zenodo; the DOI is added after acceptance. During
+double-blind review, reviewers receive only the anonymised copy (`make anonymous-copy`), not the repository or the
+Zenodo record. Licences: code MIT (`LICENSE`); TCGA-derived data files CC-BY-NC-SA-4.0.
 
 ## Prerequisites
 

@@ -33,7 +33,8 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
         m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures \
-        reproduce-figures verify-figures reproduce-experiments reproduce-statistics release release-unpack figures-journal anonymous-copy check-sample
+        reproduce-figures verify-figures reproduce-experiments reproduce-statistics release release-unpack figures-journal anonymous-copy check-sample \
+        download-clinical verify-clinical demographics
 
 dirs:
 	@mkdir -p data weights features results
@@ -356,3 +357,13 @@ CHECK_N ?= 300
 check-sample: dirs
 	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
 	    --dataset tcga --n $(CHECK_N) --seed 0 --run-id m6_check_$(ENCODER)_n$(CHECK_N)
+
+# M6b: TCGA clinical data (GDC open access, ~0.3 MB) for the descriptive demographics table (CLAIM item 36)
+download-clinical: dirs
+	$(RUN) $(IMAGE) python scripts/download_clinical.py
+
+verify-clinical: dirs
+	$(RUN) $(IMAGE) python scripts/download_clinical.py --verify-only
+
+demographics: dirs
+	$(RUN) $(IMAGE) sh -c "python scripts/download_clinical.py --verify-only && python scripts/demographics.py --config configs/demographics.yaml"

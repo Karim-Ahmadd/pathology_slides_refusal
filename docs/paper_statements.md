@@ -28,19 +28,28 @@ commands; `REPRODUCE.md` gives the time, hardware and cost of each step.
 ## Code availability
 
 The code is available at `[repository URL]` (release `[tag]`, archived at `[software DOI]`) under the **MIT licence**
-(proposed: permissive and widely used for research code; it does not change the licences of the data, the
-third-party model code or the weights, which keep their own terms — TRIDENT and the gated weights are
-CC-BY-NC-ND-4.0, PathoROB/TCGA-derived files CC-BY-NC-SA-4.0). Everything runs in a Docker image with pinned
+(`LICENSE`). The MIT licence covers the code only; the data, the third-party model code and the weights keep their
+own terms — TCGA-derived data files (split files, per-query results, embeddings) CC-BY-NC-SA-4.0; TRIDENT and the
+gated weights CC-BY-NC-ND-4.0.
+
+**Review and release:** during double-blind review, reviewers receive only an anonymised copy of the code
+(`make anonymous-copy`: names, institution, repository URL and git commit hashes removed). The author uploads the
+data archive to Zenodo; the repository URL and the DOI are added after acceptance. Everything runs in a Docker image with pinned
 versions (base image by digest, every Python package pinned). `REPRODUCE.md` describes three replication levels:
 (1) regenerating every figure and table from the released result files, (2) rerunning the experiments from
 embeddings, and (3) re-extracting a feature sample to check the embeddings.
 
 ## Use of AI tools (for the Methods section)
 
+Place: Materials and Methods, subsection 'Use of AI tools' (JIIM requires LLM use to be described in Methods;
+copy-editing is exempt).
+
 The analysis code of this study was written and run by an AI coding agent, Claude Code (Anthropic; model Claude Opus
 5.5), working under the author's written instructions and review. The study was organised in milestones. For each
-milestone the author wrote the instructions; the agent implemented them, ran the unit tests and acceptance checks,
-wrote a milestone report and stopped; the author (with the supervisor) reviewed the report before the next milestone.
+milestone the author gave written instructions; the agent implemented them, ran the unit tests and acceptance checks,
+wrote a milestone report and stopped; the author reviewed each report, assisted by Claude (Anthropic) in a separate
+chat session, before the next milestone. The supervisor was consulted on key decisions **[to confirm: the
+supervisor's actual role]**.
 The following safeguards applied to all AI-generated code and results:
 - **Pre-registered methodology:** a written methodology (`docs/methodology.md`) fixed the data splits, scores,
   threshold rules, metrics, statistical tests and decision rules before the corresponding results existed; every
@@ -57,11 +66,33 @@ The following safeguards applied to all AI-generated code and results:
   result files; a fresh clone of the repository regenerates them byte-identically; the experiments rerun from
   embeddings reproduce the committed per-query results, and the Stage 1, M7 and vault statistics rerun from those
   files reproduce the committed ones (`REPRODUCE.md`; the remaining statistics scripts are rerun in place).
-- **Provenance:** every run records its configuration and git commit; every commit made by the agent is marked as
-  co-authored by it.
+- **Provenance:** every run records its configuration and git commit; every commit after the three initial
+  project-setup commits by the author is marked as co-authored by the agent.
 
 Claude also assisted with planning and with drafting text (reports, documentation and parts of this manuscript). The
 author checked all content and takes responsibility for it. No AI tool was used to generate or edit images of results.
+
+### Checked against the repository (M6b)
+| Sentence | Evidence in the repository |
+|---|---|
+| Code written and run by Claude Code, model Claude Opus 5.5 | every agent commit ends with `Co-Authored-By: Claude Opus 5.5` (161 of 164 commits at M6; `git log`) |
+| Organised in milestones; instructions; implement, test, report, stop | `docs/milestones.md`; `prompts/next.md` and its git history; `reports/M0`–`M7`, `V1` |
+| Pre-registered methodology with dated, versioned amendments; post hoc labelled | `docs/methodology.md` change log (v2.1 … v2.20) and its "Amendment" blocks |
+| Reviewer agent after every milestone (tools: reading, search, shell) | `.claude/agents/methodology-reviewer.md`; a reviewer section in every milestone report |
+| Unit tests on hand-computed examples; split assertions | `tests/` (`make test`); `src/refusal/splits.py` |
+| Replication checks | `REPRODUCE.md`; `reports/M6_replication.md`; `results/m6_level2/` |
+| Every run records config and commit | `results/<run_id>/run.json` and `config_*.yaml` |
+| Agent commits marked as co-authored | `git log`: only the first three commits (author's project kit) lack the line |
+| No AI-generated or edited images of results | every figure has a sidecar (`figures/out/*.json`) naming the generating script and input checksums |
+
+### Items to confirm (cannot be verified from the repository)
+- that the author reviewed **each** report before the next milestone, assisted by Claude in a separate chat (the
+  chat sessions are not in the repository);
+- the supervisor's actual role (wording above is a placeholder);
+- whether the milestone instructions in `prompts/next.md` were drafted with AI assistance (the repository shows only
+  that they were committed);
+- that Claude drafted **parts of this manuscript** (the manuscript is not in the repository yet);
+- "The author checked all content and takes responsibility for it" (an author declaration).
 
 ## Ethics
 

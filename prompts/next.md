@@ -1,45 +1,55 @@
-# Next instructions: M6 — replication package and journal readiness
+# Next instructions: M6b — review fixes before writing the paper
 
-All experiments are finished (M5 closed, `94762a6`). M6 changes **no result**: every number in `figures/out/paper_numbers.json` and every per-query file must stay byte-identical (assert it). Target journal: *Journal of Imaging Informatics in Medicine* (Springer; collection "Recent Advances in Digital and Computational Pathology"; double-blind review; Word manuscript; EPS/TIFF figures, Arial/Helvetica lettering, widths 84 or 174 mm; references numbered in citation order; LLM use must be described in Methods). Guidelines: https://rd.springer.com/journal/10278/submission-guidelines
+M6 is accepted (`dba7ed1`). The PI's answers to the M6 open questions are below. M6b again changes **no result**: assert that `figures/out/paper_numbers.json`, every table, figure and per-query file stays byte-identical, except the new demographics outputs in Fix 4.
 
-## Step 0: pending small tasks (from the previous prompt)
-1. `figures/fig_method.py` (five schematics, no data) and `figures/fig_presentation.py` (six simplified result figures for the recorded talk; previewed outside Docker) are uncommitted. Check every quantity in `fig_presentation.py` against the paper figure/table it simplifies and every statement in `fig_method.py` against the methodology; add both to `figures/make_all.py` (before `paper_numbers.py`); run `make figures` in Docker; check identical regeneration and the hard-coded-number guard; commit: "Figures: method schematics and presentation figures".
-2. Delete the stray git-ignored files `data/tmp_pres_bundle.tar.gz` and `data/tmp_next_md_before_M6.md` (ask me if deletion is blocked).
+## PI decisions on the M6 open questions (record them in `reports/M6_replication.md`, under a new heading "PI decisions")
+1. Code licence: **MIT**. Do Fix 1.
+2. Journal figures: keep the 8 for now. The final list will be decided when the paper is written. Fig. 3 may later get a dedicated paper figure. Fig. 5 is a candidate for the supplement or a compact version. Change nothing now.
+3. Vault guard: **accept** the replication rerun at HEAD with the recorded frozen-code diff. Do **not** change the guard.
+4. Commit hashes in the anonymised copy: **strip them**. Do Fix 2.
+5. CLAIM item 36: **add demographics**. Do Fix 4.
+6. Statements: see Fix 3. Ethics, competing interests and funding stay **[to confirm]**; the author fills them in.
+7. `pres_rq2`: keep as is (talk figure; the video is already recorded).
+8. Remaining statistics: the documented in-place rerun is enough. No `repro/` option is needed.
+9. M5 archive licence: CC-BY-NC-SA-4.0 for consistency, **[to confirm with the supervisor]**. Write it that way in `docs/release/`.
+10. Release upload: the author uploads to Zenodo; the DOI is added after acceptance. During double-blind review, reviewers get the anonymised copy only. State this in `docs/paper_statements.md` (data/code availability) and in the quick start.
 
-## Step 1: what a replicator gets (release package; prepare, do NOT upload)
-Follow the licence rules already in `README.md` (gated-model embeddings are NOT redistributed; TCGA-derived files are CC-BY-NC-SA-4.0).
-- **In the repository (already, check completeness):** split files, per-query results, summary tables, thresholds, selection lists, configs, every figure script and its outputs with sidecars.
-- **Archive for Zenodo (prepare locally under `release/`, git-ignored):** ResNet-50 embeddings (PathoROB patient track and M5 mosaics), anything else whose licence allows redistribution; a `MANIFEST.sha256` and a `release/README.md` (contents, licences, how each file is used, which replication level needs it). Report sizes. For CONCHv1.5 / UNI2-h / Virchow2 / TITAN state clearly that a replicator requests access on Hugging Face and re-extracts (commands, time, hardware, cost).
-- Draft Zenodo metadata (title, description, licence, keywords) in `release/zenodo_metadata.md`. **Stop before any upload; I upload it myself.**
+## Fix 1: LICENSE
+- Add `LICENSE` (MIT; copyright holder: the repository author's name as it appears in `README.md`; year 2026).
+- Make sure README.md / `docs/paper_statements.md` / `docs/release/` say: **code** under MIT; **TCGA-derived data files** under CC-BY-NC-SA-4.0 (as before).
+- The anonymiser must replace the name in `LICENSE` as well. Its leftover search must still PASS.
 
-## Step 2: one-page "Quick start" at the top of REPRODUCE.md
-Keep the per-milestone sections below as reference. The quick start gives, for each level: prerequisites, exact copy-paste commands (`make` targets that exist), runtime and hardware, what is downloaded, expected outputs, and the numbers to compare with a tolerance:
-- **Level 1 — figures and tables (CPU, minutes):** clone → build image → `make reproduce-figures` → byte-identical `figures/out/` and `paper_numbers.json` (or a script that diffs them and prints PASS/FAIL).
-- **Level 2 — all experiments from embeddings (CPU, hours):** ResNet-50 from the release archive; gated encoders after access + `make extract-full` (GPU); `make reproduce-experiments` reruns Stages 1–3, M7, vault and M5 Phase 4 from embeddings and compares key numbers (tolerance stated; note any nondeterminism).
-- **Level 3 — feature check (GPU):** re-extract a 10–20-slide / few-hundred-tile sample per encoder (and TITAN on a few slides) and compare with the released / original embeddings (cosine ≥ 0.999 or the documented tolerance).
-- **M5 from raw slides (optional, ~1.3 TB, rented GPU ~$6, ~20 h):** point to the M5 section and `cloud/README.md`.
-- A table **"every paper figure and table → script → input files → replication level"**.
-Implement any missing `make` target (`reproduce-figures`, `reproduce-experiments`, `verify-figures`) as thin wrappers over existing scripts.
+## Fix 2: no commit hashes in the anonymised copy
+- In `scripts/make_anonymous_copy.py`, replace every git commit hash in the copy with the placeholder `anonymised-commit`. Use the full and short forms of every hash in `git rev-list --all`, matched as whole tokens, in text files and in decompressed gzip. Also remove `.git`-derived run records that only carry provenance, if a hash cannot be replaced cleanly. Report each kind of file touched.
+- Extend the leftover search: 0 commit hashes (any length ≥ 7 from `git rev-list --all`) may remain. Print PASS/FAIL. Add a test in `tests/test_m6.py`.
+- The real repository keeps its hashes; only the copy under `release/anonymous/` changes. Do **not** push or upload the copy.
+- Also check that no GitHub URL, username or email remains in the copy (it already passes; keep the check).
 
-## Step 3: fresh-clone test (the real check)
-In a temporary folder: fresh clone of the pushed repo, build the image, run Level 1 completely and Level 2 for at least ResNet-50 (all stages) and one gated encoder on one level if its embeddings are available locally (pointing the features dir at the existing local copy, documented as such). Run a Level 3 sample on the laptop GPU (ResNet-50 and CONCHv1.5, a few hundred tiles). Record runtimes and every step that only worked because of local state; fix it.
+## Fix 3: AI-use statement in `docs/paper_statements.md`
+- Replace "the author (with the supervisor) reviewed the report before the next milestone" with:
+  "the author reviewed each report, assisted by Claude (Anthropic) in a separate chat session, before the next milestone. The supervisor was consulted on key decisions **[to confirm: the supervisor's actual role]**."
+- Every sentence in that statement must be literally true and checkable from the repository (reports, commit co-author lines, methodology amendments). List any sentence you cannot verify under "items to confirm".
+- Add one line at the top of the section: "Place: Materials and Methods, subsection 'Use of AI tools' (JIIM requires LLM use to be described in Methods; copy-editing is exempt)."
 
-## Step 4: journal figures (no number changes)
-- Add `figures/style_journal.mplstyle`: Arial-compatible sans font available in the Docker image (install a metric-compatible font such as Liberation Sans if Arial is absent; record it), widths 84 mm (single) or 174 mm (double), text ≥ 7 pt, contrast ≥ 4.5:1.
-- `make figures-journal` writes `figures/out/journal/<name>.eps` and `.tif` (600 dpi, RGB) for the figures that go in the paper (I will confirm the final list; start with: study design schematic, risk–coverage (Stage 1), pooled guarantee, RQ2 ΔAUROC, RQ3 decisions, vault certified coverage, M5 cross-track / coverage). Sidecars as usual; captions start "Fig. N".
-- Assert the input hashes in the sidecars equal those of the normal figures.
-
-## Step 5: anonymised copy for double-blind review
-A script `scripts/make_anonymous_copy.py` that builds `release/anonymous/` (git-ignored): the repository without names, usernames, emails, institution, supervisor, GitHub URL, commit author lines, and the `.claude/` folder; it prints every replaced string and checks none remains (grep). Do not push or upload it.
-
-## Step 6: statements for the paper (drafts for me to edit)
-Write `docs/paper_statements.md`:
-- **Data availability** (TCGA via GDC, PathoROB via Hugging Face, what is released where, what needs access requests).
-- **Code availability** (repository, licence to be chosen — propose one, e.g. MIT for code; release archive DOI placeholder).
-- **Use of AI tools (for Methods, as the journal requires):** the analysis code was written and run by Claude Code (Anthropic) under the author's instructions and review, with every milestone reviewed against a pre-registered methodology, an automated reviewer agent, unit tests and the replication checks; Claude also assisted with planning and drafting text; the author checked all content. Keep it factual; list model/tool names and how outputs were verified.
-- **Ethics:** public, de-identified data; no patient contact; (I will check whether the university requires an exemption statement).
-- **Competing interests / funding:** none (I will confirm).
-- **CLAIM 2024 checklist** draft (`docs/claim_checklist.md`): each item → manuscript section or "not applicable" with a reason, filled from the methodology and reports.
+## Fix 4: demographics table (CLAIM item 36)
+- Data source: TCGA clinical data from the GDC (public, open access, small; a few MB). Write `scripts/download_clinical.py`. It fetches `case_id`/`submitter_id`, sex (`gender`), age at diagnosis (`age_at_index`, or `days_to_birth` / −365.25 as fallback) and project for exactly the patients in the committed split files.
+  - Save the result git-ignored under `data/clinical/`.
+  - Record the SHA-256 and the download date in `data/MANIFEST.yaml`.
+  - Add a `--verify-only` option.
+- The aggregated table is a **result**: write it under `results/demographics/`. Make a table script in `figures/` that reads only that committed result, following the figures rule and sidecars. Output a paper table: one row per partition used in the paper (PathoROB patient track archive / calibration / test per level as defined in the split files; vault; M5 analysis set 1,243). Columns:
+  - n patients;
+  - age median [IQR];
+  - % female;
+  - n missing age / sex;
+  - number of hospitals;
+  - number of diagnoses.
+- No significance tests. This is descriptive only.
+- Update `docs/claim_checklist.md` item 36 to "yes", pointing to the table.
+- Update the replication index and quick start (the new download is ~MB and part of level 2; level 1 reads the committed result).
+- If any patient has no GDC clinical record, report the count. Never drop patients from any analysis.
 
 ## Finish
-Reviewer subagent (replication items 16–20 and 22 in full), `reports/M6_replication.md` (what a replicator does, runtimes, fresh-clone findings, sizes, open questions), commit, push, stop.
+- `make test`, `make figures` (identical regeneration, apart from the new table and sidecars), `make anonymous-copy` (PASS including the hash check). Also run `make figures-journal` and check that the journal figures are unchanged.
+- Reviewer subagent: check Fixes 1–4, check that no result changed, and check the anonymised copy for any identifying string or hash.
+- Append a short "M6b" section to `reports/M6_replication.md` (what changed, PASS lines, the demographics table, items still to confirm).
+- Commit with the message "M6b: licence, anonymised hashes, AI statement, demographics". Push, then stop.
