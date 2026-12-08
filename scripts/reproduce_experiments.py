@@ -22,8 +22,14 @@ derived config with the subset and the repro/ output folder is written to repro/
 The oracle centring check (supplement, scripts/oracle_centring.py) writes only under results/: rerun it with
 `make oracle-centring` in a clean clone and compare with `git diff`.
 
-The statistics downstream of the per-query files (summaries, bootstraps, decisions) are deterministic functions of
-those files; level 1 (make reproduce-figures) regenerates every table from them.
+Statistics (--stats; no embeddings needed, all encoders): the bootstrap CIs, Wilcoxon / Holm tests and decision rules
+are rerun from the committed per-query files (which the steps above regenerate) for the Stage 1 summary
+(summarise_stage1.py), the M7 evaluation decision (m7_decide.py) and the vault decision (vault_decide.py): the
+committed run folder is copied to repro/stats/<name>/, the script writes its statistics there, and they are compared
+with the committed ones. The other statistics scripts (rq2_stage2.py, rq2_posthoc.py, rq3_stage3.py, h6_pairs.py,
+cluster_pooled.py, m5_stats.py) write only into results/: rerun their make targets (stage2-patient's last line,
+stage2-posthoc, m3-stage23's rq3 line, h6-pairs, cluster-pooled, m5-stats) in a clean clone and compare with `git diff`.
+Level 1 (make reproduce-figures) regenerates the tables from the committed statistics; it does not rerun them.
 
     python scripts/reproduce_experiments.py --encoders resnet50                    # every step, every split
     python scripts/reproduce_experiments.py --encoders conch_v15 --levels far --steps stage1 stage2 stage3
@@ -59,6 +65,15 @@ STEPS = {   # name -> (script, config, committed results root, out-dir flag or d
     "m7_eval": ("run_m7.py", "configs/m7_scores.yaml", "results/m7/eval", "--out-dir", True),
     "vault": ("run_vault.py", "configs/vault_scores.yaml", "results/vault/eval", "out_dir", False),
     "m5": ("run_m5.py", "configs/m5_run.yaml", "results/m5/eval/main/track_m", "eval_dir", False),
+}
+# --stats: name -> (script, config, committed run folder, folders the script reads, statistics outputs to compare)
+STATS = {
+    "stage1_summary": ("summarise_stage1.py", "configs/m2b_stage1.yaml", "results/m2b_stage1", ALL_ENCODERS,
+                       ["summary.csv", "differences.csv", "wilcoxon.csv", "summary.md", "plausibility.json"]),
+    "m7_decision": ("m7_decide.py", "configs/m7_scores.yaml", "results/m7/eval", ["seen", "unseen"],
+                    ["decision/scores.csv", "decision/comparisons.csv", "decision/decisions.csv"]),
+    "vault_decision": ("vault_decide.py", "configs/vault_scores.yaml", "results/vault/eval", ["seen", "unseen"],
+                       ["decision/scores.csv", "decision/comparisons.csv", "decision/decisions.csv"]),
 }
 SKIP_FILES = {"run.json", "inputs.json", "similarity.json"}       # run metadata: times, commit, host
 MULTI_MODEL = ("cmc",)                                            # needs all four encoders
@@ -169,30 +184,70 @@ def compare_frames(new: pd.DataFrame, old: pd.DataFrame, rtol: float, atol: floa
     return True, f"max |diff| {worst:.2e}"
 
 
-def compare_tree(new_root: Path, old_root: Path, rtol: float, atol: float, multi_model: bool) -> list[dict]:
+def compare_file(f: Path, old: Path, rtol: float, atol: float, multi_model: bool) -> tuple[bool, str]:
+    """One regenerated file vs its committed counterpart (CSV / CSV.GZ with tolerance, JSON with tolerance, text)."""
+    if not old.is_file():
+        return False, "no committed counterpart"
+    if f.suffix == ".json":
+        a, b = json.loads(f.read_text(encoding="utf-8")), json.loads(old.read_text(encoding="utf-8"))
+        return _compare_json(a, b, rtol, atol)
+    if f.suffix in {".md", ".txt"}:
+        same = f.read_text(encoding="utf-8") == old.read_text(encoding="utf-8")
+        return same, "text equal" if same else "text differs"
+    new, com = pd.read_csv(f, low_memory=False), pd.read_csv(old, low_memory=False)
+    if "split" in new.columns and "split" in com.columns:       # a level subset: the committed rows of those splits
+        com = com[com["split"].isin(set(new["split"]))].reset_index(drop=True)
+    if not multi_model:
+        new, com = _drop_multi_model(new), _drop_multi_model(com)
+    return compare_frames(new, com, rtol, atol)
+
+
+def _compared(f: Path) -> bool:
+    return f.is_file() and f.name not in SKIP_FILES and f.suffix not in {".yaml", ".log"} \
+        and not f.name.startswith("config_") and f.parent.name != "runtime"
+
+
+def compare_tree(new_root: Path, old_root: Path, rtol: float, atol: float, multi_model: bool,
+                 full: bool = True) -> list[dict]:
+    """Every regenerated file vs the committed one; with full (no --levels), also every committed per-query,
+    threshold and split-metric file that the rerun did not produce (a partial rerun must not PASS)."""
     rows = []
-    for f in sorted((ROOT / new_root).rglob("*")):
-        if not f.is_file() or f.name in SKIP_FILES or f.suffix in {".yaml", ".log"} or f.name.startswith("config_"):
-            continue
+    for f in sorted(p for p in (ROOT / new_root).rglob("*") if _compared(p)):
         rel = f.relative_to(ROOT / new_root)
-        old = ROOT / old_root / rel
-        row = {"file": (new_root / rel).as_posix(), "committed": (old_root / rel).as_posix()}
-        if not old.is_file():
-            rows.append(row | {"ok": False, "detail": "no committed counterpart"})
-            continue
-        if f.suffix == ".json":
-            a, b = json.loads(f.read_text(encoding="utf-8")), json.loads(old.read_text(encoding="utf-8"))
-            ok, detail = _compare_json(a, b, rtol, atol)
-            rows.append(row | {"ok": ok, "detail": detail})
-            continue
-        new, com = pd.read_csv(f, low_memory=False), pd.read_csv(old, low_memory=False)
-        if "split" in new.columns and "split" in com.columns:       # a level subset: the committed rows of those splits
-            com = com[com["split"].isin(set(new["split"]))].reset_index(drop=True)
-        if not multi_model:
-            new, com = _drop_multi_model(new), _drop_multi_model(com)
-        ok, detail = compare_frames(new, com, rtol, atol)
-        rows.append(row | {"ok": ok, "detail": detail})
+        ok, detail = compare_file(f, ROOT / old_root / rel, rtol, atol, multi_model)
+        rows.append({"file": (new_root / rel).as_posix(), "committed": (old_root / rel).as_posix(), "ok": ok,
+                     "detail": detail})
+    if full:
+        for o in sorted((ROOT / old_root).rglob("*")):
+            rel = o.relative_to(ROOT / old_root)
+            wanted = o.is_file() and ("per_query" in rel.parts or o.name in {"thresholds.csv", "split_metrics.csv"})
+            if wanted and not (ROOT / new_root / rel).is_file():
+                rows.append({"file": (new_root / rel).as_posix(), "committed": (old_root / rel).as_posix(),
+                             "ok": False, "detail": "committed file not regenerated"})
     return rows
+
+
+def run_stats(rtol: float, atol: float) -> tuple[list[dict], list[dict]]:
+    """--stats: rerun the statistics scripts on copies of the committed run folders and compare their outputs."""
+    import shutil
+    rows, log = [], []
+    for name, (script, config, root, reads, outputs) in STATS.items():
+        dst = REPRO / "stats" / name
+        shutil.rmtree(ROOT / dst, ignore_errors=True)
+        for d in reads:
+            if (ROOT / root / d).is_dir():
+                shutil.copytree(ROOT / root / d, ROOT / dst / d)
+        c = [sys.executable, f"scripts/{script}", "--config", config, "--out-dir", dst.as_posix()]
+        t0 = time.time()
+        print(f"[stats] {' '.join(c[1:])}", flush=True)
+        subprocess.run(c, cwd=ROOT, check=True)
+        log.append({"step": f"stats:{name}", "command": " ".join(c[1:]), "seconds": round(time.time() - t0, 1)})
+        for o in outputs:
+            ok, detail = compare_file(ROOT / dst / o, ROOT / root / o, rtol, atol, True) \
+                if (ROOT / dst / o).is_file() else (False, "not written by the rerun")
+            rows.append({"step": f"stats:{name}", "file": (dst / o).as_posix(), "committed": f"{root}/{o}",
+                         "ok": ok, "detail": detail})
+    return rows, log
 
 
 def _compare_json(a, b, rtol, atol, path="") -> tuple[bool, str]:
@@ -244,17 +299,30 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rtol", type=float, default=1e-6)
     ap.add_argument("--atol", type=float, default=1e-9)
     ap.add_argument("--compare-only", action="store_true")
+    ap.add_argument("--stats", action="store_true", help="also rerun and compare the statistics (see above)")
+    ap.add_argument("--stats-only", action="store_true", help="only the statistics (no embeddings needed)")
     args = ap.parse_args(argv)
     t0 = time.time()
     log: list[dict] = []
+    steps = [] if args.stats_only else args.steps
     if not args.compare_only:
-        for step in args.steps:
+        for step in steps:
             log += run_step(step, args.encoders, args.levels)
     multi_model = set(args.encoders) == set(ALL_ENCODERS)
     rows = []
-    for step in args.steps:
-        for new, old in committed_roots(step, args.encoders):
-            rows += [r | {"step": step} for r in compare_tree(new, old, args.rtol, args.atol, multi_model)]
+    for step in steps:
+        pairs = committed_roots(step, args.encoders)
+        n_before = len(rows)
+        for new, old in pairs:
+            rows += [r | {"step": step} for r in compare_tree(new, old, args.rtol, args.atol, multi_model,
+                                                              full=not args.levels)]
+        if len(rows) == n_before and not (args.levels and not STEPS[step][4]):
+            rows.append({"step": step, "file": repro_root(step).as_posix(), "committed": STEPS[step][2],
+                         "ok": False, "detail": "nothing was compared for this step (not run?)"})
+    if args.stats or args.stats_only:
+        srows, slog = run_stats(args.rtol, args.atol)
+        rows += srows
+        log += slog
     rep = pd.DataFrame(rows, columns=["step", "file", "committed", "ok", "detail"])
     out = ROOT / REPRO / "comparison.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -262,6 +330,9 @@ def main(argv: list[str] | None = None) -> int:
     summary = {"encoders": args.encoders, "steps": args.steps, "levels": args.levels, "rtol": args.rtol,
                "atol": args.atol, "cmc_compared": multi_model, "files": len(rep), "failed": int((~rep.ok).sum()),
                "minutes": round((time.time() - t0) / 60, 1), "runs": log}
+    vcfg = ROOT / REPRO / "configs" / "vault_scores.yaml"
+    if "vault" in steps and vcfg.is_file():       # the vault rerun's record of frozen-code changes (derived_config)
+        summary["vault_replication"] = yaml.safe_load(vcfg.read_text(encoding="utf-8")).get("replication")
     (ROOT / REPRO / "comparison.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     for step, g in rep.groupby("step", sort=False):
         print(f"{step:12s} {int(g.ok.sum())}/{len(g)} files equal within tolerance")

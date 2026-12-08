@@ -69,10 +69,17 @@ def members(paths: list[str]) -> list[Path]:
         q = ROOT / p
         assert q.exists(), f"{p} missing: extract or unpack it first"
         files += [q] if q.is_file() else sorted(f for f in q.rglob("*") if f.is_file())
-    for f in files:   # never pack a gated model's embeddings
+    for f in files:   # allow-list: ResNet-50 stores and the M5 tile table only; never a gated model's embeddings
         rel = f.relative_to(ROOT).as_posix()
-        assert not any(f"/{e}" in rel for e in NOT_RELEASED), f"gated-model embedding in the release: {rel}"
+        assert allowed(rel), f"not releasable: {rel}"
     return sorted(files, key=lambda f: f.relative_to(ROOT).as_posix())
+
+
+def allowed(rel: str) -> bool:
+    parts = rel.split("/")
+    resnet = any(p in ("resnet50", "resnet50_reinhard") for p in parts)
+    gated = any(e in p for p in parts for e in NOT_RELEASED)
+    return rel.startswith("features/") and not gated and (resnet or rel == "features/m5/track_m/tiles.csv")
 
 
 def write_tar(out: Path, files: list[Path]) -> None:
@@ -98,7 +105,6 @@ def build(out: Path) -> int:
         print(f"{tar.name}: {len(files)} files, {tar.stat().st_size / 1e6:.1f} MB", flush=True)
     for dst, src in DOC_SOURCES.items():
         shutil.copyfile(src, out / dst)
-    (out / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     (out / "CONTENTS.sha256").write_text("\n".join(inner) + "\n", encoding="utf-8", newline="\n")
     total = sum(s for s, _ in sizes.values())
     rows = ["| Archive | Files | Size (MB) | What | Used by |", "|---|---|---|---|---|"]
@@ -106,6 +112,9 @@ def build(out: Path) -> int:
              for n, a in ARCHIVES.items()]
     rows.append(f"| **total** | {sum(c for _, c in sizes.values())} | {total / 1e6:.1f} | | |")
     (out / "SIZES.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+    for extra in ["CONTENTS.sha256", "SIZES.md", *DOC_SOURCES]:       # every other file of the record, too
+        lines.append(f"{sha256(out / extra)}  {extra}")
+    (out / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"total {total / 1e9:.2f} GB in {out}")
     return 0
 
@@ -132,7 +141,7 @@ def unpack(src: Path) -> int:
                 h, p = line.split("  ", 1)
                 expected[p] = h
     for line in (src / "MANIFEST.sha256").read_text(encoding="utf-8").split("\n"):
-        if not line.strip():
+        if not line.strip() or not line.endswith(".tar"):
             continue
         with tarfile.open(src / line.split("  ", 1)[1]) as tar:
             for m in tar.getmembers():

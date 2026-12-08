@@ -33,7 +33,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
         m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures \
-        reproduce-figures verify-figures reproduce-experiments release release-unpack figures-journal anonymous-copy check-sample
+        reproduce-figures verify-figures reproduce-experiments reproduce-statistics release release-unpack figures-journal anonymous-copy check-sample
 
 dirs:
 	@mkdir -p data weights features results
@@ -329,6 +329,11 @@ STEPS    ?=
 reproduce-experiments: dirs
 	$(RUN) $(IMAGE) python scripts/reproduce_experiments.py --encoders $(ENCODERS) \
 	    $(if $(LEVELS),--levels $(LEVELS),) $(if $(STEPS),--steps $(STEPS),)
+
+# Level 2, statistics: rerun the Stage 1 summary, the M7 and the vault decisions (bootstrap CIs, Wilcoxon / Holm,
+# decision rules) from the committed per-query files into repro/stats/ and compare (no embeddings needed; clean tree)
+reproduce-statistics: dirs
+	$(RUN) $(IMAGE) python scripts/reproduce_experiments.py --stats-only
 
 # Release archive (ResNet-50 embeddings) -> release/ (git-ignored; uploaded by hand, never by a script), and its unpacking
 RELEASE_DIR ?= release

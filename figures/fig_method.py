@@ -174,10 +174,10 @@ def fig_combined() -> None:
     # right: layer consensus
     ax.add_patch(Rectangle((5.8, 0.55), 9.9, 5.85, fc="#FBFAF7", ec="#D9D6CC", lw=1.0))
     ax.text(6.05, 6.05, "Layer consensus", ha="left", va="center", fontsize=11, weight="bold", color=INK)
-    ax.text(6.05, 5.55, "Does the model agree with itself at earlier layers?", ha="left", va="center", fontsize=9,
+    ax.text(6.05, 5.55, "Does the model agree with itself at other layers?", ha="left", va="center", fontsize=9,
             color=VERM, weight="bold")
-    rows = [("layer at 1/3 depth", "AABCC"), ("layer at 1/2 depth", "AAABC"), ("layer at 3/4 depth", "AAAAB"),
-            ("final layer (the search)", "AAABC")]
+    rows = [("other layer 1", "AABCC"), ("other layer 2", "AAABC"), ("other layer 3", "AAAAB"),
+            ("search layer (as before)", "AAABC")]
     for i, (lab, seq) in enumerate(rows):
         y = 4.85 - i * 0.78
         ax.add_patch(Rectangle((6.1, y - 0.28), 2.6, 0.56, fc=LIGHT_B if i < 3 else "#C9D9EC", ec=BLUE, lw=1.0))
@@ -189,8 +189,9 @@ def fig_combined() -> None:
             ax.text(9.51 + j * 0.5, y + 0.01, d, ha="center", va="center", fontsize=7.5, color="white", weight="bold")
         n = seq.count("A")
         ax.text(12.0, y, f"{n} of 5 say A", ha="left", va="center", fontsize=8.5, color=INK)
-    ax.text(6.05, 1.55, "The vote (A) comes from the final layer, as before. Each earlier layer repeats the\n"
-            "search; the more of them that also point to A, the more the answer is trusted.", ha="left", va="center",
+    ax.text(6.05, 1.55, "The vote (A) comes from the search layer, as before. Each other layer repeats the\n"
+            "search; the more of them that also point to A, the more the answer is trusted.\n"
+            "(ViTs: layers at 1/3, 1/2 and 3/4 depth; ResNet-50: layers 1, 2 and 4.)", ha="left", va="center",
             fontsize=8.3, color=INK)
     ax.text(6.05, 0.85, "Combined with r\u2081 and r\u2083 into one score (the \u201cr\u2081 + r\u2083 + layers\u201d score).",
             ha="left", va="center", fontsize=8.3, color=SOFT)

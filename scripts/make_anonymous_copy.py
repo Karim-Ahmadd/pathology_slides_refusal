@@ -7,7 +7,8 @@ folder (agent configuration). Replaced in every text file:
   repository's CLAUDE.md, so listing them here reveals nothing new);
 - every author / committer name and email of the git history, and the git user (read at run time from git, never
   written into the repository);
-- the GitHub owner, repository URL and Windows user name;
+- the GitHub owner and repository URL, and the user name of the home folder when run on the host (inside Docker the
+  home folder is /tmp, so it is not added; the leftover search below still covers the other strings);
 Commit author lines (Co-Authored-By, Signed-off-by) are removed. Every replaced string is printed (emails masked),
 then every file of the copy - text, binary and gzip-decompressed content - is searched for every string, case-
 insensitive; any hit fails the build.
@@ -65,7 +66,8 @@ def identities() -> dict[str, str]:
     for m in mails:
         if m and "noreply@anthropic.com" not in m and "noreply@github.com" not in m:
             rep.setdefault(m, "[email]")
-            rep.setdefault(m.split("@")[0], "[author]")
+            if len(m.split("@")[0]) >= 4:                     # short local parts would damage ordinary text
+                rep.setdefault(m.split("@")[0], "[author]")
     try:
         url = git("remote", "get-url", "origin").strip()
     except subprocess.CalledProcessError:

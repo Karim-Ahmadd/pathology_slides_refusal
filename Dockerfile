@@ -35,7 +35,7 @@ RUN pip install einops==0.8.0 \
 # A separate late layer so the analysis layers above stay unchanged; the installed version is recorded in each
 # journal figure's sidecar (font file SHA-256).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends fonts-liberation \
+ && apt-get install -y --no-install-recommends fonts-liberation=1:1.07.4-11 \
  && rm -rf /var/lib/apt/lists/* \
  && dpkg-query -W fonts-liberation > /opt/fonts-liberation.version
 

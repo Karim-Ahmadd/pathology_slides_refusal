@@ -54,7 +54,8 @@ def level2(paths: list[str]) -> str:
     return "statistics only (from committed files)"
 
 
-def main() -> int:
+def render() -> tuple[str, int]:
+    """The index text and the number of outputs (tests/test_figures.py checks the committed file is current)."""
     rows = []
     for side in sorted((ROOT / "figures" / "out").rglob("*.json")):
         try:
@@ -77,8 +78,13 @@ def main() -> int:
              "|---|---|---|---|---|"]
     for name, kinds, script, ins, l2 in rows:
         lines.append(f"| `{name}` | {kinds} | `{script}` | {'<br>'.join(ins) or '—'} | {l2} |")
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(rows)} outputs -> {OUT.relative_to(ROOT).as_posix()}")
+    return "\n".join(lines) + "\n", len(rows)
+
+
+def main() -> int:
+    text, n = render()
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print(f"{n} outputs -> {OUT.relative_to(ROOT).as_posix()}")
     return 0
 
 

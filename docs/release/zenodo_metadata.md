@@ -7,14 +7,16 @@
   > Embeddings for replicating the experiments of "Knowing When There Is No Match" (archive-aware refusal and
   > cross-site robustness in pathology case retrieval). The archive holds ResNet-50 (ImageNet) embeddings of the
   > 60,690 PathoROB-TCGA tiles, of their Reinhard-normalised versions used by the stain-normalisation repair, of three
-  > intermediate ResNet-50 layers, and of the Yottixel mosaic tiles of 1,245 TCGA diagnostic slides (M5 track), each
+  > further ResNet-50 layers (layer1, layer2, layer4), and of the Yottixel mosaic tiles of 1,245 TCGA diagnostic slides (M5 track), each
   > with SHA-256 checksums. Together with the code repository (split files, per-query results, thresholds and figure
   > scripts) they let a replicator rerun every experiment for ResNet-50 on a CPU. Embeddings of gated foundation
   > models (CONCHv1.5, UNI2-h, Virchow2, TITAN) are not redistributed; the repository documents how to request access
   > and re-extract them. See README.md for contents, usage and replication levels.
 - **Version:** `1.0` (code commit `<commit>`)
-- **Licence:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA-4.0), because
-  the embeddings are derived from TCGA images distributed under that licence by PathoROB
+- **Licence:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA-4.0). The
+  PathoROB-derived archives must use it (PathoROB distributes its TCGA tiles under CC-BY-NC-SA-4.0); the M5 archive
+  comes from GDC open-access slides directly and is released under the same licence for consistency
+  **[PI to confirm]**
 - **Keywords:** computational pathology; content-based image retrieval; selective prediction; risk control;
   conformal risk control; domain shift; foundation models; TCGA; PathoROB; reproducibility
 - **Related identifiers:**
