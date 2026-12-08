@@ -155,6 +155,13 @@ def test_demographics_describe_hand_computed(tmp_path):
     assert all(pd.isna(small[k]) for k in dem.SUPPRESSED)
 
 
+def test_manifest_parses_and_lists_the_clinical_download():
+    import yaml
+    m = yaml.safe_load((ROOT / "data" / "MANIFEST.yaml").read_text(encoding="utf-8"))
+    e = [s for s in m["sources"] if s.get("name") == "gdc-clinical-split-patients"]
+    assert len(e) == 1 and len(e[0]["sha256"]) == 64 and e[0]["size_bytes"] > 0
+
+
 def test_replication_index_is_current():
     text, n = idx.render()
     assert n > 0
