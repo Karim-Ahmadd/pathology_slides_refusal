@@ -23,7 +23,7 @@ OUT = ROOT / "docs" / "replication_index.md"
 STEPS = [("results/m2b_stage1_v22splits", "stage1_v22"),
          ("results/m2b_stage1", "stage1"), ("results/m2_stage1", "stage1_tile"),
          ("results/m4a_tcga4x4", "stage2_4x4"), ("results/m4a_stage2", "stage2"),
-         ("results/m4b_stage3_oracle", "oracle"),
+         ("results/m4b_stage3_oracle", "oracle check: make oracle-centring (writes under results/ only), then git diff"),
          ("results/m4b_stage3", "stage3"), ("results/m7/dev", "m7_dev"), ("results/m7/eval", "m7_eval"),
          ("results/vault/eval", "vault"), ("results/m5/eval", "m5 (Track M; Track T needs TITAN features)")]
 NO_EMBEDDINGS = ("results/splits", "results/m5/splits", "results/m5/selection", "results/m5/analysis", "configs/",

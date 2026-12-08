@@ -33,7 +33,7 @@ RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
         m7-dev m7-eval vault-layers vault-layers-adopt vault-layers-check vault-check vault-eval \
         m5-collect m5-compute m5-feasibility m5-splits m5-eval m5-stats m5-figures \
-        reproduce-figures verify-figures reproduce-experiments release release-unpack figures-journal anonymous-copy
+        reproduce-figures verify-figures reproduce-experiments release release-unpack figures-journal anonymous-copy check-sample
 
 dirs:
 	@mkdir -p data weights features results
@@ -344,3 +344,10 @@ figures-journal: dirs
 # Anonymised copy for double-blind review -> release/anonymous/ (git-ignored; never pushed or uploaded)
 anonymous-copy: dirs
 	$(RUN) $(IMAGE) python scripts/make_anonymous_copy.py
+
+# Level 3: re-extract CHECK_N random PathoROB-TCGA tiles (seed 0) with ENCODER on the GPU and compare with the stored
+# (released or re-extracted) embeddings: cosine >= 0.999 -> results/m6_check_<encoder>_n<N>/check.json
+CHECK_N ?= 300
+check-sample: dirs
+	$(RUN_GPU) $(IMAGE) python scripts/check_features.py --encoder configs/encoders/$(ENCODER).yaml \
+	    --dataset tcga --n $(CHECK_N) --seed 0 --run-id m6_check_$(ENCODER)_n$(CHECK_N)

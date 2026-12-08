@@ -251,3 +251,53 @@ sources:
   access: 'gated (as model-titan)'
   notes: the official demo patch features (TCGA_demo_features/*.h5) at the same revision; their SHA-256 in
     results/m5/titan_check/summary.json
+- name: release-pathorob_resnet50_tiles
+  dataset: Release archive (M6) for replication level 2, pathorob_resnet50_tiles (see docs/release/README.md)
+  url: 'pending: Zenodo record to be created by the PI (DOI placeholder in docs/release/zenodo_metadata.md)'
+  version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 257454080
+  sha256: 76a3691dba7bc5d59d1587b365ae5ef6678f49d5179ce2fa4509019183beea4c
+  local_path: release/pathorob_resnet50_tiles.tar (git-ignored); unpacked into features/ by make release-unpack
+  access: 'open after upload (not yet uploaded)'
+  notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
+- name: release-pathorob_resnet50_reinhard
+  dataset: Release archive (M6) for replication level 2, pathorob_resnet50_reinhard (see docs/release/README.md)
+  url: 'pending: Zenodo record to be created by the PI (DOI placeholder in docs/release/zenodo_metadata.md)'
+  version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 429905920
+  sha256: 970506746a8a0da65e8fd62142a8d699150064993d56fb49bab30f9ee6deeeba
+  local_path: release/pathorob_resnet50_reinhard.tar (git-ignored); unpacked into features/ by make release-unpack
+  access: 'open after upload (not yet uploaded)'
+  notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
+- name: release-pathorob_resnet50_layers
+  dataset: Release archive (M6) for replication level 2, pathorob_resnet50_layers (see docs/release/README.md)
+  url: 'pending: Zenodo record to be created by the PI (DOI placeholder in docs/release/zenodo_metadata.md)'
+  version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 341821440
+  sha256: aa6584b8c3e69c6e7c758b1950e115865d848f1da22a81cbde6cf8df52f1b2ee
+  local_path: release/pathorob_resnet50_layers.tar (git-ignored); unpacked into features/ by make release-unpack
+  access: 'open after upload (not yet uploaded)'
+  notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
+- name: release-m5_resnet50_mosaics
+  dataset: Release archive (M6) for replication level 2, m5_resnet50_mosaics (see docs/release/README.md)
+  url: 'pending: Zenodo record to be created by the PI (DOI placeholder in docs/release/zenodo_metadata.md)'
+  version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
+  licence: CC-BY-NC-SA-4.0
+  size_bytes: 475719680
+  sha256: c1afe3f78117f0349677185fc635fe068938d3fcf7e934f1c1d83bffe2396a70
+  local_path: release/m5_resnet50_mosaics.tar (git-ignored); unpacked into features/ by make release-unpack
+  access: 'open after upload (not yet uploaded)'
+  notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
+- name: font-liberation-sans
+  dataset: Liberation Sans (Ubuntu package fonts-liberation), lettering of the journal figures (M6)
+  url: http://archive.ubuntu.com/ubuntu (jammy, installed by the Dockerfile)
+  version_or_revision: 1:1.07.4-11
+  licence: OFL-1.1
+  size_bytes: null
+  sha256: 'per figure: font file SHA-256 in figures/out/journal/<name>.json (lettering.file_sha256)'
+  local_path: /usr/share/fonts/truetype/liberation/ (inside the Docker image only)
+  access: open
+  notes: metric-compatible with Arial; apt packages are not version-pinned by the Ubuntu archive

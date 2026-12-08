@@ -11,7 +11,6 @@ Steps (per encoder; all CPU, from cached embeddings under features/):
   stage2       Stage 2, unseen sites                       run_stage2_patient.py  configs/m4a_stage2.yaml
   stage2_4x4   Stage 2, PathoROB TCGA 4x4 design           run_stage2_patient.py  configs/m4a_tcga4x4.yaml
   stage3       Stage 3, every repair                        run_stage3_patient.py  configs/m4b_stage3.yaml
-  oracle       oracle centring check (supplement, v2.6)     oracle_centring.py     configs/m4b_stage3.yaml
   m7_dev       M7 development (seeds 100-109)               run_m7.py              configs/m7_dev.yaml
   m7_eval      M7 evaluation (seeds 200-209)                run_m7.py              configs/m7_scores.yaml
   vault        vault evaluation (seeds 400-409)             run_vault.py           configs/vault_scores.yaml (*)
@@ -20,6 +19,8 @@ Steps (per encoder; all CPU, from cached embeddings under features/):
 (*) these scripts run all their encoders together. For a subset (e.g. ResNet-50 only, the released embeddings) a
 derived config with the subset and the repro/ output folder is written to repro/configs/; the multi-model score CMC
 (cmc, cmc_soft4) then needs all four encoders and is left out of the comparison. Every other score is per encoder.
+The oracle centring check (supplement, scripts/oracle_centring.py) writes only under results/: rerun it with
+`make oracle-centring` in a clean clone and compare with `git diff`.
 
 The statistics downstream of the per-query files (summaries, bootstraps, decisions) are deterministic functions of
 those files; level 1 (make reproduce-figures) regenerates every table from them.
@@ -54,7 +55,6 @@ STEPS = {   # name -> (script, config, committed results root, out-dir flag or d
     "stage2": ("run_stage2_patient.py", "configs/m4a_stage2.yaml", "results/m4a_stage2", "--out-dir", True),
     "stage2_4x4": ("run_stage2_patient.py", "configs/m4a_tcga4x4.yaml", "results/m4a_tcga4x4", "--out-dir", True),
     "stage3": ("run_stage3_patient.py", "configs/m4b_stage3.yaml", "results/m4b_stage3", "--out-dir", True),
-    "oracle": ("oracle_centring.py", "configs/m4b_stage3.yaml", "results/m4b_stage3_oracle", "--out-dir", False),
     "m7_dev": ("run_m7.py", "configs/m7_dev.yaml", "results/m7/dev", "--out-dir", True),
     "m7_eval": ("run_m7.py", "configs/m7_scores.yaml", "results/m7/eval", "--out-dir", True),
     "vault": ("run_vault.py", "configs/vault_scores.yaml", "results/vault/eval", "out_dir", False),
@@ -109,9 +109,6 @@ def run_step(step: str, encoders: list[str], levels: list[str] | None) -> list[d
         assert not (ROOT / out / "seen").exists(), f"{out} holds an earlier rerun: delete it to rerun"
         cmds = [[sys.executable, f"scripts/{script}", "--config", derived_config(step, subset).as_posix()]
                 + (["--set", "main", "--track", "m"] if step == "m5" else [])]
-    elif step == "oracle":                         # supplement (v2.6): all chosen encoders in one run
-        cmds = [[sys.executable, f"scripts/{script}", "--config", config, "--encoders", *encoders, flag,
-                 out.as_posix()]]
     else:
         cmds = [[sys.executable, f"scripts/{script}", "--config", config, "--encoder", e, flag, out.as_posix()]
                 + (["--splits", *names] if names else []) for e in encoders]
@@ -212,8 +209,6 @@ def committed_roots(step: str, encoders: list[str]) -> list[tuple[Path, Path]]:
     pairs = []
     if step in ("vault", "m5"):
         pairs += [(new / s / e, old / s / e) for s in ("seen", "unseen") for e in encoders]
-    elif step == "oracle":
-        pairs += [(new / "oracle_centring_dx" / e, old / "oracle_centring_dx" / e) for e in encoders]
     elif step == "stage2_4x4":
         pairs += [(new / d / e, old / d / e) for d in ("seen", "unseen", "unseen_gpcc_jhu") for e in encoders]
     elif step == "stage3":
