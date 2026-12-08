@@ -1,0 +1,14 @@
+{
+  "name": "table_demographics",
+  "script": "figures/table_demographics.py",
+  "git_commit": "7db0aea4cb71f8fec9de5c668df66de9ce1ca291",
+  "code_dirty": false,
+  "inputs": {
+    "results/demographics/paper_partitions.csv": "a90b32e690d944c0a6112ee226c6c0c07b7951a0308b693bc55f71d0b5ead0e1"
+  },
+  "outputs": [
+    "figures/out/table_demographics.csv",
+    "figures/out/table_demographics.md",
+    "figures/out/table_demographics.tex"
+  ]
+}

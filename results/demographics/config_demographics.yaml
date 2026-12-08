@@ -1,0 +1,28 @@
+run_id: demographics
+clinical_csv: data/clinical/gdc_clinical.csv
+clinical_info: data/clinical/download.json
+days_per_year: 365.25
+split_sets:
+  study_v23: results/splits_v23
+  study_v22: results/splits
+  tcga4x4: results/splits_4x4
+  m7_dev: results/m7/splits_dev
+  m7_eval: results/m7/splits_eval
+  vault: results/vault/splits
+  m5_main: results/m5/splits/main
+paper:
+  study_set: study_v23
+  study_levels:
+  - far
+  - near
+  - very_near
+  study_roles:
+  - archive
+  - calibration
+  - test_seen
+  - test_unseen
+  representative_seed: 0
+  vault_set: vault
+  m5_patients: results/m5/analysis/patients.csv
+  m5_flag: in_main
+  m5_expected: 1243

@@ -1,0 +1,13 @@
+{
+  "downloaded_utc": "2026-12-08",
+  "gdc_data_release": "Data Release 46.0 - August 10, 2026",
+  "gdc_api_version": "8.5.0",
+  "patients_requested": 3282,
+  "patients_with_record": 3282,
+  "patients_without_record": 0,
+  "duplicate_case_records": [],
+  "file": "data/clinical/gdc_clinical.csv",
+  "size_bytes": 268574,
+  "sha256": "7121f908f21c77106358affcf1f1a4a7a4b815a2f81f0c4e72bb04389f1f9ef0",
+  "sha256_verified": true
+}

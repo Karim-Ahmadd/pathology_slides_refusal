@@ -1,0 +1,10 @@
+{
+  "run_id": "demographics",
+  "git_commit": "7db0aea4cb71f8fec9de5c668df66de9ce1ca291",
+  "git_dirty": false,
+  "code_sha256": "eeb90b7a35714577f8c9c682ffb1d66c2792cb2bb127bc49e0e25beb484fd489",
+  "image_git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
+  "started_utc": "2026-12-08T22:58:44+00:00",
+  "host": "91284a69989d",
+  "python": "3.11.10"
+}
