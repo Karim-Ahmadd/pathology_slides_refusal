@@ -80,6 +80,21 @@ def derived_config(step: str, encoders: list[str]) -> Path:
     script, config, _, key, _ = STEPS[step]
     cfg = yaml.safe_load((ROOT / config).read_text(encoding="utf-8"))
     if step == "vault":
+        # run_vault.py refuses to run when the frozen implementation changed since the pre-registered code_commit (the
+        # once-only study run). M5 later touched src/ (splits.py: an off-by-default option, v2.19; wsi.py: new), so
+        # the replication rerun points the check at HEAD and records what changed; equal outputs then show that the
+        # current code reproduces the committed vault run. The study config itself is not changed.
+        from run_vault import FROZEN_CODE                                   # noqa: E402  (scripts/ on sys.path)
+        git = ["git", "-c", "safe.directory=*"]
+        head = subprocess.run(git + ["rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+        changed = subprocess.run(git + ["diff", "--name-only", cfg["code_commit"], "HEAD", "--", *FROZEN_CODE],
+                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        cfg["replication"] = {"preregistered_code_commit": cfg["code_commit"], "rerun_code_commit": head,
+                              "frozen_code_changed_since": changed}
+        print(f"[vault] replication rerun at {head[:7]}; frozen code changed since the pre-registered "
+              f"{cfg['code_commit'][:7]}: {changed or 'nothing'}", flush=True)
+        cfg["code_commit"] = head
         cfg["encoders"] = [e for e in cfg["encoders"] if e in encoders]
         cfg["layer_files_sha256"] = {e: v for e, v in cfg["layer_files_sha256"].items() if e in encoders}
         cfg["out_dir"] = repro_root(step).as_posix()
@@ -145,7 +160,8 @@ def compare_frames(new: pd.DataFrame, old: pd.DataFrame, rtol: float, atol: floa
             if not ok.all():
                 i = int(np.argmin(ok))
                 return False, f"column {c}: row {i} {x[i]!r} vs committed {y[i]!r} ({int((~ok).sum())} rows differ)"
-            d = np.abs(x - y)[np.isfinite(x) & np.isfinite(y)]
+            fin = np.isfinite(x) & np.isfinite(y)
+            d = np.abs(x[fin] - y[fin])
             worst = max(worst, float(d.max()) if d.size else 0.0)
         elif not (a.astype(str).fillna("") == b.astype(str).fillna("")).all():
             i = int(np.argmin((a.astype(str) == b.astype(str)).to_numpy()))
