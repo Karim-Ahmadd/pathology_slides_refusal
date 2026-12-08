@@ -223,7 +223,7 @@ def committed_roots(step: str, encoders: list[str]) -> list[tuple[Path, Path]]:
     """(rerun folder, committed folder) pairs of one step, per encoder (and site / repair)."""
     new, old = repro_root(step), Path(STEPS[step][2])
     pairs = []
-    if step in ("vault", "m5"):
+    if step in ("vault", "m5", "m7_dev", "m7_eval"):
         pairs += [(new / s / e, old / s / e) for s in ("seen", "unseen") for e in encoders]
     elif step == "stage2_4x4":
         pairs += [(new / d / e, old / d / e) for d in ("seen", "unseen", "unseen_gpcc_jhu") for e in encoders]
