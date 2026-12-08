@@ -54,8 +54,8 @@ PUBLIC_IDENTIFIERS = {
 AUTHOR_LINE = re.compile(r"^\s*(Co-Authored-By|Signed-off-by|Author):.*$\n?", re.IGNORECASE | re.MULTILINE)
 SHORT_TOKENS_WORD_ONLY = {"LAU"}            # replaced only as whole words (CLAUDE.md contains "LAU" as a substring)
 HASH_PLACEHOLDER = "anonymised-commit"
-# whole tokens; never the digits of a decimal number (after "." or before ".<digit>": e.g. 0.7911150455 is a float,
-# although commit 7911150... starts with the same digits)
+# whole tokens; never the digits of a decimal number (after "." or before ".<digit>": e.g. a per-query value 0.NNNNNNNxx is a
+# float even when a commit hash starts with the digits NNNNNNN; four commits of this repository start with 7 digits)
 HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z.])[0-9a-fA-F]{7,40}(?![0-9A-Za-z]|\.\d)")
 HEX_TOKEN_B = re.compile(rb"(?<![0-9A-Za-z.])[0-9a-fA-F]{7,40}(?![0-9A-Za-z]|\.\d)")
 # leftover search, stricter and independent of the replacement rule: every maximal hex run that starts after a

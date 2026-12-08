@@ -114,13 +114,14 @@ def test_anonymiser_replaces_commit_hashes_full_and_short(tmp_path):
 
 
 def test_anonymiser_spares_decimals_and_strict_leftover_check(tmp_path):
-    h = anon.CommitHashes(["7911150400000000000000000000000000000000"])
-    text = "auroc 0.79111504 and 7911150.5; commit `7911150`\n"
+    p = "246" + "8135"                         # an all-digit fake hash, assembled so this file passes the copy check
+    h = anon.CommitHashes([p + "4" + "0" * 32])
+    text = f"auroc 0.{p}4 and {p}.5; commit `{p}`\n"
     out, n = h.replace(text)
-    assert n == 1 and "0.79111504" in out and "7911150.5" in out and "`anonymised-commit`" in out
+    assert n == 1 and f"0.{p}4" in out and f"{p}.5" in out and "`anonymised-commit`" in out
     assert h.find_strict(out.encode()) == []                      # decimals are not hashes for the check either
     # the stricter check also catches hashes glued to letters, which the replacement rule leaves alone
-    assert h.find_strict(b"describe g7911150 and x79111504_") == ["7911150", "79111504"]
+    assert h.find_strict(f"describe g{p} and x{p}4_".encode()) == [p, p + "4"]
     assert h.find_strict(("a" * 7 + "0" * 57).encode()) == []     # a SHA-256 digest is not checked by its prefix
 
 
@@ -129,7 +130,7 @@ def test_anonymiser_flags_emails_and_github_owners(tmp_path):
     (tmp_path / "a.md").write_text(f"mail me: someone{at}uni.edu; see https://{gh}someowner/repo and "
                                    f"https://{gh}mahmoodlab/TRIDENT; noreply@anthropic.com\n", encoding="utf-8")
     hits = anon.leftovers(tmp_path, {})
-    assert len(hits) == 2 and any("github.com/someowner" in x for x in hits) and any("***@uni.edu" in x for x in hits)
+    assert len(hits) == 2 and any(f"{gh}someowner" in x for x in hits) and any("***@uni.edu" in x for x in hits)
 
 
 def test_demographics_describe_hand_computed(tmp_path):
