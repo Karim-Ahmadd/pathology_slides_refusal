@@ -2,6 +2,57 @@
 
 Every command below runs inside the project's Docker image. You never need a local Python.
 
+## Quick start (M6)
+
+Three replication levels. Each is one `make` target that ends with **PASS / FAIL**. The per-milestone sections
+below stay as the detailed reference. All runtimes were measured in a fresh clone on the author's laptop (Intel Core
+i7-11800H, 16 threads, Docker Desktop VM with 7.6 GB RAM, RTX 3050 Ti 4 GB).
+
+**Setup (once).**
+```bash
+git clone https://github.com/Karim-Ahmadd/pathology_slides_refusal.git && cd pathology_slides_refusal
+make build            # image pathorefusal:0.3.1 (base image by digest, every package pinned by requirements.lock.txt)
+make test             # all unit tests, < 1 min
+```
+The first build downloads the ~4 GB base image and the pinned packages (7–21 min measured once the base image was cached;
+the packages installed must equal `requirements.lock.txt`: `docker run --rm pathorefusal:0.3.1 pip list
+--format=freeze | diff - requirements.lock.txt` prints nothing). No make on Windows: see "Prerequisites".
+
+| Level | What it checks | Prerequisites | Command | Runtime and hardware | Downloads | Expected |
+|---|---|---|---|---|---|---|
+| **1** Figures and tables | every figure, table and paper number regenerates from the committed result files | the image | `make reproduce-figures` | ~8 min, CPU (figures 6.0 min, journal figures 1.2 min, check 0.5 min) | none | `PASS: 649/649 committed files reproduced`: figures, tables, journal EPS and `paper_numbers*.json` **byte-identical** (475 files), 174 sidecars identical except the commit that ran them |
+| **2** Experiments from embeddings | every per-query table, threshold and split metric regenerates from the embeddings | the release archive in `release/`, PathoROB data | `make release-unpack`<br>`make download-pathorob`<br>`make reproduce-experiments ENCODERS=resnet50` | unpack 1.5 min; ResNet-50, all 10 steps: ~70 min, CPU (Stages 1–3 ~57 min, M7 ~7 min, vault + M5 ~6 min) | release archive 1.5 GB (Zenodo); PathoROB 1.9 GB (Hugging Face, checksums pinned) | `PASS: N/N files` (`repro/comparison.csv`); numbers equal within rtol 1e-6 (measured: 704/704 files, largest absolute difference 0, i.e. bit-identical) |
+| **2** for a gated encoder | the same for CONCHv1.5, UNI2-h or Virchow2 | Hugging Face access, re-extracted embeddings (below) | `make reproduce-experiments ENCODERS=conch_v15` (optionally `LEVELS=far STEPS="stage1 stage2 stage3 m7_dev m7_eval"`) | CONCHv1.5, far level, 5 steps: 8.7 min (146/146 files, largest absolute difference 0) | weights 1.2–2.7 GB per encoder | as above |
+| **3** Feature check | re-extracted embeddings equal the released / original ones | NVIDIA GPU; for gated encoders, access + weights | `make check-sample ENCODER=resnet50`<br>`make check-sample ENCODER=conch_v15` | 300 tiles each: ResNet-50 17 s, CONCHv1.5 7 min, RTX 3050 Ti | PathoROB tiles (as level 2); weights | `results/m6_check_<encoder>_n300/check.json`: `passed: true`, min cosine ≥ 0.999 (measured 0.99999988 and 0.99999976) |
+| **3** TITAN | TITAN slide embeddings from the official demo patch features | CPU; TITAN access | "Track T code check" in the M5 section | ~10 min, CPU | TITAN weights, demo features | min cosine ≥ 0.99999 vs `TCGA_TITAN_features.pkl` (measured 0.9999993) |
+| M5 from raw slides (optional) | the whole M5 pipeline including feature extraction | vast.ai account, GDC access (open) | M5 section and `cloud/README.md` | rented GPU (V100 32 GB): 20.1 h, about $6; ~1.3 TB of slides streamed, never stored | slides from the GDC | M5 Phase 3/4 tables in the M5 section |
+
+**Level 2 notes.**
+- Each step reruns the study's own script unchanged into `repro/` (git-ignored); the committed `results/` are never
+  touched. Steps: `stage1`, `stage1_v22`, `stage1_tile`, `stage2`, `stage2_4x4`, `stage3`, `m7_dev`,
+  `m7_eval`, `vault`, `m5` (`scripts/reproduce_experiments.py`). The oracle centring supplement writes only under
+  `results/`: rerun it with `make oracle-centring` in a clean clone and compare with `git diff`.
+- `vault` and `m5` run all their encoders in one process. With a subset (e.g. ResNet-50 only) the multi-model score
+  CMC is left out of the comparison: it needs all four encoders. Every other score is per encoder.
+- `vault`: `run_vault.py` refuses to run when its frozen code (`src/`, the vault and split scripts) changed since the
+  pre-registered commit `d9e7547`. M5 later changed `src/refusal/splits.py` (an off-by-default option, v2.19) and added
+  `src/refusal/wsi.py`, so the replication rerun (derived config in `repro/configs/`) points that check at the current
+  commit and records the changed files; its outputs equal the committed vault run.
+- Gated encoders: request access on Hugging Face (`MahmoodLab/conchv1_5`, `MahmoodLab/UNI2-h`, `paige-ai/Virchow2`),
+  put `HF_TOKEN` in `.env`, then `make extract-full ENCODER=<e>` (~45–50 min each on the laptop GPU),
+  `make reinhard-encode REINHARD_ENCODERS=<e>` (Stage 3; 59–85 min) and `make vault-layers` (vault; ~2 h 20 min
+  for four encoders). M5 Track M embeddings of the gated encoders need the M5 cloud run.
+- Determinism: retrieval, thresholds and statistics are CPU float32/float64 with fixed seeds, so a rerun from the
+  same embeddings reproduces the committed files exactly. Re-extracted GPU embeddings (fp16) differ at cosine
+  ≈ 0.9999; results from them agree within the tolerances given in the milestone sections (AUROC ± 0.01).
+
+**Where each figure and table comes from:** `docs/replication_index.md` (generated from the sidecars: output →
+script → input files → the level 2 step that regenerates its inputs).
+
+**Other M6 targets:** `make release` (builds the archive from local embeddings; `docs/release/`), `make
+figures-journal` (EPS + 600-dpi TIFF in `figures/out/journal/`), `make anonymous-copy` (double-blind copy in
+`release/anonymous/`; never pushed).
+
 ## Prerequisites
 
 | Need | Why | Notes |
