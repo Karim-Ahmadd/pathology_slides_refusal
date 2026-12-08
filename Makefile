@@ -314,8 +314,9 @@ lock:
 	docker run --rm $(IMAGE) pip list --format=freeze > requirements.lock.txt
 
 # --- M6 replication (REPRODUCE.md "Quick start") ----------------------------------------------------------------------
-# Level 1: rebuild every figure / table from the committed results, then compare with the committed versions (PASS/FAIL)
-reproduce-figures: figures verify-figures
+# Level 1: rebuild every figure / table (and the journal versions) from the committed results, then compare with the
+# committed versions (PASS/FAIL)
+reproduce-figures: figures figures-journal verify-figures
 verify-figures: dirs
 	$(RUN) $(IMAGE) python scripts/verify_figures.py
 
