@@ -2,6 +2,7 @@ run_id: demographics
 clinical_csv: data/clinical/gdc_clinical.csv
 clinical_info: data/clinical/download.json
 days_per_year: 365.25
+min_cell: 10
 split_sets:
   study_v23: results/splits_v23
   study_v22: results/splits

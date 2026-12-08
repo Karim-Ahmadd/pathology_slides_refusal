@@ -1,10 +1,10 @@
 {
   "name": "table_demographics",
   "script": "figures/table_demographics.py",
-  "git_commit": "7db0aea4cb71f8fec9de5c668df66de9ce1ca291",
+  "git_commit": "06e65ca262d29b244ce27ef1d1d3596735f3e806",
   "code_dirty": false,
   "inputs": {
-    "results/demographics/paper_partitions.csv": "a90b32e690d944c0a6112ee226c6c0c07b7951a0308b693bc55f71d0b5ead0e1"
+    "results/demographics/paper_partitions.csv": "5b09f82e3e03dad4c6d8fde6f11baa97c6dfecf49c2926aaaf83a3fc968fd6a0"
   },
   "outputs": [
     "figures/out/table_demographics.csv",

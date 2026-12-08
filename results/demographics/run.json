@@ -1,10 +1,10 @@
 {
   "run_id": "demographics",
-  "git_commit": "7db0aea4cb71f8fec9de5c668df66de9ce1ca291",
+  "git_commit": "06e65ca262d29b244ce27ef1d1d3596735f3e806",
   "git_dirty": false,
-  "code_sha256": "eeb90b7a35714577f8c9c682ffb1d66c2792cb2bb127bc49e0e25beb484fd489",
+  "code_sha256": "c2674f38b7172ea829ed9b929ed5a37cca8a70ab83285fffc4e985af01939768",
   "image_git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "started_utc": "2026-12-08T22:58:44+00:00",
-  "host": "91284a69989d",
+  "started_utc": "2026-12-08T23:29:45+00:00",
+  "host": "38d87c9541b0",
   "python": "3.11.10"
 }

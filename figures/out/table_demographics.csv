@@ -12,5 +12,5 @@ PathoROB-TCGA cohort (all study patients),"2,022",61 [51–70],49.4,0 / 0,23,21
 "very near, seed 0: calibration",458 (426–482),61 [51–70],45.4,0 / 0,17,21
 "very near, seed 0: seen-site test",433 (400–458),60 [51–70],45.7,0 / 0,17,21
 "very near, seed 0: unseen-site test (Group B)",314 (309–406),61 [50–69],54.1,0 / 0,6,15
-Vault (all patients in the vault splits),"2,022",61 [51–70],49.4,0 / 0,23,21
+"Vault: same patients as the cohort, new splits (seeds 400–409)","2,022",61 [51–70],49.4,0 / 0,23,21
 M5 analysis set (GDC whole slides),"1,243",60 [50–70],45.2,12 / 1,94,21

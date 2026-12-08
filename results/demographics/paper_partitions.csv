@@ -1,16 +1,16 @@
-partition,level,role,seed,description,n_patients,age_median,age_q1,age_q3,n_female,n_male,pct_female,n_missing_age,n_missing_sex,n_hospitals,n_diagnoses,n_without_gdc_record,n_patients_min_over_seeds,n_patients_max_over_seeds,n_seeds
-cohort,,all,,"PathoROB-TCGA, every patient in the v2.3 study splits",2022,61,51,70,998,1024,49.3571,0,0,23,21,0,,,
-study,far,archive,0,"v2.3 split far_seed0, role archive",707,61,53,70,370,337,52.3338,0,0,17,14,0,707,813,10
-study,far,calibration,0,"v2.3 split far_seed0, role calibration",515,60,50,71,231,284,44.8544,0,0,17,21,0,442,515,10
-study,far,test_seen,0,"v2.3 split far_seed0, role test_seen",486,61,52,70,227,259,46.7078,0,0,17,21,0,417,486,10
-study,far,test_unseen,0,"v2.3 split far_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,309,406,10
-study,near,archive,0,"v2.3 split near_seed0, role archive",784,62,51,71,404,380,51.5306,0,0,17,15,0,694,816,10
-study,near,calibration,0,"v2.3 split near_seed0, role calibration",476,60,52,69,212,264,44.5378,0,0,17,21,0,451,504,10
-study,near,test_seen,0,"v2.3 split near_seed0, role test_seen",448,60,51,70,212,236,47.3214,0,0,17,21,0,429,479,10
-study,near,test_unseen,0,"v2.3 split near_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,309,406,10
-study,very_near,archive,0,"v2.3 split very_near_seed0, role archive",817,61,52,70,422,395,51.6524,0,0,17,16,0,749,834,10
-study,very_near,calibration,0,"v2.3 split very_near_seed0, role calibration",458,61,51,70,208,250,45.4148,0,0,17,21,0,426,482,10
-study,very_near,test_seen,0,"v2.3 split very_near_seed0, role test_seen",433,60,51,70,198,235,45.7275,0,0,17,21,0,400,458,10
-study,very_near,test_unseen,0,"v2.3 split very_near_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,309,406,10
-vault,,all,,vault: every patient in the vault split files (seeds 400-409),2022,61,51,70,998,1024,49.3571,0,0,23,21,0,,,
-m5,,all,,M5 analysis set (in_main; TCGA whole slides from the GDC),1243,60,50,70,561,681,45.1691,12,1,94,21,0,,,
+partition,level,role,seed,description,n_patients,age_median,age_q1,age_q3,n_female,n_male,pct_female,n_missing_age,n_missing_sex,n_hospitals,n_diagnoses,n_without_gdc_record,suppressed_small_cell,n_patients_min_over_seeds,n_patients_max_over_seeds,n_seeds,same_patients_as_cohort
+cohort,,all,,"PathoROB-TCGA, every patient in the v2.3 study splits",2022,61,51,70,998,1024,49.3571,0,0,23,21,0,False,,,,
+study,far,archive,0,"v2.3 split far_seed0, role archive",707,61,53,70,370,337,52.3338,0,0,17,14,0,False,707,813,10,
+study,far,calibration,0,"v2.3 split far_seed0, role calibration",515,60,50,71,231,284,44.8544,0,0,17,21,0,False,442,515,10,
+study,far,test_seen,0,"v2.3 split far_seed0, role test_seen",486,61,52,70,227,259,46.7078,0,0,17,21,0,False,417,486,10,
+study,far,test_unseen,0,"v2.3 split far_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,False,309,406,10,
+study,near,archive,0,"v2.3 split near_seed0, role archive",784,62,51,71,404,380,51.5306,0,0,17,15,0,False,694,816,10,
+study,near,calibration,0,"v2.3 split near_seed0, role calibration",476,60,52,69,212,264,44.5378,0,0,17,21,0,False,451,504,10,
+study,near,test_seen,0,"v2.3 split near_seed0, role test_seen",448,60,51,70,212,236,47.3214,0,0,17,21,0,False,429,479,10,
+study,near,test_unseen,0,"v2.3 split near_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,False,309,406,10,
+study,very_near,archive,0,"v2.3 split very_near_seed0, role archive",817,61,52,70,422,395,51.6524,0,0,17,16,0,False,749,834,10,
+study,very_near,calibration,0,"v2.3 split very_near_seed0, role calibration",458,61,51,70,208,250,45.4148,0,0,17,21,0,False,426,482,10,
+study,very_near,test_seen,0,"v2.3 split very_near_seed0, role test_seen",433,60,51,70,198,235,45.7275,0,0,17,21,0,False,400,458,10,
+study,very_near,test_unseen,0,"v2.3 split very_near_seed0, role test_unseen",314,61,50.25,69,170,144,54.1401,0,0,6,15,0,False,309,406,10,
+vault,,all,,vault: every patient in the vault split files (seeds 400-409),2022,61,51,70,998,1024,49.3571,0,0,23,21,0,False,,,,True
+m5,,all,,M5 analysis set (in_main; TCGA whole slides from the GDC),1243,60,50,70,561,681,45.1691,12,1,94,21,0,False,,,,
