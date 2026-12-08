@@ -1,7 +1,7 @@
 {
   "name": "m5_scores",
   "script": "figures/table_m5.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/track_m/decision/scores.csv": "9d8a39c0cea1f16f6b35a22979f9d13c51db7f0188021db3ae39fe6da43eee69",

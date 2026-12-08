@@ -1,7 +1,7 @@
 {
   "name": "primary_score_table",
   "script": "figures/primary_score.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e"

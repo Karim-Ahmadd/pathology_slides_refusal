@@ -1,0 +1,37 @@
+{
+  "name": "fig7_m5_cross_track",
+  "figure_number": 7,
+  "source_figure": "m5_fig_cross_track",
+  "script": "figures/fig_m5.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
+  "code_dirty": false,
+  "inputs": {
+    "results/m2_stage1/summary.csv": "496c115812e1733c4e4b627324f466b0c853151bf5c3c1bd912b30cda6b38862",
+    "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e",
+    "results/m5/eval/main/track_m/decision/scores.csv": "9d8a39c0cea1f16f6b35a22979f9d13c51db7f0188021db3ae39fe6da43eee69",
+    "results/m5/eval/main/track_t/decision/scores.csv": "97a428e0b889d11667dfe371f8d64c73ec7c404fc26b9021f0c1d445da183f8a",
+    "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
+  },
+  "outputs": [
+    "figures/out/journal/fig7_m5_cross_track.eps",
+    "figures/out/journal/fig7_m5_cross_track.tif",
+    "figures/out/journal/fig7_m5_cross_track.txt"
+  ],
+  "width_mm": 173.6,
+  "height_mm": 119.3,
+  "tif_pixels": [
+    4094,
+    2806
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 18,
+  "texts_darkened_for_contrast": 6,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 7. The same quantities across data tracks, seen-site test, mean over the difficulty levels: AUROC (top) and certified coverage at alpha = 10% (bottom) for the primary score and the r1 + r3 combination, on PathoROB tiles, PathoROB patient mosaics, M5 TCGA whole-slide mosaics (Track M) and M5 TITAN slide embeddings (Track T). An empty slot was not computed; a '0' marks that nothing was certified."
+}

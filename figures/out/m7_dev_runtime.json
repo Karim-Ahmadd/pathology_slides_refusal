@@ -1,7 +1,7 @@
 {
   "name": "m7_dev_runtime",
   "script": "figures/table_m7_dev.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "configs/m4b_stage3.yaml": "1315c0ce7f00e024143a702334c6185685540d3df5f4c2f86378f0e9899091f6",

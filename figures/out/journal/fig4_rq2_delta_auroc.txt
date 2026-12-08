@@ -1,0 +1,1 @@
+Fig. 4. Cross-site change in refusal quality (RQ2): AUROC at seen minus unseen hospitals for each encoder and refusal score, against the seen-site AUROC, per difficulty level. Error bars: hospital-cluster bootstrap 95% CI.

@@ -1,10 +1,10 @@
 {
   "name": "m5_fig_closed_set",
   "script": "figures/fig_m5.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
-    "configs/m5.yaml": "8dbbbb22a3e07146357b5d4c3c534e05fd56e5482164a0eeb06b711fdf4bb6aa",
+    "configs/m5.yaml": "fdb834a5c376800f0e05ba6e48a5238540e14c36a6ec8647d25bc495a5d84809",
     "configs/m5_run.yaml": "5430838beb10dc957f757882e8cbd98233acfbe7cd34bed9a72c13f227f51112",
     "results/m5/eval/main/track_m/seen/summary.csv": "e7dfd8b9b9f2dce2a3db68594b800ee793d9da57de8f0a0da04eb0c40107980d",
     "results/m5/eval/main/track_t/seen/summary.csv": "8b7e877c50b5f332f46054d39dea96364d864078edd2d19c894fb46fea8362d6"

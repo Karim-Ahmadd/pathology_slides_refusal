@@ -1,7 +1,7 @@
 {
   "name": "stage1_patient_baselines",
   "script": "figures/tables_stage1.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/conch_v15/thresholds.csv": "21b3cd306a466c5eae6439a992be4e7d50c3217b57c7599afd179e242e7110e5",

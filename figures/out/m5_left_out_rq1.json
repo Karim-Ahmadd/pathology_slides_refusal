@@ -1,7 +1,7 @@
 {
   "name": "m5_left_out_rq1",
   "script": "figures/table_m5.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "results/m5/eval/main/left_out_sensitivity/stage1_rq1_rule.csv": "e7e790945f4ac1be6d03d45d4030dc5a5d1d0f536bf1722c122936c85e01c8f8"

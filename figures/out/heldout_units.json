@@ -1,7 +1,7 @@
 {
   "name": "heldout_units",
   "script": "figures/table_heldout_units.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "configs/diagnoses_tcga.yaml": "05dd6923b5759085fb5641c1ca50ad12b71ae5926a436f5246985a8dee8fef98",

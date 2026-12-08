@@ -1,7 +1,7 @@
 {
   "name": "cluster_bootstrap_variants",
   "script": "figures/table_cluster_variants.py",
-  "git_commit": "a07a70b65cd9c749ff4acc984fcbd378aff9c86a",
+  "git_commit": "afaaf61751090ebf305883d1150f4a544d1eb4bf",
   "code_dirty": false,
   "inputs": {
     "results/cluster_pooled/h6_pairs.csv": "cf3a4693e641773259878fb4f60a362e6545626dfa7d7b56c1d17ae2dcfc2f0c",

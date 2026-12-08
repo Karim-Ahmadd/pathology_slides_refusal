@@ -1,0 +1,1 @@
+Fig. 3. Pooled test risk of the certified runs at seen hospitals (RQ1 rule part, pooled check): total errors over total answered queries of all runs whose threshold was certified, for the risk-controlled and the hand-set rule, per encoder, at alpha = 10% and 20%. Error bars: patient-cluster bootstrap 95% CI. Dashed line: the target alpha.
