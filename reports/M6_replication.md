@@ -353,3 +353,40 @@ byte-identical (part of the 653; the TIFFs are git-ignored). Anonymised copy at 
 **Items still to confirm (author / supervisor).** Ethics statement, competing interests, funding; the supervisor's
 role in the AI-use statement and the other "Items to confirm" there; the M5 archive licence; whether the paper table
 should show seed 0 or seed-averaged role rows; the small-cell threshold (10 used).
+
+## M6c — final statement decisions and concept figure (2026-12-09)
+
+PI decisions from `prompts/next.md` (M6c), applied without changing any result.
+
+- **Statements (`docs/paper_statements.md`):**
+  - an Authors section (Karim Ahmad and Dr. Mohamad K. Watfa, Computer Science Department, LAU, Beirut);
+  - the PI's Ethics, Funding and Competing-interests sentences, with no [to confirm];
+  - the supervisor's role in the AI-use statement stays **[to confirm]**;
+  - code and data availability: GitHub URL (non-anonymised version only), Zenodo DOI pending, raw slides at the GDC, gated embeddings not redistributed with how to re-extract them, and the double-blind note. CLAIM item 44 no longer says "to confirm".
+- **M5 archive licence:** CC-BY-NC-SA-4.0 confirmed; "[to confirm]" removed in `docs/release/` (README.md had none).
+- **Concept figure:** `schematic_concept` in `figures/fig_method.py` (matplotlib only, plain coloured squares, labelled "Schematic (no data)"). Its journal version is `figures/out/journal/candidate_fig1_concept` (173.7 × 76.5 mm). It is marked `candidate: true` in `figures/journal_figures.yaml`, so its caption reads "Candidate Fig. 1" and the eight numbered journal figures keep their numbers until the PI confirms the list. A guard test (`tests/test_figures.py::test_concept_schematic_shows_no_numbers`) checks that the figure has no input, no raster image and no digit in any text.
+- **Anonymiser:** now also replaces "Mohamad K. Watfa" and "Beirut, Lebanon".
+
+**Checks.**
+- `make test`: 225 passed.
+- `make figures` + `make figures-journal` + `verify_figures` (level 1) at `eedb74e`: `PASS: 659/659 committed files reproduced (482 outputs byte-identical, 177 sidecars with identical inputs)`. The only new files are the 6 concept-figure files (653 + 6); no file under `results/` changed.
+- `make anonymous-copy` at `eedb74e`:
+  - `PASS: 21 identifying strings ... 0 left`
+  - `PASS: commit hashes (length >= 7, 172 commits of git rev-list --all): 0 left`
+
+**Reviewer (methodology-reviewer).** No blocking issue with results, figures or the anonymised copy; it confirmed the six additions are the only changes under `results/` and `figures/out/`.
+- Fixed wording:
+  - the Authors note now says names are *replaced by placeholders* in the anonymised copy (not removed);
+  - level 3 compares against the *original* embeddings;
+  - the AI statement now says "first author" (there are now two authors);
+  - `release [tag]` is marked as to be filled in at release;
+  - "confirmed by the PI" instead of "by the supervisor" for the M5 licence.
+- Not done:
+  - diagnosis letters A/B/C were kept, for consistency with the other schematics, although "B" could be confused with "Hospital B";
+  - figure numbers are not yet checked for uniqueness (needed once the candidate is confirmed);
+  - the git-ignored `release/` documents are stale; rerun `make release` before the Zenodo upload.
+
+**Questions for the PI.**
+1. Will the candidate concept figure replace the October AI image in the manuscript? The sentence "no generative image model was used" holds only if it does. Should `fig1_study_design` become Fig. 2?
+2. Data availability lists only PathoROB-TCGA, but Ethics mentions "the PathoROB benchmark". Was any other PathoROB subset used in a reported result? This predates M6c.
+3. The supervisor's role in the AI-use statement is still to confirm.
