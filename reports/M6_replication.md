@@ -390,3 +390,49 @@ PI decisions from `prompts/next.md` (M6c), applied without changing any result.
 1. Will the candidate concept figure replace the October AI image in the manuscript? The sentence "no generative image model was used" holds only if it does. Should `fig1_study_design` become Fig. 2?
 2. Data availability lists only PathoROB-TCGA, but Ethics mentions "the PathoROB benchmark". Was any other PathoROB subset used in a reported result? This predates M6c.
 3. The supervisor's role in the AI-use statement is still to confirm.
+
+## M6d — Fig. 1 numbering and release rebuilt for the Zenodo upload (2026-12-10)
+
+PI answers to the M6c questions, applied without changing any result.
+
+- **Journal figures.** The concept schematic is Fig. 1 (`candidate` removed), and the other eight figures move up by one. The files are renamed to match: `fig1_concept`, `fig2_study_design`, … `fig9_m5_coverage`.
+  - `make_journal.py` now checks that names are unique, that numbers run 1..N in order, and that each name starts with `fig<N>_`. A test covers this check.
+  - Compared with M6c, each renamed EPS differs only in its `%%Title` line, each caption only in its "Fig. N." prefix, and each sidecar only in its name, number, caption, outputs and commit. Inputs are identical.
+- **Data used (PI answer 2).** Only PathoROB-TCGA, including its balanced 4×4 subset, enters any reported result. The reviewer and I checked every figure and table sidecar, every figure script and `paper_numbers`. The Data-availability and Ethics wording now says so.
+  - **One correction for the PI:** a Camelyon step *was* run at M1. ResNet-50 features of all 22,402 Camelyon tiles were extracted (`results/m1_extract_resnet50_camelyon_full`), and a re-extraction cosine check passed (`results/m1_check_resnet50_camelyon`).
+  - What was never run is the planned Camelyon closed-set cross-site retrieval check (methodology v2.2). No figure, table or number uses Camelyon, so the statement "no other PathoROB subset was used in any reported result" is true.
+- **Release (`make release`, 1.5 min).** The four tar archives are byte-identical to the M6 build (SHA-256 as in `data/MANIFEST.yaml`). Only `README.md`, `zenodo_metadata.md` and hence `MANIFEST.sha256` changed. They now carry the authors, MIT for code, CC-BY-NC-SA-4.0 for data, the GitHub URL and "DOI pending (reserved; draft until the PI approves)".
+  - Deliberate placeholders: release tag, ORCIDs, article DOI.
+  - `make release-unpack` verification: all 8 entries OK.
+  - Files to upload (all nine in `release/`, not `release/anonymous/`):
+
+    | File | Bytes |
+    |---|---|
+    | pathorob_resnet50_tiles.tar | 257,454,080 |
+    | pathorob_resnet50_reinhard.tar | 429,905,920 |
+    | pathorob_resnet50_layers.tar | 341,821,440 |
+    | m5_resnet50_mosaics.tar | 475,719,680 |
+    | CONTENTS.sha256 | 21,274 |
+    | MANIFEST.sha256 | 694 |
+    | README.md | 5,091 |
+    | SIZES.md | 987 |
+    | zenodo_metadata.md | 3,322 |
+
+**Reviewer (methodology-reviewer).**
+- *Blocking:* the anonymised copy leaked the authors' names through the new "Surname, Given" creator lines in `zenodo_metadata.md`; the leftover check missed them because it searched only full-name forms. **Fixed:** the anonymiser now also replaces the reversed forms and each given name and surname on its own, and the leftover search looks for each of them. A test was added. The rebuilt copy has 0 hits for any of the names.
+- *Fixed:*
+  - stale "candidate" wording;
+  - the `data/MANIFEST.yaml` upload wording ("uploaded by the author as a draft");
+  - REPRODUCE now notes that `MANIFEST.sha256` changed too;
+  - the release README now refers to "the DOI of this Zenodo record".
+- *Not done:* `check_entries` keeps `assert`, as elsewhere in the repository.
+
+**Checks.**
+- `make test`: 227 passed.
+- Level 1 at `403820e`: `PASS: 659/659 committed files reproduced (482 outputs byte-identical, 177 sidecars with identical inputs)`.
+- Anonymised copy at `b9e8091`: `PASS: 25 identifying strings ... 0 left` and `PASS: commit hashes (... 175 commits ...): 0 left`.
+
+**Questions for the PI.**
+1. Is the M1 Camelyon extraction (above) worth a sentence in the paper, or is "no other subset was used in any reported result" enough?
+2. The Zenodo record names both authors and uses the paper's title. Publishing it before acceptance would reveal the authors during double-blind review. Should publication wait for acceptance rather than only for the PI's approval? A reserved DOI on a draft is not public.
+3. The supervisor's role in the AI-use statement is still to confirm.
