@@ -39,3 +39,6 @@ cloud/state/
 # M6 replication: release package (built locally, uploaded by the PI), replication reruns, anonymised copy
 /release/
 /repro/
+
+# delivery folder of the chat app (not project data; M6e)
+Claude outputs/

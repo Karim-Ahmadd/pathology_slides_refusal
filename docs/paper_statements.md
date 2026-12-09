@@ -27,7 +27,7 @@ All images used in this study are public and de-identified.
 Released with this paper:
 - in the code repository: every split file, per-query result file, threshold, summary table, the M5 selection list,
   all configuration files, and every figure and table together with the script that generated it;
-- in a data archive on Zenodo (DOI pending; uploaded by the author; CC-BY-NC-SA-4.0, the licence of the
+- in a data archive on Zenodo (DOI reserved, published on acceptance; uploaded by the author; CC-BY-NC-SA-4.0, the licence of the
   TCGA-derived data it comes from, for the PathoROB-derived and the M5 files alike): the ResNet-50 embeddings needed
   to rerun all experiments for ResNet-50 on a CPU.
 
@@ -52,7 +52,8 @@ embeddings, and (3) re-extracting a feature sample to check the embeddings.
 
 **Review and release:** in the double-blind JIIM submission, the GitHub and Zenodo links are replaced by the
 anonymised copy until acceptance (`make anonymous-copy`: names, institution, repository name and URL, and git commit
-hashes removed). The author uploads the data archive to Zenodo; the DOI is added after acceptance.
+hashes removed). The author uploads the data archive to Zenodo as a draft with a reserved DOI; the record is published on
+acceptance and the DOI is added then.
 
 ## Use of AI tools (for the Methods section)
 

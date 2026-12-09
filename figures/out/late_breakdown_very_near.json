@@ -1,0 +1,16 @@
+{
+  "name": "late_breakdown_very_near",
+  "script": "figures/table_late_metrics.py",
+  "git_commit": "9802578171ed4be7ab072b8bd2dc7d58fb61143e",
+  "code_dirty": true,
+  "inputs": {
+    "results/m6e_late_metrics/breakdown_nomatch.csv": "0d8097de3a40bd9bb09f5054b51865255168c23986edccfd7017dd4ff240b74d",
+    "results/m6e_late_metrics/breakdown_rarity.csv": "a3e9b5a943606c5865f9fabe28bc646bd4c0ae01cedd05d2772b9a91523acb14",
+    "results/m6e_late_metrics/config_late_metrics.yaml": "6c0adaf8834a3f27466e77118ccd9db29297b80afe7c9817cb306a1a5e701b22"
+  },
+  "outputs": [
+    "figures/out/late_breakdown_very_near.csv",
+    "figures/out/late_breakdown_very_near.md",
+    "figures/out/late_breakdown_very_near.tex"
+  ]
+}

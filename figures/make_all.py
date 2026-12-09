@@ -18,7 +18,7 @@ SCRIPTS = ["table_splits.py", "tables_stage1.py", "table_tile_vs_patient.py", "t
            "tables_stage2.py", "table_rq2_sensitivity.py", "table_stage2_hospitals.py", "fig_stage2.py",
            "tables_stage3.py", "fig_stage3.py", "fig_oracle_centring.py", "fig_m3_encoders.py", "table_cluster_variants.py",
            "table_m7_dev.py", "table_m7.py", "table_vault.py", "fig_data.py", "table_m5.py", "fig_m5.py", "fig_method.py",
-           "fig_presentation.py", "table_demographics.py",
+           "fig_presentation.py", "table_demographics.py", "table_late_metrics.py",
            "paper_numbers.py"]
 
 

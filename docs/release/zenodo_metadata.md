@@ -20,8 +20,8 @@
   PathoROB-derived archives must use it (PathoROB distributes its TCGA tiles under CC-BY-NC-SA-4.0); the M5 archive
   comes from GDC open-access slides directly and is released under the same licence for consistency
   (confirmed by the PI, 2026-12-09). The code (separate repository) is under the MIT licence.
-- **DOI:** pending. The author reserves it on Zenodo and saves the record as a draft; it is published only after
-  the PI's approval, and the DOI is then added to the paper and the repository. During double-blind review,
+- **DOI:** pending. The author reserves it on Zenodo and keeps the record as a **draft until the paper is
+  accepted**; it is published on acceptance, and the DOI is then added to the paper and the repository. During double-blind review,
   reviewers get the anonymised code copy only (`make anonymous-copy`), not this record.
 - **Keywords:** computational pathology; content-based image retrieval; selective prediction; risk control;
   conformal risk control; domain shift; foundation models; TCGA; PathoROB; reproducibility

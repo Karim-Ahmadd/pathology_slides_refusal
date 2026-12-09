@@ -1,0 +1,10 @@
+{
+  "label": "late addition (M6e), planned in methodology \u00a712/\u00a713 but not computed before; computed after all other results were known",
+  "seconds": 46.3,
+  "n_bootstrap": 1000,
+  "suppressed_cells": {
+    "nomatch": 56,
+    "match": 320,
+    "rarity": 0
+  }
+}

@@ -27,6 +27,7 @@ the packages installed must equal `requirements.lock.txt`: `docker run --rm path
 | **3** Feature check | re-extracted embeddings equal the released / original ones | NVIDIA GPU; for gated encoders, access + weights | `make check-sample ENCODER=resnet50`<br>`make check-sample ENCODER=conch_v15` | 300 tiles each: ResNet-50 17 s, CONCHv1.5 7 min, RTX 3050 Ti | PathoROB tiles (as level 2); weights | `results/m6_check_<encoder>_n300/check.json`: `passed: true`, min cosine ≥ 0.999 (measured 0.99999988 and 0.99999976) |
 | **3** TITAN | TITAN slide embeddings from the official demo patch features | CPU; TITAN access | "Track T code check" in the M5 section | ~10 min, CPU | TITAN weights, demo features | min cosine ≥ 0.99999 vs `TCGA_TITAN_features.pkl` (measured 0.9999993) |
 | **2** Demographics (M6b) | the demographics table (CLAIM item 36) regenerates from TCGA clinical data | the image, internet | `make download-clinical`<br>`make demographics`<br>then `git diff results/demographics/` | < 1 min, CPU | GDC clinical data, 0.27 MB (open access, no token) | download prints `PASS` against `data/MANIFEST.yaml` (GDC Data Release 46.0); `partitions_long.csv` and `paper_partitions.csv` unchanged. A later GDC release can change the file checksum; the download prints the release |
+| **2** Late metrics (M6e) | selective macro-F1, diagnosis / rarity breakdown, operating-point FPIR / FNIR | the image, the committed per-query files | `make late-metrics`<br>then `git diff results/m6e_late_metrics/` | about 1 min, CPU | none | every CSV unchanged (fixed bootstrap seed 2026); `run.json` and the config copy differ only in run metadata. Late addition (M6e), planned in methodology §12/§13 but not computed before; computed after all other results were known |
 | M5 from raw slides (optional) | the whole M5 pipeline including feature extraction | vast.ai account, GDC access (open) | M5 section and `cloud/README.md` | rented GPU (V100 32 GB): 20.1 h, about $6; ~1.3 TB of slides streamed, never stored | slides from the GDC | M5 Phase 3/4 tables in the M5 section |
 
 **Level 2 notes.**
@@ -60,7 +61,8 @@ figures-journal` (EPS + 600-dpi TIFF in `figures/out/journal/`), `make anonymous
 `release/anonymous/`; never pushed; names, institution, repository URL and git commit hashes removed, ends with two
 PASS lines).
 
-**Release and review.** The author uploads the release archive to Zenodo; the DOI is added after acceptance. During
+**Release and review.** The author uploads the release archive to Zenodo as a draft with a reserved DOI; the record is
+published on acceptance (not before), and the DOI is added then. During
 double-blind review, reviewers receive only the anonymised copy (`make anonymous-copy`), not the repository or the
 Zenodo record. Licences: code MIT (`LICENSE`); TCGA-derived data files CC-BY-NC-SA-4.0. `make release` was rerun
 at M6d (about 1.5 min from local embeddings): the four tar archives are byte-identical to the M6 build (same SHA-256 in
@@ -68,6 +70,23 @@ at M6d (about 1.5 min from local embeddings): the four tar archives are byte-ide
 for code, CC-BY-NC-SA-4.0 for data, DOI pending). Upload all nine files of `release/` (not `release/anonymous/`):
 `MANIFEST.sha256` lists the other eight, so `make release-unpack` checks them all. If `docs/release/` changes again, rerun
 `make release` before uploading.
+
+## M6e: late metrics and the deviations register (CPU, about 1 min)
+
+*Late addition (M6e), planned in methodology §12/§13 but not computed before; computed after all other results were
+known.* No existing result changes; only new files are added.
+
+```bash
+make late-metrics     # scripts/late_metrics.py --config configs/m6e_late_metrics.yaml -> results/m6e_late_metrics/
+make figures          # includes figures/table_late_metrics.py -> figures/out/late_*
+```
+
+| Check | Expected |
+|---|---|
+| `results/m6e_late_metrics/` | `selective_f1.csv` (180 rows), `operating_point.csv` (360), `breakdown_{nomatch,match,rarity}.csv`, `rarity_terciles.csv`, per-seed files |
+| CONCHv1.5 r₁, far, seen sites | macro-F1 0.730 with no refusal (= `top5_macro_f1_true_labels` in `results/m2b_stage1/summary.csv`), 0.741 at 80% coverage (±0.001) |
+| FPIR at the frozen threshold | equal to `fpir` in the Stage 1 / Stage 2 summaries (all 48 study cells) |
+| Register | `docs/deviations.md` (sections A, B, C) |
 
 ## Prerequisites
 

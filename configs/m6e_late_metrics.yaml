@@ -1,0 +1,46 @@
+# M6e late metrics (scripts/late_metrics.py): planned in methodology §12 / §13 but never computed before M6e.
+# Late addition (M6e), planned in methodology §12/§13 but not computed before; computed after all other results were
+# known. Inputs: the committed per-query files only (no retrieval, no new split, CPU). Changes no existing result.
+run_id: m6e_late_metrics
+label: "late addition (M6e), planned in methodology §12/§13 but not computed before; computed after all other results were known"
+coverage: 0.8                 # selective macro-F1: refuse the 20% lowest-scoring test queries (§12)
+alphas: [0.1, 0.2]            # frozen risk-controlled threshold (§6), as computed in each run
+rule: risk_controlled
+min_cell: 10                  # breakdown cells with fewer patients are suppressed (as in the demographics)
+bootstrap: {n_boot: 1000, patient_seed: 2026}   # Poisson(1) per patient, shared across seeds, encoders and scores (§13)
+levels: [far, near, very_near]
+primary_scores: {conch_v15: r1, resnet50: r3, uni2_h: r1, virchow2: r3, titan: r1}   # §5 rule; TITAN: m5 titan_primary.json
+datasets:
+  study:
+    description: "PathoROB-TCGA, v2.3 splits, seeds 0-9 (seen sites: Stage 1; unseen sites: Stage 2, no repair)"
+    encoders: [conch_v15, resnet50, uni2_h, virchow2]
+    extra_scores: []          # ctrl_r1r3 / c_r1r3_lcs were not computed on the study splits
+    sites:
+      seen: results/m2b_stage1/{encoder}
+      unseen: results/m4a_stage2/{encoder}
+    cohort: {splits_dir: results/splits_v23}
+  vault:
+    description: "PathoROB-TCGA, vault splits, seeds 400-409 (post-study evaluation)"
+    encoders: [conch_v15, resnet50, uni2_h, virchow2]
+    extra_scores: [ctrl_r1r3, c_r1r3_lcs]
+    sites:
+      seen: results/vault/eval/seen/{encoder}
+      unseen: results/vault/eval/unseen/{encoder}
+    cohort: {splits_dir: results/vault/splits}
+  m5_track_m:
+    description: "M5 TCGA whole slides, Track M (Yottixel mosaics), seeds 500-509, main analysis set"
+    encoders: [conch_v15, resnet50, uni2_h, virchow2]
+    extra_scores: [ctrl_r1r3, c_r1r3_lcs]
+    sites:
+      seen: results/m5/eval/main/track_m/seen/{encoder}
+      unseen: results/m5/eval/main/track_m/unseen/{encoder}
+    cohort: {patients_csv: results/m5/analysis/patients.csv, flag: in_main}
+  m5_track_t:
+    description: "M5 TCGA whole slides, Track T (TITAN slide embeddings), seeds 500-509, main analysis set"
+    encoders: [titan]
+    extra_scores: [ctrl_r1r3]
+    sites:
+      seen: results/m5/eval/main/track_t/seen/{encoder}
+      unseen: results/m5/eval/main/track_t/unseen/{encoder}
+    cohort: {patients_csv: results/m5/analysis/patients.csv, flag: in_main}
+titan_primary_file: results/m5/eval/titan_primary.json

@@ -26,7 +26,8 @@ STEPS = [("results/m2b_stage1_v22splits", "stage1_v22"),
          ("results/m4b_stage3_oracle", "oracle check: make oracle-centring (writes under results/ only), then git diff"),
          ("results/m4b_stage3", "stage3"), ("results/m7/dev", "m7_dev"), ("results/m7/eval", "m7_eval"),
          ("results/vault/eval", "vault"), ("results/m5/eval", "m5 (Track M; Track T needs TITAN features)"),
-         ("results/demographics", "no embeddings: make download-clinical demographics (GDC clinical data, ~0.3 MB)")]
+         ("results/demographics", "no embeddings: make download-clinical demographics (GDC clinical data, ~0.3 MB)"),
+         ("results/m6e_late_metrics", "no embeddings: make late-metrics (from the committed per-query files, ~1 min CPU)")]
 NO_EMBEDDINGS = ("results/splits", "results/m5/splits", "results/m5/selection", "results/m5/analysis", "configs/",
                  "results/m2_threshold_simulation", "results/m5/compute", "results/m7/splits", "results/vault/splits",
                  "results/m5/remote", "results/m1_")

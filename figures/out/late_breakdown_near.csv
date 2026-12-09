@@ -1,0 +1,13 @@
+Queries,"Diagnosis (rarity, cohort patients)",CONCHv1.5: refused % / score rank,ResNet-50: refused % / score rank,UNI2-h: refused % / score rank,Virchow2: refused % / score rank
+no-match,"Cervical squamous cell carcinoma and endocervical adenocarcinoma (rare, 55)",81 | – / 0.50 | –,100 | – / 0.39 | –,83 | – / 0.45 | –,90 | – / 0.36 | –
+no-match,"Colon adenocarcinoma (common, 125)",99 | 97 / 0.29 | 0.34,99 | 100 / 0.47 | 0.46,99 | 100 / 0.29 | 0.20,99 | 97 / 0.41 | 0.38
+no-match,"Head and Neck squamous cell carcinoma (middle, 109)",94 | 91 / 0.42 | 0.31,99 | 100 / 0.47 | 0.44,80 | 80 / 0.55 | 0.44,93 | 96 / 0.38 | 0.29
+no-match,"Lung adenocarcinoma (common, 153)",99 | 99 / 0.25 | 0.25,100 | 100 / 0.40 | 0.38,99 | 99 / 0.21 | 0.17,97 | 97 / 0.29 | 0.21
+no-match,"Lung squamous cell carcinoma (common, 179)",95 | 93 / 0.39 | 0.29,100 | 100 / 0.40 | 0.44,85 | 96 / 0.39 | 0.24,98 | 94 / 0.29 | 0.23
+no-match,"Pancreatic adenocarcinoma (rare, 33)",100 | 100 / 0.16 | 0.12,99 | 100 / 0.46 | 0.44,97 | 99 / 0.29 | 0.20,93 | 88 / 0.44 | 0.32
+no-match,"Prostate adenocarcinoma (common, 121)",94 | 89 / 0.41 | 0.39,99 | 99 / 0.39 | 0.44,100 | 100 / 0.10 | 0.06,97 | 97 / 0.30 | 0.28
+no-match,"Rectum adenocarcinoma (rare, 23)",98 | 82 / 0.38 | 0.54,98 | 100 / 0.46 | 0.56,96 | 100 / 0.31 | 0.44,100 | 100 / 0.39 | 0.33
+no-match,"Stomach adenocarcinoma (common, 119)",98 | 87 / 0.28 | 0.38,99 | 100 / 0.41 | 0.49,96 | 93 / 0.29 | 0.26,83 | 70 / 0.41 | 0.46
+match,rare tercile,"FR 46 | 58, vote error 30 | 47 / 0.70 | 0.56","FR 93 | 98, vote error 47 | 68 / 0.59 | 0.52","FR 32 | 55, vote error 24 | 40 / 0.74 | 0.58","FR 63 | 68, vote error 26 | 39 / 0.58 | 0.50"
+match,middle tercile,"FR 62 | 73, vote error 16 | 20 / 0.61 | 0.48","FR 96 | 100, vote error 48 | 68 / 0.50 | 0.44","FR 35 | 48, vote error 11 | 15 / 0.70 | 0.59","FR 46 | 58, vote error 16 | 21 / 0.64 | 0.53"
+match,common tercile,"FR 51 | 43, vote error 10 | 11 / 0.65 | 0.64","FR 94 | 98, vote error 27 | 33 / 0.62 | 0.60","FR 47 | 53, vote error 9 | 11 / 0.65 | 0.56","FR 45 | 39, vote error 11 | 11 / 0.66 | 0.62"

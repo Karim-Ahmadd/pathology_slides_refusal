@@ -253,7 +253,7 @@ sources:
     results/m5/titan_check/summary.json
 - name: release-pathorob_resnet50_tiles
   dataset: Release archive (M6) for replication level 2, pathorob_resnet50_tiles (see docs/release/README.md)
-  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published after the PI approves (docs/release/zenodo_metadata.md)'
+  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published on acceptance (docs/release/zenodo_metadata.md)'
   version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
   licence: CC-BY-NC-SA-4.0
   size_bytes: 257454080
@@ -263,7 +263,7 @@ sources:
   notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
 - name: release-pathorob_resnet50_reinhard
   dataset: Release archive (M6) for replication level 2, pathorob_resnet50_reinhard (see docs/release/README.md)
-  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published after the PI approves (docs/release/zenodo_metadata.md)'
+  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published on acceptance (docs/release/zenodo_metadata.md)'
   version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
   licence: CC-BY-NC-SA-4.0
   size_bytes: 429905920
@@ -273,7 +273,7 @@ sources:
   notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
 - name: release-pathorob_resnet50_layers
   dataset: Release archive (M6) for replication level 2, pathorob_resnet50_layers (see docs/release/README.md)
-  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published after the PI approves (docs/release/zenodo_metadata.md)'
+  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published on acceptance (docs/release/zenodo_metadata.md)'
   version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
   licence: CC-BY-NC-SA-4.0
   size_bytes: 341821440
@@ -283,7 +283,7 @@ sources:
   notes: ResNet-50 embeddings only; gated-model embeddings are never released. Member checksums in CONTENTS.sha256
 - name: release-m5_resnet50_mosaics
   dataset: Release archive (M6) for replication level 2, m5_resnet50_mosaics (see docs/release/README.md)
-  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published after the PI approves (docs/release/zenodo_metadata.md)'
+  url: 'pending: Zenodo record uploaded by the author as a draft with a reserved DOI; published on acceptance (docs/release/zenodo_metadata.md)'
   version_or_revision: '1.0 (built by scripts/make_release.py at the M6 commit; deterministic tar)'
   licence: CC-BY-NC-SA-4.0
   size_bytes: 475719680
