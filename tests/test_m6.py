@@ -95,6 +95,19 @@ def test_anonymiser_replaces_and_finds_leftovers(tmp_path):
     assert hits == ["left.csv.gz: Jane Example"]
 
 
+def test_anonymiser_removes_names_in_any_order():
+    """M6d: every word of a listed full name is replaced on its own too ("Surname, Given" in the Zenodo creators)."""
+    rp = anon.PUBLIC_IDENTIFIERS
+    names = [k for k, v in rp.items() if v in ("[author]", "[supervisor]") and " " in k and "," not in k
+             and not k.startswith("Dr.")]
+    assert names
+    for k in names:
+        words = [w for w in k.replace(".", " ").split() if len(w) > 2]
+        text = f"{words[-1]}, {' '.join(words[:-1])}\n{words[0]}\n"        # reversed, and the given name alone
+        out = anon.replace_text(text, rp, {})
+        assert not any(w.lower() in out.lower() for w in words), out
+
+
 def test_anonymiser_replaces_commit_hashes_full_and_short(tmp_path):
     full = "0123456789abcdef0123456789abcdef01234567"
     h = anon.CommitHashes([full, "fedcba9876543210fedcba9876543210fedcba98"])

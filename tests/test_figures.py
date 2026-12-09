@@ -79,7 +79,7 @@ def test_method_schematics_read_no_data():
 
 
 def test_concept_schematic_shows_no_numbers(monkeypatch):
-    """M6c Fig. 1 candidate: drawn by matplotlib only, labelled a schematic, and no digit in any text of the image."""
+    """M6c Fig. 1 (concept schematic): drawn by matplotlib only, labelled a schematic, and no digit in any text of the image."""
     import re
     import matplotlib
     matplotlib.use("Agg")

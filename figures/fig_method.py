@@ -7,7 +7,7 @@ Outputs figures/out/<name>.{pdf,png,json}:
 - schematic_combined   the two combined scores: r1 + r3, and layer consensus (§15c)
 - schematic_threshold  answered vs refused, risk and coverage, and the strict-to-loose threshold scan (§4, §6)
 - schematic_design     the three stages and the two post-study additions (§10, §15c, §17)
-- schematic_concept    Fig. 1 candidate (M6c): a standard engine answers a query whose diagnosis the archive lacks;
+- schematic_concept    Fig. 1 (M6c; confirmed at M6d): a standard engine answers a query whose diagnosis the archive lacks;
                        an archive-aware engine refuses (§1, §6); plain coloured squares, no tile image
 
     python figures/fig_method.py
@@ -287,7 +287,7 @@ def fig_design() -> None:
 
 
 def fig_concept() -> None:
-    """Fig. 1 candidate (M6c): why refusal is needed. Plain coloured squares stand for tissue tiles; no image, no data."""
+    """Fig. 1 (M6c; confirmed at M6d): why refusal is needed. Plain coloured squares stand for tissue tiles; no image, no data."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch, Rectangle
     W, H = 16.0, 7.0

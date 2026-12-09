@@ -64,7 +64,7 @@ PASS lines).
 double-blind review, reviewers receive only the anonymised copy (`make anonymous-copy`), not the repository or the
 Zenodo record. Licences: code MIT (`LICENSE`); TCGA-derived data files CC-BY-NC-SA-4.0. `make release` was rerun
 at M6d (about 1.5 min from local embeddings): the four tar archives are byte-identical to the M6 build (same SHA-256 in
-`MANIFEST.sha256`); only `README.md` and `zenodo_metadata.md` changed, now carrying the final wording (authors, MIT
+`MANIFEST.sha256`); only `README.md` and `zenodo_metadata.md` changed (and so `MANIFEST.sha256`, which records their hashes), now carrying the final wording (authors, MIT
 for code, CC-BY-NC-SA-4.0 for data, DOI pending). Upload all nine files of `release/` (not `release/anonymous/`):
 `MANIFEST.sha256` lists the other eight, so `make release-unpack` checks them all. If `docs/release/` changes again, rerun
 `make release` before uploading.

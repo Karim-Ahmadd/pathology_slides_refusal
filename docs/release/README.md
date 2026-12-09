@@ -73,5 +73,5 @@ these TCGA-derived data files.
 
 ## Code
 
-Repository: https://github.com/Karim-Ahmadd/pathology_slides_refusal (MIT licence; release tag `[tag]`, to be filled in at release). This archive's DOI: pending
+Repository: https://github.com/Karim-Ahmadd/pathology_slides_refusal (MIT licence; release tag `[tag]`, to be filled in at release). This archive's DOI: the DOI of this Zenodo record
 (reserved on Zenodo; published after the PI's approval).
