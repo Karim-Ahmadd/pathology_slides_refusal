@@ -7,6 +7,8 @@ Outputs figures/out/<name>.{pdf,png,json}:
 - schematic_combined   the two combined scores: r1 + r3, and layer consensus (§15c)
 - schematic_threshold  answered vs refused, risk and coverage, and the strict-to-loose threshold scan (§4, §6)
 - schematic_design     the three stages and the two post-study additions (§10, §15c, §17)
+- schematic_concept    Fig. 1 candidate (M6c): a standard engine answers a query whose diagnosis the archive lacks;
+                       an archive-aware engine refuses (§1, §6); plain coloured squares, no tile image
 
     python figures/fig_method.py
 """
@@ -284,6 +286,58 @@ def fig_design() -> None:
     plt.close(fig)
 
 
+def fig_concept() -> None:
+    """Fig. 1 candidate (M6c): why refusal is needed. Plain coloured squares stand for tissue tiles; no image, no data."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    W, H = 16.0, 7.0
+    rare = DIAG["D"]                                    # the query's diagnosis, absent from the archive
+    fig = plt.figure(figsize=(W * 0.6, H * 0.6))
+    ax = _ax(fig, W, H)
+    # left: the query patient
+    box(ax, 0.2, 2.2, 3.2, 3.6, "Query patient", "rare diagnosis X\n(not in the archive)\n\n\n\n\n", fc=LIGHT_GREY,
+        ec=GREY)
+    tiles(ax, 1.15, 3.6, color=rare)
+    # middle: the archive, other diagnoses only
+    box(ax, 4.3, 1.4, 4.0, 5.2, "Archive", "past patients with known\ndiagnoses: A, B and C only", fc="#FBFAF7",
+        ec="#B5B0A3")
+    for i, d in enumerate("ABCABCBACCABACBA"):
+        ax.add_patch(Rectangle((4.85 + (i % 4) * 0.75, 4.05 - (i // 4) * 0.68), 0.55, 0.55, fc=DIAG[d], ec="white"))
+        ax.text(5.125 + (i % 4) * 0.75, 4.325 - (i // 4) * 0.68, d, ha="center", va="center", fontsize=7.5,
+                color="white", weight="bold")
+    arrow(ax, 3.4, 4.0, 4.3, 4.0, text="search")
+    arrow(ax, 8.3, 4.6, 9.1, 5.1)
+    arrow(ax, 8.3, 3.0, 9.1, 2.5)
+    # top right: a standard engine always answers
+    ax.add_patch(FancyBboxPatch((9.1, 3.75), 6.7, 3.0, boxstyle="round,pad=0,rounding_size=0.25", fc=LIGHT_V, ec=VERM,
+                                lw=1.4))
+    ax.text(12.45, 6.45, "Standard retrieval engine", ha="center", va="top", fontsize=10.5, weight="bold", color=INK)
+    ax.text(12.45, 5.95, "always shows its five most similar cases", ha="center", va="top", fontsize=8.5, color=SOFT)
+    for i, d in enumerate("BAACB"):
+        x = 10.25 + i * 0.95
+        ax.add_patch(Rectangle((x, 4.6), 0.6, 0.6, fc=DIAG[d], ec="white"))
+        ax.text(x + 0.3, 4.9, d, ha="center", va="center", fontsize=8, color="white", weight="bold")
+        ax.text(x + 0.3, 4.45, "✗", ha="center", va="top", fontsize=10, color=VERM, weight="bold")
+    ax.text(12.45, 3.95, "all wrong (none is X), and no warning", ha="center", va="bottom", fontsize=8.5, color=VERM,
+            weight="bold")
+    # bottom right: an archive-aware engine refuses
+    ax.add_patch(FancyBboxPatch((9.1, 0.45), 6.7, 2.95, boxstyle="round,pad=0,rounding_size=0.25", fc=LIGHT_B, ec=BLUE,
+                                lw=1.4))
+    ax.text(12.45, 3.1, "Archive-aware retrieval engine", ha="center", va="top", fontsize=10.5, weight="bold",
+            color=INK)
+    ax.text(12.45, 2.6, "checks whether the archive holds a close, consistent match", ha="center", va="top",
+            fontsize=8.5, color=SOFT)
+    ax.add_patch(FancyBboxPatch((10.0, 0.95), 4.9, 0.95, boxstyle="round,pad=0,rounding_size=0.2", fc="white", ec=BLUE,
+                                lw=1.4))
+    ax.text(12.45, 1.425, "“No adequate match in the archive”", ha="center", va="center", fontsize=9.5,
+            weight="bold", color=BLUE)
+    ax.text(0.25, 0.35, "Coloured squares stand for tissue tiles; letters are diagnoses.", ha="left", va="bottom",
+            fontsize=7.5, color=SOFT)
+    tag(ax, W, H)
+    save_figure(fig, "schematic_concept", __file__, [])
+    plt.close(fig)
+
+
 def main() -> int:
     use_style()
     fig_pipeline()
@@ -291,6 +345,7 @@ def main() -> int:
     fig_combined()
     fig_threshold()
     fig_design()
+    fig_concept()
     print("method schematics written")
     return 0
 

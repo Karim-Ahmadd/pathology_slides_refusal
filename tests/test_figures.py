@@ -78,6 +78,28 @@ def test_method_schematics_read_no_data():
     assert not re.findall(r"\d,\d{3}", src)                 # no cohort counts
 
 
+def test_concept_schematic_shows_no_numbers(monkeypatch):
+    """M6c Fig. 1 candidate: drawn by matplotlib only, labelled a schematic, and no digit in any text of the image."""
+    import re
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib.text import Text
+    import fig_method as fm
+    seen = {}
+
+    def capture(fig, name, script, inputs):
+        seen.update(name=name, inputs=inputs, texts=[t.get_text() for t in fig.findobj(Text) if t.get_text().strip()],
+                    images=fig.findobj(matplotlib.image.AxesImage))
+    monkeypatch.setattr(fm, "save_figure", capture)
+    fm.use_style()
+    fm.fig_concept()
+    assert seen["name"] == "schematic_concept" and seen["inputs"] == [] and seen["images"] == []
+    assert "Schematic (no data)" in seen["texts"]
+    assert "No adequate match" in " ".join(seen["texts"])
+    digits = [t for t in seen["texts"] if re.search(r"\d", t)]
+    assert not digits, digits
+
+
 def test_journal_contrast_and_minimum_size():
     import matplotlib
     matplotlib.use("Agg")

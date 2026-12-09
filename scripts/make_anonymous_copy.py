@@ -46,9 +46,11 @@ DROP_DIRS = (".claude/",)
 KEEP_FILES = (".claude/agents/methodology-reviewer.md",)     # cited in the AI-use statement
 # longest first; each maps to its placeholder (already public in the repository's CLAUDE.md)
 PUBLIC_IDENTIFIERS = {
+    "Dr. Mohamad K. Watfa": "[supervisor]", "Mohamad K. Watfa": "[supervisor]",
     "Dr. Mohamad Watfa": "[supervisor]", "Mohamad Watfa": "[supervisor]", "Watfa": "[supervisor]",
     "Karim Ahmad": "[author]", "Karim-Ahmadd": "[anonymous]",
     "Lebanese American University": "[institution]",
+    "Beirut, Lebanon": "[location]", "Beirut": "[location]",
     "CSC689": "[course]",
 }
 AUTHOR_LINE = re.compile(r"^\s*(Co-Authored-By|Signed-off-by|Author):.*$\n?", re.IGNORECASE | re.MULTILINE)

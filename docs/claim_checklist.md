@@ -54,4 +54,4 @@ training are answered with that in mind.
 | 41 | Implications for practice, including intended use and/or clinical role | Yes | Discussion | refusal as a safety layer for retrieval; local recalibration per site |
 | 42 | Reference to the full study protocol or additional technical details | Yes | Methods; Data availability | `docs/methodology.md` (versioned), `REPRODUCE.md` |
 | 43 | Availability of software, trained model, and/or data | Yes | Code and data availability | `docs/paper_statements.md` |
-| 44 | Sources of funding and other support; role of funders | Yes | Funding | `docs/paper_statements.md` **[to confirm]** |
+| 44 | Sources of funding and other support; role of funders | Yes | Funding | `docs/paper_statements.md` (Funding) |

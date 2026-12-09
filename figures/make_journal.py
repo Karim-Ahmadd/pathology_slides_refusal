@@ -11,7 +11,8 @@ Journal formatting (Journal of Imaging Informatics in Medicine, Springer):
 - lettering Liberation Sans (metric-compatible with Arial; DejaVu Sans as per-glyph fallback), every text >= 7 pt;
 - text colours with contrast < 4.5:1 against white are darkened until they reach it (white text on fills is kept);
 - schematics (`rescale: drawing`) are scaled as a whole, text included, before the 7-pt minimum;
-- the source's figure-level title is dropped (the caption carries it); captions start "Fig. N" (sidecar, .txt);
+- the source's figure-level title is dropped (the caption carries it); captions start "Fig. N" (sidecar, .txt), or
+  "Candidate Fig. N" for an entry marked `candidate: true` (proposed, not yet in the confirmed list);
 - EPS (TrueType fonts embedded, no timestamps) and TIFF (600 dpi, RGB, LZW).
 
     python figures/make_journal.py            # needs figures/out/<source>.json (make figures first)
@@ -144,7 +145,8 @@ class JournalSaver:
         img = Image.open(buf).convert("RGB")
         img.save(tif, format="TIFF", dpi=(600, 600), compression="tiff_lzw")
         txt = OUT / f"{e['name']}.txt"
-        caption = f"Fig. {e['number']}. {e['caption'].strip()}"
+        prefix = "Candidate Fig." if e.get("candidate") else "Fig."     # M6c: candidate figures, PI confirms the list
+        caption = f"{prefix} {e['number']}. {e['caption'].strip()}"
         txt.write_text(caption + "\n", encoding="utf-8", newline="\n")
         self.done[name] = {"inputs": inputs, "outputs": [eps, tif, txt], "script": script, "entry": e,
                            "width_mm": round(w / MM, 1), "height_mm": round(h / MM, 1),

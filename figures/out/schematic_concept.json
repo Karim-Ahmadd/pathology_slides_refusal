@@ -1,0 +1,11 @@
+{
+  "name": "schematic_concept",
+  "script": "figures/fig_method.py",
+  "git_commit": "9b8714c3ce6a685e8ef2b8ef2f0bf69f68635e52",
+  "code_dirty": true,
+  "inputs": {},
+  "outputs": [
+    "figures/out/schematic_concept.pdf",
+    "figures/out/schematic_concept.png"
+  ]
+}

@@ -81,3 +81,17 @@ figures:
       M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals
       (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary
       score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI.
+  # M6c candidate: the paper's new Fig. 1 (replaces the October draft's AI-generated concept image). The PI confirms
+  # the final list; until then the numbered figures above keep their numbers and this one is labelled "Candidate".
+  - number: 1
+    candidate: true
+    name: candidate_fig1_concept
+    source: schematic_concept
+    module: fig_method
+    rescale: drawing
+    width: double
+    caption: >-
+      Archive-aware refusal (schematic, no data). A query patient has a rare diagnosis that the archive does not
+      contain. A standard retrieval engine still returns its five most similar archive cases, all with a wrong
+      diagnosis, and gives no warning; an archive-aware engine checks whether the archive holds a close, consistent
+      match and answers "no adequate match". Coloured squares stand for tissue tiles; no patient image is shown.
