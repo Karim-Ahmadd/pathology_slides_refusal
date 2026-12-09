@@ -173,9 +173,22 @@ def write_sidecar(rec: dict, fonts: dict) -> None:
     (OUT / f"{e['name']}.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
 
+def check_entries(entries: list[dict]) -> None:
+    """M6d: figure numbers and names are unique; numbered figures are 1..N in order and named fig<N>_...; a
+    `candidate: true` entry (proposed, not yet confirmed) needs no number of its own."""
+    names = [e["name"] for e in entries]
+    assert len(set(names)) == len(names), f"duplicate journal figure names: {names}"
+    final = [e for e in entries if not e.get("candidate")]
+    nums = [e["number"] for e in final]
+    assert nums == list(range(1, len(final) + 1)), f"journal figure numbers must be 1..N in order: {nums}"
+    for e in final:
+        assert e["name"].startswith(f"fig{e['number']}_"), f"{e['name']} does not match Fig. {e['number']}"
+
+
 def main() -> int:
     os.environ["SOURCE_DATE_EPOCH"] = "0"                  # no timestamps in the EPS files
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    check_entries(cfg["figures"])
     shutil.rmtree(OUT, ignore_errors=True)
     use_journal_style()
     fonts = font_record()

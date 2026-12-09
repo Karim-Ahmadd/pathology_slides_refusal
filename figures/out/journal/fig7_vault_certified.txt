@@ -1,0 +1,1 @@
+Fig. 7. Post-study addition (vault splits, seeds 400-409, evaluated once): number of seeds with a certified risk-controlled threshold at alpha = 10%, for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus, and cross-model consensus (CMC, needs all four encoders), at seen and unseen hospitals.

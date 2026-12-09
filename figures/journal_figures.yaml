@@ -1,91 +1,14 @@
 # Journal figures (M6; figures/make_journal.py -> figures/out/journal/). Starting list from the PI's M6 instructions;
-# the PI confirms the final list and order. Each entry redraws an existing paper figure with the journal style
+# final list and order confirmed by the PI (M6d). Each entry redraws an existing paper figure with the journal style
 # (figures/style_journal.mplstyle) at a journal width; the data and the inputs are those of the normal figure
 # (asserted: same input SHA-256 as figures/out/<source>.json). Captions are drafts for the PI and contain no result
 # numbers; a figure-level title of the source figure is dropped (the caption carries it).
 widths_mm: {single: 84, double: 174}
 max_height_mm: 234                 # Springer page height for figures
 figures:
+  # M6d: the concept schematic is Fig. 1 (replaces the October draft's AI-generated image); the others moved up by one
   - number: 1
-    name: fig1_study_design
-    source: schematic_design
-    module: fig_method
-    rescale: drawing               # schematic: text scales with the boxes (then >= 7 pt)
-    width: double
-    caption: >-
-      Study design (schematic, no data). Stage 1 tests refusal with queries from hospitals seen in the archive, Stage 2
-      applies the same frozen thresholds to queries from unseen hospitals, and Stage 3 switches on one repair at a time
-      at the unseen hospitals. The new refusal scores and the M5 whole-slide confirmation were added after the main
-      study, each fixed before it was evaluated.
-  - number: 2
-    name: fig2_risk_coverage_stage1
-    source: risk_coverage_patient_v23_conch_v15
-    module: fig_risk_coverage
-    width: double
-    caption: >-
-      Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3
-      splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores
-      r1, r2, r3 and the Mahalanobis gate, per difficulty level, averaged over the 10 splits.
-  - number: 3
-    name: fig3_pooled_guarantee
-    source: pres_rq1_guarantee
-    module: fig_presentation
-    width: double
-    caption: >-
-      Pooled test risk of the certified runs at seen hospitals (RQ1 rule part, pooled check): total errors over total
-      answered queries of all runs whose threshold was certified, for the risk-controlled and the hand-set rule, per
-      encoder, at alpha = 10% and 20%. Error bars: patient-cluster bootstrap 95% CI. Dashed line: the target alpha.
-  - number: 4
-    name: fig4_rq2_delta_auroc
-    source: m3_h6
-    module: fig_m3_encoders
-    width: double
-    caption: >-
-      Cross-site change in refusal quality (RQ2): AUROC at seen minus unseen hospitals for each encoder and refusal
-      score, against the seen-site AUROC, per difficulty level. Error bars: hospital-cluster bootstrap 95% CI.
-  - number: 5
-    name: fig5_rq3_gap_closed
-    source: stage3_gap_closed
-    module: fig_stage3
-    width: double
-    caption: >-
-      Repairs at unseen hospitals (RQ3): share of the Stage 2 gap closed by each repair, for AUROC (embedding and
-      image repairs) and for the prevalence-standardised risk at the risk-controlled threshold (alpha = 20%; Z-norm and
-      local recalibration). Open markers: no Stage 2 degradation was declared for that cell. Dashed and dotted lines:
-      half and all of the gap closed.
-  - number: 6
-    name: fig6_vault_certified
-    source: vault_certified
-    module: table_vault
-    width: double
-    caption: >-
-      Post-study addition (vault splits, seeds 400-409, evaluated once): number of seeds with a certified
-      risk-controlled threshold at alpha = 10%, for each encoder's primary score, the r1 + r3 combination, r1 + r3 with
-      layer consensus, and cross-model consensus (CMC, needs all four encoders), at seen and unseen hospitals.
-  - number: 7
-    name: fig7_m5_cross_track
-    source: m5_fig_cross_track
-    module: fig_m5
-    width: double
-    caption: >-
-      The same quantities across data tracks, seen-site test, mean over the difficulty levels: AUROC (top) and
-      certified coverage at alpha = 10% (bottom) for the primary score and the r1 + r3 combination, on PathoROB tiles,
-      PathoROB patient mosaics, M5 TCGA whole-slide mosaics (Track M) and M5 TITAN slide embeddings (Track T). An empty
-      slot was not computed; a '0' marks that nothing was certified.
-  - number: 8
-    name: fig8_m5_coverage
-    source: m5_fig_coverage
-    module: fig_m5
-    width: double
-    caption: >-
-      M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals
-      (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary
-      score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI.
-  # M6c candidate: the paper's new Fig. 1 (replaces the October draft's AI-generated concept image). The PI confirms
-  # the final list; until then the numbered figures above keep their numbers and this one is labelled "Candidate".
-  - number: 1
-    candidate: true
-    name: candidate_fig1_concept
+    name: fig1_concept
     source: schematic_concept
     module: fig_method
     rescale: drawing
@@ -95,3 +18,78 @@ figures:
       contain. A standard retrieval engine still returns its five most similar archive cases, all with a wrong
       diagnosis, and gives no warning; an archive-aware engine checks whether the archive holds a close, consistent
       match and answers "no adequate match". Coloured squares stand for tissue tiles; no patient image is shown.
+  - number: 2
+    name: fig2_study_design
+    source: schematic_design
+    module: fig_method
+    rescale: drawing               # schematic: text scales with the boxes (then >= 7 pt)
+    width: double
+    caption: >-
+      Study design (schematic, no data). Stage 1 tests refusal with queries from hospitals seen in the archive, Stage 2
+      applies the same frozen thresholds to queries from unseen hospitals, and Stage 3 switches on one repair at a time
+      at the unseen hospitals. The new refusal scores and the M5 whole-slide confirmation were added after the main
+      study, each fixed before it was evaluated.
+  - number: 3
+    name: fig3_risk_coverage_stage1
+    source: risk_coverage_patient_v23_conch_v15
+    module: fig_risk_coverage
+    width: double
+    caption: >-
+      Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3
+      splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores
+      r1, r2, r3 and the Mahalanobis gate, per difficulty level, averaged over the 10 splits.
+  - number: 4
+    name: fig4_pooled_guarantee
+    source: pres_rq1_guarantee
+    module: fig_presentation
+    width: double
+    caption: >-
+      Pooled test risk of the certified runs at seen hospitals (RQ1 rule part, pooled check): total errors over total
+      answered queries of all runs whose threshold was certified, for the risk-controlled and the hand-set rule, per
+      encoder, at alpha = 10% and 20%. Error bars: patient-cluster bootstrap 95% CI. Dashed line: the target alpha.
+  - number: 5
+    name: fig5_rq2_delta_auroc
+    source: m3_h6
+    module: fig_m3_encoders
+    width: double
+    caption: >-
+      Cross-site change in refusal quality (RQ2): AUROC at seen minus unseen hospitals for each encoder and refusal
+      score, against the seen-site AUROC, per difficulty level. Error bars: hospital-cluster bootstrap 95% CI.
+  - number: 6
+    name: fig6_rq3_gap_closed
+    source: stage3_gap_closed
+    module: fig_stage3
+    width: double
+    caption: >-
+      Repairs at unseen hospitals (RQ3): share of the Stage 2 gap closed by each repair, for AUROC (embedding and
+      image repairs) and for the prevalence-standardised risk at the risk-controlled threshold (alpha = 20%; Z-norm and
+      local recalibration). Open markers: no Stage 2 degradation was declared for that cell. Dashed and dotted lines:
+      half and all of the gap closed.
+  - number: 7
+    name: fig7_vault_certified
+    source: vault_certified
+    module: table_vault
+    width: double
+    caption: >-
+      Post-study addition (vault splits, seeds 400-409, evaluated once): number of seeds with a certified
+      risk-controlled threshold at alpha = 10%, for each encoder's primary score, the r1 + r3 combination, r1 + r3 with
+      layer consensus, and cross-model consensus (CMC, needs all four encoders), at seen and unseen hospitals.
+  - number: 8
+    name: fig8_m5_cross_track
+    source: m5_fig_cross_track
+    module: fig_m5
+    width: double
+    caption: >-
+      The same quantities across data tracks, seen-site test, mean over the difficulty levels: AUROC (top) and
+      certified coverage at alpha = 10% (bottom) for the primary score and the r1 + r3 combination, on PathoROB tiles,
+      PathoROB patient mosaics, M5 TCGA whole-slide mosaics (Track M) and M5 TITAN slide embeddings (Track T). An empty
+      slot was not computed; a '0' marks that nothing was certified.
+  - number: 9
+    name: fig9_m5_coverage
+    source: m5_fig_coverage
+    module: fig_m5
+    width: double
+    caption: >-
+      M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals
+      (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary
+      score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI.

@@ -1,11 +1,11 @@
 {
-  "name": "fig6_vault_certified",
-  "figure_number": 6,
+  "name": "fig7_vault_certified",
+  "figure_number": 7,
   "source_figure": "vault_certified",
   "script": "figures/table_vault.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
     "results/vault/eval/decision/comparisons.csv": "5a704b1a2001d10f4ef143edbc67c91c6f809b73b04b8584d0f2f5ff62110daf",
@@ -13,9 +13,9 @@
     "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
   },
   "outputs": [
-    "figures/out/journal/fig6_vault_certified.eps",
-    "figures/out/journal/fig6_vault_certified.tif",
-    "figures/out/journal/fig6_vault_certified.txt"
+    "figures/out/journal/fig7_vault_certified.eps",
+    "figures/out/journal/fig7_vault_certified.tif",
+    "figures/out/journal/fig7_vault_certified.txt"
   ],
   "width_mm": 173.8,
   "height_mm": 64.1,
@@ -32,5 +32,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 6. Post-study addition (vault splits, seeds 400-409, evaluated once): number of seeds with a certified risk-controlled threshold at alpha = 10%, for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus, and cross-model consensus (CMC, needs all four encoders), at seen and unseen hospitals."
+  "caption": "Fig. 7. Post-study addition (vault splits, seeds 400-409, evaluated once): number of seeds with a certified risk-controlled threshold at alpha = 10%, for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus, and cross-model consensus (CMC, needs all four encoders), at seen and unseen hospitals."
 }

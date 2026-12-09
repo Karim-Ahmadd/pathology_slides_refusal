@@ -1,1 +1,0 @@
-Fig. 2. Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3 splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores r1, r2, r3 and the Mahalanobis gate, per difficulty level, averaged over the 10 splits.

@@ -14,7 +14,9 @@ Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon
 
 All images used in this study are public and de-identified.
 - **PathoROB-TCGA** tiles (Kömen et al. 2026; Hugging Face `bifold-pathomics/PathoROB-tcga`, revision `6e1dbd43`,
-  CC-BY-NC-SA-4.0) were used for the main study (Stages 1–3), the post-study score evaluation and the vault splits.
+  CC-BY-NC-SA-4.0) were used for the main study (Stages 1–3, including the confound-free check on PathoROB's balanced
+  TCGA 4×4 subset), the post-study score evaluation and the vault splits. No other PathoROB subset (Camelyon,
+  Tolkach ESCA) was used in any reported result.
 - **TCGA diagnostic whole-slide images** of further patients (1,260 selected, 1,243 analysed) were obtained from
   the NCI Genomic Data Commons (GDC Data Release 46.0; open access) for the independent M5 confirmation; the
   raw slides remain publicly available at the GDC (https://portal.gdc.cancer.gov), and the selection list with GDC
@@ -110,8 +112,8 @@ committed result files; no generative image model was used and no figure was edi
 
 ## Ethics
 
-This study used only publicly available, de-identified data from The Cancer Genome Atlas (TCGA) and the PathoROB
-benchmark. No new data were collected from human participants. Ethics approval and informed consent were therefore
+This study used only publicly available, de-identified data from The Cancer Genome Atlas (TCGA), directly from the
+GDC and through the TCGA subset of the PathoROB benchmark. No new data were collected from human participants. Ethics approval and informed consent were therefore
 not required.
 
 ## Competing interests

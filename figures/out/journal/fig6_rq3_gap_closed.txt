@@ -1,0 +1,1 @@
+Fig. 6. Repairs at unseen hospitals (RQ3): share of the Stage 2 gap closed by each repair, for AUROC (embedding and image repairs) and for the prevalence-standardised risk at the risk-controlled threshold (alpha = 20%; Z-norm and local recalibration). Open markers: no Stage 2 degradation was declared for that cell. Dashed and dotted lines: half and all of the gap closed.

@@ -100,6 +100,20 @@ def test_concept_schematic_shows_no_numbers(monkeypatch):
     assert not digits, digits
 
 
+def test_journal_figure_numbers_are_unique_and_match_names():
+    import yaml
+    import make_journal as mj
+    cfg = yaml.safe_load(mj.CONFIG.read_text(encoding="utf-8"))
+    mj.check_entries(cfg["figures"])                                  # the committed list passes
+    assert cfg["figures"][0]["source"] == "schematic_concept"         # M6d: the concept schematic is Fig. 1
+    bad = [{"number": 1, "name": "fig1_a"}, {"number": 1, "name": "fig1_b"}]
+    with pytest.raises(AssertionError):
+        mj.check_entries(bad)
+    with pytest.raises(AssertionError):
+        mj.check_entries([{"number": 1, "name": "fig2_a"}])
+    mj.check_entries([{"number": 1, "name": "fig1_a"}, {"number": 1, "name": "x", "candidate": True}])
+
+
 def test_journal_contrast_and_minimum_size():
     import matplotlib
     matplotlib.use("Agg")

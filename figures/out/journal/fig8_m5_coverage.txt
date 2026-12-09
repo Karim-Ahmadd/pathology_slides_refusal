@@ -1,1 +1,0 @@
-Fig. 8. M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI.

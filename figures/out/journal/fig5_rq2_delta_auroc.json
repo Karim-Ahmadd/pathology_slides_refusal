@@ -1,11 +1,11 @@
 {
-  "name": "fig4_rq2_delta_auroc",
-  "figure_number": 4,
+  "name": "fig5_rq2_delta_auroc",
+  "figure_number": 5,
   "source_figure": "m3_h6",
   "script": "figures/fig_m3_encoders.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "configs/pathorob_robustness.yaml": "ca763c97dfd1671ff4a38d4f7a2e9fc93d682914441139fdb1f1884e74abeada",
     "results/m4a_stage2/rq2/delta_auroc.csv": "9af3c0b04ae42efc8da3301d296328f5f5ee04e69dd91ea7499801594032c709",
@@ -13,9 +13,9 @@
     "results/m4a_stage2/rq2_posthoc/sensitivity.csv": "48732864ad3beceeb3ff0d5c9f4431ee428c7cf4094ae38e46efd0c933536ed8"
   },
   "outputs": [
-    "figures/out/journal/fig4_rq2_delta_auroc.eps",
-    "figures/out/journal/fig4_rq2_delta_auroc.tif",
-    "figures/out/journal/fig4_rq2_delta_auroc.txt"
+    "figures/out/journal/fig5_rq2_delta_auroc.eps",
+    "figures/out/journal/fig5_rq2_delta_auroc.tif",
+    "figures/out/journal/fig5_rq2_delta_auroc.txt"
   ],
   "width_mm": 173.7,
   "height_mm": 75.7,
@@ -32,5 +32,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 4. Cross-site change in refusal quality (RQ2): AUROC at seen minus unseen hospitals for each encoder and refusal score, against the seen-site AUROC, per difficulty level. Error bars: hospital-cluster bootstrap 95% CI."
+  "caption": "Fig. 5. Cross-site change in refusal quality (RQ2): AUROC at seen minus unseen hospitals for each encoder and refusal score, against the seen-site AUROC, per difficulty level. Error bars: hospital-cluster bootstrap 95% CI."
 }

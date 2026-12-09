@@ -1,19 +1,19 @@
 {
-  "name": "fig8_m5_coverage",
-  "figure_number": 8,
+  "name": "fig9_m5_coverage",
+  "figure_number": 9,
   "source_figure": "m5_fig_coverage",
   "script": "figures/fig_m5.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "results/m5/eval/main/track_m/seen/summary.csv": "e7dfd8b9b9f2dce2a3db68594b800ee793d9da57de8f0a0da04eb0c40107980d",
     "results/m5/eval/main/track_t/seen/summary.csv": "8b7e877c50b5f332f46054d39dea96364d864078edd2d19c894fb46fea8362d6"
   },
   "outputs": [
-    "figures/out/journal/fig8_m5_coverage.eps",
-    "figures/out/journal/fig8_m5_coverage.tif",
-    "figures/out/journal/fig8_m5_coverage.txt"
+    "figures/out/journal/fig9_m5_coverage.eps",
+    "figures/out/journal/fig9_m5_coverage.tif",
+    "figures/out/journal/fig9_m5_coverage.txt"
   ],
   "width_mm": 173.6,
   "height_mm": 115.5,
@@ -30,5 +30,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 8. M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI."
+  "caption": "Fig. 9. M5 (TCGA whole slides, independent patients): coverage of the risk-controlled threshold at seen hospitals (0 when not certified) per difficulty level, alpha = 10% (top) and 20% (bottom), for each encoder's primary score, the r1 + r3 combination, r1 + r3 with layer consensus and TC. Error bars: patient-bootstrap 95% CI."
 }

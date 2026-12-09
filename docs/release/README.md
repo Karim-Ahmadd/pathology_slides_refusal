@@ -5,6 +5,8 @@ the one encoder whose embeddings may be redistributed, ResNet-50. The code, spli
 selection lists, configs and every figure / table script live in the code repository (see "Code" below); this archive
 holds only what is too large for git.
 
+**Authors:** Karim Ahmad and Dr. Mohamad K. Watfa (supervisor), Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon.
+
 ## Contents
 
 The sizes and file counts are in `SIZES.md`, written by the build script. Every archive is a plain (uncompressed) tar
@@ -23,7 +25,7 @@ whose member paths are repository paths (`features/...`).
 ## How to use it
 
 ```bash
-git clone <repository URL> && cd <repository>
+git clone https://github.com/Karim-Ahmadd/pathology_slides_refusal && cd pathology_slides_refusal
 make build
 # download every file of this record into release/ (git-ignored), then:
 make release-unpack                    # verifies MANIFEST.sha256, extracts into features/, verifies CONTENTS.sha256
@@ -71,4 +73,5 @@ these TCGA-derived data files.
 
 ## Code
 
-Repository: `<repository URL>` (commit `<commit>`). Release DOI: `<DOI>`.
+Repository: https://github.com/Karim-Ahmadd/pathology_slides_refusal (MIT licence; release tag `[tag]`, to be filled in at release). This archive's DOI: pending
+(reserved on Zenodo; published after the PI's approval).

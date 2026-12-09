@@ -1,0 +1,31 @@
+{
+  "name": "fig2_study_design",
+  "figure_number": 2,
+  "source_figure": "schematic_design",
+  "script": "figures/fig_method.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
+  "inputs": {},
+  "outputs": [
+    "figures/out/journal/fig2_study_design.eps",
+    "figures/out/journal/fig2_study_design.tif",
+    "figures/out/journal/fig2_study_design.txt"
+  ],
+  "width_mm": 173.7,
+  "height_mm": 72.2,
+  "tif_pixels": [
+    4102,
+    1706
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 6,
+  "texts_darkened_for_contrast": 1,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 2. Study design (schematic, no data). Stage 1 tests refusal with queries from hospitals seen in the archive, Stage 2 applies the same frozen thresholds to queries from unseen hospitals, and Stage 3 switches on one repair at a time at the unseen hospitals. The new refusal scores and the M5 whole-slide confirmation were added after the main study, each fixed before it was evaluated."
+}

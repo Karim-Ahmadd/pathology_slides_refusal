@@ -1,11 +1,11 @@
 {
-  "name": "fig2_risk_coverage_stage1",
-  "figure_number": 2,
+  "name": "fig3_risk_coverage_stage1",
+  "figure_number": 3,
   "source_figure": "risk_coverage_patient_v23_conch_v15",
   "script": "figures/fig_risk_coverage.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "results/m2b_stage1/conch_v15/per_query/far_seed0.csv.gz": "c063ef6f06acd92d8c3fb97de37606aa82722e443407dac3ab6de8c239c0029f",
     "results/m2b_stage1/conch_v15/per_query/far_seed1.csv.gz": "2a62474d2a9af5718c41fc55bd8949a597c4fa9f16dc91e3c52355fac8757c41",
@@ -39,9 +39,9 @@
     "results/m2b_stage1/conch_v15/per_query/very_near_seed9.csv.gz": "d0c97149b0aaf78271868bfa2baddd24cefb0f9797434881e82fa1c8084b3b41"
   },
   "outputs": [
-    "figures/out/journal/fig2_risk_coverage_stage1.eps",
-    "figures/out/journal/fig2_risk_coverage_stage1.tif",
-    "figures/out/journal/fig2_risk_coverage_stage1.txt"
+    "figures/out/journal/fig3_risk_coverage_stage1.eps",
+    "figures/out/journal/fig3_risk_coverage_stage1.tif",
+    "figures/out/journal/fig3_risk_coverage_stage1.txt"
   ],
   "width_mm": 173.6,
   "height_mm": 89.2,
@@ -58,5 +58,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 2. Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3 splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores r1, r2, r3 and the Mahalanobis gate, per difficulty level, averaged over the 10 splits."
+  "caption": "Fig. 3. Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3 splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores r1, r2, r3 and the Mahalanobis gate, per difficulty level, averaged over the 10 splits."
 }

@@ -1,11 +1,11 @@
 {
-  "name": "fig7_m5_cross_track",
-  "figure_number": 7,
+  "name": "fig8_m5_cross_track",
+  "figure_number": 8,
   "source_figure": "m5_fig_cross_track",
   "script": "figures/fig_m5.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "results/m2_stage1/summary.csv": "496c115812e1733c4e4b627324f466b0c853151bf5c3c1bd912b30cda6b38862",
     "results/m2b_stage1/summary.csv": "568a53242700c84c1185aae52d37c5f79027c33d3ba75ed89c0322816bf7ca7e",
@@ -14,9 +14,9 @@
     "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
   },
   "outputs": [
-    "figures/out/journal/fig7_m5_cross_track.eps",
-    "figures/out/journal/fig7_m5_cross_track.tif",
-    "figures/out/journal/fig7_m5_cross_track.txt"
+    "figures/out/journal/fig8_m5_cross_track.eps",
+    "figures/out/journal/fig8_m5_cross_track.tif",
+    "figures/out/journal/fig8_m5_cross_track.txt"
   ],
   "width_mm": 173.6,
   "height_mm": 119.3,
@@ -33,5 +33,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 7. The same quantities across data tracks, seen-site test, mean over the difficulty levels: AUROC (top) and certified coverage at alpha = 10% (bottom) for the primary score and the r1 + r3 combination, on PathoROB tiles, PathoROB patient mosaics, M5 TCGA whole-slide mosaics (Track M) and M5 TITAN slide embeddings (Track T). An empty slot was not computed; a '0' marks that nothing was certified."
+  "caption": "Fig. 8. The same quantities across data tracks, seen-site test, mean over the difficulty levels: AUROC (top) and certified coverage at alpha = 10% (bottom) for the primary score and the r1 + r3 combination, on PathoROB tiles, PathoROB patient mosaics, M5 TCGA whole-slide mosaics (Track M) and M5 TITAN slide embeddings (Track T). An empty slot was not computed; a '0' marks that nothing was certified."
 }

@@ -1,11 +1,11 @@
 {
-  "name": "fig3_pooled_guarantee",
-  "figure_number": 3,
+  "name": "fig4_pooled_guarantee",
+  "figure_number": 4,
   "source_figure": "pres_rq1_guarantee",
   "script": "figures/fig_presentation.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "e7ea915bb1ec46b6751b388f51ad9d4deb84f4e9",
-  "code_dirty": false,
+  "git_commit": "dc7c0d78c91924aee4ffec4916efb580f8b3d380",
+  "code_dirty": true,
   "inputs": {
     "configs/m4a_posthoc.yaml": "2407aac800451a7a99e0136c38e7daeda7db13c5a7f56952815780b4b59dea2f",
     "results/m2_stage1/conch_v15/per_query/far_seed2.csv.gz": "2adff491f8b8c3fac8f1cb44d038740b1d57e935604d01853ab543c34cccdd8e",
@@ -128,9 +128,9 @@
     "results/m2b_stage1/virchow2/thresholds.csv": "bca5bf9e7f762e682d7042c5da3df0e8b735ec5d643c923f5a6ef1467373d4b2"
   },
   "outputs": [
-    "figures/out/journal/fig3_pooled_guarantee.eps",
-    "figures/out/journal/fig3_pooled_guarantee.tif",
-    "figures/out/journal/fig3_pooled_guarantee.txt"
+    "figures/out/journal/fig4_pooled_guarantee.eps",
+    "figures/out/journal/fig4_pooled_guarantee.tif",
+    "figures/out/journal/fig4_pooled_guarantee.txt"
   ],
   "width_mm": 173.7,
   "height_mm": 84.7,
@@ -147,5 +147,5 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 3. Pooled test risk of the certified runs at seen hospitals (RQ1 rule part, pooled check): total errors over total answered queries of all runs whose threshold was certified, for the risk-controlled and the hand-set rule, per encoder, at alpha = 10% and 20%. Error bars: patient-cluster bootstrap 95% CI. Dashed line: the target alpha."
+  "caption": "Fig. 4. Pooled test risk of the certified runs at seen hospitals (RQ1 rule part, pooled check): total errors over total answered queries of all runs whose threshold was certified, for the risk-controlled and the hand-set rule, per encoder, at alpha = 10% and 20%. Error bars: patient-cluster bootstrap 95% CI. Dashed line: the target alpha."
 }
