@@ -1,8 +1,30 @@
-# Next instructions: P1b — PI answers to P1 (small; no result changes)
+# Next instructions: P2 — number audit of the manuscript, plus the Zenodo DOI (no result changes)
 
-P1 is accepted. The PI's answers:
-1. **Fig. 11:** the text (Section 6.6) reports certified **coverage** (1–6% → 14–25% at α = 10%). Use the figure that shows certified coverage at α = 10%: `pres_vault`, exported through the journal machinery like the others, with its caption updated (mean over levels; seen and unseen sites; primary score vs ctrl_r1r3 vs c_r1r3_lcs). Move `vault_certified` (the certified-seed counts) to the supplement as a new S-figure.
-2. **Fig. 7:** keep it without a band. The caption must say "mean over 10 splits" and that the CIs of the operating points are given in Supplementary Table S04.
-3. **Supplement:** add the M7 and vault risk–coverage figures (`m7_risk_coverage_*`, `vault_risk_coverage_*`) as S-figures.
+The manuscript is assembled: `paper/word/Ahmad_Watfa_Manuscript_Elsevier.docx` (Dr. Watfa's Elsevier template; text written by the author, figures and tables from `paper/`). The supplement is `paper/word/Supplementary_Material.docx`. Do not edit either .docx. Only report.
 
-Renumber the supplement items consistently, and update `CONTENTS.md`, `ASSETS.json` and the captions. Rerun `make paper-assets` and `make check-paper` (PASS), `make test`, and `make figures` (all committed outputs byte-identical). Append a short "P1b" note to `reports/P1_paper_assets.md`. Commit with the message "P1b: Fig. 11 shows certified coverage; supplement additions". Push, then stop.
+## 1. Zenodo DOI
+The reserved DOI is **10.5281/zenodo.25027591** (the record stays a draft until acceptance). Put it in the repository docs that say "DOI pending" or "to be added": `README.md`, `REPRODUCE.md`, `docs/paper_statements.md`, `data/MANIFEST.yaml`, and anything else outside `release/`. Write it as "https://doi.org/10.5281/zenodo.25027591 (reserved; published on acceptance)". Do **not** change `docs/release/` or rebuild `release/`: the uploaded files stay as they are. The anonymiser must replace this DOI in the anonymised copy; add it to its list and to the leftover search.
+
+## 2. Number audit of the manuscript (the main task)
+Read the .docx text with the standard library (unzip `word/document.xml`, collect `w:t` per paragraph and per table cell). Do not install packages.
+1. Extract **every quantitative claim**: percentages, decimals, counts with a unit or noun (patients, hospitals, splits, cells, runs, slides, attempts), CIs in brackets, p-values, ranges ("1–6%"), α and δ values, and every number in Tables 1–8 and in the figure captions. Skip years in citations, section, figure, table and equation numbers, and seeds and versions that appear only as identifiers (but check that seed ranges like 400–409 are correct).
+2. For each claim, find its **source** in the committed outputs (`figures/out/*`, `results/*`, `paper/tables/*`, the reports, `docs/methodology.md` and `docs/deviations.md`), and give its exact file and row/column.
+3. Classify each claim:
+   - **MATCH:** the same value, or a correct rounding of it.
+   - **MISMATCH:** state the correct value.
+   - **RANGE CHECK:** for "x–y" summaries, recompute the min and max over the cells the sentence describes, and say which cells you used.
+   - **DERIVED:** a value computed from sources; show the calculation.
+   - **NOT FOUND:** no source exists. Flag it, and suggest where it might come from.
+   - **WORDING:** the number is right but the sentence misdescribes it (wrong encoder, level, site, α, rule or CI type, or "seen" vs "unseen").
+4. Also check these qualitative claims against the decision tables: every "supported / partly / not supported" verdict for H1–H5; "no repair worked"; "guarantee held"; "confirmed at far and near only"; "never for ResNet-50"; every "in N of M cells" statement.
+5. Check internal consistency: the abstract vs the results, Table 6 vs Section 6, the conclusions vs the results, and the same number quoted in two places.
+
+Write `reports/P2_number_audit.md`, with:
+- a summary (counts per class);
+- a table of **all MISMATCH / NOT FOUND / WORDING items first**, each with section, quoted sentence (short), manuscript value, correct value, source, and a suggested correction;
+- then the full table of every checked claim.
+
+Also write `paper/audit_claims.csv` (one row per claim). **The reviewer subagent must independently re-check every MISMATCH and WORDING item, plus a random 20% of the MATCH items.**
+
+## Finish
+`make test` and `make anonymous-copy` (PASS, now including the DOI). Commit with the message "P2: number audit of the manuscript; Zenodo DOI in the docs". Push, then stop.

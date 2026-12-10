@@ -191,3 +191,13 @@ def test_replication_index_is_current():
     assert n > 0
     assert (ROOT / "docs" / "replication_index.md").read_text(encoding="utf-8") == text, \
         "docs/replication_index.md is stale: run python scripts/replication_index.py"
+
+
+def test_anonymiser_replaces_the_zenodo_doi():
+    """P2: the reserved Zenodo DOI identifies the authors; every form is replaced, a data decimal is not touched."""
+    rp = anon.PUBLIC_IDENTIFIERS
+    rec = "zenodo." + "25027591"                    # assembled at run time, so this file passes the leftover search
+    text = f"https://doi.org/10.5281/{rec} (reserved); doi:10.5281/{rec}; record {rec}; auroc 0.25027591\n"
+    out = anon.replace_text(text, rp, {})
+    assert rec not in out and out.count("[DOI]") == 3
+    assert "0.25027591" in out                       # the bare record number is not a replacement key

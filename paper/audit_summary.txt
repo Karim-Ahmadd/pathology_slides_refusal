@@ -1,0 +1,8 @@
+MISMATCH: 3
+WORDING: 16
+NOT FOUND: 14
+MATCH: 213
+RANGE CHECK: 14
+DERIVED: 3
+total: 263 (text 155, table cells 108)
+NOT FOUND that are literature values: 13

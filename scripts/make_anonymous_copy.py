@@ -57,6 +57,9 @@ PUBLIC_IDENTIFIERS = {
     "Lebanese American University": "[institution]",
     "Beirut, Lebanon": "[location]", "Beirut": "[location]",
     "CSC689": "[course]",
+    # the reserved Zenodo DOI identifies the authors (P2): the URL form first, then the bare DOI and record id
+    "https://doi.org/10.5281/zenodo.25027591": "[DOI]", "10.5281/zenodo.25027591": "[DOI]",
+    "zenodo.25027591": "[DOI]",           # not the bare record number: as a substring it could match a data decimal
     # last: any remaining given name or surname, in any order or form (M6d: "Surname, Given" lines had slipped through);
     # the leftover search then also looks for each of them on its own
     "Mohamed": "[supervisor]", "Mohamad": "[supervisor]", "Karim": "[author]", "Ahmad": "[author]",

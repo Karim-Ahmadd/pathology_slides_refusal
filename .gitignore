@@ -42,3 +42,6 @@ cloud/state/
 
 # delivery folder of the chat app (not project data; M6e)
 Claude outputs/
+
+# the author's manuscript files (P2): identifying, not handled by the anonymiser inside .docx; kept out of git
+paper/word/
