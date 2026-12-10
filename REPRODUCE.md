@@ -88,6 +88,21 @@ make figures          # includes figures/table_late_metrics.py -> figures/out/la
 | FPIR at the frozen threshold | equal to `fpir` in the Stage 1 / Stage 2 summaries (all 48 study cells) |
 | Register | `docs/deviations.md` (sections A, B, C) |
 
+## P1: paper assets (CPU, about 2 min)
+
+Collects and formats existing outputs for the manuscript: no new analysis, nothing under `results/` or `figures/out/`
+changes.
+
+```bash
+make figures          # figures/out/ (the assets are built from it)
+make paper-assets     # paper/make_assets.py, then paper/check_assets.py
+```
+
+| Check | Expected |
+|---|---|
+| `paper/check_assets.py` | `PASS: 129 asset files match ASSETS.json and their committed sources; 13 figures from committed outputs (same inputs, 600 dpi RGB, PDF identical); 204 table values equal their source` |
+| Rebuild | `paper/ASSETS.json` byte-identical (every PNG, EPS, table and supplement file has the same SHA-256) |
+
 ## Prerequisites
 
 | Need | Why | Notes |
