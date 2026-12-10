@@ -1,11 +1,11 @@
 {
   "name": "late_selective_f1",
   "script": "figures/table_late_metrics.py",
-  "git_commit": "9802578171ed4be7ab072b8bd2dc7d58fb61143e",
-  "code_dirty": true,
+  "git_commit": "b60b22b020bb883980cff7563b5ca868b0568069",
+  "code_dirty": false,
   "inputs": {
     "results/m6e_late_metrics/config_late_metrics.yaml": "6c0adaf8834a3f27466e77118ccd9db29297b80afe7c9817cb306a1a5e701b22",
-    "results/m6e_late_metrics/selective_f1.csv": "84dabb7f21077bcf00bf24c42ad40b88ac187e9cedb43cb4894df86736adbfbd"
+    "results/m6e_late_metrics/selective_f1.csv": "b5b7850ad0e35cf3567ef6409f4f6bdfbfcdf515ffc25b800d02f2e73288362c"
   },
   "outputs": [
     "figures/out/late_selective_f1.csv",
