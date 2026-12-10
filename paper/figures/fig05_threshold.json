@@ -1,0 +1,37 @@
+{
+  "name": "fig05_threshold",
+  "figure_number": 5,
+  "source_figure": "schematic_threshold",
+  "script": "figures/fig_method.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "57ab28c02a3efd79d75e521502de87bd279125da",
+  "code_dirty": false,
+  "inputs": {},
+  "outputs": [
+    "paper/figures/fig05_threshold.eps",
+    "paper/figures/fig05_threshold.png",
+    "paper/figures/fig05_threshold.txt",
+    "paper/figures/fig05_threshold.pdf"
+  ],
+  "width_mm": 174.0,
+  "height_mm": 61.9,
+  "tif_pixels": [
+    4110,
+    1461
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 31,
+  "texts_darkened_for_contrast": 8,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 5. Answering, refusing and choosing the threshold (schematic, no data). Coverage is the share of queries answered; risk is the share of answered queries that are wrong (a wrong vote, or any answer to a no-match query). The risk-controlled rule scans thresholds from strict to loose on calibration patients and keeps the loosest one whose Clopper-Pearson upper bound on risk is at most alpha, stopping at the first failure.",
+  "png_pixels": [
+    4110,
+    1461
+  ],
+  "png_dpi": 600
+}

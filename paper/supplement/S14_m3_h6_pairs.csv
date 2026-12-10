@@ -1,0 +1,37 @@
+Level,Metric,A (score),B (score),A,B,A − B [cluster 95% CI],p (raw),"p (Holm, 6 pairs)"
+far,ΔAUROC,CONCHv1.5 (r₁),ResNet-50 (r₃),-0.018,+0.065,"-0.083 [-0.196, +0.001]",0.056,0.336
+far,ΔAUROC,CONCHv1.5 (r₁),UNI2-h (r₁),-0.018,+0.010,"-0.028 [-0.112, +0.020]",0.200,0.480
+far,ΔAUROC,CONCHv1.5 (r₁),Virchow2 (r₃),-0.018,+0.052,"-0.070 [-0.269, +0.028]",0.112,0.448
+far,ΔAUROC,ResNet-50 (r₃),UNI2-h (r₁),+0.065,+0.010,"+0.055 [-0.012, +0.127]",0.086,0.430
+far,ΔAUROC,ResNet-50 (r₃),Virchow2 (r₃),+0.065,+0.052,"+0.013 [-0.126, +0.075]",0.827,0.827
+far,ΔAUROC,UNI2-h (r₁),Virchow2 (r₃),+0.010,+0.052,"-0.042 [-0.190, +0.025]",0.160,0.480
+far,Share of margin lost,CONCHv1.5 (r₁),ResNet-50 (r₃),-0.062,+0.398,"-0.460 [-0.996, -0.137]",0.024,0.120
+far,Share of margin lost,CONCHv1.5 (r₁),UNI2-h (r₁),-0.062,+0.025,"-0.087 [-0.379, +0.087]",0.264,0.527
+far,Share of margin lost,CONCHv1.5 (r₁),Virchow2 (r₃),-0.062,+0.190,"-0.251 [-0.952, +0.095]",0.106,0.424
+far,Share of margin lost,ResNet-50 (r₃),UNI2-h (r₁),+0.398,+0.025,"+0.373 [+0.116, +0.747]",0.012,0.072
+far,Share of margin lost,ResNet-50 (r₃),Virchow2 (r₃),+0.398,+0.190,"+0.208 [-0.325, +0.477]",0.533,0.533
+far,Share of margin lost,UNI2-h (r₁),Virchow2 (r₃),+0.025,+0.190,"-0.165 [-0.714, +0.051]",0.120,0.424
+near,ΔAUROC,CONCHv1.5 (r₁),ResNet-50 (r₃),+0.048,+0.078,"-0.030 [-0.165, +0.044]",0.338,1.000
+near,ΔAUROC,CONCHv1.5 (r₁),UNI2-h (r₁),+0.048,+0.041,"+0.007 [-0.060, +0.071]",0.953,1.000
+near,ΔAUROC,CONCHv1.5 (r₁),Virchow2 (r₃),+0.048,+0.035,"+0.013 [-0.072, +0.078]",0.905,1.000
+near,ΔAUROC,ResNet-50 (r₃),UNI2-h (r₁),+0.078,+0.041,"+0.037 [-0.024, +0.143]",0.190,1.000
+near,ΔAUROC,ResNet-50 (r₃),Virchow2 (r₃),+0.078,+0.035,"+0.043 [-0.038, +0.151]",0.254,1.000
+near,ΔAUROC,UNI2-h (r₁),Virchow2 (r₃),+0.041,+0.035,"+0.006 [-0.065, +0.072]",0.865,1.000
+near,Share of margin lost,CONCHv1.5 (r₁),ResNet-50 (r₃),+0.155,+0.506,"-0.350 [-1.010, -0.015]",0.048,0.220
+near,Share of margin lost,CONCHv1.5 (r₁),UNI2-h (r₁),+0.155,+0.106,"+0.049 [-0.162, +0.242]",0.869,1.000
+near,Share of margin lost,CONCHv1.5 (r₁),Virchow2 (r₃),+0.155,+0.116,"+0.039 [-0.245, +0.251]",0.921,1.000
+near,Share of margin lost,ResNet-50 (r₃),UNI2-h (r₁),+0.506,+0.106,"+0.400 [+0.084, +0.962]",0.016,0.096
+near,Share of margin lost,ResNet-50 (r₃),Virchow2 (r₃),+0.506,+0.116,"+0.390 [+0.024, +0.977]",0.044,0.220
+near,Share of margin lost,UNI2-h (r₁),Virchow2 (r₃),+0.106,+0.116,"-0.010 [-0.229, +0.191]",0.927,1.000
+very_near,ΔAUROC,CONCHv1.5 (r₁),ResNet-50 (r₃),+0.059,+0.042,"+0.016 [-0.112, +0.087]",0.993,1.000
+very_near,ΔAUROC,CONCHv1.5 (r₁),UNI2-h (r₁),+0.059,+0.022,"+0.037 [-0.071, +0.093]",0.639,1.000
+very_near,ΔAUROC,CONCHv1.5 (r₁),Virchow2 (r₃),+0.059,+0.054,"+0.004 [-0.195, +0.070]",0.611,1.000
+very_near,ΔAUROC,ResNet-50 (r₃),UNI2-h (r₁),+0.042,+0.022,"+0.021 [-0.049, +0.092]",0.507,1.000
+very_near,ΔAUROC,ResNet-50 (r₃),Virchow2 (r₃),+0.042,+0.054,"-0.012 [-0.133, +0.042]",0.436,1.000
+very_near,ΔAUROC,UNI2-h (r₁),Virchow2 (r₃),+0.022,+0.054,"-0.033 [-0.176, +0.035]",0.290,1.000
+very_near,Share of margin lost,CONCHv1.5 (r₁),ResNet-50 (r₃),+0.277,+0.364,"-0.087 [-0.890, +0.392]",0.535,1.000
+very_near,Share of margin lost,CONCHv1.5 (r₁),UNI2-h (r₁),+0.277,+0.071,"+0.206 [-0.271, +0.441]",0.537,1.000
+very_near,Share of margin lost,CONCHv1.5 (r₁),Virchow2 (r₃),+0.277,+0.260,"+0.017 [-0.928, +0.333]",0.611,1.000
+very_near,Share of margin lost,ResNet-50 (r₃),UNI2-h (r₁),+0.364,+0.071,"+0.293 [-0.111, +0.755]",0.118,0.707
+very_near,Share of margin lost,ResNet-50 (r₃),Virchow2 (r₃),+0.364,+0.260,"+0.104 [-0.533, +0.437]",0.945,1.000
+very_near,Share of margin lost,UNI2-h (r₁),Virchow2 (r₃),+0.071,+0.260,"-0.189 [-0.859, +0.083]",0.164,0.819

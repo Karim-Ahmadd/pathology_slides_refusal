@@ -1,0 +1,37 @@
+{
+  "name": "fig01_concept",
+  "figure_number": 1,
+  "source_figure": "schematic_concept",
+  "script": "figures/fig_method.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "57ab28c02a3efd79d75e521502de87bd279125da",
+  "code_dirty": false,
+  "inputs": {},
+  "outputs": [
+    "paper/figures/fig01_concept.eps",
+    "paper/figures/fig01_concept.png",
+    "paper/figures/fig01_concept.txt",
+    "paper/figures/fig01_concept.pdf"
+  ],
+  "width_mm": 173.7,
+  "height_mm": 76.5,
+  "tif_pixels": [
+    4102,
+    1808
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 30,
+  "texts_darkened_for_contrast": 7,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 1. Archive-aware refusal (schematic, no data). A query patient has a rare diagnosis that the archive does not contain. A standard retrieval engine still returns its five most similar archive cases, all with a wrong diagnosis, and gives no warning; an archive-aware engine checks whether the archive holds a close, consistent match and answers \"no adequate match\". Coloured squares stand for tissue tiles; no patient image is shown.",
+  "png_pixels": [
+    4102,
+    1808
+  ],
+  "png_dpi": 600
+}

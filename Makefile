@@ -27,7 +27,7 @@ VOLUMES := -v "$(REPO):/workspace" \
 RUN     := docker run --rm $(USER_FLAGS) $(VOLUMES) -w /workspace
 RUN_GPU := $(RUN) --gpus all --ipc=host $(ENV_FLAGS)
 
-.PHONY: late-metrics build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
+.PHONY: paper-assets check-paper late-metrics build shell test gpu-check lock dirs download-pathorob subset extract-subset check-features benchmark \
         extract-full check-full simulate splits stage1 splits-v23 stage1-patient figures paper-numbers \
         stage1-counts splits-4x4 stage2-patient stage2-posthoc \
         reinhard-encode stage3-patient oracle-centring m3-weights m3-extract m3-stage1 m3-stage23 h6-pairs cluster-pooled \
@@ -364,6 +364,11 @@ download-clinical: dirs
 
 verify-clinical: dirs
 	$(RUN) $(IMAGE) python scripts/download_clinical.py --verify-only
+
+paper-assets: dirs
+	$(RUN) $(IMAGE) sh -c "python paper/make_assets.py && python paper/check_assets.py"
+check-paper: dirs
+	$(RUN) $(IMAGE) python paper/check_assets.py
 
 late-metrics: dirs
 	$(RUN) $(IMAGE) python scripts/late_metrics.py --config configs/m6e_late_metrics.yaml

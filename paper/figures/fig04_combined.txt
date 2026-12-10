@@ -1,0 +1,1 @@
+Fig. 4. The two combined scores added after the main study (schematic, no data). Left: r1 + r3, the average of the two scores' ranks among the archive's own leave-one-out scores. Right: layer consensus, the share of the top-5 lists computed at three further layers of the same encoder that agree with the vote, combined with r1 and r3.

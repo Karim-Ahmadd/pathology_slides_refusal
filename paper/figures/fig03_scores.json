@@ -1,0 +1,37 @@
+{
+  "name": "fig03_scores",
+  "figure_number": 3,
+  "source_figure": "schematic_scores",
+  "script": "figures/fig_method.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "57ab28c02a3efd79d75e521502de87bd279125da",
+  "code_dirty": false,
+  "inputs": {},
+  "outputs": [
+    "paper/figures/fig03_scores.eps",
+    "paper/figures/fig03_scores.png",
+    "paper/figures/fig03_scores.txt",
+    "paper/figures/fig03_scores.pdf"
+  ],
+  "width_mm": 173.7,
+  "height_mm": 72.2,
+  "tif_pixels": [
+    4102,
+    1706
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 40,
+  "texts_darkened_for_contrast": 4,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 3. The three refusal scores (schematic, no data). r1 (closeness) is the similarity of the best match; r2 (margin) is the gap between the best match and the best case with another diagnosis; r3 (agreement) is the share of the five retrieved cases that agree with the vote. All three use only the archive's similarities and diagnoses, never the query's label.",
+  "png_pixels": [
+    4102,
+    1706
+  ],
+  "png_dpi": 600
+}

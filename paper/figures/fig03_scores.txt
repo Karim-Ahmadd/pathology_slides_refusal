@@ -1,0 +1,1 @@
+Fig. 3. The three refusal scores (schematic, no data). r1 (closeness) is the similarity of the best match; r2 (margin) is the gap between the best match and the best case with another diagnosis; r3 (agreement) is the share of the five retrieved cases that agree with the vote. All three use only the archive's similarities and diagnoses, never the query's label.

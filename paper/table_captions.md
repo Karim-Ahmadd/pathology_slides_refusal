@@ -1,0 +1,9 @@
+# Table captions (main text)
+
+Tables 1, 3 and 6 are in the manuscript text. Values are copied as strings from the committed tables (Tables 2, 4, 5) or computed from committed result files with the same rounding (Tables 7, 8); `paper/check_assets.py` checks every value.
+
+- **Table 2.** Demographics of the PathoROB-TCGA cohort, the unseen-site test set (Group B, v2.3 split seed 0; the same patients at all three difficulty levels of a seed) and the M5 analysis set (TCGA clinical data from the GDC; age at index in years, median [IQR]). (`paper/tables/table2_demographics.csv`)
+- **Table 4.** Closed-set check and the cost of always answering (seen-site test, patient track, v2.3 splits): risk with no refusal, true-label top-5 macro-F1 and the no-match share; mean over 10 splits [95% patient-bootstrap CI]. (`paper/tables/table4_closed_set.csv`)
+- **Table 5.** RQ1 signal test (patient track, v2.3 splits): r₂ and r₃ vs r₁ on AUROC, FNIR@FPIR 5% and AURC; 'better' / 'worse' = Wilcoxon p < 0.05 over the 10 splits and a 95% patient-bootstrap CI excluding 0. (`paper/tables/table5_rq1_signal.csv`)
+- **Table 7.** Late metrics (M6e; planned in §12, computed after all other results were known), PathoROB study, primary score per encoder; ranges over the three difficulty levels of the mean over 10 splits. Macro-F1 of the top-5 vote on match queries with no refusal and at 80% coverage; FPIR / FNIR at the frozen risk-controlled threshold, α = 20% (an uncertified split refuses everything: FPIR 0, FNIR 100%). (`paper/tables/table7_late_metrics.csv`)
+- **Table 8.** Vote error of match queries by rarity tercile of the diagnosis (patients per diagnosis in the cohort), seen and unseen hospitals, PathoROB study, primary scores; pooled over splits per encoder × level, then averaged (late addition, M6e; descriptive). The vote error does not depend on the threshold. (`paper/tables/table8_rarity.csv`)
