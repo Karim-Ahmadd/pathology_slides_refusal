@@ -100,7 +100,7 @@ committed result files; no generative image model was used and no figure was edi
 | Replication checks | `REPRODUCE.md`; `reports/M6_replication.md`; `results/m6_level2/` |
 | Every run records config and commit | `results/<run_id>/run.json` and `config_*.yaml` |
 | Agent commits marked as co-authored | `git log`: only the first three commits (author's project kit) lack the line |
-| Figures produced by plotting scripts; no generative image model; no hand editing | every figure has a sidecar (`figures/out/*.json`) naming its script and input checksums; level 1 regenerates all of them byte-identically (`PASS 659/659`, `REPRODUCE.md`); the concept figure (Fig. 1 candidate, `schematic_concept`) is drawn by matplotlib from `figures/fig_method.py`, replacing the October draft's AI-generated image (M6c) |
+| Figures produced by plotting scripts; no generative image model; no hand editing | every figure has a sidecar (`figures/out/*.json`) naming its script and input checksums; level 1 regenerates all of them byte-identically (`PASS 687/687`, `REPRODUCE.md`); the concept figure (Fig. 1 candidate, `schematic_concept`) is drawn by matplotlib from `figures/fig_method.py`, replacing the October draft's AI-generated image (M6c) |
 
 ### Items to confirm (cannot be verified from the repository)
 - that the first author reviewed **each** report before the next milestone, assisted by Claude in a separate chat (the
