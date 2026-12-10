@@ -199,25 +199,25 @@
   "source": "figures/out/stage3_gap_closed.json",
   "source_sha256": "04eb6fec5323d90a54f95135723cf35a88a584f2aee5b244eb456163a268342d"
  },
- "paper/figures/fig11_vault_certified.eps": {
-  "sha256": "6275501f0e6c9d7c27f5c78e5279bee2999905a2ddc21cd2d2614e2003754453",
+ "paper/figures/fig11_vault_coverage.eps": {
+  "sha256": "ab033673c39c24d6a0a2c2848a2340253a1991309446cb1bb5855eb94728bb1e",
   "kind": "figure",
-  "source": "figures/out/vault_certified.json",
-  "source_sha256": "cfeb973820ea0b6bb11c58cecd3e6521d152e9db4becf0826e04e83186b9f521"
+  "source": "figures/out/pres_vault.json",
+  "source_sha256": "9124629087d156357d4616917f3b0ec9d340a7f0744328502494de87ee991b0f"
  },
- "paper/figures/fig11_vault_certified.pdf": {
-  "sha256": "f35a20e8242484df3eb4dbc317ef8357984cb8617a2690ebc45402993072ff8e",
+ "paper/figures/fig11_vault_coverage.pdf": {
+  "sha256": "2395fb2c23fbd2118384f13bb2121a66e479d63f19bc430384b994ba0bef82bc",
   "kind": "figure",
-  "source": "figures/out/vault_certified.json",
-  "source_sha256": "cfeb973820ea0b6bb11c58cecd3e6521d152e9db4becf0826e04e83186b9f521",
-  "copy_of": "figures/out/vault_certified.pdf",
-  "copy_of_sha256": "f35a20e8242484df3eb4dbc317ef8357984cb8617a2690ebc45402993072ff8e"
+  "source": "figures/out/pres_vault.json",
+  "source_sha256": "9124629087d156357d4616917f3b0ec9d340a7f0744328502494de87ee991b0f",
+  "copy_of": "figures/out/pres_vault.pdf",
+  "copy_of_sha256": "2395fb2c23fbd2118384f13bb2121a66e479d63f19bc430384b994ba0bef82bc"
  },
- "paper/figures/fig11_vault_certified.png": {
-  "sha256": "5f457e7165c129f86aa2bece482b81df44f05a93392f55f47e1c1b614674eaf2",
+ "paper/figures/fig11_vault_coverage.png": {
+  "sha256": "d281088c13450bf4c9e90f3cf7a6bbdd007d149c151013736cce3aee3d18ce7d",
   "kind": "figure",
-  "source": "figures/out/vault_certified.json",
-  "source_sha256": "cfeb973820ea0b6bb11c58cecd3e6521d152e9db4becf0826e04e83186b9f521"
+  "source": "figures/out/pres_vault.json",
+  "source_sha256": "9124629087d156357d4616917f3b0ec9d340a7f0744328502494de87ee991b0f"
  },
  "paper/figures/fig12_m5_cross_track.eps": {
   "sha256": "08d732ca18b291b5818daf7309698871d2de08698b50f0befad7cc50e43026d8",
@@ -529,212 +529,242 @@
   "copy_of": "figures/out/m7_decisions.md",
   "copy_of_sha256": "64e573db51e22cba3aac8b03681de3d9c33549c5e05de03c68f829268899cfed"
  },
- "paper/supplement/S19_vault_primary.csv": {
+ "paper/supplement/S19_m7_risk_coverage_seen.png": {
+  "sha256": "5da97b8117a8b3ac21a508218435cfb4e0dfd2ee40bb294db730793d3b786cec",
+  "kind": "supplement",
+  "copy_of": "figures/out/m7_risk_coverage_seen.png",
+  "copy_of_sha256": "5da97b8117a8b3ac21a508218435cfb4e0dfd2ee40bb294db730793d3b786cec"
+ },
+ "paper/supplement/S19_m7_risk_coverage_unseen.png": {
+  "sha256": "9fa291a8a96284ffb37598c5f1a80c9d91f145bf84b0972f13de11ec231569a5",
+  "kind": "supplement",
+  "copy_of": "figures/out/m7_risk_coverage_unseen.png",
+  "copy_of_sha256": "9fa291a8a96284ffb37598c5f1a80c9d91f145bf84b0972f13de11ec231569a5"
+ },
+ "paper/supplement/S20_vault_primary.csv": {
   "sha256": "f47e8a7740fa12efa238ddced7575054d059d27698a2a3b11230eeb51cf46cf7",
   "kind": "supplement",
   "copy_of": "figures/out/vault_primary.csv",
   "copy_of_sha256": "f47e8a7740fa12efa238ddced7575054d059d27698a2a3b11230eeb51cf46cf7"
  },
- "paper/supplement/S19_vault_primary.md": {
+ "paper/supplement/S20_vault_primary.md": {
   "sha256": "2912d0bd2e4b082f1195fc8b0f40d4c9765bff5d55d8c8a13466ed12dd046b9c",
   "kind": "supplement",
   "copy_of": "figures/out/vault_primary.md",
   "copy_of_sha256": "2912d0bd2e4b082f1195fc8b0f40d4c9765bff5d55d8c8a13466ed12dd046b9c"
  },
- "paper/supplement/S20_vault_secondary.csv": {
+ "paper/supplement/S21_vault_secondary.csv": {
   "sha256": "fc10c4b1d71f053532461eff3456ebf4355cfe0ee90e6d20cb3eb524e51d6e17",
   "kind": "supplement",
   "copy_of": "figures/out/vault_secondary.csv",
   "copy_of_sha256": "fc10c4b1d71f053532461eff3456ebf4355cfe0ee90e6d20cb3eb524e51d6e17"
  },
- "paper/supplement/S20_vault_secondary.md": {
+ "paper/supplement/S21_vault_secondary.md": {
   "sha256": "a700439353aec70f1a4efb21068b3aeef89f691f5b59d4605c70c35076f98fe0",
   "kind": "supplement",
   "copy_of": "figures/out/vault_secondary.md",
   "copy_of_sha256": "a700439353aec70f1a4efb21068b3aeef89f691f5b59d4605c70c35076f98fe0"
  },
- "paper/supplement/S21_m5_decisions.csv": {
+ "paper/supplement/S22_vault_certified.png": {
+  "sha256": "c0b239ed77a6f994c5d611c72f7fa63f5b93806a0b361e1ffa78ee5a4b7be9d3",
+  "kind": "supplement",
+  "copy_of": "figures/out/vault_certified.png",
+  "copy_of_sha256": "c0b239ed77a6f994c5d611c72f7fa63f5b93806a0b361e1ffa78ee5a4b7be9d3"
+ },
+ "paper/supplement/S23_vault_risk_coverage_seen.png": {
+  "sha256": "5a79264c50cff2ed7af2eb8ba19ae4bab06f18f6980dd605be82ad57b5fa01bb",
+  "kind": "supplement",
+  "copy_of": "figures/out/vault_risk_coverage_seen.png",
+  "copy_of_sha256": "5a79264c50cff2ed7af2eb8ba19ae4bab06f18f6980dd605be82ad57b5fa01bb"
+ },
+ "paper/supplement/S23_vault_risk_coverage_unseen.png": {
+  "sha256": "b8217c84df82abfcefa6be046dfb41e00fe0c94894dfbcc52e68a838caea1783",
+  "kind": "supplement",
+  "copy_of": "figures/out/vault_risk_coverage_unseen.png",
+  "copy_of_sha256": "b8217c84df82abfcefa6be046dfb41e00fe0c94894dfbcc52e68a838caea1783"
+ },
+ "paper/supplement/S24_m5_decisions.csv": {
   "sha256": "0e91893166a0f4fa2ea5cfa2cdec04d5e1d70309de9cf2f33d9085a2b3f1089e",
   "kind": "supplement",
   "copy_of": "figures/out/m5_decisions.csv",
   "copy_of_sha256": "0e91893166a0f4fa2ea5cfa2cdec04d5e1d70309de9cf2f33d9085a2b3f1089e"
  },
- "paper/supplement/S21_m5_decisions.md": {
+ "paper/supplement/S24_m5_decisions.md": {
   "sha256": "55cf98096523390c4aa5963dbb13af0ed1d0cfd3c3ca056c6f3bd69483028d83",
   "kind": "supplement",
   "copy_of": "figures/out/m5_decisions.md",
   "copy_of_sha256": "55cf98096523390c4aa5963dbb13af0ed1d0cfd3c3ca056c6f3bd69483028d83"
  },
- "paper/supplement/S22_m5_guarantee.csv": {
+ "paper/supplement/S25_m5_guarantee.csv": {
   "sha256": "c059d2a84789e30c5e076e132dd088b85f3b3e8e1d9332f7054f4dd862105a3d",
   "kind": "supplement",
   "copy_of": "figures/out/m5_guarantee.csv",
   "copy_of_sha256": "c059d2a84789e30c5e076e132dd088b85f3b3e8e1d9332f7054f4dd862105a3d"
  },
- "paper/supplement/S22_m5_guarantee.md": {
+ "paper/supplement/S25_m5_guarantee.md": {
   "sha256": "0d9da59ffa010f3c1566202847dbb81f96a909cc68ca237c66cfdb7b00dc2648",
   "kind": "supplement",
   "copy_of": "figures/out/m5_guarantee.md",
   "copy_of_sha256": "0d9da59ffa010f3c1566202847dbb81f96a909cc68ca237c66cfdb7b00dc2648"
  },
- "paper/supplement/S23_m5_sensitivity.csv": {
+ "paper/supplement/S26_m5_sensitivity.csv": {
   "sha256": "b5959edb4092e24bbedf481454fc2ff4c28e9c0f026151a762d7697794785ee0",
   "kind": "supplement",
   "copy_of": "figures/out/m5_sensitivity.csv",
   "copy_of_sha256": "b5959edb4092e24bbedf481454fc2ff4c28e9c0f026151a762d7697794785ee0"
  },
- "paper/supplement/S23_m5_sensitivity.md": {
+ "paper/supplement/S26_m5_sensitivity.md": {
   "sha256": "9d98d09edbc73a6b7016d43c90a46c4f5ad88d63a2a056600c35d93cd6f60a55",
   "kind": "supplement",
   "copy_of": "figures/out/m5_sensitivity.md",
   "copy_of_sha256": "9d98d09edbc73a6b7016d43c90a46c4f5ad88d63a2a056600c35d93cd6f60a55"
  },
- "paper/supplement/S24_m5_left_out.csv": {
+ "paper/supplement/S27_m5_left_out.csv": {
   "sha256": "0768a2f4aeb6462bbc1f90f6ec880aaf91a8f5407db4a38214c746f526179629",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out.csv",
   "copy_of_sha256": "0768a2f4aeb6462bbc1f90f6ec880aaf91a8f5407db4a38214c746f526179629"
  },
- "paper/supplement/S24_m5_left_out.md": {
+ "paper/supplement/S27_m5_left_out.md": {
   "sha256": "e2131d439b0c1d644aeaba87d2e7782dddb313282bb99cd6f219825d4fb20d6b",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out.md",
   "copy_of_sha256": "e2131d439b0c1d644aeaba87d2e7782dddb313282bb99cd6f219825d4fb20d6b"
  },
- "paper/supplement/S24_m5_left_out_rq1.csv": {
+ "paper/supplement/S27_m5_left_out_rq1.csv": {
   "sha256": "f16b7614f6f1bac533c469ae5521bf97078387023977e7f20be2e7bd7963351e",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out_rq1.csv",
   "copy_of_sha256": "f16b7614f6f1bac533c469ae5521bf97078387023977e7f20be2e7bd7963351e"
  },
- "paper/supplement/S24_m5_left_out_rq1.md": {
+ "paper/supplement/S27_m5_left_out_rq1.md": {
   "sha256": "6776b9bd86ac242f93eb903c19ee784d8dce712b4adda30b4427b8dbce88768b",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out_rq1.md",
   "copy_of_sha256": "6776b9bd86ac242f93eb903c19ee784d8dce712b4adda30b4427b8dbce88768b"
  },
- "paper/supplement/S24_m5_left_out_rq2.csv": {
+ "paper/supplement/S27_m5_left_out_rq2.csv": {
   "sha256": "1b9b9c75a7fa82a0ce7c8a6c380bcfde31ae932b9ddc0e3741c4ebbaf976cf97",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out_rq2.csv",
   "copy_of_sha256": "1b9b9c75a7fa82a0ce7c8a6c380bcfde31ae932b9ddc0e3741c4ebbaf976cf97"
  },
- "paper/supplement/S24_m5_left_out_rq2.md": {
+ "paper/supplement/S27_m5_left_out_rq2.md": {
   "sha256": "1b0dd71a148ec428dae7148b96638d0e32c1d8ee1b997d59d9179011ba08c9fe",
   "kind": "supplement",
   "copy_of": "figures/out/m5_left_out_rq2.md",
   "copy_of_sha256": "1b0dd71a148ec428dae7148b96638d0e32c1d8ee1b997d59d9179011ba08c9fe"
  },
- "paper/supplement/S25_m5_titan_agreement.csv": {
+ "paper/supplement/S28_m5_titan_agreement.csv": {
   "sha256": "bf711ee906094253306ce8cc40b8dfec0b077b292e133fd8c318b942d69f113b",
   "kind": "supplement",
   "copy_of": "figures/out/m5_titan_agreement.csv",
   "copy_of_sha256": "bf711ee906094253306ce8cc40b8dfec0b077b292e133fd8c318b942d69f113b"
  },
- "paper/supplement/S25_m5_titan_agreement.md": {
+ "paper/supplement/S28_m5_titan_agreement.md": {
   "sha256": "5621b292228a7660f9aefccd5b0345a7054e32846bfa86d6e31188f7f0b56222",
   "kind": "supplement",
   "copy_of": "figures/out/m5_titan_agreement.md",
   "copy_of_sha256": "5621b292228a7660f9aefccd5b0345a7054e32846bfa86d6e31188f7f0b56222"
  },
- "paper/supplement/S26_late_selective_f1_all.csv": {
+ "paper/supplement/S29_late_selective_f1_all.csv": {
   "sha256": "5b528a0980f1043cf7e4bacdc715bd4fb02c2fa227c9b3c6d73e2f10ade8378c",
   "kind": "supplement",
   "copy_of": "figures/out/late_selective_f1_all.csv",
   "copy_of_sha256": "5b528a0980f1043cf7e4bacdc715bd4fb02c2fa227c9b3c6d73e2f10ade8378c"
  },
- "paper/supplement/S26_late_selective_f1_all.md": {
+ "paper/supplement/S29_late_selective_f1_all.md": {
   "sha256": "7d71cb731604561c68d8f815b7efc99e58a5535f37ce1a88ab5c77a4fcef115d",
   "kind": "supplement",
   "copy_of": "figures/out/late_selective_f1_all.md",
   "copy_of_sha256": "7d71cb731604561c68d8f815b7efc99e58a5535f37ce1a88ab5c77a4fcef115d"
  },
- "paper/supplement/S27_late_operating_point_all.csv": {
+ "paper/supplement/S30_late_operating_point_all.csv": {
   "sha256": "5042cabed63a4e6a7e9f7b3c26c8a323ca31060d36da82be6f523f1b0b7f94df",
   "kind": "supplement",
   "copy_of": "figures/out/late_operating_point_all.csv",
   "copy_of_sha256": "5042cabed63a4e6a7e9f7b3c26c8a323ca31060d36da82be6f523f1b0b7f94df"
  },
- "paper/supplement/S27_late_operating_point_all.md": {
+ "paper/supplement/S30_late_operating_point_all.md": {
   "sha256": "123e3c9820d21385b02d83b3b8967d8fdf5c2f471f5789c6766eeeb12dd1a5eb",
   "kind": "supplement",
   "copy_of": "figures/out/late_operating_point_all.md",
   "copy_of_sha256": "123e3c9820d21385b02d83b3b8967d8fdf5c2f471f5789c6766eeeb12dd1a5eb"
  },
- "paper/supplement/S28_late_breakdown_far.csv": {
+ "paper/supplement/S31_late_breakdown_far.csv": {
   "sha256": "d48b79d52959774e60f05987aadb6d986be141308124dc18fafeb328917f5eb0",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_far.csv",
   "copy_of_sha256": "d48b79d52959774e60f05987aadb6d986be141308124dc18fafeb328917f5eb0"
  },
- "paper/supplement/S28_late_breakdown_far.md": {
+ "paper/supplement/S31_late_breakdown_far.md": {
   "sha256": "2be71bde6441d763f8f2a14b45f5222f362995e240c8f75625e4c4c70f41fdaa",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_far.md",
   "copy_of_sha256": "2be71bde6441d763f8f2a14b45f5222f362995e240c8f75625e4c4c70f41fdaa"
  },
- "paper/supplement/S28_late_breakdown_near.csv": {
+ "paper/supplement/S31_late_breakdown_near.csv": {
   "sha256": "27fbf7788b3b0ca740db644e3671d75ca42a1cee6c1b7c588391bd1b02f90205",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_near.csv",
   "copy_of_sha256": "27fbf7788b3b0ca740db644e3671d75ca42a1cee6c1b7c588391bd1b02f90205"
  },
- "paper/supplement/S28_late_breakdown_near.md": {
+ "paper/supplement/S31_late_breakdown_near.md": {
   "sha256": "3497fed94088b8d7f90aa74536c372f79b4cb7787f08ffafc816180b0a1e7382",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_near.md",
   "copy_of_sha256": "3497fed94088b8d7f90aa74536c372f79b4cb7787f08ffafc816180b0a1e7382"
  },
- "paper/supplement/S28_late_breakdown_very_near.csv": {
+ "paper/supplement/S31_late_breakdown_very_near.csv": {
   "sha256": "ecc8b5b4134fcb602ed4289b75854e445a0e6d881da4c7973824ba76d532b0b2",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_very_near.csv",
   "copy_of_sha256": "ecc8b5b4134fcb602ed4289b75854e445a0e6d881da4c7973824ba76d532b0b2"
  },
- "paper/supplement/S28_late_breakdown_very_near.md": {
+ "paper/supplement/S31_late_breakdown_very_near.md": {
   "sha256": "2407d9343168f11356799543df8d67dacbf45077cb234cbc551312ccef616ca0",
   "kind": "supplement",
   "copy_of": "figures/out/late_breakdown_very_near.md",
   "copy_of_sha256": "2407d9343168f11356799543df8d67dacbf45077cb234cbc551312ccef616ca0"
  },
- "paper/supplement/S28_m6e_breakdown_match.csv": {
+ "paper/supplement/S31_m6e_breakdown_match.csv": {
   "sha256": "17e7357f597b8cf85767ff41fbbee3437abc0f4593ce99bdccef974f152247e9",
   "kind": "supplement",
   "copy_of": "results/m6e_late_metrics/breakdown_match.csv",
   "copy_of_sha256": "17e7357f597b8cf85767ff41fbbee3437abc0f4593ce99bdccef974f152247e9"
  },
- "paper/supplement/S28_m6e_breakdown_nomatch.csv": {
+ "paper/supplement/S31_m6e_breakdown_nomatch.csv": {
   "sha256": "0d8097de3a40bd9bb09f5054b51865255168c23986edccfd7017dd4ff240b74d",
   "kind": "supplement",
   "copy_of": "results/m6e_late_metrics/breakdown_nomatch.csv",
   "copy_of_sha256": "0d8097de3a40bd9bb09f5054b51865255168c23986edccfd7017dd4ff240b74d"
  },
- "paper/supplement/S28_m6e_breakdown_rarity.csv": {
+ "paper/supplement/S31_m6e_breakdown_rarity.csv": {
   "sha256": "a3e9b5a943606c5865f9fabe28bc646bd4c0ae01cedd05d2772b9a91523acb14",
   "kind": "supplement",
   "copy_of": "results/m6e_late_metrics/breakdown_rarity.csv",
   "copy_of_sha256": "a3e9b5a943606c5865f9fabe28bc646bd4c0ae01cedd05d2772b9a91523acb14"
  },
- "paper/supplement/S29_stage2_risk_coverage_raw.png": {
+ "paper/supplement/S32_stage2_risk_coverage_raw.png": {
   "sha256": "5bde18cbfe198324c073dc6af7943f5de870f53e30b9574179a114f7539f9896",
   "kind": "supplement",
   "copy_of": "figures/out/stage2_risk_coverage_raw.png",
   "copy_of_sha256": "5bde18cbfe198324c073dc6af7943f5de870f53e30b9574179a114f7539f9896"
  },
- "paper/supplement/S30_m5_fig_risk_coverage_raw.png": {
+ "paper/supplement/S33_m5_fig_risk_coverage_raw.png": {
   "sha256": "f85ff1d0f749f834f7956bdc403eae2d83a91a87cc29874850ec9cfdbff478d7",
   "kind": "supplement",
   "copy_of": "figures/out/m5_fig_risk_coverage_raw.png",
   "copy_of_sha256": "f85ff1d0f749f834f7956bdc403eae2d83a91a87cc29874850ec9cfdbff478d7"
  },
- "paper/supplement/S31_deviations.csv": {
+ "paper/supplement/S34_deviations.csv": {
   "sha256": "1a7151fff51df4937bcedbe5096861ef86be9cb939bbdd1bc2e101ee3ea5757b",
   "kind": "supplement",
   "sources": {
    "docs/deviations.md": "30c0fa2d93e2f3c88a96bd89fe09c03bded4bc3ca10519309960cdb9c8e605a3"
   }
  },
- "paper/supplement/S31_deviations.md": {
+ "paper/supplement/S34_deviations.md": {
   "sha256": "b56cc82c86c41613054bc49a5f907d98b0fbbe5bf1255ae050ae5d7ca53b0001",
   "kind": "supplement",
   "sources": {

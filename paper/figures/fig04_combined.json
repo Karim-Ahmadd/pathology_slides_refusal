@@ -4,7 +4,7 @@
   "source_figure": "schematic_combined",
   "script": "figures/fig_method.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "57ab28c02a3efd79d75e521502de87bd279125da",
+  "git_commit": "b73d276ea86c4ff9f7ba6610c7da5618fb8f78ca",
   "code_dirty": false,
   "inputs": {},
   "outputs": [

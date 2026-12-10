@@ -1,0 +1,40 @@
+{
+  "name": "fig11_vault_coverage",
+  "figure_number": 11,
+  "source_figure": "pres_vault",
+  "script": "figures/fig_presentation.py",
+  "journal_script": "figures/make_journal.py",
+  "git_commit": "b73d276ea86c4ff9f7ba6610c7da5618fb8f78ca",
+  "code_dirty": false,
+  "inputs": {
+    "configs/vault_scores.yaml": "a1b13c845cc4b14fec6a346800d662d4970f7fb23ca1a47ca4f9f82ce1d157bc",
+    "results/vault/eval/decision/scores.csv": "800ed9efbfb3f9478e511b64ea6fd463c8861eeb75a95cf1948e9d600ae9d2c3"
+  },
+  "outputs": [
+    "paper/figures/fig11_vault_coverage.eps",
+    "paper/figures/fig11_vault_coverage.png",
+    "paper/figures/fig11_vault_coverage.txt",
+    "paper/figures/fig11_vault_coverage.pdf"
+  ],
+  "width_mm": 173.9,
+  "height_mm": 76.5,
+  "tif_pixels": [
+    4110,
+    1808
+  ],
+  "tif_dpi": 600,
+  "texts_raised_to_7pt": 0,
+  "texts_darkened_for_contrast": 0,
+  "lettering": {
+    "font": "Liberation Sans",
+    "file": "LiberationSans-Regular.ttf",
+    "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
+    "package": "fonts-liberation\t1:1.07.4-11"
+  },
+  "caption": "Fig. 11. Post-study evaluation on fresh vault splits (seeds 400-409, evaluated once): share of test queries answered under the guarantee, i.e. test coverage at the frozen risk-controlled threshold (alpha = 10%), at seen and unseen hospitals, for each encoder's primary score (grey, labelled \"best single score\"), the r1 + r3 combination and r1 + r3 with layer consensus. Mean over the 10 splits (a split whose threshold is not certified answers nothing) and over the three difficulty levels; bar labels in %; no confidence interval. The certified-seed counts are in Supplementary item S22.",
+  "png_pixels": [
+    4110,
+    1808
+  ],
+  "png_dpi": 600
+}

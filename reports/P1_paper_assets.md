@@ -99,3 +99,25 @@ than 1 MB.
   - `paper/figures/` (13 × PNG / EPS / PDF / JSON / TXT), `paper/tables/` (5 × CSV / MD), `paper/supplement/` (S01–S31 + `CONTENTS.md`);
   - `tests/test_paper_assets.py`, this report.
 - **Modified:** `Makefile` (`paper-assets`, `check-paper`), `REPRODUCE.md` (P1 section), `prompts/next.md`.
+
+## P1b — PI answers to P1 (2026-12-10)
+
+No result changed.
+
+**Changes.**
+- **Fig. 11** is now `fig11_vault_coverage`, from `pres_vault`, exported through the same journal machinery.
+  - It shows the test coverage at the frozen risk-controlled threshold (α = 10%), mean over 10 splits and the three levels, at seen and unseen hospitals.
+  - Bars: the primary score (grey, labelled "best single score" in the figure), r₁ + r₃, and r₁ + r₃ + layers.
+  - The caption says so, adds "bar labels in %" (the journal style drops the source's title line, which carried it) and points to S22 for the seed counts.
+- **Fig. 7:** the caption now says "mean over 10 splits" and that the CIs of the operating points are in Supplementary Table S04. `make_assets.py` asserts that S04 is that table.
+- **Supplement, renumbered S01–S34:**
+  - S19: M7 risk–coverage, seen and unseen;
+  - S22: vault certified-seed counts, the former Fig. 11 (asserted, since Fig. 11 cites it);
+  - S23: vault risk–coverage, seen and unseen;
+  - every later item moved down accordingly; the deviations register is now S34.
+- `CONTENTS.md`, `ASSETS.json`, `figure_captions.md` and the figure sidecars were regenerated.
+
+**Checks.**
+- `make paper-assets` / `make check-paper`: `PASS: 134 asset files match ASSETS.json and their committed sources; 13 figures from committed outputs (same inputs, 600 dpi RGB, PDF identical); 204 table values equal their source`.
+- `make test`: 238 passed.
+- `make figures` + journal + `verify_figures`: `PASS: 687/687 committed files reproduced (503 outputs byte-identical, 184 sidecars with identical inputs)`. Nothing under `results/` or `figures/out/` changed.

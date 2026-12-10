@@ -4,7 +4,7 @@
   "source_figure": "risk_coverage_patient_v23_conch_v15",
   "script": "figures/fig_risk_coverage.py",
   "journal_script": "figures/make_journal.py",
-  "git_commit": "57ab28c02a3efd79d75e521502de87bd279125da",
+  "git_commit": "b73d276ea86c4ff9f7ba6610c7da5618fb8f78ca",
   "code_dirty": false,
   "inputs": {
     "results/m2b_stage1/conch_v15/per_query/far_seed0.csv.gz": "c063ef6f06acd92d8c3fb97de37606aa82722e443407dac3ab6de8c239c0029f",
@@ -59,7 +59,7 @@
     "file_sha256": "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a",
     "package": "fonts-liberation\t1:1.07.4-11"
   },
-  "caption": "Fig. 7. Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3 splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores r1, r2, r3 and the Mahalanobis gate, per difficulty level; mean over the 10 splits, no confidence band. The curves are raw: seen-site queries need no prevalence standardisation (it is applied only to unseen-site curves).",
+  "caption": "Fig. 7. Risk-coverage curves at seen hospitals (Stage 1), CONCHv1.5, patient-level retrieval on PathoROB-TCGA (v2.3 splits). Selective risk (errors among answered queries) against coverage (share answered) for the refusal scores r1, r2, r3 and the Mahalanobis gate, per difficulty level; mean over 10 splits, no confidence band (the CIs of the operating points are given in Supplementary Table S04). The curves are raw: seen-site queries need no prevalence standardisation (it is applied only to unseen-site curves).",
   "png_pixels": [
     4103,
     2094
