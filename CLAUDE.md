@@ -1,7 +1,7 @@
 # CLAUDE.md — rules for Claude Code in this repo
 
 ## Project
-Archive-aware refusal and cross-site robustness in pathology case retrieval (CSC689 research project, Karim Ahmad; supervisor Dr. Mohamad Watfa).
+Archive-aware refusal and cross-site robustness in pathology case retrieval (CSC689 research project, Karim Ahmad; supervisor Dr. Mohamed Watfa).
 **The methodology is defined in `docs/methodology.md`. It is the single source of truth.** Read it before any task. If the methodology is unclear, contradicts itself, or seems wrong for a step, STOP and write the question into the milestone report instead of improvising.
 
 ## Hard rules (never break)

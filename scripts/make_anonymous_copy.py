@@ -46,8 +46,12 @@ DROP_DIRS = (".claude/",)
 KEEP_FILES = (".claude/agents/methodology-reviewer.md",)     # cited in the AI-use statement
 # longest first; each maps to its placeholder (already public in the repository's CLAUDE.md)
 PUBLIC_IDENTIFIERS = {
-    "Watfa, Mohamad K.": "[supervisor]", "Ahmad, Karim": "[author]",       # "Surname, Given" (Zenodo creators)
+    # the supervisor's name in both spellings: "Mohamed" (his publications; M6f) and "Mohamad" (used before M6f)
+    "Watfa, Mohamed K.": "[supervisor]", "Watfa, Mohamad K.": "[supervisor]",
+    "Ahmad, Karim": "[author]",                                            # "Surname, Given" (Zenodo creators)
+    "Dr. Mohamed K. Watfa": "[supervisor]", "Mohamed K. Watfa": "[supervisor]",
     "Dr. Mohamad K. Watfa": "[supervisor]", "Mohamad K. Watfa": "[supervisor]",
+    "Dr. Mohamed Watfa": "[supervisor]", "Mohamed Watfa": "[supervisor]",
     "Dr. Mohamad Watfa": "[supervisor]", "Mohamad Watfa": "[supervisor]", "Watfa": "[supervisor]",
     "Karim Ahmad": "[author]", "Karim-Ahmadd": "[anonymous]",
     "Lebanese American University": "[institution]",
@@ -55,7 +59,7 @@ PUBLIC_IDENTIFIERS = {
     "CSC689": "[course]",
     # last: any remaining given name or surname, in any order or form (M6d: "Surname, Given" lines had slipped through);
     # the leftover search then also looks for each of them on its own
-    "Mohamad": "[supervisor]", "Karim": "[author]", "Ahmad": "[author]",
+    "Mohamed": "[supervisor]", "Mohamad": "[supervisor]", "Karim": "[author]", "Ahmad": "[author]",
 }
 AUTHOR_LINE = re.compile(r"^\s*(Co-Authored-By|Signed-off-by|Author):.*$\n?", re.IGNORECASE | re.MULTILINE)
 SHORT_TOKENS_WORD_ONLY = {"LAU"}            # replaced only as whole words (CLAUDE.md contains "LAU" as a substring)

@@ -2,7 +2,7 @@
 
 Archive-aware refusal and cross-site robustness in pathology case retrieval.
 
-Author: Karim Ahmad (CSC689 research project; supervisor Dr. Mohamad Watfa).
+Author: Karim Ahmad (CSC689 research project; supervisor Dr. Mohamed Watfa).
 
 - **Methodology:** `docs/methodology.md` (single source of truth)
 - **Concepts explained with examples:** `docs/concepts.md`

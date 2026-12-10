@@ -5,7 +5,7 @@ the one encoder whose embeddings may be redistributed, ResNet-50. The code, spli
 selection lists, configs and every figure / table script live in the code repository (see "Code" below); this archive
 holds only what is too large for git.
 
-**Authors:** Karim Ahmad and Dr. Mohamad K. Watfa (supervisor), Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon.
+**Authors:** Karim Ahmad and Dr. Mohamed K. Watfa (supervisor), Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon.
 
 ## Contents
 

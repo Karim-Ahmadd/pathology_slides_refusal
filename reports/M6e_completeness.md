@@ -127,7 +127,7 @@ the macro-F1 of the answered match queries in every cell, by a small amount:
 
 ## Deviations from the methodology (and why)
 - **The three metrics are late:** planned in §12 / §13 and computed only after every other result was known. They are labelled as such everywhere and are not used in any decision.
-- **Selective F1 under ties:** §12 says "refuse the 20% lowest-scoring queries" and does not define ties. I used the expected value under random tie order (fractional answering of the tied group at the cut, coverage exactly 80%). With few distinct values (r₃: 6), any fixed order would select diagnoses systematically. **PI to confirm** (question 1).
+- **Selective F1 under ties:** §12 says "refuse the 20% lowest-scoring queries" and does not define ties. I used the expected value under random tie order (fractional answering of the tied group at the cut, coverage exactly 80%). With few distinct values (r₃: 6), any fixed order would select diagnoses systematically. **Confirmed by the PI (M6f).**
 - **Main breakdown at α = 20%:** at α = 10% most seeds are uncertified, so nearly every no-match query is refused. α = 10% is in the CSVs.
 
 ## Open questions for review

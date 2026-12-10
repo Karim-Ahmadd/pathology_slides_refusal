@@ -108,6 +108,16 @@ def test_anonymiser_removes_names_in_any_order():
         assert not any(w.lower() in out.lower() for w in words), out
 
 
+def test_anonymiser_covers_both_spellings_of_the_supervisor():
+    """M6f: the replacement list holds both spellings of the supervisor's given name, each also on its own."""
+    rp = anon.PUBLIC_IDENTIFIERS
+    given = {k for k in rp if " " not in k and rp[k] == "[supervisor]" and k != "Watfa"}
+    assert len(given) == 2                                    # the two spellings, searched on their own as well
+    for g in given:
+        out = anon.replace_text(f"Watfa, {g} K.; Dr. {g} K. Watfa; {g}\n", rp, {})
+        assert g.lower() not in out.lower() and "watfa" not in out.lower(), out
+
+
 def test_anonymiser_replaces_commit_hashes_full_and_short(tmp_path):
     full = "0123456789abcdef0123456789abcdef01234567"
     h = anon.CommitHashes([full, "fedcba9876543210fedcba9876543210fedcba98"])

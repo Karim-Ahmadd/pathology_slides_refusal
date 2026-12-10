@@ -359,13 +359,13 @@ should show seed 0 or seed-averaged role rows; the small-cell threshold (10 used
 PI decisions from `prompts/next.md` (M6c), applied without changing any result.
 
 - **Statements (`docs/paper_statements.md`):**
-  - an Authors section (Karim Ahmad and Dr. Mohamad K. Watfa, Computer Science Department, LAU, Beirut);
+  - an Authors section (Karim Ahmad and Dr. Mohamed K. Watfa, Computer Science Department, LAU, Beirut);
   - the PI's Ethics, Funding and Competing-interests sentences, with no [to confirm];
   - the supervisor's role in the AI-use statement stays **[to confirm]**;
   - code and data availability: GitHub URL (non-anonymised version only), Zenodo DOI pending, raw slides at the GDC, gated embeddings not redistributed with how to re-extract them, and the double-blind note. CLAIM item 44 no longer says "to confirm".
 - **M5 archive licence:** CC-BY-NC-SA-4.0 confirmed; "[to confirm]" removed in `docs/release/` (README.md had none).
 - **Concept figure:** `schematic_concept` in `figures/fig_method.py` (matplotlib only, plain coloured squares, labelled "Schematic (no data)"). Its journal version is `figures/out/journal/candidate_fig1_concept` (173.7 × 76.5 mm). It is marked `candidate: true` in `figures/journal_figures.yaml`, so its caption reads "Candidate Fig. 1" and the eight numbered journal figures keep their numbers until the PI confirms the list. A guard test (`tests/test_figures.py::test_concept_schematic_shows_no_numbers`) checks that the figure has no input, no raster image and no digit in any text.
-- **Anonymiser:** now also replaces "Mohamad K. Watfa" and "Beirut, Lebanon".
+- **Anonymiser:** now also replaces "Mohamed K. Watfa" and "Beirut, Lebanon".
 
 **Checks.**
 - `make test`: 225 passed.

@@ -6,7 +6,7 @@ produces the anonymised code copy). Items marked **[to confirm]** need the autho
 
 ## Authors
 
-Karim Ahmad and Dr. Mohamad K. Watfa (supervisor, co-author),
+Karim Ahmad and Dr. Mohamed K. Watfa (supervisor, co-author),
 Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon.
 (Names, institution and location are replaced by placeholders in the anonymised copy.)
 

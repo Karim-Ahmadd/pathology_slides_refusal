@@ -4,7 +4,7 @@
 - **Title:** Knowing When There Is No Match: ResNet-50 embeddings for replicating archive-aware refusal in pathology case retrieval
 - **Creators:**
   - Ahmad, Karim — Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon; ORCID `[to fill in]`
-  - Watfa, Mohamad K. — Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon; ORCID
+  - Watfa, Mohamed K. — Computer Science Department, Lebanese American University (LAU), Beirut, Lebanon; ORCID
     `[to fill in]`
 - **Description:**
   > Embeddings for replicating the experiments of "Knowing When There Is No Match" (archive-aware refusal and
