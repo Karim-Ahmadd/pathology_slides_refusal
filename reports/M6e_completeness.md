@@ -148,3 +148,37 @@ the macro-F1 of the answered match queries in every cell, by a small amount:
   - `REPRODUCE.md`, `README.md`, `data/MANIFEST.yaml`, `.gitignore`, `Makefile`;
   - `figures/make_all.py`, `scripts/replication_index.py`, `docs/replication_index.md`;
   - `tests/test_figures.py`, `prompts/next.md`.
+
+## M6f — PI answers to M6e and the supervisor's name (2026-12-10)
+
+No result changed.
+
+**PI answers, recorded in `docs/deviations.md`:**
+- **Selective-F1 ties:** the expected-value rule stays (fractional tie group, exactly 80% coverage). Recorded in A1 and in "Deviations" above.
+- **r₄ and CN on M5 (A12):** not done and not computed, because both failed in M7 and were descriptive only.
+- **Certified-seeds-only breakdown:** not needed, because the score-rank column is the informative one (A2).
+- **Main text:** the rarity result (A2) and the Mahalanobis far-gate result (B5).
+
+**Supervisor's name.** Every "Mohamad" became "Mohamed" (Mohamed K. Watfa) in `CLAUDE.md`, `README.md`, `docs/paper_statements.md`, `docs/release/README.md`, `docs/release/zenodo_metadata.md` and `reports/M6_replication.md` (name only).
+- `prompts/next.md` keeps the old spelling, because it quotes it as the thing to replace.
+- The anonymiser now lists both spellings: "Mohamed" and "Mohamad", each alone, with "K.", with "Dr.", and in the reversed "Watfa, Mohamed K." / "Watfa, Mohamad K." forms. The leftover search covers all 31 strings. A test checks both spellings.
+
+**Release (`make release`).**
+- The four tar archives are byte-identical (same SHA-256 as M6).
+- Three small files changed against the M6e build. The author replaces them in the Zenodo draft:
+
+  | File | Bytes |
+  |---|---|
+  | `README.md` | 5,126 |
+  | `zenodo_metadata.md` | 3,339 |
+  | `MANIFEST.sha256` | 694 |
+
+- `CONTENTS.sha256` and `SIZES.md` are unchanged. The manifest verifies all 8 entries.
+
+**Checks.**
+- `make test`: 236 passed.
+- Level 1: `PASS: 687/687 committed files reproduced (503 outputs byte-identical, 184 sidecars with identical inputs)`.
+- `make anonymous-copy` at `125f1e6`:
+  - `PASS: 31 identifying strings ... 0 left`
+  - `PASS: commit hashes (... 181 commits ...): 0 left`
+  - An independent search of the copy, including inside gzip files, finds 0 files with "Mohamed", "Mohamad" or "Watfa".
