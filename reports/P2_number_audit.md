@@ -77,7 +77,12 @@ The methodology-reviewer re-checked all 15 MISMATCH / WORDING items of the first
 
 ## 4. Checks
 - `make test`: 239 passed (one new test: the DOI is replaced and a data decimal is not).
-- `make anonymous-copy`: see the commit note below.
+- `make anonymous-copy` at `3aee539`:
+  - `PASS: 34 identifying strings ... 0 left` (now including the three DOI forms)
+  - `PASS: commit hashes (... 187 commits ...): 0 left`
+  - An independent search of the copy finds 0 files with the bare Zenodo record number and 0 files with the authors' names.
+  - The first build showed that the new DOI test spelled out the record number; the test now assembles it at run time.
+- `make figures` was not rerun: P2 changes no figure, table or result, and touches no file under `results/` or `figures/out/`.
 
 ## 5. Questions for the authors
 1. Apply the 3 MISMATCH and 16 WORDING corrections in the manuscript (suggested texts in the table below).
