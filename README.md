@@ -31,6 +31,6 @@ Author: Karim Ahmad (CSC689 research project; supervisor Dr. Mohamad Watfa).
 - **What is released for replication** (methodology v2.2 §14), all derived from TCGA and therefore **CC-BY-NC-SA-4.0**:
   - split files (`results/splits/`);
   - per-query results and summary tables (`results/m2_stage1/`, …);
-  - **ResNet-50 embeddings** (to be uploaded to Zenodo / Hugging Face).
+  - **ResNet-50 embeddings** (Zenodo; uploaded as a draft with a reserved DOI, published on acceptance of the paper).
 - **Embeddings from gated models** (CONCHv1.5, UNI2-h, Virchow2) are **not** released. Replicators request access and re-extract them (`make extract-full ENCODER=conch_v15`; about 50 min on a laptop RTX 3050 Ti, minutes on a rented GPU).
 - **Tolkach ESCA** is downloaded and listed in the manifest but excluded from all experiments, so it is not part of any release.

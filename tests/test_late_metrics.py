@@ -20,14 +20,29 @@ TRUE = np.array(["A", "A", "H", "B", "B"])
 VOTE = np.array(["A", "B", "A", "B", "A"])
 
 
-def test_selective_mask_answers_ceil_of_coverage():
-    assert selective_answer_mask(SCORES, 0.8)[0].tolist() == [True, True, True, True, False]    # ceil(0.8 * 5) = 4
-    assert selective_answer_mask(SCORES, 0.5)[0].sum() == 3                                      # ceil(2.5) = 3
-    # ties keep the file order (stable sort)
-    assert selective_answer_mask(np.array([0.5, 0.5, 0.5]), 0.5)[0].tolist() == [True, True, False]
-    # a patient with bootstrap count 0 is never answered; weights count, not rows
+def test_selective_mask_exact_coverage_and_ties():
+    assert selective_answer_mask(SCORES, 0.8)[0].tolist() == [1, 1, 1, 1, 0]          # 0.8 x 5 = 4 answered
+    assert selective_answer_mask(SCORES, 0.5)[0].tolist() == [1, 1, 0.5, 0, 0]        # 2.5: the third query half
+    # a tie at the cut is answered with one common fraction (expected count under a random order), never by file order
+    assert selective_answer_mask(np.array([0.5, 0.5, 0.5]), 0.5)[0].tolist() == pytest.approx([0.5, 0.5, 0.5])
+    assert selective_answer_mask(np.array([0.9, 0.5, 0.5, 0.1]), 0.5)[0].tolist() == pytest.approx([1, 0.5, 0.5, 0])
+    # weights count, not rows; a patient with bootstrap count 0 adds nothing: target 0.8 x 4 = 3.2
     m = selective_answer_mask(SCORES, 0.8, np.array([[0, 1, 1, 1, 1]]))[0]
-    assert m.tolist() == [False, True, True, True, True]          # weight 4: 0, 1, 2, 3 answered before < 3.2
+    assert m.tolist() == pytest.approx([0, 1, 1, 1, 0.2])
+
+
+def test_selective_macro_f1_tie_is_order_free():
+    """Two tied match queries at the cut, one right and one wrong: the result does not depend on their order."""
+    s = np.array([0.9, 0.9, 0.5, 0.5])
+    nm = np.zeros(4, bool)
+    t1, v1 = np.array(["A", "A", "A", "B"]), np.array(["A", "A", "A", "A"])
+    t2, v2 = t1[[0, 1, 3, 2]], v1[[0, 1, 3, 2]]
+    a = selective_macro_f1(s, nm, t1, v1, 0.75)[1][0]
+    b = selective_macro_f1(s, nm, t2, v2, 0.75)[1][0]
+    assert a == pytest.approx(b)
+    # weights: A,A full; tied A (right) and B (wrong, voted A) at 0.5 each -> A: TP 2.5, true 2.5, pred 3 -> 10/11;
+    # B: TP 0, true 0.5, pred 0 -> 0; macro = 5/11
+    assert a == pytest.approx(5 / 11)
 
 
 def test_selective_macro_f1_hand_computed():

@@ -5,7 +5,7 @@ known. Pure functions on one test set (one split file of per-query results); wei
 (one row per replicate) or ones for the point estimate.
 
 - selective macro-F1 at a fixed coverage (§12 Level 1): answer the queries with the highest refusal scores until the
-  coverage is reached, then the true-label macro-F1 of the top-5 vote over the answered MATCH queries (no-match queries
+  coverage is reached exactly (the tied group at the cut answered fractionally: expected counts under random ties), then the true-label macro-F1 of the top-5 vote over the answered MATCH queries (no-match queries
   have no correct class);
 - operating-point FPIR / FNIR at the frozen threshold (§12 Level 2): FPIR = share of no-match queries answered,
   FNIR = share of match queries refused or answered with a wrong vote (the §12 FNIR definition);
@@ -30,18 +30,24 @@ def _w2d(weights: np.ndarray | None, n: int) -> np.ndarray:
 
 
 def selective_answer_mask(scores: np.ndarray, coverage: float, weights: np.ndarray | None = None) -> np.ndarray:
-    """(B, n) bool: answered at the given coverage. Queries are taken from the highest score down (ties in file order,
-    stable sort) while the weight answered before a query is < coverage x total weight; with unit weights exactly
-    ceil(coverage x n) queries are answered (methodology §12: "refuse the 20% lowest-scoring queries")."""
+    """(B, n) answered fraction in [0, 1] at exactly the given coverage (methodology §12: "refuse the 20% lowest-scoring
+    queries"). Queries are answered from the highest score down; every query of the group of TIED scores at the cut is
+    answered with the same fraction, chosen so that the answered weight is exactly coverage x total weight. This is the
+    expected count under a random order within the tie (M6e review: r₃ takes few values, and any fixed order, e.g. the
+    file's patient-ID order, would pick diagnoses systematically)."""
     s = np.asarray(scores, dtype=float)
     w = _w2d(weights, s.size)
     order = np.argsort(-s, kind="mergesort")
-    ws = w[:, order]
-    before = np.cumsum(ws, axis=1) - ws
-    total = ws.sum(axis=1, keepdims=True)
-    ans_sorted = (before < coverage * total - 1e-9) & (ws > 0)
-    mask = np.zeros_like(ans_sorted)
-    mask[:, order] = ans_sorted
+    ss, ws = s[order], w[:, order]
+    starts = np.flatnonzero(np.r_[True, ss[1:] != ss[:-1]])           # first position of each tie group
+    size = np.diff(np.r_[starts, ss.size])
+    g = np.add.reduceat(ws, starts, axis=1)                             # (B, groups) weight per tie group
+    before = np.cumsum(g, axis=1) - g
+    target = coverage * ws.sum(axis=1, keepdims=True)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        frac = np.where(g > 0, np.clip((target - before) / g, 0.0, 1.0), 0.0)
+    mask = np.zeros_like(ws, dtype=float)
+    mask[:, order] = np.repeat(frac, size, axis=1)
     return mask
 
 

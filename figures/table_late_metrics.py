@@ -114,11 +114,15 @@ def main() -> int:
     study = lambda d: d[(d.dataset == "study") & (d.score_role == "primary")]       # noqa: E731
     cov = f"{100 * cfg['coverage']:.0f}%"
     nb = cfg["bootstrap"]["n_boot"]
+    seeds = int(study(f).n_seeds.max())
+    assert (study(f).n_seeds == seeds).all()
     save_table(f1_table(study(f), False), "late_selective_f1", __file__, [files["selective_f1"], CFG],
                f"Selective macro-F1 (PathoROB study, v2.3 splits, primary score per encoder). True-label macro-F1 of the "
                f"top-5 vote over the match queries: with no refusal, and over the match queries answered when the "
-               f"lowest-scoring {100 - 100 * cfg['coverage']:.0f}% of all test queries are refused ({cov} coverage). Mean over "
-               f"the 10 seeds [95% patient-bootstrap CI, {nb} replicates]. No-match queries have no correct class, so "
+               f"lowest-scoring {100 - 100 * cfg['coverage']:.0f}% of all test queries are refused ({cov} coverage; the "
+               f"group of tied scores at the cut is answered fractionally, i.e. the expected counts under a random order "
+               f"within the tie, so that coverage is exactly {cov}). Mean over the {seeds} seeds [95% patient-bootstrap "
+               f"CI, {nb} replicates]. No-match queries have no correct class, so "
                f"they do not enter the F1; this is why risk (errors among answered, counting answered no-match queries "
                f"as errors) stays the primary metric. {lab}")
     save_table(op_table(study(o), False), "late_operating_point", __file__, [files["operating_point"], CFG],
